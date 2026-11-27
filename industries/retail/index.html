@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Retail Group</title>
+<meta name="description" content="A whole retail group on the Compile-Once Enterprise: stores, e-commerce, marketplace, pharmacy, private label and quick commerce in 12 countries, with one tested price-rule capsule installed 42 times. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/retail/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Retail Group">
+<meta property="og:description" content="A whole retail group on the Compile-Once Enterprise: stores, e-commerce, marketplace, pharmacy, private label and quick commerce in 12 countries, with one tested price-rule capsule installed 42 times. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/retail/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/retail/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Visual world: a retail group seen as one planogram.
+   Shelves are business lines, bays are countries, shelf-edge labels are the answers each line gives.
+   Group spheres hang as header boards above the gondola, line spheres sit on the end caps,
+   capsules are yellow shelf-edge labels printed by the Forge and swapped in across the shelves.
+   violet = group spheres, petrol = line spheres, label yellow = capsules, orange = the Forge (build time only),
+   red = today's pain / recall, magenta = the acquired quick-commerce start-up, green = passed. */
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#EBEEF3; --line:#D6DBE3; --line-2:#B2BAC6;
+  --ink:#0F1218; --ink-2:#2A303A; --muted:#566070; --faint:#8A929E;
+  --ticket:#FFD23F; --ticket-ink:#1B1505; --ticket-soft:rgba(255,210,63,.24); --ticket-edge:#E2B300;
+  --group:#5531C4; --group-soft:rgba(85,49,196,.09); --group-ink:#FFFFFF;
+  --lsph:#007C86; --lsph-soft:rgba(0,124,134,.09); --lsph-ink:#FFFFFF;
+  --forge:#DF5418; --forge-soft:rgba(223,84,24,.10);
+  --alert:#CF1F3B; --alert-soft:rgba(207,31,59,.09);
+  --ok:#0F8247; --ok-soft:rgba(15,130,71,.11);
+  --acq:#BE2E78; --acq-soft:rgba(190,46,120,.10);
+  --stage:#FFFFFF; --shelf:#EEF1F5; --rail:#C3CAD4; --facing-1:#DCE1E8; --facing-2:#CED5DF; --facing-3:#E5E9EF;
+  --code:#F2F4F8; --code-ink:#1D2330;
+  --board:#151A22; --board-ink:#F3F5F8; --board-muted:#A1AAB8; --board-line:rgba(243,245,248,.13); --board-chip:rgba(243,245,248,.07);
+  --cta-bg:#1C1448; --cta-ink:#F4F2FF; --cta-muted:#BDB6E2; --cta-line:rgba(244,242,255,.16);
+  --focus:#5531C4; --shadow:rgba(15,18,24,.08);
+  --f-disp:"Bricolage Grotesque","Figtree","Segoe UI",system-ui,sans-serif;
+  --f-sans:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C0E12; --surface:#151920; --surface-2:#1B2029; --line:#29303B; --line-2:#3C4451;
+    --ink:#EDEFF3; --ink-2:#C7CCD5; --muted:#959DAA; --faint:#6B7380;
+    --ticket:#FFD54F; --ticket-ink:#1B1505; --ticket-soft:rgba(255,213,79,.13); --ticket-edge:#C9A21F;
+    --group:#A68DFF; --group-soft:rgba(166,141,255,.12); --group-ink:#160B38;
+    --lsph:#3BC3CD; --lsph-soft:rgba(59,195,205,.11); --lsph-ink:#04252A;
+    --forge:#FF8246; --forge-soft:rgba(255,130,70,.12);
+    --alert:#FF5E75; --alert-soft:rgba(255,94,117,.13);
+    --ok:#4DD38B; --ok-soft:rgba(77,211,139,.12);
+    --acq:#FF77B6; --acq-soft:rgba(255,119,182,.12);
+    --stage:#11151B; --shelf:#171C24; --rail:#323A47; --facing-1:#232A35; --facing-2:#29313D; --facing-3:#1F252F;
+    --code:#0A0D12; --code-ink:#DCE2EC;
+    --board:#1A2029; --board-ink:#F1F3F7; --board-muted:#9CA6B4; --board-line:rgba(241,243,247,.12); --board-chip:rgba(241,243,247,.06);
+    --cta-bg:#1E1850; --cta-ink:#F2F0FF; --cta-muted:#B9B2E0; --cta-line:rgba(242,240,255,.15);
+    --focus:#A68DFF; --shadow:rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C0E12; --surface:#151920; --surface-2:#1B2029; --line:#29303B; --line-2:#3C4451;
+  --ink:#EDEFF3; --ink-2:#C7CCD5; --muted:#959DAA; --faint:#6B7380;
+  --ticket:#FFD54F; --ticket-ink:#1B1505; --ticket-soft:rgba(255,213,79,.13); --ticket-edge:#C9A21F;
+  --group:#A68DFF; --group-soft:rgba(166,141,255,.12); --group-ink:#160B38;
+  --lsph:#3BC3CD; --lsph-soft:rgba(59,195,205,.11); --lsph-ink:#04252A;
+  --forge:#FF8246; --forge-soft:rgba(255,130,70,.12);
+  --alert:#FF5E75; --alert-soft:rgba(255,94,117,.13);
+  --ok:#4DD38B; --ok-soft:rgba(77,211,139,.12);
+  --acq:#FF77B6; --acq-soft:rgba(255,119,182,.12);
+  --stage:#11151B; --shelf:#171C24; --rail:#323A47; --facing-1:#232A35; --facing-2:#29313D; --facing-3:#1F252F;
+  --code:#0A0D12; --code-ink:#DCE2EC;
+  --board:#1A2029; --board-ink:#F1F3F7; --board-muted:#9CA6B4; --board-line:rgba(241,243,247,.12); --board-chip:rgba(241,243,247,.06);
+  --cta-bg:#1E1850; --cta-ink:#F2F0FF; --cta-muted:#B9B2E0; --cta-line:rgba(242,240,255,.15);
+  --focus:#A68DFF; --shadow:rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--group);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;font-family:var(--f-disp);letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.2vw,2.55rem);font-weight:700;line-height:1.08}
+h3{font-size:1.12rem;font-weight:700;line-height:1.25}
+p{margin:0}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+.eyebrow{font:500 .76rem/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ref{font:500 .7rem var(--f-mono);color:var(--muted);vertical-align:super;line-height:0;text-decoration:none;margin-left:1px}
+.ref:hover{color:var(--group)}
+section{padding-block:clamp(48px,7vw,92px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px 56px;align-items:end;margin-bottom:30px}
+.sec-head > *{min-width:0}
+.sec-head .eyebrow{margin-bottom:12px}
+.sec-head p{color:var(--ink-2);max-width:62ch}
+.illus{font:500 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 6px;white-space:nowrap}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:18px 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 .98rem var(--f-disp);min-width:0}
+.brand i{display:inline-block;width:22px;height:13px;border-radius:2px;background:var(--ticket);border-bottom:3px solid var(--ticket-edge);flex:0 0 auto}
+.brand span{color:var(--muted);font-weight:500;font-family:var(--f-sans)}
+.mast-r{display:flex;align-items:center;gap:16px;min-width:0}
+.mast-note{font-size:.78rem;color:var(--muted);text-align:right}
+.tbtn{font:500 .8rem var(--f-mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;flex:0 0 auto}
+.tbtn:hover{color:var(--ink);border-color:var(--line-2)}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,78px) 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.hero-grid > *{min-width:0}
+.hero-top{grid-column:1/-1}
+.hero h1{font-size:clamp(2.35rem,5.6vw,5rem);line-height:1.0;font-weight:800;letter-spacing:-.03em;margin-top:18px;max-width:19ch}
+.hero h1 .num{background:var(--ticket);color:var(--ticket-ink);padding:0 .1em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 .punch{color:var(--group)}
+.lede{font-size:1.1rem;color:var(--ink-2);margin-top:0;max-width:62ch}
+.motto{font:700 1.35rem var(--f-disp);margin-top:24px;letter-spacing:-.01em}
+.motto b{color:var(--forge)}
+.credit{font-size:.92rem;color:var(--muted);margin-top:10px}
+.credit strong{color:var(--ink)}
+.fict{margin-top:16px;font-size:.84rem;color:var(--muted);border-left:3px solid var(--ticket);padding:2px 0 2px 12px;max-width:62ch}
+
+.tag-demo{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px;box-shadow:0 18px 40px -26px var(--shadow)}
+.tag-demo .eyebrow{margin-bottom:14px}
+.big-ticket{display:grid;grid-template-columns:auto 1fr;border-radius:6px;overflow:hidden;border:1px solid var(--ticket-edge)}
+.big-ticket .bt-l{background:var(--ticket);color:var(--ticket-ink);padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.bt-l .was{font:500 .9rem var(--f-mono);text-decoration:line-through;opacity:.75}
+.bt-l .now{font:800 2.5rem/1 var(--f-disp);letter-spacing:-.03em}
+.big-ticket .bt-r{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.bt-r b{font:700 1rem var(--f-disp)}
+.bt-r span{font:400 .78rem var(--f-mono);color:var(--muted)}
+.answers{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.answers li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;font-size:.92rem;border-bottom:1px dashed var(--line);padding-bottom:7px;min-width:0}
+.answers li > *{min-width:0}
+.answers .rule{font:500 .82rem var(--f-mono);color:var(--ink-2);text-align:right}
+.answers .x{color:var(--alert)} .answers .q{color:var(--forge)} .answers .v{color:var(--ok)}
+.tag-demo .foot{margin-top:12px;font-size:.84rem;color:var(--muted)}
+
+.rail-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:56px;margin-bottom:14px;flex-wrap:wrap}
+.rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rail li{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.rail .d{background:var(--ticket);color:var(--ticket-ink);font:500 .95rem var(--f-mono);padding:7px 12px;border-bottom:2px solid var(--ticket-edge);display:flex;justify-content:space-between;gap:8px}
+.rail .d em{font-style:normal;font-size:.72rem;letter-spacing:.08em;opacity:.75;align-self:center}
+.rail .b{padding:10px 12px 12px;font-size:.9rem;color:var(--ink-2);line-height:1.45}
+.rail .b strong{color:var(--ink)}
+
+/* group directory board */
+.board{background:var(--board);color:var(--board-ink);border-radius:12px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1fr);gap:28px 36px;position:relative}
+.board > *{min-width:0}
+.board h3{font:500 .74rem var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--board-muted);padding-bottom:10px;border-bottom:1px solid var(--board-line);margin-bottom:6px}
+.dir{list-style:none;margin:0;padding:0}
+.dir li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--board-line)}
+.dir .no{font:500 .95rem var(--f-mono);color:var(--board-ink);background:var(--board-chip);border:1px solid var(--board-line);border-radius:4px;text-align:center;height:30px;line-height:28px}
+.dir b{font:700 1.04rem var(--f-disp);display:block}
+.dir span{font-size:.86rem;color:var(--board-muted);display:block;line-height:1.4}
+.dir li.acq .no{background:var(--acq);color:#fff;border-color:transparent}
+.dir li.acq b::after{content:"JOINING";font:500 .64rem var(--f-mono);letter-spacing:.12em;color:var(--acq);border:1px solid var(--acq);border-radius:3px;padding:1px 5px;margin-left:8px;vertical-align:2px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chips span{font-size:.86rem;background:var(--board-chip);border:1px solid var(--board-line);border-radius:4px;padding:4px 9px}
+.cty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.cty span{border:1px solid var(--board-line);border-radius:4px;padding:6px 4px;text-align:center;font-size:.74rem;color:var(--board-muted);line-height:1.2}
+.cty span b{display:block;font:500 1rem var(--f-mono);color:var(--board-ink)}
+.board .gap{margin-top:24px}
+.underfloor{grid-column:1/-1;border-top:1px solid var(--board-line);padding-top:18px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 24px;align-items:start}
+.underfloor > *{min-width:0}
+.underfloor p{font-size:.86rem;color:var(--board-muted)}
+.underfloor .chips span{font-family:var(--f-mono);font-size:.8rem}
+.underfloor .chips span.k{border-style:dashed;border-color:var(--acq);color:var(--board-ink)}
+.board-note{font-size:.84rem;color:var(--muted);margin-top:12px}
+
+/* stage */
+.stage-wrap{background:var(--stage);border:1px solid var(--line);border-radius:12px;padding:clamp(10px,1.6vw,20px);box-shadow:0 24px 60px -40px var(--shadow)}
+.canvas-box{display:flex;justify-content:center;width:100%}
+#stage{display:block;touch-action:manipulation;cursor:pointer;border-radius:6px}
+.controls{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cbtn{font:600 .86rem var(--f-sans);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:36px}
+.cbtn:hover{border-color:var(--line-2)}
+.cbtn.play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:84px}
+.beats{display:flex;gap:4px;flex:1 1 420px;min-width:0}
+.beats button{flex:1 1 0;min-width:0;border:0;background:transparent;padding:4px 0 0;cursor:pointer;text-align:left;color:var(--muted);font:500 .72rem var(--f-mono);letter-spacing:.02em}
+.beats button .bar{display:block;height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden;margin-bottom:5px}
+.beats button .bar i{display:block;height:100%;width:0;background:var(--ink-2)}
+.beats button.on{color:var(--ink)}
+.beats button.on .bar i{background:var(--forge)}
+.beats button span.lb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.below{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 34px;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.below > *{min-width:0}
+.cap-num{font:500 .76rem var(--f-mono);letter-spacing:.12em;color:var(--forge);text-transform:uppercase}
+.cap-title{font:700 1.38rem/1.2 var(--f-disp);margin-top:6px;letter-spacing:-.01em}
+.cap-text{color:var(--ink-2);margin-top:8px;font-size:.98rem}
+.cap-steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px}
+.cap-steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:.9rem;color:var(--faint);align-items:baseline;transition:color .25s}
+.cap-steps li .n{font:500 .78rem var(--f-mono);border:1px solid var(--line);border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.cap-steps li.on{color:var(--ink)}
+.cap-steps li.on .n{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cap-steps li code{color:inherit}
+.cap-steps li.dp .n{border-radius:3px;transform:rotate(45deg) scale(.8)}
+.cap-steps li.dp .n b{transform:rotate(-45deg);font-weight:500}
+.cap-sum{margin-top:10px;font:500 .84rem var(--f-mono);color:var(--muted)}
+.info{background:var(--surface-2);border-radius:8px;padding:14px 16px;min-height:180px}
+.info .eyebrow{margin-bottom:6px}
+.info h4{margin:0;font:700 1.08rem var(--f-disp)}
+.info p{font-size:.9rem;color:var(--ink-2);margin-top:6px}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:.86rem}
+.info dt{color:var(--muted);font-family:var(--f-mono);font-size:.78rem;padding-top:2px}
+.info dd{margin:0;color:var(--ink);min-width:0}
+.sph-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sph-chips button{font:500 .76rem var(--f-mono);border-radius:4px;padding:4px 8px;cursor:pointer;border:1px solid var(--group);background:var(--group-soft);color:var(--ink)}
+.sph-chips button.l{border-color:var(--lsph);background:var(--lsph-soft)}
+.stage-note{font-size:.82rem;color:var(--muted);margin-top:12px}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pain{background:var(--surface);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:132px minmax(0,1fr);overflow:hidden;min-width:0}
+.pain .fig{background:var(--ticket-soft);border-right:1px dashed var(--ticket-edge);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.pain .fig b{font:800 1.55rem/1.02 var(--f-disp);letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.pain .fig span{font:500 .72rem/1.35 var(--f-mono);color:var(--muted)}
+.pain .tx{padding:16px 18px 16px;min-width:0}
+.pain h3{font-size:1.08rem}
+.pain .tx > p{font-size:.93rem;color:var(--ink-2);margin-top:6px}
+.pain .with{margin-top:10px;font-size:.9rem;border-top:1px solid var(--line);padding-top:9px;color:var(--ink)}
+.pain .with em{font-style:normal;font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--forge);display:block;margin-bottom:2px}
+
+/* group on compile-once */
+.sph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.sph-col{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.sph-col h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sph-col h3 small{font:500 .72rem var(--f-mono);color:var(--muted);letter-spacing:.06em}
+.sph-list{list-style:none;margin:10px 0 0;padding:0}
+.sph-list li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid var(--line);font-size:.88rem}
+.sph-list li > *{min-width:0}
+.sph-list .nm{font-weight:700}
+.sph-list .nm code{display:inline-block;margin-top:2px;font-size:.78rem;font-weight:500;padding:1px 6px;border-radius:3px;color:var(--group-ink);background:var(--group)}
+.sph-col.ls .sph-list .nm code{background:var(--lsph);color:var(--lsph-ink)}
+.sph-list .src{color:var(--muted)}
+.cap-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:40px 0 12px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font:500 .74rem var(--f-mono);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.capcol{min-width:0}
+.capcol h3{font-size:.98rem;margin-bottom:4px}
+.capcol > p{font-size:.84rem;color:var(--muted);margin-bottom:10px}
+.lbl{display:grid;grid-template-columns:8px minmax(0,1fr);border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface);margin-bottom:7px}
+.lbl::before{content:"";background:var(--ticket)}
+.lbl .in{padding:7px 10px 8px;min-width:0}
+.lbl .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lbl .top code{font-size:.84rem;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.lbl .kind{font:500 .66rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.lbl .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:3px;flex-wrap:wrap}
+.lbl .sp{font:500 .72rem var(--f-mono);color:var(--group)}
+.lbl .sp.l{color:var(--lsph)}
+.dots{display:flex;gap:3px}
+.dots i{font:500 .62rem/16px var(--f-mono);font-style:normal;min-width:20px;height:16px;text-align:center;border-radius:3px;border:1px solid var(--line);color:var(--faint)}
+.dots i.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lbl .note{font-size:.78rem;color:var(--muted);margin-top:3px}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.con{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;border-top:4px solid var(--c);min-width:0}
+.con .eyebrow{color:var(--c)}
+.con h3{margin-top:6px}
+.con > p{font-size:.88rem;color:var(--ink-2);margin-top:6px}
+.con ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:s}
+.con li{counter-increment:s;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.86rem}
+.con li::before{content:counter(s);font:500 .74rem var(--f-mono);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink)}
+.con li > *{min-width:0}
+.con li code{font-size:.8rem;color:var(--ink)}
+.con li span{color:var(--muted);display:block}
+.con li.dp::before{content:"◆";background:transparent;color:var(--c)}
+.con .sum{font:500 .78rem var(--f-mono);color:var(--muted);margin-top:10px}
+
+/* people */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.role{padding:18px 20px 20px 0;border-bottom:1px solid var(--line);min-width:0}
+.role:not(:nth-child(3n+1)){padding-left:20px;border-left:1px solid var(--line)}
+.role .eyebrow{color:var(--group)}
+.role h3{margin-top:6px}
+.role p{font-size:.92rem;color:var(--ink-2);margin-top:6px}
+
+/* edges */
+.edges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.edges li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0;position:relative}
+.edges .k{font:500 .74rem var(--f-mono);color:var(--alert);letter-spacing:.1em}
+.edges h3{font-size:1rem;margin-top:6px}
+.edges p{font-size:.88rem;color:var(--ink-2);margin-top:6px}
+
+/* CTA */
+.cta{background:var(--cta-bg);color:var(--cta-ink);border-radius:14px;padding:clamp(24px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;margin-top:clamp(48px,7vw,92px)}
+.cta > *{min-width:0}
+.cta .eyebrow{color:var(--cta-muted)}
+.cta h2{margin-top:12px;color:var(--cta-ink)}
+.cta h2 span{color:var(--ticket)}
+.cta p{color:var(--cta-muted);margin-top:14px;max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--ticket);color:var(--ticket-ink);font:700 1rem var(--f-sans);padding:14px 22px;border-radius:8px;text-decoration:none;border-bottom:3px solid var(--ticket-edge)}
+.btn:hover{filter:brightness(1.05)}
+.btn svg{width:18px;height:18px}
+.cta .small{font-size:.8rem;margin-top:12px}
+.weeks{list-style:none;margin:0;padding:0}
+.weeks li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--cta-line)}
+.weeks li:last-child{border-bottom:1px solid var(--cta-line)}
+.weeks .w{font:500 .82rem var(--f-mono);color:var(--ticket);padding-top:2px}
+.weeks b{display:block;font:700 1rem var(--f-disp);color:var(--cta-ink)}
+.weeks span{font-size:.9rem;color:var(--cta-muted)}
+.weeks-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.weeks-h .illus{color:var(--cta-muted);border-color:var(--cta-line)}
+
+/* sources + footer */
+.sources ol{margin:0;padding-left:22px;columns:2;column-gap:40px;font-size:.84rem;color:var(--ink-2)}
+.sources li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.sources li a{overflow-wrap:anywhere}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;font-size:.84rem;color:var(--muted);display:grid;gap:6px}
+footer strong{color:var(--ink)}
+
+@media (max-width:1060px){
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .caps,.cons{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .board .dirwrap{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .sec-head,.hero-grid,.below,.cta,.sph-grid{grid-template-columns:minmax(0,1fr)}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .role,.role:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .sources ol{columns:1}
+  .mast-note{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .caps,.cons,.edges{grid-template-columns:minmax(0,1fr)}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .underfloor{grid-template-columns:minmax(0,1fr)}
+  .pain{grid-template-columns:minmax(0,1fr)}
+  .pain .fig{border-right:0;border-bottom:1px dashed var(--ticket-edge);flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .sph-list li{grid-template-columns:minmax(0,1fr)}
+  .weeks li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .beats button span.lb{display:none}
+  .controls{gap:8px}
+  .beats{flex-basis:100%;order:3}
+  .brand span{display:none}
+  .stage-wrap{padding:6px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="mast">
+  <div class="brand"><i aria-hidden="true"></i>The Compile-Once Enterprise <span>· Retail group</span></div>
+  <div class="mast-r">
+    <p class="mast-note">Larkmere is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-grid">
+    <div class="hero-top">
+      <p class="eyebrow">Architecture concept · Whole retail group · 2027 planning</p>
+      <h1 id="h1">Empty shelves and excess stock cost retail <span class="num">$1.73&nbsp;trillion</span> a year. <span class="punch">Most groups still write every fix once per country.</span></h1>
+    </div>
+    <div>
+      <p class="lede">That's IHL Group's 2025 estimate, 6.5% of global retail sales.<a class="ref" href="#s1">1</a> A retail group asks the same questions in every banner and every market. What is really on the shelf? What was the price before this promotion? Who bought the recalled lot? Who can work on Saturday, and with how much notice? Each line answers with its own code, on its own point-of-sale and order systems, behind its own change queue. The Compile-Once Enterprise answers each question once: a model builds the function as small, tested code, and plain code runs it in every store, site and country.</p>
+      <p class="motto">The LLM builds. <b>Code runs.</b></p>
+      <p class="credit">An architecture concept by <strong>Muthukumar Subramanian</strong> · Agentic AI Architect</p>
+      <p class="fict">Larkmere is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+    </div>
+    <aside class="tag-demo" aria-label="One promotion, four answers">
+      <p class="eyebrow">One promotion · four of Larkmere's answers</p>
+      <div class="big-ticket">
+        <div class="bt-l"><span class="was">was 2.49</span><span class="now">1.99</span></div>
+        <div class="bt-r"><b>Oat drink 1 L</b><span>Promo P-2207 · live Monday</span><span>9 countries · 4 lines</span></div>
+      </div>
+      <ul class="answers">
+        <li><span>E-commerce, Germany</span><span class="rule">30-day low <span class="v">✓</span></span></li>
+        <li><span>Hypermarkets, Poland</span><span class="rule">8-week average <span class="x">✗</span></span></li>
+        <li><span>Convenience, Spain</span><span class="rule">last shelf price <span class="x">✗</span></span></li>
+        <li><span>Marketplace, Netherlands</span><span class="rule">seller's own figure <span class="q">?</span></span></li>
+      </ul>
+      <p class="foot">Under EU law the "was" price is the lowest price of the prior 30 days.<a class="ref" href="#s4">4</a> Same rule, four codebases. <span class="illus">Illustrative</span></p>
+    </aside>
+  </div>
+
+  <div class="rail-head">
+    <p class="eyebrow">The rules arriving at the shelf edge</p>
+    <p class="eyebrow">Sourced dates</p>
+  </div>
+  <ul class="rail">
+    <li><span class="d">17 Feb 2024 <em>EU</em></span><span class="b"><strong>Digital Services Act</strong> applies in full: marketplaces must trace and verify the traders they host (Article 30).<a class="ref" href="#s7">7</a></span></li>
+    <li><span class="d">13 Dec 2024 <em>EU</em></span><span class="b"><strong>General Product Safety Regulation</strong> applies: marketplaces act on authority orders within two working days.<a class="ref" href="#s6">6</a></span></li>
+    <li><span class="d">6 Apr 2025 <em>UK</em></span><span class="b"><strong>CMA direct enforcement</strong> of consumer law, with fines up to 10% of global turnover.<a class="ref" href="#s5">5</a></span></li>
+    <li><span class="d">29 Aug 2025 <em>US</em></span><span class="b"><strong>De minimis ends</strong>: no more duty-free entry for low-value commercial shipments.<a class="ref" href="#s8">8</a></span></li>
+    <li><span class="d">1 Jul 2026 <em>EU</em></span><span class="b"><strong>€3 customs duty per item</strong> on low-value e-commerce parcels worth up to €150.<a class="ref" href="#s9">9</a></span></li>
+    <li><span class="d">19 Jul 2026 <em>EU</em></span><span class="b"><strong>Unsold clothes and shoes</strong> may no longer be destroyed by large companies.<a class="ref" href="#s11">11</a></span></li>
+    <li><span class="d">12 Aug 2026 <em>EU</em></span><span class="b"><strong>Packaging and Packaging Waste Regulation</strong> begins to apply, in phases.<a class="ref" href="#s10">10</a></span></li>
+    <li><span class="d">7 Jun 2027 <em>EU</em></span><span class="b"><strong>First pay-gap reports</strong> under the Pay Transparency Directive, employers with 150+ staff.<a class="ref" href="#s15">15</a></span></li>
+  </ul>
+</section>
+
+<section id="group" aria-labelledby="h-group">
+  <div class="sec-head">
+    <div><p class="eyebrow">Meet the group</p><h2 id="h-group">Larkmere: twelve countries, eight business lines, one start-up still joining</h2></div>
+    <p>A fictional retail group built from what the largest real ones look like. Hypermarkets and convenience stores, e-commerce, a marketplace, pharmacies, its own brands and sourcing offices, a loyalty programme that also sells advertising, and a quick-commerce start-up it bought this year. Every line grew its own systems. Every country runs its own tills.</p>
+  </div>
+  <div class="board" role="group" aria-label="Larkmere group directory">
+    <div class="dirwrap">
+      <h3>Directory · business lines</h3>
+      <ul class="dir">
+        <li><span class="no">01</span><div><b>Hypermarkets</b><span>410 stores in 9 countries · food, home, clothing, fuel</span></div></li>
+        <li><span class="no">02</span><div><b>Convenience</b><span>2,900 stores in 9 countries · franchise and owned</span></div></li>
+        <li><span class="no">03</span><div><b>E-commerce</b><span>12 sites and apps · home delivery, click and collect</span></div></li>
+        <li><span class="no">04</span><div><b>Marketplace</b><span>41,000 third-party sellers in 8 countries</span></div></li>
+        <li><span class="no">05</span><div><b>Pharmacy</b><span>640 in-store pharmacies in the US, Canada, Mexico and the UK</span></div></li>
+        <li><span class="no">06</span><div><b>Private label and sourcing</b><span>9,000 own-brand products · 4 sourcing offices</span></div></li>
+        <li><span class="no">07</span><div><b>Loyalty and retail media</b><span>38 million members · audiences sold to brands</span></div></li>
+        <li class="acq"><span class="no">08</span><div><b>Quick commerce</b><span>Kitebasket, acquired March 2026 · 64 dark stores in 9 cities across the UK, the Netherlands and Germany</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Back of house · shared functions</h3>
+      <div class="chips">
+        <span>Merchandising and pricing</span><span>Supply chain · 14 DCs</span><span>Finance</span><span>HR · 310,000 people, mostly hourly</span><span>Procurement</span><span>Property</span><span>Legal and compliance</span><span>Cyber and IT</span>
+      </div>
+      <h3 class="gap">Partners at the loading dock</h3>
+      <div class="chips">
+        <span>6,200 suppliers</span><span>41,000 marketplace sellers</span><span>Carriers and last-mile partners</span><span>Payment providers</span><span>Brand advertisers</span>
+      </div>
+    </div>
+    <div>
+      <h3>Twelve countries</h3>
+      <div class="cty">
+        <span><b>US</b>United States</span><span><b>CA</b>Canada</span><span><b>MX</b>Mexico</span><span><b>BR</b>Brazil</span>
+        <span><b>UK</b>United Kingdom</span><span><b>NL</b>Netherlands</span><span><b>DE</b>Germany</span><span><b>PL</b>Poland</span>
+        <span><b>ES</b>Spain</span><span><b>AE</b>UAE</span><span><b>ZA</b>South Africa</span><span><b>MY</b>Malaysia</span>
+      </div>
+      <h3 class="gap">The question nobody can answer fast</h3>
+      <p style="font-size:.92rem;color:var(--board-muted)">"How many versions of this rule do we run?" Pricing, recall, returns and rota rules are each coded once per line and often once per country.</p>
+    </div>
+    <div class="underfloor">
+      <p><b style="color:var(--board-ink);font-family:var(--f-disp)">Under the floor</b><br>Source systems, by category. They stay where they are.</p>
+      <div class="chips">
+        <span>POS ×12, one per country</span><span>ERP ×3</span><span>WMS ×5</span><span>OMS ×4</span><span>Loyalty ×2</span><span>Supplier portals ×6</span><span>Pharmacy dispensing ×3</span><span>Workforce scheduling ×4</span><span>Payroll ×7</span><span>Marketplace platform ×1</span><span class="k">Kitebasket: own catalogue, OMS, rider app</span>
+      </div>
+    </div>
+  </div>
+  <p class="board-note">All company figures are illustrative.</p>
+</section>
+
+<section id="anim" aria-labelledby="h-anim">
+  <div class="sec-head">
+    <div><p class="eyebrow">The group as one planogram</p><h2 id="h-anim">Shelves are business lines. Bays are countries. Every label is an answer.</h2></div>
+    <p>Watch one pricing rule go from forty-two hand-coded answers to one tested capsule, then three jobs that cross the whole group: a recall, a promotion, and the acquired start-up joining. Click any shelf, sphere or capsule label to see what sits there.</p>
+  </div>
+  <div class="stage-wrap">
+    <div class="canvas-box"><canvas id="stage" tabindex="0" role="img" aria-label="Animated planogram of the Larkmere group. Rows are business lines, columns are countries, labels show how each one answers the same pricing question. Use the controls below to step through eight beats."></canvas></div>
+    <div class="controls">
+      <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀</button>
+      <button class="cbtn play" id="playBtn" type="button">Pause</button>
+      <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">▶</button>
+      <div class="beats" id="beats" role="tablist" aria-label="Beats"></div>
+    </div>
+    <div class="below">
+      <div aria-live="polite">
+        <p class="cap-num" id="capNum">01 / 08 · Today</p>
+        <p class="cap-title" id="capTitle"></p>
+        <p class="cap-text" id="capText"></p>
+        <ol class="cap-steps" id="capSteps"></ol>
+        <p class="cap-sum" id="capSum"></p>
+      </div>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="stage-note">All store counts, timings and volumes in the animation are illustrative. Keyboard: focus the planogram, use the arrow keys to move between shelves and Enter to open one; Space plays or pauses.</p>
+</section>
+
+<section id="pains-sec" aria-labelledby="h-pains">
+  <div class="sec-head">
+    <div><p class="eyebrow">What's hurting retail right now</p><h2 id="h-pains">Ten pressures on a retail group's board in 2026</h2></div>
+    <p>Not only the shop floor. Finance, regulation, people, suppliers, sellers, customers, the acquisition and cyber all land on the same systems. Each one names the capsule or constellation that helps, and says where a person or a model has to stay.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><div class="fig"><b>$1.73T</b><span>a year · 2025</span></div><div class="tx">
+      <h3>Inventory distortion and phantom stock</h3>
+      <p>IHL Group puts out-of-stocks and overstocks at $1.73 trillion in 2025, 6.5% of global retail sales, with Asia-Pacific the largest region at $642 billion.<a class="ref" href="#s1">1</a> In a group, each country's tills and warehouses keep their own idea of on-hand stock, and the website promises what the shelf no longer holds.</p>
+      <p class="with"><em>With Compile-Once</em><code>where-is-it</code> and <code>phantom-stock-finder</code> on the Stock sphere read every store, DC and dark store through one contract, <code>stock.v9</code>, and raise count tasks. Same code in every market.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>−12.4%</b><span>shoplifting incidents, 2025 · fraud up</span></div><div class="tx">
+      <h3>Theft moving from the shelf to fraud</h3>
+      <p>NRF's 2026 study found shoplifting incidents fell 12.4% in 2025, after an 18% rise in 2024. The losses moved: 69% of retailers saw more phone scams, 51% more loyalty fraud and 42% more gift-card fraud.<a class="ref" href="#s2">2</a><a class="ref" href="#s3">3</a></p>
+      <p class="with"><em>With Compile-Once</em><code>refund-void-watch</code> on Store Ops and <code>points-anomaly</code> on Customer scan every till and loyalty account each hour and hand investigators a ranked list. Accusing anyone stays with a person.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>30 days</b><span>EU prior-price window</span></div><div class="tx">
+      <h3>Reference prices and the 30-day rule</h3>
+      <p>The Court of Justice confirmed on 26 September 2024 (C-330/23) that an announced reduction must be measured against the lowest price of the prior 30 days.<a class="ref" href="#s4">4</a> In the UK the CMA has fined consumer-law breaches directly since 6 April 2025, up to 10% of global turnover.<a class="ref" href="#s5">5</a></p>
+      <p class="with"><em>With Compile-Once</em><code>lowest-prior-price</code> on Price &amp; Promo, built once in the Forge and installed in every line and country with the local window as a parameter. It's the capsule in the animation.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>2 working days</b><span>EU GPSR · since 13 Dec 2024</span></div><div class="tx">
+      <h3>Marketplace product safety</h3>
+      <p>The General Product Safety Regulation requires online marketplaces to act on authority orders about dangerous products within two working days and to notify affected buyers.<a class="ref" href="#s6">6</a> Since February 2024 the Digital Services Act has also required them to trace and verify the traders they host.<a class="ref" href="#s7">7</a></p>
+      <p class="with"><em>With Compile-Once</em><code>seller-kyb-check</code> and <code>listing-takedown</code> on Sellers &amp; Listings, joined to <code>affected-buyers</code> in the recall constellation. Judging whether a product is dangerous stays with product-safety people.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>€3</b><span>per item · EU · from 1 Jul 2026</span></div><div class="tx">
+      <h3>Low-value parcels lose duty-free entry</h3>
+      <p>The US ended duty-free de minimis entry for low-value shipments on 29 August 2025.<a class="ref" href="#s8">8</a> From 1 July 2026 the EU charges a temporary €3 customs duty per item, by tariff classification, on parcels worth up to €150.<a class="ref" href="#s9">9</a> Landed cost, seller fees and checkout prices all move for cross-border offers.</p>
+      <p class="with"><em>With Compile-Once</em><code>landed-cost</code> on Price &amp; Promo groups each parcel's items by tariff classification and computes duty, carrier and seller fees for every cross-border offer. Classifying a new kind of product stays with a customs specialist.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>12 Aug 2026</b><span>EU packaging rules apply</span></div><div class="tx">
+      <h3>Packaging data for every own-brand pack</h3>
+      <p>The EU Packaging and Packaging Waste Regulation (2025/40) began to apply on 12 August 2026, with obligations phasing in after that.<a class="ref" href="#s10">10</a> For a group with 9,000 own-brand products, pack materials and weights have to be right for every country.</p>
+      <p class="with"><em>With Compile-Once</em><code>pack-data-gap</code> on Product flags own-brand items missing material and weight data; <code>epr-fee-calculator</code> on Finance computes producer fees per country from the same contract.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>1 Jul 2025</b><span>LA County fair workweek · EU pay reports 2027</span></div><div class="tx">
+      <h3>Hourly workforce rules, city by city</h3>
+      <p>Oregon has a statewide predictive scheduling law and cities including New York, Chicago, Seattle and Los Angeles have their own; Los Angeles County's took effect on 1 July 2025.<a class="ref" href="#s13">13</a><a class="ref" href="#s14">14</a> EU pay transparency rules were due in national law by 7 June 2026, with the first pay-gap reports in June 2027.<a class="ref" href="#s15">15</a></p>
+      <p class="with"><em>With Compile-Once</em><code>schedule-notice-check</code> on People tests every rota change against the local rule; <code>pay-gap-report</code> builds the EU report from the same <code>people.v4</code> contract. Rota trade-offs stay with the store manager.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>$849.9B</b><span>US returns · 2025</span></div><div class="tx">
+      <h3>Returns, return fraud and what happens next</h3>
+      <p>NRF and Happy Returns expect US shoppers to return $849.9 billion of goods in 2025, 15.8% of sales and 19.3% of online sales; retailers estimate 9% of returns are fraudulent.<a class="ref" href="#s12">12</a> In the EU, large companies may not destroy unsold clothes and shoes from 19 July 2026.<a class="ref" href="#s11">11</a></p>
+      <p class="with"><em>With Compile-Once</em><code>return-eligibility</code>, <code>return-fraud-score</code> and <code>disposition-router</code> decide refund, resale, outlet or donation and keep the record the EU disclosure will ask for. Refusing a customer stays with a person.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>~$70B</b><span>US retail media · 2026 forecast</span></div><div class="tx">
+      <h3>Retail media that finance can trust</h3>
+      <p>eMarketer expects US retail media ad spending to near $70 billion in 2026.<a class="ref" href="#s16">16</a> Brands pay for closed-loop proof, and the IAB/MRC Retail Media Measurement Guidelines (January 2024) set out how incrementality and reporting should work.<a class="ref" href="#s17">17</a></p>
+      <p class="with"><em>With Compile-Once</em><code>campaign-lift-report</code> on Retail Media computes test-versus-control lift from the same sales data finance uses, so the brand's report matches the ledger. Choosing test design for a new format stays with an analyst.</p></div></article>
+
+    <article class="pain"><div class="fig"><b>£270–440M</b><span>one 2025 UK retail cyber event</span></div><div class="tx">
+      <h3>Cyber resilience across a sprawling estate</h3>
+      <p>In June 2025 the UK's Cyber Monitoring Centre rated a ransomware campaign against two major UK retailers a Category 2 systemic event, with estimated costs of £270 million to £440 million.<a class="ref" href="#s18">18</a></p>
+      <p class="with"><em>With Compile-Once</em>Capsules are small, versioned code with no model calls at run time, so they can be redeployed from the Exchange onto clean infrastructure in a known state. Containment and the decision to reconnect stay with the security team.</p></div></article>
+  </div>
+</section>
+
+<section id="onco" aria-labelledby="h-onco">
+  <div class="sec-head">
+    <div><p class="eyebrow">The group on Compile-Once</p><h2 id="h-onco">Fourteen spheres, twenty-four capsules, three constellations</h2></div>
+    <p>Group spheres are shared by every line. Line spheres belong to one business line. Each is reached through a versioned contract; the tills, ERPs, warehouses and order systems stay where they are. Every capsule is a small, tested program bound to one sphere, with a named owner and zero model calls at run time.</p>
+  </div>
+  <div class="sph-grid">
+    <div class="sph-col"><h3>Group spheres <small>SHARED BY ALL LINES</small></h3><ul class="sph-list" id="gsList"></ul></div>
+    <div class="sph-col ls"><h3>Business-line spheres <small>OWNED BY ONE LINE</small></h3><ul class="sph-list" id="lsList"></ul></div>
+  </div>
+  <div class="cap-head">
+    <h3>Capsules on the Exchange, by who uses them</h3>
+    <div class="legend" aria-label="Line codes"><span>H hypermarkets</span><span>C convenience</span><span>E e-commerce</span><span>M marketplace</span><span>Rx pharmacy</span><span>Q quick commerce</span></div>
+  </div>
+  <div class="caps" id="capsGrid"></div>
+  <div class="cap-head"><h3>Three constellations that cross the group</h3><span class="illus">Timings illustrative</span></div>
+  <div class="cons" id="consGrid"></div>
+</section>
+
+<section id="people" aria-labelledby="h-people">
+  <div class="sec-head">
+    <div><p class="eyebrow">The people side</p><h2 id="h-people">Who does what when the code writes itself</h2></div>
+    <p>The software team's work moves from writing the same rule twelve times to owning contracts, governing the Forge and curating the Exchange. Store and DC teams get task lists from capsules; the decisions stay theirs.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><p class="eyebrow">Per sphere</p><h3>Contract owners</h3><p>Group Pricing owns <code>price.v5</code>; Supply Chain owns <code>stock.v9</code>. A contract owner decides what the sphere guarantees, signs off each new version and answers for the tests every bound capsule must pass.</p></div>
+    <div class="role"><p class="eyebrow">Group level</p><h3>Forge governance board</h3><p>Pricing compliance, privacy, security, architecture and one rotating business-line lead. It decides which spheres the Forge may build on, reviews regenerations after a contract change and keeps approvals small enough to read.</p></div>
+    <div class="role"><p class="eyebrow">Group level</p><h3>Exchange curators</h3><p>They merge near-duplicate capsules using usage data, retire the ones nobody runs, and publish what each line and country can install. The Exchange is also the inventory auditors ask for.</p></div>
+    <div class="role"><p class="eyebrow">Per country</p><h3>Parameter owners</h3><p>Local teams stop maintaining forks. They own the values a capsule takes in their market: the prior-price window, notice periods for rotas, public holidays, packaging fee rates.</p></div>
+    <div class="role"><p class="eyebrow">New role · titles still settling</p><h3>Forward deployed engineers</h3><p>An FDE is an engineer who sits with a business team, here a country's pricing desk or the Kitebasket integration team, and turns their needs into Forge requests and contracts. Some groups will call it something else.</p></div>
+    <div class="role"><p class="eyebrow">Stores, DCs and dark stores</p><h3>The people who decide</h3><p>A store manager still settles a rota trade, a pharmacist still decides on a prescription, a loss-prevention lead still decides whom to approach. Capsules hand them better lists.</p></div>
+  </div>
+</section>
+
+<section id="edges" aria-labelledby="h-edges">
+  <div class="sec-head">
+    <div><p class="eyebrow">Edges, honestly</p><h2 id="h-edges">Where code alone isn't enough in retail</h2></div>
+    <p>Compile-Once moves repeatable work into code so people and models are spent where judgement matters. These are the places to design for from day one.</p>
+  </div>
+  <ul class="edges">
+    <li><span class="k">01</span><h3>Forecasting stays a model</h3><p>Demand for a new product, a heatwave week or a new store is statistical modelling and judgement. Capsules feed it clean stock and price data; route the forecast to a model on purpose.</p></li>
+    <li><span class="k">02</span><h3>Pharmacy is clinical</h3><p>Prescription data sits in its own sphere with restricted access. Dispensing decisions stay with pharmacists; capsules there stick to stock, reminders and logistics the regulator allows.</p></li>
+    <li><span class="k">03</span><h3>Not every law is a parameter</h3><p>A 30-day window is a number. A new national rule on loyalty prices or labelling may need a new capsule, and legal reads the rule before the Forge does.</p></li>
+    <li><span class="k">04</span><h3>Tills are offline-first</h3><p>Stores keep trading when the network drops. Capsules used at the till must be packaged for the store server, and price files still move on the store's own schedule.</p></li>
+    <li><span class="k">05</span><h3>Partner data is partner data</h3><p>Contracts can reject a bad supplier file or seller listing. Someone still has to chase 6,200 suppliers and 41,000 sellers; that's a team, and it needs funding.</p></li>
+  </ul>
+</section>
+
+<section class="cta" id="cta" aria-labelledby="h-cta">
+  <div>
+    <p class="eyebrow">For retail leaders planning 2027</p>
+    <h2 id="h-cta">Planning 2027 at retail-group scale? <span>Let's map your first Data Sphere.</span></h2>
+    <p>Start with one business line and one sphere. Write its contract with the people who own the data, forge the first capsules, and install one of them in a second line or country. Then measure.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener noreferrer">Talk to Muthukumar on LinkedIn
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="small">A working conversation about your group, your lines and where a first sphere would pay back.</p>
+  </div>
+  <div>
+    <div class="weeks-h"><p class="eyebrow">A first 8 weeks</p><span class="illus">Illustrative pilot</span></div>
+    <ol class="weeks">
+      <li><span class="w">Weeks 1–2</span><div><b>One line, one sphere, one contract</b><span>For example Price &amp; Promo for one country's e-commerce. Write <code>price.v1</code> with its owner: sources, schema, rules, access.</span></div></li>
+      <li><span class="w">Weeks 3–6</span><div><b>Forge 10–20 capsules</b><span>Prior-price check, promo stacking, markdown rules, landed cost. Each with tests and a named owner.</span></div></li>
+      <li><span class="w">Weeks 5–7</span><div><b>One cross-line reuse</b><span>Install one capsule in a second line or country with its local parameters. No copies.</span></div></li>
+      <li><span class="w">Weeks 7–8</span><div><b>Measure</b><span>Runtime cost, latency, change backlog and audit readiness, against the path you run today.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sources" id="sources" aria-labelledby="h-src">
+  <div class="sec-head" style="margin-bottom:18px"><div><p class="eyebrow">Sources</p><h2 id="h-src" style="font-size:1.5rem">Behind every figure, rule and date</h2></div><p>Industry facts only. Nothing here describes Larkmere, which is fictional.</p></div>
+  <ol>
+    <li id="s1">IHL Group, "Retail Inventory Crisis Persists Despite $172 Billion in Improvements" (Sept 2025). <a href="https://www.ihlservices.com/news/analyst-corner/2025/09/retail-inventory-crisis-persists-despite-172-billion-in-improvements" target="_blank" rel="noopener">ihlservices.com</a>; and Board, "The $1.73 trillion wake-up call". <a href="https://www.board.com/resources/the-1-73-trillion-wake-up-call" target="_blank" rel="noopener">board.com</a></li>
+    <li id="s2">NRF, "Retailers see fraud schemes evolve as shoplifting declines, NRF study finds" (30 July 2026). <a href="https://nrf.com/media-center/press-releases/retailers-see-fraud-schemes-evolve-as-shoplifting-declines-nrf-study-finds" target="_blank" rel="noopener">nrf.com</a></li>
+    <li id="s3">NRF, "New study finds retailers continue to contend with rising levels of theft and violence" (October 2025). <a href="https://nrf.com/media-center/press-releases/new-study-finds-retailers-continue-to-contend-with-rising-levels-of-theft-and-violence" target="_blank" rel="noopener">nrf.com</a></li>
+    <li id="s4">Court of Justice of the EU, press release 152/24, Case C-330/23 (26 September 2024). <a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240152en.pdf" target="_blank" rel="noopener">curia.europa.eu</a></li>
+    <li id="s5">GOV.UK / CMA, "CMA to boost consumer and business confidence as new consumer protection regime comes into force" (April 2025). <a href="https://www.gov.uk/government/news/cma-to-boost-consumer-and-business-confidence-as-new-consumer-protection-regime-comes-into-force" target="_blank" rel="noopener">gov.uk</a></li>
+    <li id="s6">Regulation (EU) 2023/988 on general product safety, applies from 13 December 2024. <a href="https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s7">Digital Services Act, Regulation (EU) 2022/2065, Article 30, traceability of traders. <a href="https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-30/" target="_blank" rel="noopener">springlex.eu</a></li>
+    <li id="s8">The White House, fact sheet on suspending the de minimis exemption for commercial shipments globally (July 2025), effective 29 August 2025. <a href="https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-is-protecting-the-united-states-national-security-and-economy-by-suspending-the-de-minimis-exemption-for-commercial-shipments-globally/" target="_blank" rel="noopener">whitehouse.gov</a></li>
+    <li id="s9">European Commission, "Ensuring fairness and safety: €3 customs duty on low-value parcels" (29 June 2026). <a href="https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en" target="_blank" rel="noopener">commission.europa.eu</a></li>
+    <li id="s10">European Commission, "New EU rules on packaging enter into application" (August 2026). <a href="https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en" target="_blank" rel="noopener">environment.ec.europa.eu</a></li>
+    <li id="s11">European Commission, "Ban on destruction of unsold clothes and shoes enters into application" (July 2026). <a href="https://environment.ec.europa.eu/news/ban-destruction-unsold-clothes-and-shoes-enters-application-2026-07-17_en" target="_blank" rel="noopener">environment.ec.europa.eu</a></li>
+    <li id="s12">NRF and Happy Returns, "Consumers expected to return nearly $850 billion in merchandise in 2025" (October 2025). <a href="https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025" target="_blank" rel="noopener">nrf.com</a></li>
+    <li id="s13">SHRM, "Understanding Los Angeles County's new Fair Workweek law". <a href="https://www.shrm.org/mena/topics-tools/employment-law-compliance/understanding-los-angeles-county-new-fair-workweek-law" target="_blank" rel="noopener">shrm.org</a></li>
+    <li id="s14">Paycor, "Predictive work schedule laws: a city-by-city guide". <a href="https://www.paycor.com/resource-center/articles/predictive-work-schedule-laws-a-city-by-city-guide/" target="_blank" rel="noopener">paycor.com</a></li>
+    <li id="s15">Mayer Brown, "EU Pay Transparency Directive: practical briefing for international employers" (June 2026). <a href="https://www.mayerbrown.com/en/insights/publications/2026/07/eu-pay-transparency-directive-practical-briefing-for-international-employers" target="_blank" rel="noopener">mayerbrown.com</a>; KPMG GMS Flash Alert 2026-214. <a href="https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-214.html" target="_blank" rel="noopener">kpmg.com</a></li>
+    <li id="s16">eMarketer, "US retail media ad spending will near $70 billion in 2026". <a href="https://www.emarketer.com/chart/c/354785/us-retail-media-ad-spending-will-near-70-billion-2026-354785" target="_blank" rel="noopener">emarketer.com</a></li>
+    <li id="s17">IAB and MRC, Retail Media Measurement Guidelines (January 2024). <a href="https://www.iab.com/guidelines/final-iab-mrc-retail-media-measurement-guidelines-available-for-download/" target="_blank" rel="noopener">iab.com</a></li>
+    <li id="s18">CIR Magazine, the Cyber Monitoring Centre's Category 2 assessment of the 2025 UK retail cyber event (June 2025). <a href="https://cirmagazine.com/cir/c2025062302.php" target="_blank" rel="noopener">cirmagazine.com</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><strong>The Compile-Once Enterprise</strong> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener noreferrer">linkedin.com/in/muthu4all</a></p>
+  <p>Figures marked illustrative are examples, not measurements. Larkmere and Kitebasket are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+</footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- data ---------- */
+const COUNTRIES = [["US","United States","Americas"],["CA","Canada","Americas"],["MX","Mexico","Americas"],["BR","Brazil","Americas"],
+  ["UK","United Kingdom","Europe"],["NL","Netherlands","Europe"],["DE","Germany","Europe"],["PL","Poland","Europe"],["ES","Spain","Europe"],
+  ["AE","UAE","Middle East and Africa"],["ZA","South Africa","Middle East and Africa"],["MY","Malaysia","Asia-Pacific"]];
+const CODES = COUNTRIES.map(c => c[0]);
+const EU = new Set(["NL","DE","PL","ES"]);
+const LINES = [
+  {id:"hyper", name:"Hypermarkets", short:"Hyper", sub:"410 stores", in:["MX","BR","UK","DE","PL","ES","AE","ZA","MY"], sph:"storeops", code:"H"},
+  {id:"conv",  name:"Convenience", short:"Conv", sub:"2,900 stores", in:["US","CA","UK","NL","DE","PL","ES","ZA","MY"], sph:"storeops", code:"C"},
+  {id:"ecom",  name:"E-commerce", short:"Online", sub:"12 sites and apps", in:CODES.slice(), sph:"orders", code:"E"},
+  {id:"mkt",   name:"Marketplace", short:"Mkt", sub:"41,000 sellers", in:["US","MX","BR","UK","NL","DE","PL","ES"], sph:"sellers", code:"M"},
+  {id:"rx",    name:"Pharmacy", short:"Rx", sub:"640 pharmacies", in:["US","CA","MX","UK"], sph:"rx", code:"Rx"},
+  {id:"quick", name:"Quick commerce", short:"Quick", sub:"Kitebasket · acquired", in:["UK","NL","DE"], sph:"rapid", code:"Q", acq:true}
+];
+const GS = [
+  {id:"product", name:"Product", c:"product.v7", src:"PIM, ERP item masters ×3, supplier portals", own:"Group Merchandising Data"},
+  {id:"price", name:"Price & Promo", c:"price.v5", src:"Price engines ×4, promo planning, POS price files", own:"Group Pricing"},
+  {id:"stock", name:"Stock", c:"stock.v9", src:"WMS ×5, POS stock ×12, store counts, in-transit", own:"Group Supply Chain"},
+  {id:"customer", name:"Customer", c:"customer.v4", src:"Loyalty ×2, online accounts, consent records", own:"Customer Data Office"},
+  {id:"supplier", name:"Supplier", c:"supplier.v6", src:"Supplier portals ×6, ERP vendor master, trade terms", own:"Group Procurement"},
+  {id:"finance", name:"Finance", c:"finance.v3", src:"ERP ledgers ×3, payables, deductions ledger", own:"Group Finance"},
+  {id:"people", name:"People", c:"people.v4", src:"HR system, scheduling ×4, payroll ×7", own:"Group HR"}
+];
+const LS = {
+  storeops:{id:"storeops", name:"Store Ops", c:"storeops.v5", src:"POS ×12, store tasks, till events", own:"Hypermarkets and Convenience", lines:"Hypermarkets, Convenience"},
+  orders:{id:"orders", name:"Online Orders", c:"orders.v8", src:"OMS ×4, carrier events, returns", own:"E-commerce", lines:"E-commerce"},
+  sellers:{id:"sellers", name:"Sellers & Listings", c:"sellers.v3", src:"Marketplace platform, seller KYB files", own:"Marketplace", lines:"Marketplace"},
+  rx:{id:"rx", name:"Prescriptions", c:"rx.v2", src:"Pharmacy dispensing ×3 (restricted access)", own:"Pharmacy", lines:"Pharmacy"},
+  rapid:{id:"rapid", name:"Rapid Orders", c:"rapid.v1", src:"Kitebasket OMS, rider app events", own:"Quick commerce (Kitebasket)", lines:"Quick commerce"},
+  sourcing:{id:"sourcing", name:"Sourcing", c:"sourcing.v4", src:"Sourcing office files, factory audits, specs", own:"Private label and sourcing", lines:"Private label and sourcing"},
+  media:{id:"media", name:"Retail Media", c:"media.v2", src:"Ad server, campaign bookings, loyalty audiences", own:"Loyalty and retail media", lines:"Loyalty and retail media"}
+};
+const BACK = [
+  {id:"sourcing", ls:true, name:"Sourcing", sub:"sourcing.v4"},
+  {id:"dcs", name:"14 DCs", sub:"distribution"},
+  {id:"suppliers", name:"Suppliers", sub:"6,200"},
+  {id:"customers", name:"Customers", sub:"38M members"},
+  {id:"media", ls:true, name:"Retail Media", sub:"media.v2"}
+];
+const BACKINFO = {
+  dcs:"Fourteen distribution centres and a cross-dock network on five WMS platforms. They join the group through stock.v9.",
+  suppliers:"6,200 suppliers across food, home, health and own brands. Trade terms, funding agreements and recall notices arrive through six portals and stay there; supplier.v6 reads them.",
+  customers:"38 million loyalty members plus online account holders, read through customer.v4 with consent rules in the contract."
+};
+const LEGACY = ["POS ×12","ERP ×3","WMS ×5","OMS ×4","Loyalty ×2","Supplier portals ×6","Pharmacy ×3","Scheduling ×4","Kitebasket stack"];
+
+// capsules: id, sphere, kind, used by (line codes or functions), group, note
+const CAPS = [
+  ["lowest-prior-price","price","rules check","H C E M Rx Q","all","Sets each offer's 'was' price to the lowest price of the prior window; window_days is a parameter."],
+  ["promo-stack-check","price","rules check","H C E M Q","all","Blocks promotion stacks that fall below the margin floor."],
+  ["landed-cost","price","calculation","E M","all","Duty per item class, carrier and seller fees for cross-border offers."],
+  ["where-is-it","stock","lookup","H C E Rx Q","all","Every unit of a product or lot: stores, DCs, dark stores, in transit."],
+  ["phantom-stock-finder","stock","monitor","H C Q","all","Items 'in stock' that usually sell but haven't for 14 days; raises count tasks."],
+  ["affected-buyers","customer","match","H C E M Rx Q","all","Finds loyalty and online customers who bought a given lot."],
+  ["schedule-notice-check","people","rules check","H C Rx","all","Tests every rota change against the local notice and predictability-pay rule."],
+  ["pay-gap-report","people","calculation","H C E Q","all","Builds the EU pay-gap report per legal entity from people.v4."],
+  ["till-block","storeops","rules check","H C Q","line","Blocks a GTIN or lot at every till within minutes."],
+  ["refund-void-watch","storeops","monitor","H C Rx","line","Unusual refunds and voids per till and store, hourly."],
+  ["order-hold","orders","rules check","E Q","line","Holds open online orders containing a blocked item."],
+  ["return-eligibility","orders","rules check","E H C M","line","Window, condition and bundle rules for a return."],
+  ["return-fraud-score","orders","calculation","E H C","line","Scores a return against known abuse patterns; a person decides."],
+  ["listing-takedown","sellers","rules check","M E","line","Removes or blocks seller listings for a product or lot; logs the order."],
+  ["seller-kyb-check","sellers","rules check","M","line","Checks trader identity and registration data before listings go live."],
+  ["campaign-lift-report","media","calculation","E H C","line","Test-versus-control sales lift per funded campaign."],
+  ["recall-notice-reader","supplier","extraction","Product safety","shared","Reads the supplier's recall notice; wraps a small local model, declared in its manifest."],
+  ["funding-claim-builder","supplier","calculation","Merchandising, Finance","shared","Builds supplier funding claims from scanned promo sales."],
+  ["deduction-matcher","finance","match","Finance","shared","Matches funding claims to supplier deductions; disputes go to a person."],
+  ["epr-fee-calculator","finance","calculation","Finance, Sourcing","shared","Packaging producer fees per country from pack data."],
+  ["pack-data-gap","product","monitor","Sourcing","shared","Own-brand items missing packaging material or weight."],
+  ["promo-cover-check","stock","calculation","Merchandising, Supply chain","shared","Weeks of cover for every promoted item against the promo forecast."],
+  ["disposition-router","stock","rules check","Returns, Stores","shared","Sends returns and overstock to resale, outlet, refurbish or donation."],
+  ["points-anomaly","customer","monitor","Loyalty, Loss prevention","shared","Loyalty point patterns that look like account takeover or abuse."]
+];
+const CAPMAP = {}; CAPS.forEach(c => CAPMAP[c[0]] = c);
+const sphereName = id => (GS.find(g => g.id === id) || LS[id] || {}).name;
+const sphereContract = id => (GS.find(g => g.id === id) || LS[id] || {}).c;
+
+// beat 0 answers to "what was the price before the promotion?"
+const VARS = ["30d low","last price","8wk avg","manual","90d high","28d low"];
+const VARS_T = ["30d","last","8wk","man.","90d","28d"];
+const VARS_LONG = ["the lowest price of the last 30 days","the last shelf price","an eight-week average","a figure typed in by the buyer","the highest price of the last 90 days","the lowest price of the last 28 days"];
+function variant(li, ci){ return (li*7 + ci*5 + (li*ci)%4) % 6; }
+const windowFor = cc => EU.has(cc) ? 30 : (["US","CA","MX","BR"].includes(cc) ? 56 : 28);
+const ERP = {Americas:"ERP A", Europe:"ERP B", "Middle East and Africa":"ERP C", "Asia-Pacific":"ERP C"};
+
+const CONS = [
+  {id:"recall", beat:4, col:"alert", eyebrow:"Constellation 1 · Recall",
+   title:"Recall of private-label lot L-4471",
+   text:"A supplier reports a risk in one lot of Larkmere own-brand baby food pouches, sold in five European countries. Six capsules across six spheres find and stop every unit.",
+   steps:[
+    {at:"g:supplier", cap:"recall-notice-reader", out:"Lot and pack sizes read from the notice"},
+    {at:"g:stock", cap:"where-is-it", out:"3 GTINs in 1,312 stores, 4 DCs and 61 pallets in transit", cells:{lines:["hyper","conv"],cc:["UK","NL","DE","PL","ES"]}, back:"dcs"},
+    {at:"l:storeops", cap:"till-block", out:"Blocked at every till in 6 minutes", cells:{lines:["hyper","conv"],cc:["UK","NL","DE","PL","ES"]}},
+    {at:"l:orders", cap:"order-hold", out:"418 open online orders held", cells:{lines:["ecom"],cc:["UK","NL","DE","PL","ES"]}},
+    {at:"l:sellers", cap:"listing-takedown", out:"27 reseller listings removed", cells:{lines:["mkt"],cc:["UK","NL","DE","PL","ES"]}},
+    {at:"g:customer", cap:"affected-buyers", out:"2,960 buyers found for the notice", back:"customers"}
+   ],
+   decide:"Head of Product Safety approves the public notice and the customer message.",
+   sum:"38 minutes from notice to every till · 0 model calls at run time"},
+  {id:"promo", beat:5, col:"group", eyebrow:"Constellation 2 · Promotion",
+   title:"Week 14 promotion: 2,400 offers, 9 countries",
+   text:"Every Thursday before offers publish, six capsules check prices against local rules, check stock, and build the supplier funding claims that pay for the promotion.",
+   steps:[
+    {at:"g:price", cap:"lowest-prior-price", out:"61 'was' prices reset to the prior low", cells:{lines:["hyper","conv","ecom","mkt"],cc:["MX","BR","UK","NL","DE","PL","ES","ZA","MY"]}},
+    {at:"g:price", cap:"promo-stack-check", out:"14 stacks below the margin floor", nudge:1},
+    {at:"g:stock", cap:"promo-cover-check", out:"88 promoted items under 2 weeks' cover", back:"dcs"},
+    {at:"g:supplier", cap:"funding-claim-builder", out:"318 funding claims built from scan data", back:"suppliers"},
+    {at:"g:finance", cap:"deduction-matcher", out:"296 matched to deductions, 22 to review"},
+    {at:"b:media", cap:"campaign-lift-report", out:"Lift per funded campaign, same numbers as the ledger"}
+   ],
+   decide:"Category managers sign the offers; a supplier-finance analyst settles the 22 disputes.",
+   sum:"52 seconds per run · 0 model calls at run time"},
+  {id:"kite", beat:6, col:"acq", eyebrow:"Constellation 3 · Acquisition",
+   title:"Onboarding Kitebasket, the quick-commerce start-up",
+   text:"Kitebasket runs its own catalogue, order system and rider app in nine cities. Its systems stay. They get contracts, and the group's capsules run on its data within weeks.",
+   steps:[
+    {at:"g:product", call:"contract · product.v7", out:"Catalogue becomes a new source in product.v7", contract:true},
+    {at:"g:stock", call:"contract · stock.v9", out:"Dark-store stock joins stock.v9", contract:true},
+    {at:"g:customer", call:"contract · customer.v4", out:"Customers and consents join customer.v4", contract:true},
+    {at:"g:people", call:"contract · people.v4", out:"Pickers and shifts join people.v4", contract:true},
+    {at:"l:rapid", call:"new line sphere · rapid.v1", out:"Written for its 10-minute orders", contract:true},
+    {at:"cells:quick", call:"Exchange → Kitebasket", out:"23 capsules installed from the Exchange; tests pass on Kitebasket data", cells:{lines:["quick"],cc:["UK","NL","DE"]}}
+   ],
+   decide:"The integration lead decides which Kitebasket systems retire, and when.",
+   sum:"Week 6: pricing, recall and pay-gap capsules run on Kitebasket data"}
+];
+
+const BEATS = [
+  {k:"Today", title:"One promotion, forty-two answers", dur:9000,
+   text:"Promo P-2207 goes live on Monday. What was the price before? Each line and country answers with its own code: a 30-day low here, the last shelf price there, an eight-week average somewhere else. Thirty-one implementations of one rule, and every change to it joins a backlog of 1,184 tickets."},
+  {k:"Spheres", title:"Group spheres overhead, line spheres on the end caps", dur:9000,
+   text:"Seven group spheres hang above every shelf: Product, Price & Promo, Stock, Customer, Supplier, Finance and People. Each business line owns its own sphere on the end cap. Every sphere is reached through a versioned contract such as price.v5 or orders.v8. The tills, ERPs, warehouses and order systems under the floor stay where they are."},
+  {k:"Forge", title:"One request from Pricing Compliance becomes a tested capsule", dur:11000,
+   text:"Pricing Compliance for Europe asks in plain English. The Forge reads price.v5, writes a small program and 46 tests, checks it reads nothing else, and the Head of Pricing Compliance approves. Out comes lowest-prior-price v1.0.0. A model ran once, at build time."},
+  {k:"Reuse", title:"One capsule, installed across the group", dur:10000,
+   text:"Other lines and countries install the same capsule from the Capsule Exchange, label by label. The window is a parameter: 30 days where EU law sets it, the group's own policy elsewhere. No copies, one owner, one set of tests. Forty-two installs and zero model calls at run time."},
+  {k:"Recall", cons:0, dur:11000},
+  {k:"Promotion", cons:1, dur:11000},
+  {k:"Kitebasket", cons:2, dur:11000},
+  {k:"Outcome", title:"Across the group, twelve months in", dur:9000,
+   text:"One rule, one capsule, forty-five installs including Kitebasket. The change backlog shrinks because a rule change becomes one regeneration with tests, done once for every country. The model ran at build time only."}
+];
+const OUTCOME = [["31 → 1","implementations of the 'was' price rule"],["45","installs of one capsule, zero copies"],["1,184 → 470","open change tickets after 12 months"],["2 days → 38 min","from recall notice to every till blocked"],["6 weeks","for Kitebasket to run group capsules"],["0","model calls at run time"]];
+
+/* ---------- static sections from data ---------- */
+(function buildSections(){
+  const gsL = $("#gsList"), lsL = $("#lsList");
+  const bound = id => CAPS.filter(c => c[1] === id).map(c => c[0]);
+  const LCODE = {storeops:"H", orders:"E", sellers:"M", rx:"Rx", rapid:"Q", sourcing:"Sourcing", media:null};
+  const lsCount = sp => { const own = bound(sp.id).length; const code = LCODE[sp.id];
+    const inst = code ? CAPS.filter(c => c[1] !== sp.id && c[3].split(/[ ,]+/).includes(code)).length : 0;
+    return (own ? own + " own capsule" + (own > 1 ? "s" : "") : "no own capsules yet") + (inst ? ", installs " + inst + " from the Exchange" : ""); };
+  GS.forEach(g => { const li = document.createElement("li");
+    li.innerHTML = `<div class="nm">${g.name}<br><code>${g.c}</code></div><div><span class="src">${g.src}</span><br>Owner: ${g.own} · ${bound(g.id).length} capsule${bound(g.id).length === 1 ? "" : "s"}</div>`; gsL.appendChild(li); });
+  Object.values(LS).forEach(s => { const li = document.createElement("li");
+    li.innerHTML = `<div class="nm">${s.name}<br><code>${s.c}</code></div><div><span class="src">${s.src}</span><br>Line: ${s.lines} · ${lsCount(s)}${s.id==="rapid"?" · new, from the acquisition":""}</div>`; lsL.appendChild(li); });
+  const groups = [["all","Used by every line","Group capsules on group spheres. Installed with local parameters, never copied."],
+                  ["line","Owned by a line, installed by others","A line builds it for itself; other lines install it from the Exchange."],
+                  ["shared","Run by shared functions","Finance, procurement, sourcing, customs and loss prevention."]];
+  const grid = $("#capsGrid");
+  groups.forEach(([g, h, p]) => {
+    const col = document.createElement("div"); col.className = "capcol";
+    col.innerHTML = `<h3>${h}</h3><p>${p}</p>`;
+    CAPS.filter(c => c[4] === g).forEach(c => {
+      const isL = !!LS[c[1]];
+      let users;
+      if (g === "shared") users = `<span class="note">${c[3]}</span>`;
+      else { const on = c[3].split(" "); users = `<span class="dots" aria-label="Used by ${c[3]}">` + ["H","C","E","M","Rx","Q"].map(x => `<i class="${on.includes(x)?"on":""}">${x}</i>`).join("") + `</span>`; }
+      const d = document.createElement("div"); d.className = "lbl";
+      d.innerHTML = `<div class="in"><div class="top"><code>${c[0]}</code><span class="kind">${c[2]}</span></div><div class="meta"><span class="sp ${isL?"l":""}">${sphereContract(c[1])}</span>${users}</div></div>`;
+      d.title = c[5];
+      col.appendChild(d);
+    });
+    grid.appendChild(col);
+  });
+  const cg = $("#consGrid");
+  CONS.forEach(k => {
+    const d = document.createElement("article"); d.className = "con"; d.style.setProperty("--c", `var(--${k.col})`);
+    d.innerHTML = `<p class="eyebrow">${k.eyebrow}</p><h3>${k.title}</h3><p>${k.text}</p><ol>` +
+      k.steps.map(s => { const cap = s.capLabel || s.cap; const where = s.at.startsWith("cells") ? "rapid.v1 + group spheres" : sphereContract(s.at.split(":")[1]);
+        return `<li><div>${cap ? `<code>${cap}</code> · ` : ""}<code>${where}</code><span>${s.out}</span></div></li>`; }).join("") +
+      `<li class="dp"><div><b>Decision point</b><span>${k.decide}</span></div></li></ol><p class="sum">${k.sum} · illustrative</p>`;
+    cg.appendChild(d);
+  });
+})();
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+$("#themeBtn").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+
+/* ---------- canvas engine ---------- */
+const cv = $("#stage"), ctx = cv.getContext("2d");
+let C = {}, L = null, hits = [];
+const TOK = ["bg","surface","surface-2","line","line-2","ink","ink-2","muted","faint","ticket","ticket-ink","ticket-soft","ticket-edge","group","group-soft","group-ink","lsph","lsph-soft","lsph-ink","forge","forge-soft","alert","alert-soft","ok","ok-soft","acq","acq-soft","stage","shelf","rail","facing-1","facing-2","facing-3","code","code-ink"];
+function readColors(){ const cs = getComputedStyle(root); TOK.forEach(k => C[k] = cs.getPropertyValue("--" + k).trim() || "#888"); }
+readColors();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); draw(); });
+new MutationObserver(() => { readColors(); draw(); }).observe(root, {attributes:true, attributeFilter:["data-theme"]});
+
+const F = {sans:'"Figtree", system-ui, sans-serif', mono:'"DM Mono", ui-monospace, Consolas, monospace', disp:'"Bricolage Grotesque", "Figtree", sans-serif'};
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const ease = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+function alpha(col, a){ // works for #rrggbb and rgba()
+  if (col.startsWith("#")) { const n = parseInt(col.slice(1), 16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
+  const m = col.match(/rgba?\(([^)]+)\)/); if (!m) return col; const p = m[1].split(",").map(s => s.trim()); return `rgba(${p[0]},${p[1]},${p[2]},${a * (p[3] ? parseFloat(p[3]) : 1)})`;
+}
+function rr(x, y, w, h, r){ r = Math.min(r, w/2, h/2); ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath(); }
+function T(s, x, y, o = {}){
+  ctx.font = `${o.style||""} ${o.w||500} ${o.size||13}px ${F[o.f||"sans"]}`;
+  ctx.fillStyle = o.c || C.ink; ctx.textAlign = o.a || "left"; ctx.textBaseline = o.b || "alphabetic";
+  if (o.max) { let sz = o.size||13; while (ctx.measureText(s).width > o.max && sz > 7) { sz -= .5; ctx.font = `${o.style||""} ${o.w||500} ${sz}px ${F[o.f||"sans"]}`; } }
+  ctx.fillText(s, x, y);
+}
+function wrapText(s, x, y, maxW, lh, o, maxLines = 9){
+  ctx.font = `${o.w||400} ${o.size||13}px ${F[o.f||"sans"]}`;
+  const words = s.split(" "); let line = "", n = 0;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + " " + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && line) { T(line, x, y + n*lh, o); n++; line = words[i]; if (n >= maxLines) return n; }
+    else line = test;
+  }
+  if (line) { T(line, x, y + n*lh, o); n++; }
+  return n;
+}
+function hash(a, b){ let h = (a*374761393 + b*668265263) >>> 0; h = (h ^ (h >>> 13)) * 1274126177 >>> 0; return (h ^ (h >>> 16)) >>> 0; }
+
+/* layout */
+function layout(){
+  const box = cv.parentElement; const W = Math.max(280, box.clientWidth);
+  const tall = W < 900;
+  const LW = tall ? 380 : 1200, LH = tall ? 990 : 800;
+  const cssW = tall ? Math.min(W, 560) : W; const s = cssW / LW;
+  cv.style.width = cssW + "px"; cv.style.height = Math.round(LH * s) + "px";
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(cssW * dpr); cv.height = Math.round(LH * s * dpr);
+  const o = {tall, LW, LH, s, dpr};
+  if (!tall) {
+    o.gs = GS.map((g, i) => ({x:150 + i*(118 + 11.33), y:34, w:118, h:58}));
+    o.col = ci => ({x:150 + ci*74.5, w:74.5}); o.row = li => ({y:174 + li*62, h:62});
+    o.cell = (li, ci) => { const c = o.col(ci), r = o.row(li); return {x:c.x, y:r.y, w:c.w, h:r.h}; };
+    o.grid = {x:150, y:174, w:894, h:372};
+    const capX = 1058, capW = 142;
+    o.ls = {storeops:{x:capX, y:o.row(0).y+4, w:capW, h:62*2-8}, orders:{x:capX, y:o.row(2).y+4, w:capW, h:54},
+            sellers:{x:capX, y:o.row(3).y+4, w:capW, h:54}, rx:{x:capX, y:o.row(4).y+4, w:capW, h:54}, rapid:{x:capX, y:o.row(5).y+4, w:capW, h:54}};
+    o.exch = {x:0, y:578, w:424, h:132};
+    o.back = {}; BACK.forEach((b, i) => o.back[b.id] = {x:446 + i*151, y:592, w:140, h:84});
+    o.legacy = {x:0, y:728, w:1200, h:60};
+  } else {
+    o.gs = GS.map((g, i) => i < 4 ? {x:8 + i*92, y:30, w:86, h:48} : {x:55 + (i-4)*92, y:86, w:86, h:48});
+    o.col = li => ({x:44 + li*55, w:55}); o.row = ci => ({y:178 + ci*34, h:34});
+    o.cell = (li, ci) => { const c = o.col(li), r = o.row(ci); return {x:c.x, y:r.y, w:c.w, h:r.h}; };
+    o.grid = {x:44, y:178, w:330, h:408};
+    const lsIds = ["storeops","orders","sellers","rx","rapid"]; o.ls = {};
+    lsIds.forEach((id, i) => { o.ls[id] = i < 3 ? {x:8 + i*122, y:614, w:116, h:44} : {x:69 + (i-3)*122, y:664, w:116, h:44}; });
+    o.exch = {x:8, y:722, w:364, h:80};
+    o.back = {}; BACK.forEach((b, i) => o.back[b.id] = i < 3 ? {x:8 + i*122, y:820, w:116, h:46} : {x:69 + (i-3)*122, y:874, w:116, h:46});
+    o.legacy = {x:8, y:932, w:364, h:56};
+  }
+  L = o;
+}
+
+/* state */
+const S = {beat:0, t:reduced ? 1 : 0, playing:!reduced, hold:0, sel:null, cursor:{li:2, ci:6}, focus:false, userPaused:reduced, visible:true};
+const N_BEATS = BEATS.length;
+
+function presentIn(li, ci){ return LINES[li].in.includes(CODES[ci]); }
+// install order for reuse beat: by distance from E-commerce / Germany
+const INSTALL = [];
+LINES.forEach((ln, li) => { if (ln.acq) return; CODES.forEach((cc, ci) => { if (presentIn(li, ci)) INSTALL.push({li, ci, d:Math.abs(li-2)*1.3 + Math.abs(ci-6) + (hash(li,ci)%100)/250}); }); });
+INSTALL.sort((a, b) => a.d - b.d);
+const INSTALL_IDX = {}; INSTALL.forEach((c, i) => INSTALL_IDX[c.li + ":" + c.ci] = i);
+
+function cellState(li, ci){
+  const b = S.beat, t = S.t, key = li + ":" + ci;
+  if (LINES[li].acq) {
+    if (b < 6) return "own";
+    if (b === 6) return t > .8 ? "lpp" : (t > .15 ? "mapping" : "own");
+    return "lpp";
+  }
+  if (b < 3) return "var";
+  if (b === 3) { const i = INSTALL_IDX[key]; return (.08 + .8 * i / INSTALL.length) < t ? "lpp" : "var"; }
+  return "lpp";
+}
+
+function nodeCenter(id){
+  const [k, v] = id.split(":");
+  let r;
+  if (k === "g") r = L.gs[GS.findIndex(g => g.id === v)];
+  else if (k === "l") r = L.ls[v];
+  else if (k === "b") r = L.back[v];
+  else if (k === "cells") { const li = LINES.findIndex(l => l.id === v); const ci = CODES.indexOf("NL"); r = L.cell(li, ci); }
+  if (!r) return {x:0, y:0, r:{x:0, y:0, w:0, h:0}};
+  if (k === "g") return L.tall ? {x:r.x + r.w - 8, y:r.y + 6, r} : {x:r.x + r.w/2, y:r.y + r.h + 10, r};
+  if (k === "l") return L.tall ? {x:r.x + r.w/2, y:r.y - 2, r} : {x:r.x - 10, y:r.y + r.h/2, r};
+  if (k === "b") return {x:r.x + r.w/2, y:r.y - (L.tall ? 3 : 10), r};
+  return {x:r.x + r.w/2, y:r.y + r.h/2, r};
+}
+
+/* drawing pieces */
+function drawBoard(r, name, contract, kind, a, hi){
+  ctx.globalAlpha = a;
+  const fill = kind === "g" ? C.group : C.lsph, ink = kind === "g" ? C["group-ink"] : C["lsph-ink"];
+  if (hi) { ctx.save(); ctx.shadowColor = alpha(fill, .55); ctx.shadowBlur = 18; }
+  rr(r.x, r.y, r.w, r.h, 6); ctx.fillStyle = fill; ctx.fill();
+  if (hi) ctx.restore();
+  if (!L.tall) {
+    T(name, r.x + r.w/2, r.y + (r.h > 60 ? r.h/2 - 4 : r.h/2 - 3), {a:"center", w:700, size:14.5, c:ink, f:"sans", max:r.w - 12});
+    T(contract, r.x + r.w/2, r.y + (r.h > 60 ? r.h/2 + 16 : r.h/2 + 15), {a:"center", w:500, size:12.5, f:"mono", c:alpha(ink, .82)});
+  } else {
+    T(name, r.x + r.w/2, r.y + r.h/2 - 3, {a:"center", w:700, size:12, c:ink, max:r.w - 8});
+    T(contract, r.x + r.w/2, r.y + r.h/2 + 13, {a:"center", w:500, size:10.5, f:"mono", c:alpha(ink, .85)});
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawCell(li, ci, dim){
+  const r = L.cell(li, ci), tall = L.tall, ln = LINES[li];
+  const present = presentIn(li, ci);
+  const pad = tall ? 3 : 5;
+  const labH = tall ? 19 : 21, labY = r.y + r.h - labH - (tall ? 3 : 5);
+  // shelf rail
+  ctx.fillStyle = C.rail; ctx.fillRect(r.x + 1, labY + labH/2 - 1, r.w - 2, 2);
+  if (!present) {
+    T("·", r.x + r.w/2, labY + labH - 4, {a:"center", c:C.faint, size:14});
+    hits.push({x:r.x, y:r.y, w:r.w, h:r.h, type:"cell", li, ci}); return;
+  }
+  const st = cellState(li, ci);
+  // product facings
+  const topY = r.y + pad, botY = labY - 2, fh = botY - topY;
+  let x = r.x + pad; const end = r.x + r.w - pad; let k = 0;
+  while (x < end - 4 && k < 6) {
+    const hv = hash(li*31 + ci, k); let w = 9 + hv % (tall ? 7 : 12); if (x + w > end) w = end - x;
+    const h = fh * (0.62 + ((hv >> 5) % 38) / 100);
+    const tone = C["facing-" + (1 + (hv >> 9) % 3)];
+    if (st === "own" || st === "mapping") { ctx.setLineDash([3, 3]); ctx.strokeStyle = alpha(C.acq, st === "mapping" ? .9 : .55); ctx.lineWidth = 1; rr(x + .5, botY - h + .5, w - 2, h - 1, 2); ctx.stroke(); ctx.setLineDash([]); }
+    else { rr(x, botY - h, w - 1.5, h, 2); ctx.fillStyle = tone; ctx.fill(); }
+    x += w; k++;
+  }
+  // label
+  const lw = r.w - (tall ? 6 : 10), lx = r.x + (r.w - lw)/2;
+  ctx.globalAlpha = dim ? .35 : 1;
+  if (st === "var") {
+    rr(lx, labY, lw, labH, 3); ctx.fillStyle = C.surface; ctx.fill(); ctx.strokeStyle = C["line-2"]; ctx.lineWidth = 1; ctx.stroke();
+    const v = variant(li, ci);
+    T(tall ? VARS_T[v] : VARS[v], lx + lw/2, labY + labH/2 + 1, {a:"center", b:"middle", f:"mono", size:11.5, c:v === 0 && EU.has(CODES[ci]) ? C.ok : C["ink-2"], max:lw - 6});
+  } else if (st === "lpp") {
+    rr(lx, labY, lw, labH, 3); ctx.fillStyle = C.ticket; ctx.fill();
+    ctx.fillStyle = C["ticket-edge"]; ctx.fillRect(lx, labY + labH - 2, lw, 2);
+    const wd = windowFor(CODES[ci]);
+    T(tall ? wd + "d" : "LPP " + wd + "d", lx + lw/2, labY + labH/2, {a:"center", b:"middle", f:"mono", w:500, size:11.5, c:C["ticket-ink"]});
+  } else {
+    ctx.setLineDash([3, 3]); rr(lx + .5, labY + .5, lw - 1, labH - 1, 3); ctx.strokeStyle = C.acq; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+    T(st === "mapping" ? (tall ? "map…" : "mapping…") : (tall ? "own" : "own stack"), lx + lw/2, labY + labH/2 + 1, {a:"center", b:"middle", f:"mono", size:tall ? 10 : 11, c:C.acq});
+  }
+  ctx.globalAlpha = 1;
+  hits.push({x:r.x, y:r.y, w:r.w, h:r.h, type:"cell", li, ci});
+}
+
+function drawGridFrame(){
+  const g = L.grid, tall = L.tall;
+  rr(g.x - 6, g.y - 4, g.w + 12, g.h + 8, 8); ctx.fillStyle = C.shelf; ctx.fill();
+  // headers
+  if (!tall) {
+    CODES.forEach((cc, ci) => { const c = L.col(ci); T(cc, c.x + c.w/2, 160, {a:"center", w:700, size:14, f:"mono", c:EU.has(cc) ? C.ink : C["ink-2"]}); });
+    LINES.forEach((ln, li) => { const r = L.row(li);
+      T(ln.name, 0, r.y + 26, {w:700, size:14.5, c:ln.acq ? C.acq : C.ink, max:140});
+      T(ln.sub, 0, r.y + 44, {w:400, size:12, c:C.muted, max:140}); });
+  } else {
+    LINES.forEach((ln, li) => { const c = L.col(li); T(ln.short, c.x + c.w/2, 168, {a:"center", w:700, size:11.5, c:ln.acq ? C.acq : C.ink}); });
+    CODES.forEach((cc, ci) => { const r = L.row(ci); T(cc, 6, r.y + r.h/2 + 5, {w:700, size:13, f:"mono", c:EU.has(cc) ? C.ink : C["ink-2"]}); });
+  }
+}
+
+function drawHeader(vis){
+  const tall = L.tall, b = S.beat, t = S.t;
+  T("GROUP SPHERES · SHARED BY EVERY LINE", tall ? 8 : 150, tall ? 18 : 22, {f:"mono", size:tall ? 10 : 11.5, c:alpha(C.muted, Math.max(.0, vis)), w:500});
+  if (vis < 1) {
+    // today's question banner
+    const a = 1 - vis; ctx.globalAlpha = a;
+    const bx = tall ? 8 : 150, by = tall ? 26 : 30, bw = tall ? 364 : 894, bh = tall ? 112 : 92;
+    rr(bx, by, bw, bh, 8); ctx.fillStyle = C.surface; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = C.ticket; rr(bx, by, tall ? 8 : 10, bh, 4); ctx.fill();
+    if (!tall) {
+      T("PROMO P-2207 · OAT DRINK 1 L · LIVE MONDAY IN 9 COUNTRIES", bx + 26, by + 26, {f:"mono", size:12, c:C.muted});
+      T("What was the price before the promotion?", bx + 26, by + 62, {f:"disp", w:700, size:24, c:C.ink});
+      T("31", bx + bw - 262, by + 50, {f:"disp", w:800, size:34, c:C.alert, a:"right"});
+      T("implementations", bx + bw - 254, by + 38, {size:12.5, c:C["ink-2"]}); T("of one rule", bx + bw - 254, by + 54, {size:12.5, c:C["ink-2"]});
+      T("1,184", bx + bw - 62, by + 50, {f:"disp", w:800, size:34, c:C.alert, a:"right"});
+      T("open", bx + bw - 54, by + 38, {size:12.5, c:C["ink-2"]}); T("tickets", bx + bw - 54, by + 54, {size:12.5, c:C["ink-2"]});
+      T("illustrative", bx + bw - 14, by + bh - 12, {f:"mono", size:10.5, c:C.faint, a:"right"});
+    } else {
+      T("PROMO P-2207 · LIVE MONDAY", bx + 20, by + 22, {f:"mono", size:10.5, c:C.muted});
+      T("What was the price", bx + 20, by + 48, {f:"disp", w:700, size:20});
+      T("before the promotion?", bx + 20, by + 72, {f:"disp", w:700, size:20});
+      T("31 implementations · 1,184 tickets", bx + 20, by + 98, {f:"mono", size:11, c:C.alert, w:500});
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (vis > 0) {
+    GS.forEach((g, i) => {
+      const r0 = L.gs[i]; const e = ease(clamp(vis * 1.4 - i * 0.06));
+      const r = {x:r0.x, y:r0.y - (1 - e) * 26, w:r0.w, h:r0.h};
+      drawBoard(r, g.name, g.c, "g", e, S.hl && S.hl.has("g:" + g.id));
+      hits.push({x:r.x, y:r.y, w:r.w, h:r.h, type:"sphere", id:g.id});
+    });
+  }
+}
+
+function drawEndCaps(vis){
+  Object.keys(L.ls).forEach((id, i) => {
+    const r0 = L.ls[id], sp = LS[id];
+    if (id === "rapid") {
+      const on = S.beat > 6 || (S.beat === 6 && S.t > .62);
+      const e = S.beat === 6 ? ease(seg(S.t, .62, .72)) : (on ? 1 : 0);
+      ctx.setLineDash([4, 4]); rr(r0.x + .5, r0.y + .5, r0.w - 1, r0.h - 1, 6); ctx.strokeStyle = C.acq; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+      if (e < 1) {
+        ctx.globalAlpha = 1 - e;
+        T(L.tall ? "Kitebasket stack" : "Kitebasket stack", r0.x + r0.w/2, r0.y + r0.h/2 - (L.tall ? 2 : 3), {a:"center", w:700, size:L.tall ? 11.5 : 13, c:C.acq});
+        T("not yet mapped", r0.x + r0.w/2, r0.y + r0.h/2 + (L.tall ? 13 : 15), {a:"center", f:"mono", size:L.tall ? 10 : 11.5, c:C.acq});
+        ctx.globalAlpha = 1;
+      }
+      if (e > 0) drawBoard(r0, sp.name, sp.c, "l", e, S.hl && S.hl.has("l:rapid"));
+      hits.push({x:r0.x, y:r0.y, w:r0.w, h:r0.h, type:"sphere", id});
+      return;
+    }
+    const e = ease(clamp(vis * 1.4 - i * 0.08));
+    const r = L.tall ? {x:r0.x, y:r0.y + (1 - e) * 14, w:r0.w, h:r0.h} : {x:r0.x + (1 - e) * 30, y:r0.y, w:r0.w, h:r0.h};
+    if (e < 1) { ctx.setLineDash([3, 4]); rr(r0.x + .5, r0.y + .5, r0.w - 1, r0.h - 1, 6); ctx.strokeStyle = C["line-2"]; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+      T(sp.name, r0.x + r0.w/2, r0.y + r0.h/2 + 4, {a:"center", w:600, size:L.tall ? 12 : 14, c:alpha(C.muted, 1 - e), max:r0.w - 10}); }
+    drawBoard(r, sp.name, sp.c, "l", e, S.hl && S.hl.has("l:" + id));
+    hits.push({x:r0.x, y:r0.y, w:r0.w, h:r0.h, type:"sphere", id});
+  });
+  if (!L.tall) T("LINE SPHERES", 1058, 160, {f:"mono", size:11, c:alpha(C.muted, clamp(vis * 2))});
+  else T("LINE SPHERES · ONE PER BUSINESS LINE", 8, 606, {f:"mono", size:10, c:alpha(C.muted, clamp(vis * 2))});
+}
+
+function exchangeCount(){
+  const b = S.beat, t = S.t;
+  if (b < 2) return 0; if (b === 2) return t > .9 ? 1 : 0; if (b === 3) return 1; return 24;
+}
+function drawExchange(){
+  const r = L.exch, tall = L.tall, n = exchangeCount();
+  rr(r.x, r.y, r.w, r.h, 8); ctx.fillStyle = C.surface; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.stroke();
+  T("CAPSULE EXCHANGE", r.x + 12, r.y + (tall ? 16 : 22), {f:"mono", size:tall ? 10 : 11.5, c:C.muted});
+  T(n ? n + (n === 1 ? " capsule" : " capsules") : "empty", r.x + r.w - 12, r.y + (tall ? 16 : 22), {f:"mono", size:tall ? 10 : 11.5, c:n ? C.ink : C.faint, a:"right"});
+  const list = n === 1 ? [CAPS[0]] : CAPS.slice(0, n);
+  const cols = 3, rows = tall ? 2 : 3;
+  const lw = tall ? 108 : 128, lh = tall ? 22 : 25, gx = tall ? 5 : 6, gy = tall ? 6 : 8;
+  const x0 = r.x + 12, y0 = r.y + (tall ? 26 : 34);
+  if (!n) {
+    for (let i = 0; i < rows; i++) { if (i === 1) continue; ctx.fillStyle = C.rail; ctx.fillRect(x0, y0 + i*(lh + gy) + lh - 1, r.w - 24, 2); }
+    T("No capsules yet. Every change is a ticket.", r.x + r.w/2, y0 + (lh + gy) + lh/2, {a:"center", size:tall ? 11.5 : 13, c:C.muted, b:"middle"});
+    return;
+  }
+  const show = Math.min(list.length, cols*rows - (list.length > cols*rows ? 1 : 0));
+  for (let i = 0; i < show; i++) {
+    const cx = x0 + (i % cols) * (lw + gx), cy = y0 + Math.floor(i / cols) * (lh + gy);
+    rr(cx, cy, lw, lh, 3); ctx.fillStyle = C.ticket; ctx.fill(); ctx.fillStyle = C["ticket-edge"]; ctx.fillRect(cx, cy + lh - 2, lw, 2);
+    T(list[i][0], cx + lw/2, cy + lh/2, {a:"center", b:"middle", f:"mono", size:tall ? 10 : 11, c:C["ticket-ink"], max:lw - 8});
+    hits.push({x:cx, y:cy, w:lw, h:lh, type:"cap", id:list[i][0]});
+  }
+  if (list.length > show) { const i = show, cx = x0 + (i % cols) * (lw + gx), cy = y0 + Math.floor(i / cols) * (lh + gy);
+    T("+" + (list.length - show) + " more", cx + lw/2, cy + lh/2, {a:"center", b:"middle", f:"mono", size:tall ? 10 : 11, c:C.muted}); }
+}
+
+function drawBack(vis){
+  BACK.forEach(b => {
+    const r = L.back[b.id], tall = L.tall, hi = S.hl && S.hl.has("b:" + b.id);
+    if (b.ls) {
+      if (vis < 1) { ctx.setLineDash([3, 4]); rr(r.x + .5, r.y + .5, r.w - 1, r.h - 1, 6); ctx.strokeStyle = C["line-2"]; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+        T(b.name, r.x + r.w/2, r.y + r.h/2 + 4, {a:"center", w:600, size:tall ? 12 : 14, c:alpha(C.muted, 1 - vis), max:r.w - 8}); }
+      if (vis > 0) drawBoard(r, b.name, b.sub, "l", vis, hi);
+    } else {
+      if (hi) { ctx.save(); ctx.shadowColor = alpha(C.ink, .3); ctx.shadowBlur = 14; }
+      rr(r.x, r.y, r.w, r.h, 6); ctx.fillStyle = C.surface; ctx.fill(); if (hi) ctx.restore();
+      ctx.strokeStyle = hi ? C.ink : C["line-2"]; ctx.lineWidth = hi ? 2 : 1; ctx.stroke();
+      T(b.name, r.x + r.w/2, r.y + r.h/2 - (tall ? 2 : 3), {a:"center", w:700, size:tall ? 13 : 14.5, max:r.w - 8});
+      T(b.sub, r.x + r.w/2, r.y + r.h/2 + (tall ? 14 : 16), {a:"center", f:"mono", size:tall ? 11 : 12, c:C.muted, max:r.w - 8});
+    }
+    hits.push({x:r.x, y:r.y, w:r.w, h:r.h, type:b.ls ? "sphere" : "back", id:b.id});
+  });
+}
+
+function drawLegacy(glow){
+  const r = L.legacy, tall = L.tall;
+  T("UNDER THE FLOOR · SOURCE SYSTEMS STAY WHERE THEY ARE", r.x + (tall ? 0 : 0), r.y + (tall ? 10 : 12), {f:"mono", size:tall ? 9.5 : 11, c:C.muted});
+  ctx.font = `500 ${tall ? 10 : 12}px ${F.mono}`;
+  let x = r.x, y = r.y + (tall ? 20 : 26); const h = tall ? 18 : 22;
+  LEGACY.forEach((s, i) => {
+    const w = ctx.measureText(s).width + (tall ? 12 : 18);
+    if (x + w > r.x + r.w) { x = r.x; y += h + 5; }
+    const k = s.startsWith("Kitebasket");
+    rr(x, y, w, h, 3); ctx.fillStyle = k ? C["acq-soft"] : alpha(C["surface-2"], 1); ctx.fill();
+    if (k || glow) { ctx.strokeStyle = k ? C.acq : alpha(C.lsph, glow); ctx.lineWidth = 1; if (k) ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]); }
+    T(s, x + w/2, y + h/2 + 1, {a:"center", b:"middle", f:"mono", size:tall ? 10 : 12, c:k ? C.acq : C["ink-2"]});
+    x += w + (tall ? 5 : 8);
+  });
+}
+
+function drawContractStrings(vis, t){
+  if (vis <= 0) return;
+  const g = L.grid;
+  ctx.lineWidth = 1;
+  GS.forEach((gsp, i) => {
+    const r = L.gs[i]; const x = r.x + r.w/2, y0 = r.y + r.h, y1 = L.tall ? 172 : 148;
+    ctx.strokeStyle = alpha(C.group, .45 * vis); ctx.setLineDash([2, 3]); ctx.beginPath();
+    if (!L.tall) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
+    else if (i >= 4) { ctx.moveTo(x, y0); ctx.lineTo(x, y1 - 14); }
+    ctx.stroke(); ctx.setLineDash([]);
+    if (S.beat === 1 && !reduced) { // data flowing down through the contract
+      for (let k = 0; k < 2; k++) {
+        const p = (t * 2.2 + k * .5 + i * .13) % 1; const yy = L.tall ? y0 + p * 120 : y0 + p * (g.y + g.h - y0);
+        ctx.fillStyle = alpha(C.group, .8 * (1 - Math.abs(p - .5) * 1.6)); ctx.beginPath(); ctx.arc(x, yy, 2.6, 0, 7); ctx.fill();
+      }
+    }
+  });
+}
+
+/* forge overlay */
+const REQ = "For every promotion, set the 'was' price to the lowest price we charged in the prior window, per country and store group, and block any offer whose claimed saving is bigger than that allows.";
+const CODE = [
+  "def lowest_prior_price(offer, window_days):",
+  "    hist = price_v5.history(offer.sku,",
+  "        offer.store_group, days=window_days)",
+  "    ref = min(p.amount for p in hist)",
+  "    if offer.was_price > ref:",
+  "        return Fail('was above prior low', ref)",
+  "    return Pass(ref, saving=ref - offer.price)"
+];
+const CODE_T = ["def lowest_prior_price(offer, days):","  hist = price_v5.history(offer, days)","  ref = min(p.amount for p in hist)","  if offer.was_price > ref:","    return Fail(ref=ref)","  return Pass(ref=ref)"];
+const TESTS = [["golden cases", 18], ["edge cases", 16], ["permission cases", 12]];
+function drawForge(t){
+  const tall = L.tall;
+  const P = tall ? {x:8, y:150, w:364, h:552} : {x:160, y:132, w:880, h:440};
+  // dim stage
+  ctx.fillStyle = alpha(C.stage, .84); ctx.fillRect(0, 0, L.LW, L.LH);
+  const e = ease(seg(t, 0, .08));
+  ctx.globalAlpha = e;
+  ctx.save(); ctx.shadowColor = alpha("#000000", .22); ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+  rr(P.x, P.y + (1 - e) * 20, P.w, P.h, 12); ctx.fillStyle = C.surface; ctx.fill(); ctx.restore();
+  rr(P.x, P.y, P.w, P.h, 12); ctx.strokeStyle = C.forge; ctx.lineWidth = 2; ctx.stroke();
+  // title bar
+  rr(P.x, P.y, P.w, tall ? 34 : 40, 12); ctx.fillStyle = C["forge-soft"]; ctx.fill();
+  T("THE FORGE", P.x + 16, P.y + (tall ? 22 : 26), {f:"mono", w:500, size:tall ? 11 : 12.5, c:C.forge});
+  T(tall ? "build time · model runs here only" : "build time · the only place a model runs · reads price.v5", P.x + P.w - 16, P.y + (tall ? 22 : 26), {f:"mono", size:tall ? 10 : 12, c:C.forge, a:"right"});
+  const pReq = seg(t, .06, .3), pCode = seg(t, .28, .52), pTest = seg(t, .5, .72), pApp = seg(t, .72, .82), pOut = seg(t, .82, 1);
+  if (!tall) {
+    // three columns
+    const c1 = P.x + 20, c2 = P.x + 300, c3 = P.x + 650, top = P.y + 66;
+    T("1 · REQUEST", c1, top, {f:"mono", size:11.5, c:C.muted});
+    T("Pricing Compliance, Europe", c1, top + 22, {w:700, size:14});
+    const chars = Math.floor(REQ.length * pReq);
+    rr(c1, top + 34, 262, 196, 6); ctx.fillStyle = C["surface-2"]; ctx.fill();
+    wrapText(REQ.slice(0, chars) + (pReq > 0 && pReq < 1 ? "▍" : ""), c1 + 12, top + 58, 238, 21, {size:14.5, c:C.ink, w:400});
+    T("2 · GENERATED PROGRAM", c2, top, {f:"mono", size:11.5, c:C.muted});
+    T("lowest_prior_price.py", c2, top + 22, {w:700, size:14, f:"mono"});
+    rr(c2, top + 34, 334, 196, 6); ctx.fillStyle = C.code; ctx.fill();
+    const lines = Math.floor(CODE.length * pCode + (pCode > 0 ? .999 : 0));
+    for (let i = 0; i < Math.min(lines, CODE.length); i++) T(CODE[i], c2 + 12, top + 60 + i * 24, {f:"mono", size:11.5, c:C["code-ink"]});
+    T("3 · PROVE", c3, top, {f:"mono", size:11.5, c:C.muted});
+    T("Tests in a sandbox", c3, top + 22, {w:700, size:14});
+    let tot = 0;
+    TESTS.forEach(([n, k], i) => { const p = clamp(pTest * 3 - i); const done = Math.round(k * p); tot += done;
+      const y = top + 52 + i * 34; rr(c3, y, 200, 26, 5); ctx.fillStyle = p >= 1 ? C["ok-soft"] : C["surface-2"]; ctx.fill();
+      T(n, c3 + 10, y + 17, {size:13, c:C["ink-2"]}); T(done + "/" + k, c3 + 190, y + 17, {a:"right", f:"mono", size:13, c:p >= 1 ? C.ok : C.muted, w:500}); });
+    const allOk = pTest >= 1;
+    T((allOk ? "46/46 passed" : tot + "/46"), c3, top + 168, {f:"disp", w:800, size:24, c:allOk ? C.ok : C.muted});
+    T("reads price.v5 only " + (allOk ? "✓" : "…"), c3, top + 190, {f:"mono", size:12, c:allOk ? C.ok : C.muted});
+    // approval
+    if (pApp > 0) { ctx.globalAlpha = e * ease(pApp);
+      rr(c3 - 4, top + 202, 210, 42, 6); ctx.strokeStyle = C.ok; ctx.lineWidth = 2; ctx.stroke();
+      T("APPROVED", c3 + 8, top + 220, {f:"mono", w:500, size:12, c:C.ok}); T("Head of Pricing Compliance, Europe", c3 + 8, top + 237, {size:11.5, c:C["ink-2"], max:194});
+      ctx.globalAlpha = e; }
+    // printed capsule label
+    if (pOut > 0) {
+      const sx = P.x + P.w/2 - 230, sy = P.y + P.h - 92;
+      const fly = seg(pOut, .6, 1);
+      const ex = L.exch.x + 12, ey = L.exch.y + 34;
+      const x = sx + (ex - sx) * ease(fly), y = sy + (ey - sy) * ease(fly), w = 460 - 364 * ease(fly), h = 60 - 35 * ease(fly);
+      ctx.globalAlpha = 1;
+      rr(x, y, w, h * ease(seg(pOut, 0, .3)), 5); ctx.fillStyle = C.ticket; ctx.fill(); ctx.fillStyle = C["ticket-edge"]; ctx.fillRect(x, y + h * ease(seg(pOut, 0, .3)) - 3, w, 3);
+      if (fly < .2 && pOut > .2) {
+        T("lowest-prior-price  v1.0.0", x + 16, y + 26, {f:"mono", w:500, size:16, c:C["ticket-ink"]});
+        T("price.v5 · owner: Group Pricing · 0 model calls at run time", x + 16, y + 46, {f:"mono", size:11.5, c:C["ticket-ink"]});
+      }
+    }
+  } else {
+    let y = P.y + 54;
+    T("1 · REQUEST · Pricing Compliance, Europe", P.x + 14, y, {f:"mono", size:10, c:C.muted, max:P.w - 28});
+    rr(P.x + 12, y + 8, P.w - 24, 128, 6); ctx.fillStyle = C["surface-2"]; ctx.fill();
+    wrapText(REQ.slice(0, Math.floor(REQ.length * pReq)) + (pReq > 0 && pReq < 1 ? "▍" : ""), P.x + 22, y + 28, P.w - 44, 18, {size:12.5, w:400});
+    y += 156;
+    T("2 · GENERATED · lowest_prior_price.py", P.x + 14, y, {f:"mono", size:10, c:C.muted});
+    rr(P.x + 12, y + 8, P.w - 24, 128, 6); ctx.fillStyle = C.code; ctx.fill();
+    const lines = Math.floor(CODE_T.length * pCode + (pCode > 0 ? .999 : 0));
+    for (let i = 0; i < Math.min(lines, CODE_T.length); i++) T(CODE_T[i], P.x + 20, y + 28 + i * 19, {f:"mono", size:10.2, c:C["code-ink"], max:P.w - 40});
+    y += 156;
+    T("3 · PROVE", P.x + 14, y, {f:"mono", size:10, c:C.muted});
+    let tot = 0; TESTS.forEach(([n, k], i) => { const p = clamp(pTest * 3 - i); tot += Math.round(k * p); });
+    const allOk = pTest >= 1;
+    T(allOk ? "46/46 tests passed" : tot + "/46 tests", P.x + 14, y + 26, {f:"disp", w:800, size:19, c:allOk ? C.ok : C.muted});
+    T("reads price.v5 only " + (allOk ? "✓" : "…"), P.x + 14, y + 46, {f:"mono", size:10.5, c:allOk ? C.ok : C.muted});
+    if (pApp > 0) { ctx.globalAlpha = e * ease(pApp);
+      rr(P.x + 196, y + 8, 156, 44, 6); ctx.strokeStyle = C.ok; ctx.lineWidth = 2; ctx.stroke();
+      T("APPROVED", P.x + 206, y + 26, {f:"mono", w:500, size:11, c:C.ok}); T("Head of Pricing Compliance", P.x + 206, y + 43, {size:10, c:C["ink-2"], max:140});
+      ctx.globalAlpha = e; }
+    if (pOut > 0) {
+      const sx = P.x + 12, sy = P.y + P.h - 64, fly = seg(pOut, .6, 1);
+      const ex = L.exch.x + 12, ey = L.exch.y + 26;
+      const x = sx + (ex - sx) * ease(fly), yy = sy + (ey - sy) * ease(fly), w = (P.w - 24) - (P.w - 24 - 112) * ease(fly), h = 50 - 28 * ease(fly);
+      ctx.globalAlpha = 1;
+      rr(x, yy, w, h, 5); ctx.fillStyle = C.ticket; ctx.fill();
+      if (fly < .2 && pOut > .2) { T("lowest-prior-price v1.0.0", x + 12, yy + 21, {f:"mono", w:500, size:13, c:C["ticket-ink"]}); T("price.v5 · 0 model calls at run time", x + 12, yy + 39, {f:"mono", size:10, c:C["ticket-ink"]}); }
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawInstallFlights(t){
+  const ex = L.exch.x + 12 + (L.tall ? 56 : 48), ey = L.exch.y + (L.tall ? 37 : 46);
+  INSTALL.forEach((c, i) => {
+    const ti = .08 + .8 * i / INSTALL.length; const p = (t - (ti - .07)) / .07;
+    if (p <= 0 || p >= 1) return;
+    const r = L.cell(c.li, c.ci); const tx = r.x + r.w/2, ty = r.y + r.h - 14;
+    const q = ease(p); const x = ex + (tx - ex) * q, y = ey + (ty - ey) * q - Math.sin(q * Math.PI) * 60;
+    const w = L.tall ? 26 : 38, h = L.tall ? 12 : 15;
+    rr(x - w/2, y - h/2, w, h, 2); ctx.fillStyle = C.ticket; ctx.fill(); ctx.strokeStyle = C["ticket-edge"]; ctx.lineWidth = 1; ctx.stroke();
+  });
+}
+
+function stepTimes(n){ const a = .06, b = .86; return i => a + (b - a) * i / n; }
+function drawConstellation(con, t){
+  const n = con.steps.length, st = stepTimes(n);
+  const col = C[con.col];
+  // soft veil to focus the route
+  ctx.fillStyle = alpha(C.stage, .42); ctx.fillRect(0, 0, L.LW, L.LH);
+  const pts = con.steps.map((s, i) => { const p = nodeCenter(s.at); if (s.nudge) { p.x += L.tall ? 18 : 30; p.y += 6; } return p; });
+  // highlighted cells
+  con.steps.forEach((s, i) => {
+    const on = t >= st(i); if (!on || !s.cells) return;
+    const age = clamp((t - st(i)) / .1);
+    s.cells.lines.forEach(lid => { const li = LINES.findIndex(l => l.id === lid);
+      s.cells.cc.forEach(cc => { const ci = CODES.indexOf(cc); if (!presentIn(li, ci)) return; const r = L.cell(li, ci);
+        rr(r.x + 2, r.y + 2, r.w - 4, r.h - 4, 5); ctx.fillStyle = alpha(col, .12 * age); ctx.fill(); ctx.strokeStyle = alpha(col, .9 * age); ctx.lineWidth = 2; ctx.stroke(); }); });
+  });
+  // back nodes touched
+  con.steps.forEach((s, i) => { if (!s.back || t < st(i)) return; const r = L.back[s.back];
+    rr(r.x - 3, r.y - 3, r.w + 6, r.h + 6, 8); ctx.strokeStyle = alpha(col, .9); ctx.lineWidth = 2.5; ctx.stroke(); });
+  // contract strings (onboarding)
+  if (con.id === "kite") {
+    const qli = LINES.findIndex(l => l.acq);
+    con.steps.forEach((s, i) => { if (!s.contract || t < st(i)) return; const p = clamp((t - st(i)) / .08);
+      const target = pts[i]; ["NL"].forEach(cc => { const r = L.cell(qli, CODES.indexOf(cc)); const sx = r.x + r.w/2, sy = r.y + 8;
+        ctx.strokeStyle = alpha(col, .8); ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(sx, sy);
+        const mx = (sx + target.x)/2, my = Math.min(sy, target.y) - 20;
+        const ex = sx + (target.x - sx) * p, ey = sy + (target.y - sy) * p;
+        ctx.quadraticCurveTo(sx + (mx - sx) * p, sy + (my - sy) * p, ex, ey); ctx.stroke(); ctx.setLineDash([]); }); });
+  }
+  // route line
+  const segs = []; let total = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i].x - pts[i-1].x, pts[i].y - pts[i-1].y); segs.push(d); total += d; }
+  const reached = (() => { let k = -1; for (let i = 0; i < n; i++) if (t >= st(i)) k = i; return k; })();
+  let prog = 0; if (reached >= 0) { for (let i = 0; i < reached; i++) prog += segs[i] || 0;
+    if (reached < n - 1) prog += (segs[reached] || 0) * clamp((t - st(reached)) / (st(reached + 1) - st(reached))); }
+  if (con.id !== "kite") {
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    [[C.stage, 8], [col, 3.2]].forEach(([c, w]) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      let left = prog; for (let i = 1; i < pts.length && left > 0; i++) { const d = segs[i-1]; const f = Math.min(1, left / d);
+        ctx.lineTo(pts[i-1].x + (pts[i].x - pts[i-1].x) * f, pts[i-1].y + (pts[i].y - pts[i-1].y) * f); left -= d; } ctx.stroke(); });
+  }
+  // markers
+  const R = L.tall ? 9 : 12;
+  pts.forEach((p, i) => { if (t < st(i)) return; const a = clamp((t - st(i)) / .04);
+    ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(p.x, p.y - (L.tall ? 0 : 0), R, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = C.stage; ctx.lineWidth = 2; ctx.stroke();
+    T(String(i + 1), p.x, p.y + 1, {a:"center", b:"middle", f:"mono", w:500, size:L.tall ? 10.5 : 12.5, c:C.stage}); ctx.globalAlpha = 1; });
+  // callout for the latest step
+  if (reached >= 0) {
+    const s = con.steps[reached], p = pts[reached];
+    const title = (s.call || s.capLabel || s.cap || "contract mapped"), sub = s.out;
+    const tall = L.tall; ctx.font = `500 ${tall ? 11 : 13}px ${F.mono}`; const w1 = ctx.measureText(title).width; ctx.font = `400 ${tall ? 11 : 13}px ${F.sans}`; const w2 = ctx.measureText(sub).width;
+    const dp = t > .9, w = Math.min(tall ? 300 : 440, Math.max(w1, w2, dp ? (tall ? 140 : 170) : 0) + 24), h = (tall ? 44 : 50) + (dp ? (tall ? 18 : 22) : 0);
+    const kind = s.at.split(":")[0];
+    let x = p.x - w/2, y = p.y + R + 10;
+    if (kind === "b") y = p.y - R - 10 - h;
+    else if (kind === "l" && !tall) { x = p.x - R - 12 - w; y = p.y - h/2; }
+    if (y + h > L.LH - 4) y = p.y - R - 10 - h;
+    x = clamp(x, 4, L.LW - w - 4);
+    ctx.save(); ctx.shadowColor = alpha("#000000", .18); ctx.shadowBlur = 16; rr(x, y, w, h, 6); ctx.fillStyle = C.surface; ctx.fill(); ctx.restore();
+    rr(x, y, w, h, 6); ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
+    T(title, x + 12, y + (tall ? 17 : 20), {f:"mono", w:500, size:tall ? 11 : 13, c:col, max:w - 24});
+    T(sub, x + 12, y + (tall ? 34 : 39), {size:tall ? 11 : 13, c:C.ink, max:w - 24});
+    if (dp) { const a = ease(seg(t, .9, .96)); ctx.globalAlpha = a; const dy = y + (tall ? 52 : 60), dx = x + 18, sz = tall ? 5 : 6;
+      ctx.beginPath(); ctx.moveTo(dx, dy - sz); ctx.lineTo(dx + sz, dy); ctx.lineTo(dx, dy + sz); ctx.lineTo(dx - sz, dy); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+      T("then a person decides", dx + 12, dy + 4, {f:"mono", w:500, size:tall ? 10.5 : 12, c:C.ink}); ctx.globalAlpha = 1; }
+  }
+}
+
+function drawOutcome(t){
+  const g = L.grid, tall = L.tall;
+  ctx.fillStyle = alpha(C.stage, .86); ctx.fillRect(g.x - 8, g.y - 6, g.w + 16, g.h + 12);
+  const cols = tall ? 2 : 3, rows = tall ? 3 : 2, gap = tall ? 8 : 12;
+  const tw = (g.w + 4 - gap * (cols - 1)) / cols, th = (g.h - gap * (rows - 1)) / rows;
+  OUTCOME.forEach(([big, lab], i) => {
+    const a = ease(seg(t, .05 + i * .08, .2 + i * .08)); if (a <= 0) return;
+    const x = g.x - 2 + (i % cols) * (tw + gap), y = g.y + Math.floor(i / cols) * (th + gap) + (1 - a) * 10;
+    ctx.globalAlpha = a; rr(x, y, tw, th, 8); ctx.fillStyle = i === 5 ? C.ticket : C.surface; ctx.fill(); ctx.strokeStyle = i === 5 ? C["ticket-edge"] : C.line; ctx.lineWidth = 1; ctx.stroke();
+    const ink = i === 5 ? C["ticket-ink"] : C.ink;
+    T(big, x + (tall ? 12 : 20), y + (tall ? th/2 : th/2 + 4), {f:"disp", w:800, size:tall ? 22 : 40, c:ink, max:tw - (tall ? 20 : 36)});
+    wrapText(lab, x + (tall ? 12 : 20), y + (tall ? th/2 + 24 : th/2 + 36), tw - (tall ? 22 : 40), tall ? 15 : 19, {size:tall ? 11.5 : 15, c:i === 5 ? C["ticket-ink"] : C["ink-2"]}, 3);
+    ctx.globalAlpha = 1;
+  });
+  ctx.fillStyle = C.stage; if (!tall) ctx.fillRect(g.x - 8, 142, g.w + 16, 26); else ctx.fillRect(g.x - 8, 150, g.w + 16, 24);
+  T("TWELVE MONTHS IN · ILLUSTRATIVE", g.x - 2, tall ? 168 : 162, {f:"mono", size:tall ? 10 : 12, c:C.muted});
+}
+
+/* main draw */
+function draw(){
+  if (!L) return;
+  const {s, dpr} = L; hits = [];
+  ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
+  ctx.clearRect(0, 0, L.LW, L.LH);
+  ctx.fillStyle = C.stage; ctx.fillRect(0, 0, L.LW, L.LH);
+  const b = S.beat, t = S.t;
+  const vis = b === 0 ? 0 : (b === 1 ? ease(seg(t, 0, .45)) : 1);
+  // highlight set for constellation
+  S.hl = new Set();
+  if (BEATS[b].cons !== undefined) { const con = CONS[BEATS[b].cons]; const st = stepTimes(con.steps.length);
+    con.steps.forEach((x, i) => { if (t >= st(i)) { S.hl.add(x.at); if (x.back) S.hl.add("b:" + x.back); } }); }
+  drawContractStrings(vis, t);
+  drawGridFrame();
+  for (let li = 0; li < LINES.length; li++) for (let ci = 0; ci < CODES.length; ci++) drawCell(li, ci, false);
+  if (b === 0 && !reduced) { // scanning question across the shelves
+    const order = INSTALL.length; const k = Math.floor(((t * 1.6) % 1) * order); const c = INSTALL[(order - 1 - k + order) % order];
+    if (c) { const r = L.cell(c.li, c.ci); rr(r.x + 1, r.y + 1, r.w - 2, r.h - 2, 5); ctx.strokeStyle = alpha(C.alert, .85); ctx.lineWidth = 2; ctx.stroke(); }
+  }
+  drawHeader(vis);
+  drawEndCaps(vis);
+  drawExchange();
+  drawBack(vis);
+  drawLegacy(b === 1 ? .8 * ease(seg(t, .4, .7)) : 0);
+  if (b === 3) drawInstallFlights(t);
+  if (b === 2) drawForge(t);
+  if (BEATS[b].cons !== undefined) drawConstellation(CONS[BEATS[b].cons], t);
+  if (b === 7) drawOutcome(t);
+  // selection / keyboard cursor
+  const sel = S.sel;
+  if (sel && sel.type === "cell") { const r = L.cell(sel.li, sel.ci); rr(r.x, r.y, r.w, r.h, 5); ctx.strokeStyle = C.ink; ctx.lineWidth = 2.2; ctx.stroke(); }
+  if (S.focus) { const r = L.cell(S.cursor.li, S.cursor.ci); ctx.setLineDash([4, 3]); rr(r.x - 2, r.y - 2, r.w + 4, r.h + 4, 6); ctx.strokeStyle = C.group; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); }
+}
+
+/* caption + beat UI */
+const beatsEl = $("#beats");
+BEATS.forEach((bt, i) => { const btn = document.createElement("button"); btn.type = "button"; btn.setAttribute("role", "tab");
+  btn.innerHTML = `<span class="bar"><i></i></span><span class="lb">${String(i + 1).padStart(2, "0")} ${bt.k}</span>`;
+  btn.setAttribute("aria-label", `Beat ${i + 1}: ${bt.k}`);
+  btn.addEventListener("click", () => goBeat(i, true)); beatsEl.appendChild(btn); });
+let lastCapBeat = -1, lastReached = -2;
+function updateCaption(){
+  const b = S.beat, bt = BEATS[b];
+  if (lastCapBeat !== b) {
+    lastCapBeat = b; lastReached = -2;
+    $("#capNum").textContent = `${String(b + 1).padStart(2, "0")} / ${String(N_BEATS).padStart(2, "0")} · ${bt.k}`;
+    const steps = $("#capSteps"); steps.innerHTML = ""; $("#capSum").textContent = "";
+    if (bt.cons !== undefined) { const con = CONS[bt.cons];
+      $("#capTitle").textContent = con.title; $("#capText").textContent = con.text;
+      con.steps.forEach((s, i) => { const li = document.createElement("li"); const cap = s.capLabel || s.cap;
+        const where = s.at.startsWith("cells") ? "Kitebasket shelves" : sphereContract(s.at.split(":")[1]);
+        li.innerHTML = `<span class="n">${i + 1}</span><span>${cap ? `<code>${cap}</code> · ` : ""}<code>${where}</code> · ${s.out}</span>`; steps.appendChild(li); });
+      const d = document.createElement("li"); d.className = "dp"; d.innerHTML = `<span class="n"><b>◆</b></span><span><b>Decision point.</b> ${con.decide}</span>`; steps.appendChild(d);
+      $("#capSum").textContent = con.sum + " · illustrative";
+    } else { $("#capTitle").textContent = bt.title; $("#capText").textContent = bt.text + (b === 0 || b === 7 ? " Figures illustrative." : ""); }
+    [...beatsEl.children].forEach((x, i) => { x.classList.toggle("on", i === b); x.setAttribute("aria-selected", i === b ? "true" : "false"); });
+  }
+  if (bt.cons !== undefined) { const con = CONS[bt.cons]; const st = stepTimes(con.steps.length); let k = -1;
+    con.steps.forEach((s, i) => { if (S.t >= st(i)) k = i; }); if (S.t > .9) k = con.steps.length;
+    if (k !== lastReached) { lastReached = k; [...$("#capSteps").children].forEach((li, i) => li.classList.toggle("on", i <= k)); } }
+  [...beatsEl.children].forEach((x, i) => { x.querySelector("i").style.width = (i < b ? 100 : i === b ? S.t * 100 : 0) + "%"; });
+}
+function goBeat(i, user){
+  S.beat = (i + N_BEATS) % N_BEATS; S.t = (reduced || (user && !S.playing)) ? 1 : 0; S.hold = 0;
+  if (reduced) S.t = 1;
+  updateCaption(); draw();
+}
+$("#prevBtn").addEventListener("click", () => goBeat(S.beat - 1, true));
+$("#nextBtn").addEventListener("click", () => goBeat(S.beat + 1, true));
+const playBtn = $("#playBtn");
+function setPlaying(p){ S.playing = p; S.userPaused = !p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "true" : "false");
+  if (p && S.t >= 1) { S.t = 0; S.hold = 0; } }
+playBtn.addEventListener("click", () => setPlaying(!S.playing));
+playBtn.textContent = S.playing ? "Pause" : "Play";
+
+/* info panel */
+const info = $("#info");
+function chipsHTML(){
+  return `<div class="sph-chips">` + GS.map(g => `<button type="button" data-sph="${g.id}">${g.c}</button>`).join("") +
+    Object.values(LS).map(s => `<button type="button" class="l" data-sph="${s.id}">${s.c}</button>`).join("") + `</div>`;
+}
+function bindChips(){ info.querySelectorAll("[data-sph]").forEach(b => b.addEventListener("click", () => showSphere(b.dataset.sph))); }
+function showDefault(){
+  info.innerHTML = `<p class="eyebrow">Explore</p><h4>Click a shelf, a sphere or a capsule label</h4><p>Every shelf is one business line in one country. Spheres show their contract, sources and owner. Or pick a sphere here:</p>` + chipsHTML(); bindChips();
+}
+function showSphere(id){
+  const g = GS.find(x => x.id === id), l = LS[id], sp = g || l; if (!sp) return;
+  const caps = CAPS.filter(c => c[1] === id).map(c => `<code>${c[0]}</code>`).join(", ") || "none yet";
+  info.innerHTML = `<p class="eyebrow">${g ? "Group sphere · shared by every line" : "Business-line sphere"}</p><h4>${sp.name} <code>${sp.c}</code></h4>
+    <dl><dt>sources</dt><dd>${sp.src}</dd><dt>owner</dt><dd>${sp.own}</dd>${l ? `<dt>line</dt><dd>${l.lines}</dd>` : ""}<dt>capsules</dt><dd>${caps}</dd></dl>
+    <p>The source systems stay where they are; capsules read only through this contract.</p>` + chipsHTML(); bindChips();
+}
+function showCap(id){
+  const c = CAPMAP[id]; if (!c) return;
+  info.innerHTML = `<p class="eyebrow">Capsule manifest · illustrative</p><h4><code>${c[0]}</code></h4>
+    <dl><dt>kind</dt><dd>${c[2]}</dd><dt>sphere</dt><dd>${sphereName(c[1])} · <code>${sphereContract(c[1])}</code></dd><dt>used by</dt><dd>${c[3]}</dd>
+    <dt>does</dt><dd>${c[5]}</dd><dt>run time</dt><dd>${c[2] === "extraction" ? "declared small local model · no LLM calls" : "plain code · llm_calls: none"}</dd></dl>` + chipsHTML(); bindChips();
+}
+function showBack(id){
+  if (LS[id]) return showSphere(id);
+  const b = BACK.find(x => x.id === id);
+  info.innerHTML = `<p class="eyebrow">Back room</p><h4>${b.name} <span style="font-weight:400;color:var(--muted)">${b.sub}</span></h4><p>${BACKINFO[id]}</p>` + chipsHTML(); bindChips();
+}
+function showCell(li, ci){
+  const ln = LINES[li], [cc, cname, region] = COUNTRIES[ci];
+  if (!presentIn(li, ci)) { info.innerHTML = `<p class="eyebrow">${ln.name} · ${cname}</p><h4>Empty bay</h4><p>Larkmere has no ${ln.name.toLowerCase()} business in ${cname}.</p>` + chipsHTML(); bindChips(); return; }
+  const st = cellState(li, ci), v = variant(li, ci), wd = windowFor(cc);
+  const sys = ln.acq ? "Kitebasket's own catalogue, OMS and rider app" :
+    ln.id === "ecom" || ln.id === "mkt" ? `OMS (${region}), ${ERP[region]}, web price engine` :
+    ln.id === "rx" ? `Pharmacy dispensing, POS ${cc}, ${ERP[region]}` : `POS ${cc}, ${ERP[region]}, WMS (${region})`;
+  const installed = CAPS.filter(c => c[4] !== "shared" && c[3].split(" ").includes(ln.code)).length;
+  let now;
+  if (st === "lpp") now = `<code>lowest-prior-price</code> v1.2 with <code>window_days=${wd}</code> (${EU.has(cc) ? "EU rule" : "group policy, illustrative"}), plus ${installed - 1} more capsules installed from the Exchange.`;
+  else if (st === "own" || st === "mapping") now = "Runs on Kitebasket's own stack. It joins the group in the onboarding constellation (beat 7).";
+  else now = `Answers the "was" price with ${VARS_LONG[v]}, in its own code. Not on Compile-Once yet at this beat.`;
+  info.innerHTML = `<p class="eyebrow">${ln.name} · ${cname}${ln.acq ? " · Kitebasket" : ""}</p><h4>${ln.name}, ${cname}</h4>
+    <dl><dt>systems</dt><dd>${sys}</dd><dt>line sphere</dt><dd>${LS[ln.sph].name} · <code>${LS[ln.sph].c}</code></dd><dt>right now</dt><dd>${now}</dd></dl>`;
+}
+showDefault();
+
+/* input */
+function toLogical(ev){ const r = cv.getBoundingClientRect(); return {x:(ev.clientX - r.left) / L.s, y:(ev.clientY - r.top) / L.s}; }
+cv.addEventListener("click", ev => {
+  const p = toLogical(ev);
+  for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h) {
+    if (h.type === "cell") { S.sel = {type:"cell", li:h.li, ci:h.ci}; S.cursor = {li:h.li, ci:h.ci}; showCell(h.li, h.ci); }
+    else if (h.type === "sphere") { S.sel = null; showSphere(h.id); }
+    else if (h.type === "cap") { S.sel = null; showCap(h.id); }
+    else if (h.type === "back") { S.sel = null; showBack(h.id); }
+    draw(); return; } }
+});
+cv.addEventListener("mousemove", ev => { const p = toLogical(ev); let on = false;
+  for (const h of hits) if (p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h) { on = true; break; }
+  cv.style.cursor = on ? "pointer" : "default"; });
+cv.addEventListener("focus", () => { S.focus = true; draw(); });
+cv.addEventListener("blur", () => { S.focus = false; draw(); });
+cv.addEventListener("keydown", ev => {
+  const k = ev.key, c = S.cursor; let moved = false;
+  const dLine = L.tall ? {ArrowLeft:-1, ArrowRight:1} : {ArrowUp:-1, ArrowDown:1};
+  const dCty = L.tall ? {ArrowUp:-1, ArrowDown:1} : {ArrowLeft:-1, ArrowRight:1};
+  if (k in dLine) { c.li = clamp(c.li + dLine[k], 0, LINES.length - 1); moved = true; }
+  else if (k in dCty) { c.ci = clamp(c.ci + dCty[k], 0, CODES.length - 1); moved = true; }
+  else if (k === "Enter") { S.sel = {type:"cell", li:c.li, ci:c.ci}; showCell(c.li, c.ci); moved = true; }
+  else if (k === " ") { setPlaying(!S.playing); ev.preventDefault(); }
+  if (moved) { ev.preventDefault(); draw(); }
+});
+
+/* loop */
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(64, now - last); last = now;
+  if (S.playing && S.visible) {
+    if (S.t < 1) { S.t = Math.min(1, S.t + dt / BEATS[S.beat].dur); }
+    else { S.hold += dt; if (S.hold > 1600) { S.beat = (S.beat + 1) % N_BEATS; S.t = 0; S.hold = 0; } }
+    updateCaption(); draw();
+  }
+  requestAnimationFrame(frame);
+}
+if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => S.visible = e.isIntersecting), {threshold:.08}).observe(cv);
+function relayout(){ layout(); draw(); }
+new ResizeObserver(() => relayout()).observe(cv.parentElement);
+layout(); updateCaption(); draw();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
+requestAnimationFrame(frame);
+// test hook: jump to a beat and time (used only for screenshots)
+window.__coe = {go:(b, t) => { S.beat = b; S.t = t; S.hold = 0; S.playing = false; playBtn.textContent = "Play"; updateCaption(); draw(); }};
+})();
+</script>
+
+</body>
+</html>

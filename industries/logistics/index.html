@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Logistics</title>
+<meta name="description" content="A whole logistics group on the Compile-Once Enterprise: parcel, forwarding, warehousing, road, customs and last mile across 40 countries, with one tested duty capsule reused by every line. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/logistics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Logistics">
+<meta property="og:description" content="A whole logistics group on the Compile-Once Enterprise: parcel, forwarding, warehousing, road, customs and last mile across 40 countries, with one tested duty capsule reused by every line. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/logistics/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/logistics/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F3F7; --bg-2:#E8ECF2; --stage:#F7F9FB; --surface:#FFFFFF; --surface-2:#F4F6F9;
+  --line:#D5DCE5; --line-2:#B6C1CF; --ink:#0D1526; --ink-2:#27324A; --muted:#4A576D; --faint:#6C788D;
+  --night:#DCE3EC; --day:#FBFCFD;
+  --parcel:#CF5126; --fwd:#2A62CC; --cl:#6C4FCB; --road:#367F2C; --cust:#BC3474; --lm:#0E8169; --acq:#8C95A5;
+  --cap:#A9660C; --cap-ink:#FFFFFF; --cap-soft:#F6E9D3; --forge:#B86F0A; --alarm:#C3302A; --ok:#1B7F45; --group:#1D2943;
+  --glow:#FFFFFF;
+  --cta-bg:#0F1A2E; --cta-ink:#EEF2F8; --cta-acc:#F4B451; --cta-line:#2A3752;
+  --shadow:0 12px 32px rgba(16,30,54,.08);
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-mono:"Red Hat Mono",ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#070C18; --bg-2:#0B1221; --stage:#0A1120; --surface:#101A2C; --surface-2:#0D1627;
+    --line:#1E2A41; --line-2:#33425E; --ink:#EAF0F8; --ink-2:#C9D3E3; --muted:#9AA8BE; --faint:#6F7E98;
+    --night:#060A14; --day:#17223B;
+    --parcel:#FF8B64; --fwd:#71A7FF; --cl:#B9A3FF; --road:#94D27B; --cust:#F47DB5; --lm:#55D6BC; --acq:#7D879B;
+    --cap:#FFC966; --cap-ink:#1A1204; --cap-soft:#2A2312; --forge:#FFB443; --alarm:#FF6A66; --ok:#5AD795; --group:#E6ECF6;
+    --glow:#FFE2A8;
+    --cta-bg:#16223A; --cta-ink:#EEF2F8; --cta-acc:#FFC966; --cta-line:#2C3A58;
+    --shadow:0 16px 40px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#070C18; --bg-2:#0B1221; --stage:#0A1120; --surface:#101A2C; --surface-2:#0D1627;
+  --line:#1E2A41; --line-2:#33425E; --ink:#EAF0F8; --ink-2:#C9D3E3; --muted:#9AA8BE; --faint:#6F7E98;
+  --night:#060A14; --day:#17223B;
+  --parcel:#FF8B64; --fwd:#71A7FF; --cl:#B9A3FF; --road:#94D27B; --cust:#F47DB5; --lm:#55D6BC; --acq:#7D879B;
+  --cap:#FFC966; --cap-ink:#1A1204; --cap-soft:#2A2312; --forge:#FFB443; --alarm:#FF6A66; --ok:#5AD795; --group:#E6ECF6;
+  --glow:#FFE2A8;
+  --cta-bg:#16223A; --cta-ink:#EEF2F8; --cta-acc:#FFC966; --cta-line:#2C3A58;
+  --shadow:0 16px 40px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 40px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cap);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1320px;margin:0 auto}
+.mono{font-family:var(--f-mono)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{font-size:15px;color:var(--muted)}
+.brand b{color:var(--ink);font-weight:700}
+.top-r{display:flex;align-items:center;gap:16px;min-width:0}
+.fictional{font-size:13px;color:var(--muted);text-align:right}
+.btn-theme{font:600 13px var(--f-mono);color:var(--ink-2);background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.kicker{font:600 12.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.kicker i{font-style:normal;color:var(--cap)}
+
+/* hero */
+.hero{padding-block:64px 40px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px;align-items:end}
+.hero h1{font-size:clamp(2.1rem,4.2vw,3.7rem);line-height:1.03;letter-spacing:-.025em;font-weight:800;margin:0 0 26px}
+.hero h1 .q{color:var(--cap)}
+.lead{font-size:18.5px;color:var(--ink-2);max-width:62ch;margin:0 0 22px}
+.credit{font-size:15px;color:var(--muted);margin:0}
+.credit b{color:var(--ink)}
+.concept{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;box-shadow:var(--shadow)}
+.concept p{margin:0 0 14px;font-size:17px;color:var(--ink-2)}
+.concept p b{color:var(--ink)}
+.slogan{font:700 18px var(--f-mono);color:var(--cap);margin:0 !important}
+.note{margin-top:16px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--line-2);padding-left:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:8px}
+.stat{padding:18px 20px 6px 0;min-width:0}
+.stat + .stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat .n{font-size:clamp(1.7rem,2.6vw,2.35rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat p{margin:6px 0 0;font-size:14.5px;color:var(--muted);line-height:1.45}
+.stat p b{color:var(--ink)}
+sup a{color:var(--cap);text-decoration:none;font:600 .72em var(--f-mono);margin-left:1px}
+
+.sec{padding-block:76px 20px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:34px}
+.sec h2{font-size:clamp(1.8rem,3.2vw,2.75rem);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0}
+.sec-head p{margin:0;color:var(--ink-2);font-size:17px}
+
+/* group map */
+.gmap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 28px 22px;box-shadow:var(--shadow)}
+.gmap-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:0}
+.rails{min-width:0}
+.rail{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;position:relative}
+.rail + .rail{border-top:1px dashed var(--line)}
+.rail .nm{font-weight:800;font-size:16.5px;line-height:1.2;min-width:0}
+.rail .nm small{display:block;font:500 12.5px var(--f-mono);color:var(--muted);margin-top:4px}
+.track{position:relative;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:8px 0 8px 4px;min-width:0}
+.track::before{content:"";position:absolute;left:0;right:-24px;top:50%;height:4px;margin-top:-2px;background:var(--c);border-radius:2px;opacity:.9}
+.track.dashed::before{background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 18px)}
+.stn{position:relative;z-index:1;background:var(--surface);border:2px solid var(--c);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.stn.sys{font:500 12.5px var(--f-mono);color:var(--ink-2);border-style:dotted}
+.shared{border-left:8px solid var(--group);background:var(--surface-2);border-radius:0 12px 12px 0;padding:18px 18px 18px 20px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.shared h3{margin:0 0 10px;font-size:15px;font:700 12.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.shared ul{list-style:none;margin:0;padding:0;font-size:15px;font-weight:600;line-height:1.75}
+.partners{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font-size:14.5px;color:var(--ink-2)}
+.partners b{display:block;font:700 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;background:var(--stage);overflow:hidden;box-shadow:var(--shadow)}
+.cv-wrap{position:relative;min-width:0}
+#net{display:block;width:100%;height:auto;cursor:default;touch-action:manipulation}
+.panel{border-left:1px solid var(--line);background:var(--surface);padding:24px 24px 20px;min-width:0;position:relative;overflow:auto}
+.panel .bk{font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cap);margin:0 0 8px}
+.panel h3{font-size:23px;line-height:1.18;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+.panel p{margin:0 0 12px;font-size:15.5px;color:var(--ink-2);line-height:1.55}
+.qcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface-2);margin:4px 0 12px;font-size:15px;font-weight:600}
+.ans{list-style:none;margin:0 0 10px;padding:0;font-size:14.5px}
+.ans li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.ans .sw{width:10px;height:10px;border-radius:3px;background:var(--c);transform:translateY(1px)}
+.ans .v{font:700 14px var(--f-mono)}
+.ans .v.bad{color:var(--alarm)} .ans .v.good{color:var(--ok)}
+.req{border-left:3px solid var(--cust);padding:6px 0 6px 12px;margin:0 0 12px;font-size:15px;color:var(--ink)}
+.req small{display:block;font:500 12.5px var(--f-mono);color:var(--muted);margin-top:4px}
+pre.code{font:500 12.5px/1.55 var(--f-mono);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 12px;overflow:auto;color:var(--ink-2)}
+pre.code span{display:block;opacity:.12;transition:opacity .35s}
+pre.code span.on{opacity:1}
+pre.code .k{color:var(--fwd)} pre.code .c{color:var(--faint)} pre.code .n{color:var(--cap)}
+.meter{display:flex;justify-content:space-between;align-items:center;font:600 14px var(--f-mono);padding:8px 0;border-top:1px solid var(--line)}
+.meter .ok{color:var(--ok)}
+.appr{font:600 14px var(--f-mono);color:var(--muted);padding:8px 0;border-top:1px solid var(--line);opacity:.25;transition:opacity .4s}
+.appr.on{opacity:1;color:var(--ok)}
+.steps{list-style:none;margin:6px 0 10px;padding:0;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;opacity:.38;transition:opacity .3s}
+.steps li::before{content:counter(st);font:700 12px/22px var(--f-mono);width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);text-align:center;color:var(--muted)}
+.steps li.now,.steps li.done{opacity:1}
+.steps li.now::before{border-color:var(--cap);color:var(--cap)}
+.steps li.done::before{background:var(--cap);border-color:var(--cap);color:var(--cap-ink)}
+.steps li.dp::before{border-radius:4px}
+.steps b{font-weight:700}
+.steps .m{display:block;font:500 12.5px var(--f-mono);color:var(--muted)}
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.outc div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2);min-width:0}
+.outc b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.outc span{font-size:13px;color:var(--muted);line-height:1.35;display:block}
+.panel .illus,.illus{font:500 12px/1.5 var(--f-mono);color:var(--faint);margin:4px 0 0}
+.xlist{list-style:none;padding:0;margin:4px 0 12px;font-size:14px}
+.xlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);opacity:.3;transition:opacity .3s}
+.xlist li.on{opacity:1}
+.xlist .pm{font:700 12px var(--f-mono);background:var(--cap-soft);color:var(--cap);border-radius:6px;padding:1px 7px;align-self:center}
+
+.ctrl{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.cbtn{font:600 14px var(--f-body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2);border-radius:9px;padding:8px 14px;cursor:pointer;min-height:40px}
+.cbtn.play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:92px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{font:700 13px var(--f-mono);width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line-2);background:transparent;color:var(--muted);cursor:pointer}
+.dot[aria-current="step"]{background:var(--cap);color:var(--cap-ink);border-color:var(--cap)}
+.prog{flex:1 1 140px;height:4px;background:var(--line);border-radius:2px;overflow:hidden;min-width:100px}
+.prog i{display:block;height:100%;width:0;background:var(--cap)}
+.explore{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);border-top:1px solid var(--line);background:var(--surface)}
+.ex-l{padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.lg{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;cursor:pointer}
+.lg i{width:18px;height:4px;border-radius:2px;background:var(--c)}
+.lg[aria-pressed="true"]{background:var(--surface-2);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.sels{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.sels select{font:600 14px var(--f-body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;max-width:100%}
+.ex-r{border-left:1px solid var(--line);padding:14px 18px;min-width:0;font-size:14.5px;color:var(--ink-2)}
+.ex-r h4{margin:0 0 4px;font-size:16px;color:var(--ink)}
+.ex-r .mm{font:500 12.5px var(--f-mono);color:var(--muted);margin:0 0 6px}
+.ex-r p{margin:0 0 6px}
+.hint{font-size:13.5px;color:var(--muted);margin:0}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.pain{padding:22px 0;border-top:1px solid var(--line);min-width:0}
+.pain h3{margin:0 0 6px;font-size:19px;line-height:1.3;font-weight:800}
+.pain h3 .tg{font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.pain p{margin:0 0 8px;font-size:16px;color:var(--ink-2)}
+.pain .co{font-size:15.5px;color:var(--ink);border-left:3px solid var(--cap);padding-left:12px;margin:10px 0 0}
+.pain .co b{color:var(--cap)}
+.pain code{font:600 .9em var(--f-mono);color:var(--ink)}
+
+/* compile-once group view */
+.tier{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px;margin-bottom:18px}
+.tier h3{margin:0 0 4px;font-size:18px}
+.tier > p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.sph{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.sph.line{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sp{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:10px 12px;background:var(--surface-2);min-width:0}
+.sp b{display:block;font-size:15px;line-height:1.25}
+.sp code{display:block;font:600 13px var(--f-mono);color:var(--cap);margin:3px 0}
+.sp span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cg{min-width:0}
+.cg.wide{grid-column:1/-1}
+.cg.wide .cgl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+.cg h4{margin:0 0 8px;font:700 12.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.cg h4 i{width:14px;height:4px;border-radius:2px;background:var(--c)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cap code{font:600 14px var(--f-mono);color:var(--ink);overflow-wrap:anywhere}
+.cap .kd{font:500 12px var(--f-mono);color:var(--muted);grid-column:1}
+.cap .ru{grid-row:1/3;grid-column:2;align-self:center;font:700 12px var(--f-mono);color:var(--cap);background:var(--cap-soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.con{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:20px;min-width:0}
+.con h3{margin:0 0 4px;font-size:18px;line-height:1.25}
+.con > p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+.con ol{margin:0;padding-left:22px;font-size:14.5px;color:var(--ink-2)}
+.con li{padding:4px 0}
+.con li code{font:600 13px var(--f-mono);color:var(--ink)}
+.con li.dp{list-style-type:square;color:var(--ink)}
+
+/* people & edges */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+.role{padding:18px 0;border-top:2px solid var(--ink);min-width:0}
+.role h3{margin:0 0 6px;font-size:18px}
+.role p{margin:0;font-size:15.5px;color:var(--ink-2)}
+.edges{list-style:none;margin:0;padding:0;counter-reset:e}
+.edges li{counter-increment:e;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.edges li::before{content:"0" counter(e);font:700 26px var(--f-mono);color:var(--cap)}
+.edges h3{margin:0 0 4px;font-size:18.5px}
+.edges p{margin:0;font-size:16px;color:var(--ink-2)}
+
+/* cta */
+.cta{margin-top:76px;background:var(--cta-bg);color:var(--cta-ink);border:1px solid var(--cta-line);border-radius:18px;padding:48px 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px}
+.cta .kicker{color:var(--cta-acc)}
+.cta h2{font-size:clamp(1.9rem,3.3vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
+.cta p{margin:0 0 24px;font-size:17px;opacity:.86}
+.cta-btn{display:inline-block;background:var(--cta-acc);color:#1A1204;font-weight:800;font-size:17px;text-decoration:none;padding:15px 24px;border-radius:12px}
+.cta-btn:focus-visible{outline-color:var(--cta-ink)}
+.pilot{list-style:none;margin:0;padding:0}
+.pilot li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--cta-line)}
+.pilot .w{font:700 13px var(--f-mono);color:var(--cta-acc);letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.pilot b{display:block;font-size:16.5px}
+.pilot span{font-size:15px;opacity:.8}
+.cta .pilot-note{font:500 12.5px var(--f-mono);opacity:.65;margin:12px 0 0}
+
+.src{columns:2;column-gap:44px;font-size:14px;color:var(--ink-2);padding-left:24px;margin:0}
+.src li{break-inside:avoid;padding:4px 0 6px}
+.src a{color:var(--ink-2);text-decoration-color:var(--line-2);overflow-wrap:anywhere}
+.src em{color:var(--muted);font-style:normal}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer p{margin:0 0 6px}
+
+@media (max-width:1120px){
+  .stage,.explore{grid-template-columns:minmax(0,1fr)}
+  .panel{border-left:0;border-top:1px solid var(--line);min-height:330px}
+  .ex-r{border-left:0;border-top:1px solid var(--line)}
+  .hero{grid-template-columns:minmax(0,1fr);gap:32px}
+  .sph{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sph.line{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .caps,.cons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cg.wide .cgl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gmap-grid{grid-template-columns:minmax(0,1fr)}
+  .shared{border-left:0;border-top:8px solid var(--group);border-radius:0 0 12px 12px;margin-top:8px}
+  .track::before{right:0}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top{flex-wrap:wrap}
+  .fictional{display:none}
+  .hero{padding-top:40px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat{border-top:1px solid var(--line)}
+  .sec{padding-top:56px}
+  .sec-head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .rail{grid-template-columns:minmax(0,1fr);gap:6px}
+  .partners{grid-template-columns:minmax(0,1fr)}
+  .pains,.roles,.caps,.cons,.cg.wide .cgl{grid-template-columns:minmax(0,1fr)}
+  .sph{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sph.line{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{grid-template-columns:minmax(0,1fr);padding:32px 22px;gap:26px}
+  .pilot li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .src{columns:1}
+  .gmap{padding:18px 16px}
+  .stn{white-space:normal}
+  .track{padding-left:16px}
+  .track::before{left:0;right:auto;top:2px;bottom:2px;width:4px;height:auto;margin:0}
+  .track.dashed::before{background:repeating-linear-gradient(180deg,var(--c) 0 8px,transparent 8px 14px)}
+  .panel{padding:18px 16px}
+  .edges li{grid-template-columns:44px minmax(0,1fr);gap:10px}
+  .edges li::before{font-size:20px}
+  .dot{width:34px;height:34px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><b>The Compile-Once Enterprise</b> · Logistics groups</div>
+  <div class="top-r">
+    <div class="fictional">Kestova Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="btn-theme" id="themeBtn" type="button" aria-label="Switch light or dark theme">Light / dark</button>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h-hero">
+  <div>
+    <p class="kicker">Logistics · whole group · <i>planning for 2027</i></p>
+    <h1 id="h-hero">1.36 billion parcels a year lost their duty-free lane. Then Europe charged €3 an item. <span class="q">How many of your systems had to learn it?</span></h1>
+    <p class="lead">On 29 August 2025 the United States ended duty-free de minimis entry for every country. In fiscal 2024 more than 1.36 billion shipments had come in that way.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup> On 1 July 2026 the EU began charging €3 for each tariff classification in parcels worth up to €150.<sup><a href="#s3">3</a></sup> In a logistics group the parcel network, the forwarders, the customs brokers, the warehouses and the last-mile teams all meet that rule, each in its own stack, in every country.</p>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  </div>
+  <div>
+    <div class="concept">
+      <p><b>The Compile-Once Enterprise</b> uses a language model to build each rule once, as a small tested program with a named owner. Every business line and every country installs it from one catalogue, with local rules as parameters. At run time it is plain code, with zero model calls.</p>
+      <p class="slogan">The LLM builds. Code runs.</p>
+    </div>
+    <p class="note">Kestova Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+</section>
+
+<div class="wrap stats" role="list">
+  <div class="stat" role="listitem"><div class="n">1.36 billion</div><p><b>US de minimis shipments</b> in fiscal 2024, before duty-free entry was suspended, CBP<sup><a href="#s2">2</a></sup></p></div>
+  <div class="stat" role="listitem"><div class="n">€3 per item</div><p><b>EU duty on parcels up to €150</b>, per tariff classification, since 1 July 2026<sup><a href="#s3">3</a></sup></p></div>
+  <div class="stat" role="listitem"><div class="n">$725 million</div><p><b>Cargo theft losses</b> in the US and Canada in 2025, up 60%, Verisk CargoNet<sup><a href="#s14">14</a></sup></p></div>
+  <div class="stat" role="listitem"><div class="n">2.9 million</div><p><b>Truck driver jobs unfilled</b> across 18 markets in 2025, IRU<sup><a href="#s15">15</a></sup></p></div>
+</div>
+
+<section class="sec" aria-labelledby="h-group">
+  <div class="sec-head">
+    <div><p class="kicker">Meet the group</p><h2 id="h-group">Kestova Group: six businesses, 40 countries, one acquisition still settling in</h2></div>
+    <p>Kestova is a fictional logistics group built from what large real ones look like. Each business line runs its own systems and its own change backlog. The shared functions sit across all of them, and so does every rule that changes. All figures below are illustrative.</p>
+  </div>
+  <div class="gmap" role="figure" aria-label="Kestova Group map: six business lines drawn as route lines running into the shared functions">
+    <div class="gmap-grid">
+      <div class="rails">
+        <div class="rail" style="--c:var(--parcel)"><div class="nm">Parcel &amp; Express<small>22 countries</small></div>
+          <div class="track"><span class="stn">58 sort hubs</span><span class="stn">3.8m parcels a day</span><span class="stn sys">sort control · track-and-trace · parcel billing</span></div></div>
+        <div class="rail" style="--c:var(--fwd)"><div class="nm">Air &amp; Ocean Forwarding<small>38 countries</small></div>
+          <div class="track"><span class="stn">410,000 TEU a year</span><span class="stn">airfreight consolidations</span><span class="stn sys">forwarding TMS · booking portals</span></div></div>
+        <div class="rail" style="--c:var(--cl)"><div class="nm">Contract Logistics<small>19 countries</small></div>
+          <div class="track"><span class="stn">140 warehouses</span><span class="stn">e-commerce fulfilment</span><span class="stn sys">WMS, three generations</span></div></div>
+        <div class="rail" style="--c:var(--road)"><div class="nm">Road Freight<small>16 countries</small></div>
+          <div class="track"><span class="stn">2,100 own trucks</span><span class="stn">6,000 subcontracted hauliers</span><span class="stn sys">road TMS · telematics</span></div></div>
+        <div class="rail" style="--c:var(--cust)"><div class="nm">Customs Brokerage<small>31 countries</small></div>
+          <div class="track"><span class="stn">licensed brokers</span><span class="stn">entries for all lines</span><span class="stn sys">a customs system per country</span></div></div>
+        <div class="rail" style="--c:var(--lm)"><div class="nm">Last Mile<small>14 metro areas</small></div>
+          <div class="track"><span class="stn">vans, bikes, lockers</span><span class="stn sys">route planning · proof of delivery</span></div></div>
+        <div class="rail" style="--c:var(--acq)"><div class="nm">Rutalia, acquired 2026<small>Mexico · Colombia · Peru</small></div>
+          <div class="track dashed"><span class="stn">last mile in 9 cities</span><span class="stn sys">its own dispatch app · its own billing</span></div></div>
+      </div>
+      <div class="shared">
+        <h3>Shared functions</h3>
+        <ul><li>Network planning</li><li>Pricing</li><li>Finance and billing</li><li>HR, 148,000 people</li><li>Procurement</li><li>Fleet</li><li>Legal and trade compliance</li><li>Cyber</li></ul>
+      </div>
+    </div>
+    <div class="partners">
+      <div><b>Partners</b>Airlines, ocean carriers, rail operators and thousands of subcontracted hauliers and couriers.</div>
+      <div><b>Authorities</b>Customs and tax authorities in 40 countries, each with its own filings, formats and deadlines.</div>
+      <div><b>Customers</b>Marketplaces, manufacturers and retailers. Larkmere runs its cross-border online orders through Kestova warehouses in nine countries.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-anim">
+  <div class="sec-head">
+    <div><p class="kicker">The night route map · eight beats</p><h2 id="h-anim">One duty rule, built once, travelling with every shipment</h2></div>
+    <p>Seen as a route map across the time zones, with the columns shaded by the local hour, so somewhere it is always the night shift. Hubs carry a ring for each business line they run. Press play, step through the beats, click a hub, a data sphere or a capsule tag, or highlight one business line.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="cv-wrap"><canvas id="net" role="img" aria-label="Animated route map of Kestova Group across twelve time zones"></canvas></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+    <div class="ctrl">
+      <button class="cbtn play" id="bPlay" type="button">Pause</button>
+      <button class="cbtn" id="bPrev" type="button" aria-label="Previous beat">Back</button>
+      <button class="cbtn" id="bNext" type="button" aria-label="Next beat">Next</button>
+      <div class="dots" id="dots" role="group" aria-label="Beats"></div>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+    <div class="explore">
+      <div class="ex-l">
+        <div class="legend" id="legend" role="group" aria-label="Highlight a business line"></div>
+        <div class="sels">
+          <label for="selHub">Hub</label><select id="selHub"></select>
+          <label for="selSph">Sphere</label><select id="selSph"></select>
+        </div>
+      </div>
+      <div class="ex-r" id="detail"><p class="hint">Click a hub, a data sphere, the Forge or an amber capsule tag on the map to see what it holds. The lists on the left do the same with a keyboard.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-pain">
+  <div class="sec-head">
+    <div><p class="kicker">From the customs desk to the finance office</p><h2 id="h-pain">What's hurting logistics groups right now</h2></div>
+    <p>Ten pressures going into 2027, across trade rules, billing, capacity, carbon, security, people and the customer's front door. For each one, what Compile-Once would build, and where a model or a person has to stay.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><h3><span class="tg">Customs</span>Low-value parcels lost their exemptions</h3>
+      <p>The US suspended duty-free de minimis entry for all countries on 29 August 2025, after more than 1.36 billion such shipments in fiscal 2024.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup> The EU's temporary €3 duty applies from 1 July 2026 to parcels up to €150, one charge per tariff classification, until its customs data hub takes over.<sup><a href="#s3">3</a>,<a href="#s4">4</a></sup></p>
+      <p class="co"><b>With Compile-Once:</b> one <code>low-value-duty</code> capsule on <code>trade.v7</code>, with an EU-27 and a US parameter set that trade compliance owns. Classifying a vague description stays with a licensed broker, helped by a model routed on purpose.</p></article>
+    <article class="pain"><h3><span class="tg">Customs</span>Advance cargo data before arrival</h3>
+      <p>The EU's Import Control System 2 reached road and rail carriers from 1 April 2025, with deployment windows ending 1 September 2025 in most member states.<sup><a href="#s5">5</a></sup> A missing field now stops goods before they reach the border.</p>
+      <p class="co"><b>With Compile-Once:</b> <code>ens-completeness</code> checks every entry summary declaration against <code>declarations.v9</code> before departure, the same code for parcel, air, road and rail.</p></article>
+    <article class="pain"><h3><span class="tg">Billing</span>Detention, demurrage and disputed accessorials</h3>
+      <p>Detention cost US for-hire trucking $11.5 billion in lost productivity and $3.6 billion in direct costs in 2023. Drivers were held at 39.3% of stops, and fewer than half of detention invoices got paid.<sup><a href="#s6">6</a></sup> In US ocean trade, the FMC's billing rule has set what a demurrage or detention invoice must contain since 28 May 2024.<sup><a href="#s7">7</a></sup></p>
+      <p class="co"><b>With Compile-Once:</b> <code>free-time-clock</code> and <code>accessorial-validator</code>, composed into the invoice-dispute constellation, and <code>dnd-invoice-fields</code> on US ocean invoices. A controller approves credits above a set limit.</p></article>
+    <article class="pain"><h3><span class="tg">Finance</span>E-invoicing mandates, country by country</h3>
+      <p>Belgium made domestic B2B e-invoicing mandatory on 1 January 2026.<sup><a href="#s8">8</a></sup> Poland's KSeF became mandatory for large taxpayers on 1 February 2026 and for most others on 1 April 2026.<sup><a href="#s9">9</a></sup> The EU's VAT in the Digital Age package brings digital reporting for cross-border B2B supplies from 1 July 2030.<sup><a href="#s10">10</a></sup></p>
+      <p class="co"><b>With Compile-Once:</b> <code>einvoice-format-check</code> on <code>finance.v4</code>, with one parameter set per country. A new mandate is a new parameter file with its tests, not a new project in each business line.</p></article>
+    <article class="pain"><h3><span class="tg">Capacity</span>Rates and routes that keep moving</h3>
+      <p>UNCTAD's Review of Maritime Transport 2025 reports Suez Canal tonnage still around 70% below the 2023 average in early May 2025, with ships rerouted round the Cape of Good Hope, and calls freight rate volatility the new normal.<sup><a href="#s11">11</a></sup></p>
+      <p class="co"><b>With Compile-Once:</b> <code>contract-rate-lookup</code> and surcharge rules as versioned parameters, so a new surcharge reaches every quote and invoice the same day. Forecasting rates is open-ended work; that stays with models and people.</p></article>
+    <article class="pain"><h3><span class="tg">Carbon</span>Emissions you now have to pay for and prove</h3>
+      <p>Shipping companies surrendered EU ETS allowances for 40% of 2024 emissions and 70% of 2025 emissions, rising to 100% from 2027.<sup><a href="#s12">12</a></sup> CountEmissionsEU, Regulation (EU) 2026/1030, sets ISO 14083 as the common method for anyone publishing transport emissions, with most provisions applying from 2 December 2030.<sup><a href="#s13">13</a></sup></p>
+      <p class="co"><b>With Compile-Once:</b> <code>co2e-per-shipment</code> on <code>emissions.v2</code> uses one method for every line, and <code>ets-allowance-estimate</code> feeds ocean pricing.</p></article>
+    <article class="pain"><h3><span class="tg">Security</span>Cargo theft moved to high-value loads</h3>
+      <p>Verisk CargoNet estimates US and Canadian cargo theft losses at about $725 million in 2025, up 60%, with the average theft rising to $273,990.<sup><a href="#s14">14</a></sup></p>
+      <p class="co"><b>With Compile-Once:</b> <code>carrier-onboarding-check</code> before a load is tendered and <code>high-value-load-watch</code> on unscheduled stops. Investigations and police contact stay with security teams.</p></article>
+    <article class="pain"><h3><span class="tg">People</span>Not enough drivers</h3>
+      <p>IRU's 2025 survey finds around 2.9 million truck driver positions unfilled across 18 markets, 11% of the workforce, and 13% in Europe.<sup><a href="#s15">15</a></sup></p>
+      <p class="co"><b>With Compile-Once:</b> <code>driver-hours-check</code> applies each country's working-time rules as parameters for own and subcontracted drivers. Recruiting and keeping drivers is people's work; no capsule fixes it.</p></article>
+    <article class="pain"><h3><span class="tg">Compliance</span>Sanctions screening on every booking</h3>
+      <p>OFAC's November 2024 guidance for the maritime industry walks through common evasion schemes and red flags in trade documents.<sup><a href="#s16">16</a></sup> BIS guidance reminds freight forwarders that export compliance is their responsibility too.<sup><a href="#s17">17</a></sup></p>
+      <p class="co"><b>With Compile-Once:</b> <code>denied-party-screen</code> runs on every booking in every line, with the result logged. A potential match always goes to a compliance officer.</p></article>
+    <article class="pain"><h3><span class="tg">Customers</span>The last mile is most of the cost</h3>
+      <p>BCG puts the last mile at 50% to 60% of total parcel delivery cost.<sup><a href="#s18">18</a></sup> Every failed attempt and every "where is my parcel?" call adds to it.</p>
+      <p class="co"><b>With Compile-Once:</b> <code>address-quality</code>, <code>reattempt-rules</code> and <code>customer-notice</code> run on every parcel. Writing a careful reply to an upset customer stays with a model routed on purpose, and a person.</p></article>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-co">
+  <div class="sec-head">
+    <div><p class="kicker">13 spheres · 24 capsules · 3 constellations</p><h2 id="h-co">Kestova on Compile-Once</h2></div>
+    <p>Group spheres hold what every business shares. Line spheres hold what one business knows best. Each is reached only through its versioned contract; the source systems stay where they are. Contract ids and owners are illustrative.</p>
+  </div>
+  <div class="tier">
+    <h3>Group spheres</h3><p>Shared by all six business lines and by Rutalia from week three.</p>
+    <div class="sph">
+      <div class="sp" style="--c:var(--group)"><b>Customer</b><code>customer.v6</code><span>Accounts, contacts, notice preferences · Group Commercial</span></div>
+      <div class="sp" style="--c:var(--group)"><b>Rates</b><code>rates.v5</code><span>Contract rates, surcharges, SLAs · Group Pricing</span></div>
+      <div class="sp" style="--c:var(--group)"><b>Finance</b><code>finance.v4</code><span>Invoices, credits, tax formats · Group Finance</span></div>
+      <div class="sp" style="--c:var(--group)"><b>People</b><code>people.v3</code><span>Roles, licences, working time · Group HR</span></div>
+      <div class="sp" style="--c:var(--group)"><b>Carriers</b><code>carrier.v4</code><span>Subcontractors, vetting, insurance · Procurement</span></div>
+      <div class="sp" style="--c:var(--group)"><b>Trade</b><code>trade.v7</code><span>Tariffs, duty rules, sanctions lists · Trade Compliance</span></div>
+      <div class="sp" style="--c:var(--group)"><b>Emissions</b><code>emissions.v2</code><span>Fuel, distance, ISO 14083 factors · Sustainability</span></div>
+    </div>
+    <h3 style="margin-top:20px">Line spheres</h3><p>Owned by one business line, readable by others only through the contract.</p>
+    <div class="sph line">
+      <div class="sp" style="--c:var(--parcel)"><b>Parcel network</b><code>parcel.v5</code><span>Scans, sort events, addresses</span></div>
+      <div class="sp" style="--c:var(--fwd)"><b>Forwarding</b><code>forwarding.v4</code><span>Bookings, bills of lading, milestones</span></div>
+      <div class="sp" style="--c:var(--cl)"><b>Warehouse</b><code>warehouse.v6</code><span>Stock, locations, client orders</span></div>
+      <div class="sp" style="--c:var(--road)"><b>Road loads</b><code>road.v3</code><span>Loads, stops, telematics</span></div>
+      <div class="sp" style="--c:var(--cust)"><b>Declarations</b><code>declarations.v9</code><span>Entries, holds, filings</span></div>
+      <div class="sp" style="--c:var(--lm)"><b>Last-mile stops</b><code>lastmile.v2</code><span>Routes, attempts, proof of delivery</span></div>
+    </div>
+  </div>
+  <div class="tier">
+    <h3>24 capsules, grouped by who uses them</h3><p>The amber badge counts the business lines that install the capsule from the Exchange. Kinds: lookup, rules check, calculation, match, monitor, extraction.</p>
+    <div class="caps" id="capsList"></div>
+  </div>
+  <div class="cons">
+    <div class="con"><h3>1 · A shipment held at customs</h3><p>Air freight from Shanghai held on arrival in Los Angeles.</p>
+      <ol><li><code>hold-reason-reader</code> reads the hold notice · declarations.v9 (a small local model reads the scan, declared and tested)</li>
+      <li><code>low-value-duty</code>, US set, recalculates duty · trade.v7</li>
+      <li><code>denied-party-screen</code> rescreens all parties · trade.v7</li>
+      <li class="dp">A licensed customs broker signs the amended entry</li>
+      <li><code>customer-notice</code> sends the new ETA · customer.v6</li>
+      <li><code>sla-adjust</code> applies the contract's hold clause · rates.v5</li>
+      <li><code>load-rebook</code> moves the onward truck to Chicago · road.v3</li></ol></div>
+    <div class="con"><h3>2 · One invoice dispute</h3><p>An $18,420 ocean and road invoice, Shanghai to Milan via Rotterdam.</p>
+      <ol><li><code>duplicate-invoice-match</code> · finance.v4</li>
+      <li><code>contract-rate-lookup</code> finds the contracted rate · rates.v5</li>
+      <li><code>free-time-clock</code> rebuilds the container's days from milestones · forwarding.v4</li>
+      <li><code>accessorial-validator</code> checks each surcharge against the contract · rates.v5</li>
+      <li><code>einvoice-format-check</code> builds the credit note in the Italian format · finance.v4</li>
+      <li class="dp">A finance controller approves any credit above $1,000</li></ol></div>
+    <div class="con"><h3>3 · Onboarding Rutalia</h3><p>The acquired last-mile company in Mexico, Colombia and Peru.</p>
+      <ol><li>Weeks 1–2: Rutalia's dispatch and billing data mapped to <code>lastmile.v2</code>, <code>customer.v6</code>, <code>people.v3</code>, <code>finance.v4</code></li>
+      <li>Weeks 3–4: data flows through the contracts; nothing is copied</li>
+      <li>Week 5: <code>address-quality</code>, <code>pod-check</code>, <code>reattempt-rules</code>, <code>customer-notice</code> installed</li>
+      <li>Week 6: <code>driver-hours-check</code> and <code>einvoice-format-check</code> with MX, CO and PE parameter sets; <code>co2e-per-shipment</code> live</li>
+      <li class="dp">Rutalia's operations lead approves each local parameter set</li></ol></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-people">
+  <div class="sec-head">
+    <div><p class="kicker">The people side</p><h2 id="h-people">Who owns what once code runs the routine</h2></div>
+    <p>The work moves from building the same rule six times to owning contracts, rules and the catalogue. Some of these titles are still settling across the industry.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><h3>Sphere contract owners</h3><p>One named owner per sphere, such as the Head of Trade Compliance for <code class="mono">trade.v7</code>. A contract change is a controlled event that regenerates and retests every bound capsule.</p></div>
+    <div class="role"><h3>Rule parameter owners</h3><p>Trade, tax and HR specialists in each region own the parameter files: the EU-27 duty set, the Polish invoice format, Mexico's driver rules. They change values; the Forge reruns the tests.</p></div>
+    <div class="role"><h3>Forge governance board</h3><p>Decides what may be forged, reviews approvals that touch money or compliance, and keeps model use at build time only.</p></div>
+    <div class="role"><h3>Exchange curators</h3><p>Keep the catalogue honest: merge near-duplicates, retire capsules nobody uses, and show every line what already exists before anyone raises a ticket.</p></div>
+    <div class="role"><h3>Forward deployed engineers</h3><p>Engineers who sit with a hub, a country team or an acquired company and turn its real requests into Forge requests. They led Rutalia's first six weeks.</p></div>
+    <div class="role"><h3>People at decision points</h3><p>Licensed customs brokers, finance controllers and compliance officers keep their signatures. Constellations bring them the evidence and record what they decided.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-edges">
+  <div class="sec-head">
+    <div><p class="kicker">Edges, honestly</p><h2 id="h-edges">Where code alone isn't enough in logistics</h2></div>
+    <p>Compile-Once moves repeatable work into tested code. These are the places a logistics group should plan for from day one.</p>
+  </div>
+  <ol class="edges">
+    <li><div><h3>Tariff classification is judgement</h3><p>"Parts" or "gift" on a commercial invoice can't be classified by a rule. A model can suggest a heading and a licensed broker decides. The duty capsule only runs once the classification is known.</p></div></li>
+    <li><div><h3>Trade rules can change in weeks</h3><p>The US suspension was signed on 30 July 2025 and took effect on 29 August.<sup><a href="#s1">1</a></sup> Parameter owners need the authority and the tooling to change a rule set the same day, with tests, and keep the old version for rollback and audit.</p></div></li>
+    <li><div><h3>Partner data is only as good as the scan</h3><p>Thousands of subcontracted hauliers and couriers feed the parcel and road spheres. A contract can set quality rules and flag gaps; it cannot invent a missing scan.</p></div></li>
+    <li><div><h3>Driver and location data are personal</h3><p>Monitoring capsules touch working time and location. In many countries works councils or unions must be consulted first, and <code class="mono">people.v3</code> has to carry those access rules before anything goes live.</p></div></li>
+    <li><div><h3>Some documents need perception</h3><p>Scanned hold notices, bills of lading and proof-of-delivery photos need a small local model inside the capsule. It must be declared in the manifest, versioned and tested like the code around it.</p></div></li>
+  </ol>
+</section>
+
+<section class="cta" aria-labelledby="h-cta">
+  <div>
+    <p class="kicker">For CEOs, COOs, CIOs, CFOs and trade compliance leaders</p>
+    <h2 id="h-cta">Planning 2027 at logistics-group scale? Let's map your first Data Sphere.</h2>
+    <p>Start with one business line, one sphere and one rule that every line keeps rebuilding. In eight weeks you will know whether it works for you.</p>
+    <a class="cta-btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn</a>
+  </div>
+  <div>
+    <ol class="pilot">
+      <li><span class="w">Weeks 1–2</span><div><b>One line, one sphere, one contract</b><span>For example Customs Brokerage in one country and the trade sphere, with named owners and access rules.</span></div></li>
+      <li><span class="w">Weeks 3–6</span><div><b>Forge 10 to 20 capsules</b><span>Duty, screening, declaration completeness and holds, each with tests and an owner.</span></div></li>
+      <li><span class="w">Week 7</span><div><b>One reuse across lines</b><span>Parcel or Forwarding installs a capsule from the Exchange with its own parameters.</span></div></li>
+      <li><span class="w">Week 8</span><div><b>Measure</b><span>Runtime cost, latency, change backlog and audit readiness, against today.</span></div></li>
+    </ol>
+    <p class="pilot-note">An illustrative pilot shape. No prices, no promised results.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-src">
+  <p class="kicker">Sources</p>
+  <h2 id="h-src" style="margin-bottom:10px">Behind every figure, rule and date</h2>
+  <p style="color:var(--muted);margin:0 0 22px;font-size:15px">Industry facts only. Kestova Group, Rutalia and all of their figures are illustrative.</p>
+  <ol class="src">
+    <li id="s1">The White House, "Fact Sheet: President Donald J. Trump Is Protecting the United States' National Security and Economy by Suspending the De Minimis Exemption for Commercial Shipments Globally", July 2025. <a href="https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-is-protecting-the-united-states-national-security-and-economy-by-suspending-the-de-minimis-exemption-for-commercial-shipments-globally/" target="_blank" rel="noopener">whitehouse.gov</a></li>
+    <li id="s2">U.S. Customs and Border Protection, "CBP Proposes New Rule to Strengthen Enforcement and Limit Duty Exemption for Low-Value Shipments", 17 January 2025. <a href="https://www.cbp.gov/newsroom/national-media-release/cbp-proposes-new-rule-strengthen-enforcement-and-limit-duty" target="_blank" rel="noopener">cbp.gov</a></li>
+    <li id="s3">European Commission, "Ensuring fairness and safety: €3 customs duty on low-value parcels", 29 June 2026. <a href="https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en" target="_blank" rel="noopener">commission.europa.eu</a></li>
+    <li id="s4">European Commission, Taxation and Customs Union, "Guidance and legal text: temporary flat fee on low-value imports, which will apply until 1 July 2028", 8 June 2026. <a href="https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en" target="_blank" rel="noopener">taxation-customs.ec.europa.eu</a></li>
+    <li id="s5">European Commission, "EU Import Control System 2 (ICS2) extends to rail and road transportation from April 2025", 3 February 2025; and FIATA, "ICS2 Release 3 goes live on 1 September 2025". <a href="https://taxation-customs.ec.europa.eu/news/eu-import-control-system-2-ics2-extends-rail-and-road-transportation-april-2025-2025-02-03_en" target="_blank" rel="noopener">taxation-customs.ec.europa.eu</a> · <a href="https://fiata.org/n/eu-ics2-alert-ics2-release-3-goes-live-on-1-september-2025/" target="_blank" rel="noopener">fiata.org</a></li>
+    <li id="s6">American Transportation Research Institute, "New Research Documents Substantial Financial and Safety Impacts from Truck Driver Detention", September 2024. <a href="https://truckingresearch.org/2024/09/new-research-documents-substantial-financial-and-safety-impacts-from-truck-driver-detention/" target="_blank" rel="noopener">truckingresearch.org</a></li>
+    <li id="s7">Federal Maritime Commission, "FMC Publishes Final Rule on Detention and Demurrage Billing Practices", 2024; effective 28 May 2024. <a href="https://www.fmc.gov/fmc-publishes-final-rule-on-detention-and-demurrage-billing-practices/" target="_blank" rel="noopener">fmc.gov</a></li>
+    <li id="s8">European Commission, Digital Building Blocks, "eInvoicing in Belgium". <a href="https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing%2Bin%2BBelgium" target="_blank" rel="noopener">ec.europa.eu</a></li>
+    <li id="s9">EY, "Poland signs into law mandatory national e-invoicing system", September 2025. <a href="https://www.ey.com/en_gl/technical/tax-alerts/poland-signs-into-law-mandatory-national-e-invoicing-system" target="_blank" rel="noopener">ey.com</a></li>
+    <li id="s10">European Commission, Taxation and Customs Union, "Adoption of the VAT in the Digital Age package", 11 March 2025. <a href="https://taxation-customs.ec.europa.eu/news/adoption-vat-digital-age-package-2025-03-11_en" target="_blank" rel="noopener">taxation-customs.ec.europa.eu</a></li>
+    <li id="s11">UNCTAD, "Review of Maritime Transport 2025: Overview", September 2025. <a href="https://unctad.org/system/files/official-document/rmt2025overview_en.pdf" target="_blank" rel="noopener">unctad.org</a></li>
+    <li id="s12">European Commission, Climate Action, "FAQ: Maritime transport in EU Emissions Trading System (ETS)". <a href="https://climate.ec.europa.eu/eu-action/transport-decarbonisation/reducing-emissions-shipping-sector/faq-maritime-transport-eu-emissions-trading-system-ets_en" target="_blank" rel="noopener">climate.ec.europa.eu</a></li>
+    <li id="s13">Regulation (EU) 2026/1030 on the accounting of greenhouse gas emissions of transport services (CountEmissionsEU), EUR-Lex. <a href="https://eur-lex.europa.eu/eli/reg/2026/1030/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s14">Verisk, "Cargo theft losses surge to estimated $725 million in 2025, Verisk CargoNet analysis reveals", January 2026. <a href="https://www.verisk.com/company/newsroom/cargo-theft-losses-surge-to-estimated-%24725-million-in-2025-verisk-cargonet-analysis-reveals/" target="_blank" rel="noopener">verisk.com</a></li>
+    <li id="s15">IRU, "Global Driver Shortage Report 2025", June 2026; figures as reported by DC Velocity, "IRU report finds global truck driver shortage". <a href="https://www.iru.org/node/18747" target="_blank" rel="noopener">iru.org</a> · <a href="https://www.dcvelocity.com/supply-chain/other-services/labor/iru-report-finds-global-truck-driver-shortage" target="_blank" rel="noopener">dcvelocity.com</a></li>
+    <li id="s16">Venable LLP, "OFAC Issues Sanctions Compliance Guidance and Scenarios for U.S. and International Maritime Industry", November 2024. <a href="https://www.venable.com/insights/publications/2024/11/ofac-issues-sanctions-compliance-guidance" target="_blank" rel="noopener">venable.com</a></li>
+    <li id="s17">Bureau of Industry and Security, "Freight Forwarder Guidance and Best Practices". <a href="https://www.bis.gov/learn-support/export-compliance-programs/freight-forwarder-guidance" target="_blank" rel="noopener">bis.gov</a></li>
+    <li id="s18">Boston Consulting Group, "How Cost Intelligence Is Reshaping Parcel Logistics", 3 February 2026. <a href="https://www.bcg.com/publications/2026/how-cost-intelligence-is-reshaping-parcel-logistics" target="_blank" rel="noopener">bcg.com</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>The Compile-Once Enterprise · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Figures marked illustrative are examples, not measurements. Kestova Group and Rutalia are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+
+/* ---------- data ---------- */
+var LINES={P:{n:"Parcel & Express",t:"parcel"},F:{n:"Air & Ocean Forwarding",t:"fwd"},C:{n:"Contract Logistics",t:"cl"},R:{n:"Road Freight",t:"road"},B:{n:"Customs Brokerage",t:"cust"},L:{n:"Last Mile",t:"lm"}};
+var LORDER=["P","F","C","R","B","L"];
+var ZONES=[
+ {tz:"America/Los_Angeles",fb:-480,hubs:["LAX"]},
+ {tz:"America/Chicago",fb:-360,hubs:["CHI","MEX","GDL"]},
+ {tz:"America/New_York",fb:-300,hubs:["NYC","BOG","LIM"]},
+ {tz:"America/Sao_Paulo",fb:-180,hubs:["SAO"]},
+ {tz:"Europe/London",fb:0,hubs:["LON"]},
+ {tz:"Europe/Amsterdam",fb:60,hubs:["RTM","MIL"]},
+ {tz:"Africa/Johannesburg",fb:120,hubs:["JNB"]},
+ {tz:"Africa/Nairobi",fb:180,hubs:["NBO"]},
+ {tz:"Asia/Dubai",fb:240,hubs:["DXB"]},
+ {tz:"Asia/Kolkata",fb:330,hubs:["BOM"]},
+ {tz:"Asia/Singapore",fb:480,hubs:["SHA","SIN"]},
+ {tz:"Australia/Sydney",fb:660,hubs:["SYD"]}
+];
+var HUBS={
+ LAX:{c:"Los Angeles",k:"United States",lat:33,l:"PFCRB",d:"Trans-Pacific gateway. Air and ocean imports, US customs entries, two e-commerce warehouses.",s:"forwarding TMS · US customs filing · WMS gen 3 · parcel sort control"},
+ CHI:{c:"Chicago",k:"United States",lat:47,l:"PCRL",d:"Central US parcel hub and road network. Last mile in two metro areas.",s:"parcel sort control · road TMS · route planning"},
+ MEX:{c:"Mexico City",k:"Mexico",lat:24,l:"FRBC",d:"Cross-border road freight to the US, customs brokerage, one warehouse campus.",s:"road TMS · Mexican customs filing · WMS gen 1"},
+ GDL:{c:"Guadalajara",k:"Mexico",lat:7,l:"",acq:1,d:"Rutalia's largest depot. Vans and motorbikes across western Mexico.",s:"Rutalia dispatch app · Rutalia billing"},
+ NYC:{c:"New York",k:"United States",lat:42,l:"PFBL",d:"Transatlantic air gateway and dense last-mile network.",s:"forwarding TMS · US customs filing · route planning"},
+ BOG:{c:"Bogotá",k:"Colombia",lat:6,l:"",acq:1,d:"Rutalia city depot with locker partners.",s:"Rutalia dispatch app · Rutalia billing"},
+ LIM:{c:"Lima",k:"Peru",lat:-13,l:"",acq:1,d:"Rutalia's newest market, three depots.",s:"Rutalia dispatch app · spreadsheets"},
+ SAO:{c:"São Paulo",k:"Brazil",lat:-24,l:"FCBL",d:"Latin America air hub, contract logistics for consumer goods.",s:"forwarding TMS · Brazilian customs filing · WMS gen 2"},
+ LON:{c:"London",k:"United Kingdom",lat:55,l:"PFCB",d:"UK parcel network, airfreight and post-Brexit customs entries.",s:"parcel sort control · UK customs filing · WMS gen 2"},
+ RTM:{c:"Rotterdam",k:"Netherlands",lat:55,l:"PFCRB",d:"Europe's ocean gateway for the group. EU customs, parcel hub and six warehouses.",s:"forwarding TMS · EU customs filing (NL) · WMS gen 2 · parcel sort control"},
+ MIL:{c:"Milan",k:"Italy",lat:37,l:"PCRL",d:"Southern Europe distribution, fashion e-commerce fulfilment.",s:"WMS gen 3 · road TMS · route planning"},
+ JNB:{c:"Johannesburg",k:"South Africa",lat:-26,l:"FCR",d:"Southern Africa road corridors and contract logistics.",s:"road TMS · WMS gen 1 · customs filing (ZA)"},
+ NBO:{c:"Nairobi",k:"Kenya",lat:-3,l:"FRB",d:"East Africa forwarding and cross-border road freight.",s:"forwarding TMS · customs filing (KE)"},
+ DXB:{c:"Dubai",k:"UAE",lat:26,l:"FCB",d:"Sea-air transhipment and free-zone warehousing.",s:"forwarding TMS · free-zone WMS · customs filing (AE)"},
+ BOM:{c:"Mumbai",k:"India",lat:14,l:"FCB",d:"South Asia ocean and air exports, one of the group's 40 countries.",s:"forwarding TMS · customs filing (IN) · WMS gen 2"},
+ SHA:{c:"Shanghai",k:"China",lat:36,l:"FCB",d:"Origin consolidation for e-commerce and manufacturing exports.",s:"forwarding TMS · export filing · consolidation WMS"},
+ SIN:{c:"Singapore",k:"Singapore",lat:-2,l:"PFCB",d:"Asia-Pacific control tower, transhipment and regional parcel hub.",s:"forwarding TMS · parcel sort control · WMS gen 3"},
+ SYD:{c:"Sydney",k:"Australia",lat:-33,l:"FCL",d:"Australia contract logistics and metro last mile.",s:"WMS gen 2 · route planning · customs filing (AU)"}
+};
+var EDGES=[
+ ["SHA","LAX","F","air",1],["SHA","RTM","F","sea"],["SIN","RTM","F","sea"],["BOM","DXB","F","air"],["DXB","LON","F","air"],
+ ["SAO","MIL","F","air"],["SIN","SYD","F","air"],["NYC","LON","F","air"],["JNB","DXB","F","air"],
+ ["LAX","CHI","P","air"],["CHI","NYC","P","air"],["LON","RTM","P","air"],["RTM","MIL","P","air"],["SHA","SIN","P","air"],
+ ["CHI","MEX","R","road"],["RTM","MIL","R","road",0,-1],["JNB","NBO","R","road"],["MEX","LAX","R","road"],
+ ["MEX","GDL","L","road",0,0,1],["BOG","LIM","L","road",0,0,1]
+];
+var SPH=[
+ {id:"customer",n:"Customer",c:"customer.v6",g:1,o:"Group Commercial",e:"accounts, contacts, notice preferences, SLAs per account",src:"CRM, three billing systems, Rutalia billing"},
+ {id:"rates",n:"Rates",c:"rates.v5",g:1,o:"Group Pricing",e:"contract rates, surcharges, accessorials, SLA clauses",src:"pricing engine, contract repository, forwarding TMS tariffs"},
+ {id:"finance",n:"Finance",c:"finance.v4",g:1,o:"Group Finance",e:"invoices, credit notes, payments, e-invoice formats",src:"ERP, parcel billing, forwarding billing"},
+ {id:"people",n:"People",c:"people.v3",g:1,o:"Group HR",e:"roles, licences, working time, consultation status",src:"HR system, driver licence register, rostering"},
+ {id:"carrier",n:"Carriers",c:"carrier.v4",g:1,o:"Group Procurement",e:"subcontractors, vetting, insurance, performance",src:"supplier portal, road TMS carrier tables"},
+ {id:"trade",n:"Trade",c:"trade.v7",g:1,o:"Head of Trade Compliance",e:"tariff data, duty rule sets, sanctions lists, licences",src:"tariff feeds, screening lists, broker rule files"},
+ {id:"emissions",n:"Emissions",c:"emissions.v2",g:1,o:"Group Sustainability",e:"fuel, distance, load factors, ISO 14083 factors",src:"telematics, carrier reports, fuel cards"},
+ {id:"parcel",n:"Parcel network",c:"parcel.v5",line:"P",o:"Parcel & Express COO",e:"scans, sort events, addresses, exceptions",src:"sort control, track-and-trace"},
+ {id:"forwarding",n:"Forwarding",c:"forwarding.v4",line:"F",o:"Forwarding COO",e:"bookings, bills of lading, container milestones",src:"forwarding TMS, carrier EDI"},
+ {id:"warehouse",n:"Warehouse",c:"warehouse.v6",line:"C",o:"Contract Logistics COO",e:"stock, locations, client orders, counts",src:"WMS gen 1, 2 and 3"},
+ {id:"road",n:"Road loads",c:"road.v3",line:"R",o:"Road Freight COO",e:"loads, stops, telematics, tenders",src:"road TMS, telematics"},
+ {id:"declarations",n:"Declarations",c:"declarations.v9",line:"B",o:"Head of Customs Operations",e:"entries, holds, filings, broker sign-offs",src:"a customs system per country"},
+ {id:"lastmile",n:"Last-mile stops",c:"lastmile.v2",line:"L",o:"Last Mile COO",e:"routes, attempts, proof of delivery",src:"route planning, proof-of-delivery app, Rutalia dispatch"}
+];
+var SPHI={};SPH.forEach(function(s,i){SPHI[s.id]=i;});
+var CAPS=[
+ ["low-value-duty","calculation","trade","G","PFCB",1],
+ ["denied-party-screen","rules check","trade","G","PFCRBL"],
+ ["hs-code-consistency","rules check","trade","G","PFB"],
+ ["contract-rate-lookup","lookup","rates","G","PFRL"],
+ ["accessorial-validator","rules check","rates","G","FRL"],
+ ["sla-adjust","calculation","rates","G","PFRB"],
+ ["einvoice-format-check","rules check","finance","G","PFCRBL"],
+ ["duplicate-invoice-match","match","finance","G","PFCRBL"],
+ ["co2e-per-shipment","calculation","emissions","G","PFCRL"],
+ ["customer-notice","rules check","customer","G","PFCRBL"],
+ ["driver-hours-check","monitor","people","G","RL"],
+ ["carrier-onboarding-check","rules check","carrier","G","FRL"],
+ ["address-quality","match","parcel","P","PL"],
+ ["missed-scan-monitor","monitor","parcel","P","P"],
+ ["free-time-clock","calculation","forwarding","F","FR"],
+ ["dnd-invoice-fields","rules check","forwarding","F","F"],
+ ["ets-allowance-estimate","calculation","forwarding","F","F"],
+ ["phantom-stock-monitor","monitor","warehouse","C","C"],
+ ["high-value-load-watch","monitor","road","R","R"],
+ ["load-rebook","rules check","road","R","RB"],
+ ["ens-completeness","rules check","declarations","B","PFRB"],
+ ["hold-reason-reader","extraction · local model","declarations","B","BF"],
+ ["pod-check","rules check · local model","lastmile","L","L"],
+ ["reattempt-rules","rules check","lastmile","L","LP"]
+];
+
+var INSTALLS=[
+ {h:"RTM",p:"EU-27",ln:"B",who:"Customs Brokerage · Rotterdam (origin)"},
+ {h:"RTM",p:"EU-27",ln:"P",who:"Parcel & Express · EU network"},
+ {h:"LON",p:"EU-27",ln:"F",who:"Air Forwarding · EU-bound consolidations"},
+ {h:"MIL",p:"EU-27",ln:"C",who:"Contract Logistics · Larkmere cross-border orders"},
+ {h:"SHA",p:"EU-27",ln:"F",who:"Forwarding · origin pre-check for EU parcels"},
+ {h:"LAX",p:"US",ln:"B",who:"Customs Brokerage · US entries"},
+ {h:"CHI",p:"US",ln:"P",who:"Parcel & Express · US network"}
+];
+
+/* ---------- colours ---------- */
+var C={};
+var TOK=["bg","stage","surface","surface-2","line","line-2","ink","ink-2","muted","faint","night","day","parcel","fwd","cl","road","cust","lm","acq","cap","cap-ink","cap-soft","forge","alarm","ok","group","glow"];
+function readColors(){var s=getComputedStyle(root);TOK.forEach(function(k){C[k]=s.getPropertyValue("--"+k).trim()||"#888";});}
+function rgb(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(function(x){return x+x;}).join("");var n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function A(h,a){var c=rgb(h);return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")";}
+function mix(h1,h2,f){var a=rgb(h1),b=rgb(h2);return "rgb("+Math.round(a[0]+(b[0]-a[0])*f)+","+Math.round(a[1]+(b[1]-a[1])*f)+","+Math.round(a[2]+(b[2]-a[2])*f)+")";}
+function LC(k){return C[LINES[k].t];}
+function isDark(){var b=rgb(C.bg);return (b[0]+b[1]+b[2])<240;}
+
+/* ---------- canvas & layout ---------- */
+var cv=document.getElementById("net"),ctx=cv.getContext("2d");
+var W=800,H=640,DPR=1,phone=false,G={};
+var FS={lab:13,small:11.5,mono:12};
+function zoneOffset(tz,fb){try{var d=new Date();var p=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);var o={};p.forEach(function(x){o[x.type]=x.value;});var asUTC=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute);return Math.round((asUTC-Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes()))/60000);}catch(e){return fb;}}
+function zoneInfo(z){var off=zoneOffset(z.tz,z.fb);var now=Date.now()+off*60000;var dd=new Date(now);var h=dd.getUTCHours(),m=dd.getUTCMinutes();var sign=off<0?"−":"+";var ao=Math.abs(off);var oh=Math.floor(ao/60),om=ao%60;return{h:h+m/60,txt:(h<10?"0":"")+h+":"+(m<10?"0":"")+m,off:"UTC"+(off===0?"":sign+oh+(om?":"+om:""))};}
+
+function layout(){
+  var r=cv.getBoundingClientRect();
+  W=Math.max(300,Math.round(r.width));phone=W<620;DPR=Math.min(2,window.devicePixelRatio||1);
+  var g={};G=g;g.hub={};
+  if(!phone){
+    FS={lab:Math.max(12,Math.min(14,W/62)),small:Math.max(11,Math.min(12.5,W/72)),mono:Math.max(11,Math.min(12.5,W/72))};
+    g.mapX0=0;g.mapX1=W;g.mapTop=42;g.mapH=Math.round(W*0.47);g.mapBot=g.mapTop+g.mapH;
+    g.colW=W/ZONES.length;
+    ZONES.forEach(function(z,i){z.x0=i*g.colW;z.x1=(i+1)*g.colW;z.cx=(i+0.5)*g.colW;z.hubs.forEach(function(id){var hb=HUBS[id];g.hub[id]={x:z.cx,y:g.mapTop+26+(62-hb.lat)/100*(g.mapH-56)};});});
+    g.spineY=g.mapBot+44;
+    var vx0=12,vw=W-24,top1=g.spineY+52;
+    g.vrow1={label:top1-12,y:top1,h:Math.round(Math.max(54,W*0.068)),cols:7};
+    g.vrow2={label:top1+g.vrow1.h+28,y:top1+g.vrow1.h+40,h:g.vrow1.h,cols:6};
+    H=g.vrow2.y+g.vrow2.h+16;
+    placeVaults(vx0,vw);
+    g.forge={x:W*0.5,y:g.spineY,r:Math.max(22,W*0.03)};
+  } else {
+    FS={lab:12,small:11,mono:11};
+    g.rowH=44;g.mapTop=8;g.lblW=88;g.mapH=ZONES.length*g.rowH;g.mapBot=g.mapTop+g.mapH;g.mapX0=g.lblW;g.mapX1=W;
+    ZONES.forEach(function(z,i){z.y0=g.mapTop+i*g.rowH;z.y1=z.y0+g.rowH;z.cy=z.y0+g.rowH/2;var n=z.hubs.length;var span=(W-g.lblW-14)/n;z.hubs.forEach(function(id,j){g.hub[id]={x:g.lblW+14+j*span,y:z.y0+15};});});
+    g.spineY=g.mapBot+36;
+    var top1=g.spineY+50;
+    g.vrow1={label:top1-12,y:top1,h:52,cols:4};
+    var rows1=Math.ceil(7/4);
+    g.vrow2={label:top1+rows1*(52+8)+18,y:top1+rows1*(52+8)+30,h:52,cols:3};
+    H=g.vrow2.y+2*(52+8)+10;
+    placeVaults(8,W-16);
+    g.forge={x:W*0.5,y:g.spineY,r:20};
+  }
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.height=H+"px";
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  buildEdges();
+  var pn=document.getElementById("panel");
+  if(window.innerWidth>1120){pn.style.height=H+"px";}else{pn.style.height="";}
+}
+function placeVaults(x0,w){
+  var g=G;var gs=SPH.filter(function(s){return s.g;}),ls=SPH.filter(function(s){return !s.g;});
+  function put(list,row){var gap=8,cols=row.cols,cw=(w-gap*(cols-1))/cols;list.forEach(function(s,i){var r=Math.floor(i/cols),c=i%cols;var n=Math.min(cols,list.length-r*cols);var off=(cols-n)*(cw+gap)/2;s.x=x0+off+c*(cw+gap);s.y=row.y+r*(row.h+gap);s.w=cw;s.h=row.h;});}
+  put(gs,g.vrow1);put(ls,g.vrow2);
+}
+var EP=[];
+function buildEdges(){
+  EP=EDGES.map(function(e){
+    var a=G.hub[e[0]],b=G.hub[e[1]];var o={a:e[0],b:e[1],ln:e[2],mode:e[3],wrap:!!e[4],acq:!!e[6]};
+    var side=e[5]||1;
+    if(o.wrap){
+      if(!phone){var ym=(a.y+b.y)/2-18;o.segs=[quad(a.x,a.y,W+4,ym,side),quad(-4,ym,b.x,b.y,side)];}
+      else{var xm=W-10;o.segs=[quad(a.x,a.y,xm,G.mapBot+2,side),quad(xm,G.mapTop-2,b.x,b.y,side)];}
+    } else o.segs=[quad(a.x,a.y,b.x,b.y,side)];
+    o.len=o.segs.reduce(function(s,q){return s+q.len;},0);
+    return o;
+  });
+}
+function quad(x0,y0,x1,y1,side){
+  var dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||1;var px=-dy/d,py=dx/d;
+  if(!phone){if(py>0){px=-px;py=-py;}}else{if(px<0){px=-px;py=-py;}}
+  var k=Math.min(phone?60:90,d*0.22)*side;
+  var q={x0:x0,y0:y0,cx:(x0+x1)/2+px*k,cy:(y0+y1)/2+py*k,x1:x1,y1:y1};
+  var L=0,px0=x0,py0=y0;for(var i=1;i<=16;i++){var p=qp(q,i/16);L+=Math.hypot(p[0]-px0,p[1]-py0);px0=p[0];py0=p[1];}q.len=L;return q;
+}
+function qp(q,t){var u=1-t;return[u*u*q.x0+2*u*t*q.cx+t*t*q.x1,u*u*q.y0+2*u*t*q.cy+t*t*q.y1];}
+function ep(o,t){if(o.segs.length===1)return qp(o.segs[0],t);var f=o.segs[0].len/o.len;return t<f?qp(o.segs[0],t/f):qp(o.segs[1],(t-f)/(1-f));}
+
+/* ---------- state ---------- */
+var BEATS=[
+ {k:"Today",d:10},{k:"Spheres",d:8},{k:"The Forge",d:11},{k:"Reuse",d:10},
+ {k:"Constellation 1",d:12},{k:"Constellation 2",d:12},{k:"Constellation 3",d:13},{k:"The group",d:9}
+];
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var S={b:0,t:reduced?BEATS[0].d:3.4,playing:!reduced,clock:0,focus:null,sel:null,hover:null};
+function E(t0,t1,t){return Math.max(0,Math.min(1,(t-t0)/(t1-t0)));}
+function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+
+/* ---------- drawing helpers ---------- */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function font(w,s,m){ctx.font=w+" "+s+"px "+(m?'"Red Hat Mono", ui-monospace, Consolas, monospace':'Manrope, system-ui, "Segoe UI", sans-serif');}
+function txt(s,x,y,col,al){ctx.fillStyle=col;ctx.textAlign=al||"left";ctx.fillText(s,x,y);}
+function fitFont(s,w,max,min,wt,m){var f=max;font(wt,f,m);while(ctx.measureText(s).width>w&&f>min){f-=0.5;font(wt,f,m);}return f;}
+
+/* which hubs/edges are active per beat */
+function hubLinesNow(id){var h=HUBS[id];if(h.acq){return S.b>=6&&progAcq()>0.66?"L":"";}return h.l;}
+function progAcq(){return S.b===6?E(0.5,11,S.t):(S.b>6?1:0);}
+
+function drawBackground(){
+  ctx.fillStyle=C.stage;ctx.fillRect(0,0,W,H);
+  var dark=isDark();
+  ZONES.forEach(function(z,i){
+    var zi=zoneInfo(z);var f=0.5+0.5*Math.cos((zi.h-13)/12*Math.PI);
+    var col=mix(C.night,C.day,Math.pow(f,1.3));
+    ctx.fillStyle=col;
+    if(!phone){ctx.fillRect(z.x0+0.5,G.mapTop,G.colW-1,G.mapH);
+      font(600,FS.mono,1);txt(zi.txt,z.cx,15,f<0.35?C.ink:C["ink-2"],"center");
+      font(500,FS.small-1,1);txt(zi.off,z.cx,31,C.faint,"center");
+    } else {ctx.fillRect(0,z.y0+0.5,W,G.rowH-1);
+      font(600,FS.mono,1);txt(zi.txt,8,z.cy-2,f<0.35?C.ink:C["ink-2"]);
+      font(500,FS.small-1.5,1);txt(zi.off,8,z.cy+13,C.faint);
+    }
+    if(f<0.3){ /* night marker */
+      ctx.fillStyle=A(C.cap,dark?0.55:0.7);
+      if(!phone){ctx.fillRect(z.x0+G.colW*0.3,G.mapTop,G.colW*0.4,2);}else{ctx.fillRect(0,z.y0+G.rowH*0.25,2,G.rowH*0.5);}
+    }
+  });
+  /* spine & feeds */
+  var sp=S.b>=1?(S.b===1?ease(E(0,2.2,S.t)):1):0;
+  if(sp>0){
+    ctx.strokeStyle=A(C.cap,0.55*sp);ctx.lineWidth=2;
+    ctx.beginPath();
+    if(!phone){var x0=W/2-(W/2-10)*sp,x1=W/2+(W/2-10)*sp;ctx.moveTo(x0,G.spineY);ctx.lineTo(x1,G.spineY);
+      ZONES.forEach(function(z){ctx.moveTo(z.cx,G.mapBot);ctx.lineTo(z.cx,G.mapBot+(G.spineY-G.mapBot)*sp);});
+    } else {ctx.moveTo(14,G.spineY);ctx.lineTo(14+(W-28)*sp,G.spineY);ctx.moveTo(G.lblW,G.mapTop+10);ctx.lineTo(G.lblW,G.mapTop+10+(G.spineY-G.mapTop-10)*sp);ctx.lineTo(G.lblW,G.spineY);
+      ZONES.forEach(function(z){ctx.moveTo(G.lblW-6,z.y0+15);ctx.lineTo(G.lblW,z.y0+15);});}
+    ctx.stroke();
+    /* stubs to group vaults */
+    SPH.forEach(function(s){if(!s.g)return;ctx.beginPath();ctx.moveTo(s.x+s.w/2,G.spineY);ctx.lineTo(s.x+s.w/2,s.y);ctx.strokeStyle=A(C.cap,0.35*sp);ctx.lineWidth=1.2;ctx.stroke();});
+    /* flowing data particles down the feeds */
+    if(sp>=1){ctx.fillStyle=A(C.cap,0.85);
+      if(!phone){ZONES.forEach(function(z,i){var ph=((S.clock*0.6)+i*0.37)%1;ctx.beginPath();ctx.arc(z.cx,G.mapBot+ph*(G.spineY-G.mapBot),1.8,0,7);ctx.fill();});
+        for(var k=0;k<6;k++){var ph2=((S.clock*0.08)+k/6)%1;var xx=10+ph2*(W-20);ctx.beginPath();ctx.arc(xx,G.spineY,1.8,0,7);ctx.fill();}}
+      else{for(var k2=0;k2<4;k2++){var ph3=((S.clock*0.12)+k2/4)%1;ctx.beginPath();ctx.arc(G.lblW,G.mapTop+10+ph3*(G.spineY-G.mapTop-10),1.8,0,7);ctx.fill();}}
+    }
+    font(700,FS.small-0.5,1);var sl=phone?"DATA SPINE":"DATA SPINE · every time zone feeds the spheres";var slw=ctx.measureText(sl).width;var sx=phone?W-slw-14:12,sy=G.spineY+19;
+    ctx.fillStyle=C.stage;ctx.fillRect(sx-4,sy-FS.small,slw+8,FS.small+6);ctx.globalAlpha=sp;txt(sl,sx,sy,C.muted);ctx.globalAlpha=1;
+  }
+}
+
+function edgeAlpha(o){
+  var base=1;
+  if(S.focus){base=o.ln===S.focus?1:0.12;}
+  if(o.acq){var p=progAcq();if(p<0.66)return 0;base*=ease(E(0.66,1,p));}
+  var hl=beatEdges();if(hl){base*=hl.indexOf(o)>=0?1:0.18;}
+  return base;
+}
+var C1E,C2E,C2E2;
+function beatEdges(){
+  if(S.b===4){return[EP[0],EP[9],EP[17]];}
+  if(S.b===5){return[EP[1],EP[15]];}
+  if(S.b===6){return[EP[18],EP[19],EP[14],EP[17]];}
+  return null;
+}
+function drawEdges(){
+  EP.forEach(function(o){
+    var a=edgeAlpha(o);if(a<=0.01)return;var col=LC(o.ln);
+    var hl=beatEdges();var strong=hl&&hl.indexOf(o)>=0;
+    ctx.lineWidth=(o.mode==="road"?2.2:1.6)+(strong?1.4:0);
+    ctx.strokeStyle=A(col,(strong?0.9:0.42)*a);
+    if(o.mode==="sea")ctx.setLineDash([5,5]);else ctx.setLineDash([]);
+    o.segs.forEach(function(q){ctx.beginPath();ctx.moveTo(q.x0,q.y0);ctx.quadraticCurveTo(q.cx,q.cy,q.x1,q.y1);ctx.stroke();});
+    ctx.setLineDash([]);
+    var sp=o.mode==="air"?70:o.mode==="sea"?26:40;var n=Math.max(2,Math.round(o.len/80));
+    for(var i=0;i<n;i++){
+      var ph=((S.clock*sp/o.len)+i/n)%1;
+      for(var k=0;k<4;k++){var t=ph-k*0.012;if(t<0)continue;var p=ep(o,t);ctx.fillStyle=A(col,(0.95-k*0.22)*a);ctx.beginPath();ctx.arc(p[0],p[1],2.4-k*0.4,0,7);ctx.fill();}
+    }
+  });
+}
+function hubAlpha(id){
+  var h=HUBS[id];var a=1;
+  if(h.acq){a=S.b===6?1:(S.b>6?1:0.75);}
+  if(S.focus){a*=(hubLinesNow(id).indexOf(S.focus)>=0)?1:0.25;}
+  var hb=beatHubs();if(hb)a*=hb.indexOf(id)>=0?1:0.35;
+  return a;
+}
+function beatHubs(){
+  if(S.b===4)return["SHA","LAX","CHI"];
+  if(S.b===5)return["SHA","RTM","MIL"];
+  if(S.b===6)return["GDL","BOG","LIM","MEX"];
+  return null;
+}
+function drawHubs(){
+  var dark=isDark();
+  Object.keys(G.hub).forEach(function(id){
+    var p=G.hub[id],h=HUBS[id],a=hubAlpha(id);var r=phone?5:6;
+    var lines=hubLinesNow(id);
+    if(dark&&!h.acq){var gr=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,24);gr.addColorStop(0,A(C.glow,0.30*a));gr.addColorStop(1,A(C.glow,0));ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p.x,p.y,24,0,7);ctx.fill();}
+    var R=r+4.5;
+    if(lines.length){var seg=Math.PI*2/lines.length;for(var i=0;i<lines.length;i++){ctx.beginPath();ctx.arc(p.x,p.y,R,-Math.PI/2+i*seg+0.16,-Math.PI/2+(i+1)*seg-0.16);ctx.strokeStyle=A(LC(lines[i]),a);ctx.lineWidth=3;ctx.stroke();}}
+    else{ctx.beginPath();ctx.setLineDash([3,3]);ctx.arc(p.x,p.y,R,0,7);ctx.strokeStyle=A(C.acq,a);ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);}
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=C.surface;ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=A(h.acq&&!lines.length?C.acq:C.ink,a);ctx.stroke();
+    if(S.sel&&S.sel.type==="hub"&&S.sel.id===id){ctx.beginPath();ctx.arc(p.x,p.y,R+5,0,7);ctx.strokeStyle=C.cap;ctx.lineWidth=2;ctx.stroke();}
+    /* label */
+    var name=h.c;var onb=h.acq&&lines.length;
+    if(!phone){font(700,FS.lab);var tw=ctx.measureText(name).width;var lx=p.x,al="center";if(p.x-tw/2<4){lx=4;al="left";}if(p.x+tw/2>W-4){lx=W-4;al="right";}
+      ctx.fillStyle=A(C.stage,0.0);txt(name,lx,p.y+R+FS.lab+3,A(h.acq&&!onb?C.muted:C.ink,a),al);}
+    else{font(700,FS.lab);txt(h.c,p.x-6,p.y+R+FS.lab+2,A(h.acq&&!onb?C.muted:C.ink,a),"left");}
+  });
+}
+function drawVaults(){
+  var vp=S.b===0?0:(S.b===1?1:1);
+  SPH.forEach(function(s,i){
+    var appear=S.b===0?0.55:(S.b===1?ease(E(0.4+i*0.25,1.2+i*0.25,S.t)):1);
+    if(S.b===0)appear=0.5;
+    var col=s.g?C.group:LC(s.line);
+    var act=vaultActive(s.id);
+    var a=appear*(S.focus?((s.line===S.focus||(s.g&&focusUsesGroup(s.id)))?1:0.3):1);
+    rr(s.x,s.y,s.w,s.h,8);ctx.fillStyle=act?A(C.cap,0.16):C.surface;ctx.globalAlpha=Math.max(a,0.15);ctx.fill();
+    ctx.lineWidth=act?2.2:1;ctx.strokeStyle=act?C.cap:C.line;ctx.stroke();
+    ctx.fillStyle=col;rr(s.x,s.y,s.w,4,2);ctx.fill();
+    var fz=fitFont(s.n,s.w-16,FS.lab,9.5,700);txt(s.n,s.x+9,s.y+(phone?21:Math.min(25,s.h*0.42)),C.ink);
+    if(S.b>=1){fitFont(s.c,s.w-16,FS.mono,9,600,1);txt(s.c,s.x+9,s.y+s.h-(phone?10:12),C.cap);}
+    else{fitFont("no contract yet",s.w-16,FS.small-1,8,500,1);txt("no contract yet",s.x+9,s.y+s.h-(phone?10:12),C.faint);}
+    if(S.sel&&S.sel.type==="sph"&&S.sel.id===s.id){ctx.lineWidth=2.4;ctx.strokeStyle=C.cap;rr(s.x-3,s.y-3,s.w+6,s.h+6,10);ctx.stroke();}
+    ctx.globalAlpha=1;
+  });
+  font(700,FS.small-0.5,1);
+  txt(phone?"GROUP SPHERES":"GROUP SPHERES · shared by every business line",G.vrow1?(phone?8:12):12,G.vrow1.label,C.muted);
+  txt(phone?"LINE SPHERES":"LINE SPHERES · owned by one business line",phone?8:12,G.vrow2.label,C.muted);
+}
+function focusUsesGroup(id){return CAPS.some(function(c){return c[2]===id&&c[4].indexOf(S.focus)>=0;});}
+var ACTIVE=[];
+function vaultActive(id){return ACTIVE.indexOf(id)>=0;}
+
+function bubble(x,y,w,lines,col,mark){
+  var lh=FS.small+7,h=lines.length*lh+10;
+  rr(x,y,w,h,8);ctx.fillStyle=C.surface;ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle=A(col,0.9);ctx.stroke();
+  ctx.fillStyle=col;rr(x,y,4,h,2);ctx.fill();
+  lines.forEach(function(l,i){font(i===0?700:500,FS.small,i===0?0:0);txt(l,x+12,y+FS.small+6+i*lh,i===0?C.ink:C.muted);});
+  if(mark){var mx=x+w-14,my=y+h/2;ctx.beginPath();ctx.arc(mx,my,8,0,7);ctx.fillStyle=mark==="ok"?C.ok:C.alarm;ctx.fill();ctx.strokeStyle=C.surface;ctx.lineWidth=2;ctx.beginPath();if(mark==="ok"){ctx.moveTo(mx-4,my);ctx.lineTo(mx-1,my+3);ctx.lineTo(mx+4,my-3);}else{ctx.moveTo(mx-3,my-3);ctx.lineTo(mx+3,my+3);ctx.moveTo(mx+3,my-3);ctx.lineTo(mx-3,my+3);}ctx.stroke();}
+  return h;
+}
+function leader(x0,y0,x1,y1,col){ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.strokeStyle=A(col,0.7);ctx.lineWidth=1.2;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);}
+function pill(x,y,s,bg,fg,fs){font(700,fs||FS.small-0.5,1);var w=ctx.measureText(s).width+12,h=(fs||FS.small)+8;if(x<2)x=2;if(x+w>W-2)x=W-2-w;rr(x,y-h/2,w,h,h/2);ctx.fillStyle=bg;ctx.fill();txt(s,x+6,y+(fs||FS.small)/2-2,fg);return w;}
+
+/* ---------- beats ---------- */
+function drawBeat0(){
+  var t=S.b===0?S.t:99;
+  var R=G.hub.RTM,M=G.hub.MIL,CH=G.hub.CHI;
+  if(!phone){
+    var bx=ZONES[6].x0+6,bw=Math.min(ZONES[9].x1-bx-6,330),by=G.mapTop+8,st=FS.small+21;
+    var items=[["Parcel & Express: €3 · counts parcels","P","bad"],["Air Forwarding: €12 · counts units","F","bad"],["Customs Brokerage: €6 · per tariff class","B","ok"]];
+    items.forEach(function(it,i){var a=ease(E(0.4+i*0.6,1.0+i*0.6,t));if(a<=0)return;ctx.globalAlpha=a;bubble(bx,by+i*st,bw,[it[0]],LC(it[1]),it[2]);ctx.globalAlpha=1;});
+    var a1=ease(E(0.3,0.9,t));if(a1>0){ctx.globalAlpha=a1;leader(R.x+14,R.y-2,bx,by+12,C.muted);ctx.globalAlpha=1;}
+    var a2=ease(E(2.3,2.9,t));if(a2>0){ctx.globalAlpha=a2;var bw2=Math.min(160,M.x-30),mx2=M.x-16-bw2,my=M.y-4;bubble(mx2,my,bw2,["Contract Logistics","held · no rule built"],LC("C"),"bad");ctx.globalAlpha=1;}
+    var a3=ease(E(2.9,3.4,t));if(a3>0){ctx.globalAlpha=a3;var cx=8,cy=G.mapTop+8,cw=Math.min(W*0.3,250);bubble(cx,cy,cw,["Parcel US: $0 · old de minimis code"],LC("P"),"bad");leader(CH.x,CH.y-12,cx+cw*0.5,cy+FS.small+17,C.muted);ctx.globalAlpha=1;}
+  } else {
+    var a=ease(E(0.4,1.2,t));if(a>0){ctx.globalAlpha=a;pill(R.x+14,R.y,"3 answers",C.alarm,"#fff");ctx.globalAlpha=1;}
+    var b=ease(E(2.3,2.9,t));if(b>0){ctx.globalAlpha=b;pill(M.x+14,M.y,"held",C.alarm,"#fff");ctx.globalAlpha=1;}
+    var c=ease(E(2.9,3.4,t));if(c>0){ctx.globalAlpha=c;pill(CH.x+14,CH.y,"$0 old rule",C.alarm,"#fff");ctx.globalAlpha=1;}
+  }
+}
+function drawForge(){
+  if(S.b<2)return;
+  var F=G.forge,t=S.t,b=S.b;var a=b===2?ease(E(0,0.8,t)):1;
+  ctx.globalAlpha=a;
+  ctx.beginPath();ctx.arc(F.x,F.y,F.r+10,0,7);ctx.fillStyle=A(C.forge,isDark()?0.12:0.10);ctx.fill();
+  ctx.beginPath();ctx.arc(F.x,F.y,F.r,0,7);ctx.fillStyle=C.surface;ctx.fill();ctx.lineWidth=2.2;ctx.strokeStyle=C.forge;ctx.stroke();
+  if(b===2){
+    var rot=S.clock*1.2;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(F.x,F.y,F.r+6,rot,rot+Math.PI*1.6);ctx.strokeStyle=A(C.forge,0.8);ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+    var tp=E(5,8.2,t);if(tp>0){ctx.beginPath();ctx.arc(F.x,F.y,F.r+3,-Math.PI/2,-Math.PI/2+Math.PI*2*tp);ctx.strokeStyle=C.ok;ctx.lineWidth=3;ctx.stroke();}
+    /* request particle from Rotterdam */
+    var rp=E(0.6,2.4,t);if(rp>0&&rp<1){var R=G.hub.RTM;var p=[R.x+(F.x-R.x)*ease(rp),R.y+(F.y-R.y)*ease(rp)];ctx.beginPath();ctx.arc(p[0],p[1],5,0,7);ctx.fillStyle=LC("B");ctx.fill();}
+    /* reading the contract */
+    var rc=E(2.2,5,t);if(rc>0&&t<8.6){var tv=SPH[SPHI.trade];ctx.beginPath();ctx.moveTo(F.x,F.y+F.r);ctx.lineTo(tv.x+tv.w/2,tv.y);ctx.strokeStyle=A(C.cap,0.8*Math.min(1,rc*2));ctx.setLineDash([5,4]);ctx.lineWidth=1.8;ctx.stroke();ctx.setLineDash([]);}
+    if(t>8.4){var ap=ease(E(8.4,9.4,t));ctx.globalAlpha=a*ap;pill(F.x+F.r+12,F.y-1,"low-value-duty 1.0.0 · 48/48 · approved",C.cap,C["cap-ink"],FS.small-1);ctx.globalAlpha=a;}
+  }
+  font(800,phone?10:11,1);txt("FORGE",F.x,F.y+4,C.forge,"center");
+  ctx.globalAlpha=1;
+}
+function installProgress(i){if(S.b<3)return 0;if(S.b>3)return 1;return ease(E(0.6+i*1.05,1.9+i*1.05,S.t));}
+function drawInstalls(){
+  if(S.b<3)return;
+  var F=G.forge;
+  INSTALLS.forEach(function(ins,i){
+    var pr=installProgress(i);if(pr<=0)return;
+    var h=G.hub[ins.h];var same=INSTALLS.filter(function(x,j){return x.h===ins.h&&j<i;}).length;
+    var tx=phone?h.x+12:h.x-12-26,ty=h.y-14-same*15;if(!phone&&tx<2){tx=h.x+12;ty=h.y-20-same*15;}
+    if(phone){tx=h.x+12+same*30;ty=h.y;}
+    if(pr<1){var px=F.x+(tx-F.x)*pr,py=F.y+(ty-F.y)*pr-Math.sin(pr*Math.PI)*40;ctx.beginPath();ctx.arc(px,py,4.5,0,7);ctx.fillStyle=C.cap;ctx.fill();return;}
+    if(S.focus&&ins.ln!==S.focus){ctx.globalAlpha=0.3;}
+    var w=pill(tx,ty,ins.p==="US"?"US":"EU",C.cap,C["cap-ink"],phone?9.5:10.5);
+    ins._box=[tx,ty-9,w,18];
+    ctx.globalAlpha=1;
+  });
+}
+function stepDraw(list,hubId,t0,t1){
+  var n=list.length,t=S.t;var p=E(t0,t1,t);var cur=Math.min(n-1,Math.floor(p*n));
+  ACTIVE=[];
+  if(p>0&&p<1){var st=list[cur];if(st.s){ACTIVE=[st.s];var v=SPH[SPHI[st.s]];var hb=G.hub[st.h||hubId];
+      ctx.beginPath();ctx.moveTo(hb.x,hb.y);ctx.quadraticCurveTo(hb.x,(hb.y+v.y)/2+20,v.x+v.w/2,v.y);ctx.strokeStyle=A(C.cap,0.85);ctx.setLineDash([5,4]);ctx.lineWidth=1.8;ctx.stroke();ctx.setLineDash([]);
+      var pp=(t*1.4)%1;var q={x0:hb.x,y0:hb.y,cx:hb.x,cy:(hb.y+v.y)/2+20,x1:v.x+v.w/2,y1:v.y};var pt=qp(q,pp);ctx.beginPath();ctx.arc(pt[0],pt[1],3.2,0,7);ctx.fillStyle=C.cap;ctx.fill();}
+    else if(st.dp){var hb2=G.hub[st.h||hubId];ctx.strokeStyle=C.cap;ctx.lineWidth=2;ctx.strokeRect(hb2.x-15,hb2.y-15,30,30);}
+  }
+  return {cur:p<=0?-1:(p>=1?n:cur),p:p};
+}
+var CON1=[{s:"declarations",n:"hold-reason-reader",m:"declarations.v9 · reads the scanned hold notice with a declared local model"},{s:"trade",n:"low-value-duty, US set",m:"trade.v7 · duty at the tariff rate, no de minimis"},{s:"trade",n:"denied-party-screen",m:"trade.v7 · all five parties clear"},{dp:"Broker decides",n:"Decision point",m:"A licensed customs broker signs the amended entry"},{s:"customer",n:"customer-notice",m:"customer.v6 · new ETA sent in the customer's language"},{s:"rates",n:"sla-adjust",m:"rates.v5 · hold clause applied, no penalty"},{s:"road",n:"load-rebook",m:"road.v3 · onward truck to Chicago moved to 06:10",h:"LAX"}];
+var CON2=[{s:"finance",n:"duplicate-invoice-match",m:"finance.v4 · not a duplicate"},{s:"rates",n:"contract-rate-lookup",m:"rates.v5 · contracted all-in $14,900"},{s:"forwarding",n:"free-time-clock",m:"forwarding.v4 · 7 free days, returned day 10: 3 billable days, not 8"},{s:"rates",n:"accessorial-validator",m:"rates.v5 · one surcharge not in the contract"},{s:"finance",n:"einvoice-format-check",m:"finance.v4 · credit note in the Italian e-invoice format",h:"MIL"},{dp:"Controller decides",n:"Decision point",m:"A finance controller approves the $2,310 credit",h:"MIL"}];
+var CON3=[{s:"lastmile",n:"Contract mapping",m:"Rutalia dispatch data mapped to lastmile.v2",h:"GDL"},{s:"customer",n:"Contract mapping",m:"Rutalia customers matched in customer.v6",h:"BOG"},{s:"people",n:"Contract mapping",m:"drivers and rosters in people.v3, consultation status recorded",h:"LIM"},{s:"finance",n:"Contract mapping",m:"billing to finance.v4",h:"GDL"},{s:"lastmile",n:"address-quality · pod-check · reattempt-rules",m:"installed from the Exchange, unchanged",h:"BOG"},{s:"people",n:"driver-hours-check",m:"MX, CO and PE parameter sets",h:"LIM"},{dp:"Ops lead decides",n:"Decision point",m:"Rutalia's operations lead approves each local parameter set",h:"GDL"}];
+function moveDot(o,p,col){if(p<=0||p>=1)return;var pt=ep(o,ease(p));ctx.beginPath();ctx.arc(pt[0],pt[1],7,0,7);ctx.fillStyle=A(col,0.25);ctx.fill();ctx.beginPath();ctx.arc(pt[0],pt[1],4.5,0,7);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle=C.surface;ctx.lineWidth=1.5;ctx.stroke();}
+var STEPSTATE={cur:-1};
+function drawConstellation(){
+  ACTIVE=[];STEPSTATE={cur:-1};
+  if(S.b===4){var t=S.t;moveDot(EP[0],E(0,2.4,t),C.cap);var L=G.hub.LAX;
+    var hx=phone?L.x+16:L.x-28,hy=phone?L.y:L.y+44;
+    if(t>2.4&&t<9.8){var bl=0.6+0.4*Math.sin(t*5);pill(hx,hy,"HOLD",A(C.alarm,bl),"#fff",FS.small-1);}
+    if(t>=9.8)pill(hx,hy,"RELEASED",C.ok,"#fff",FS.small-1);
+    STEPSTATE=stepDraw(CON1,"LAX",2.6,10.1);moveDot(EP[9],E(10.1,11.8,t),C.cap);}
+  if(S.b===5){var t2=S.t;moveDot(EP[1],E(0,2.2,t2),C.cap);moveDot(EP[15],E(2.2,3.2,t2),C.cap);var Mi=G.hub.MIL;
+    if(t2>3.2){pill(Mi.x+16,Mi.y+(phone?0:24),t2>10.6?"$16,110 agreed":"$18,420 disputed",t2>10.6?C.ok:C.alarm,"#fff",FS.small-1);}
+    STEPSTATE=stepDraw(CON2,"RTM",3.4,10.8);}
+  if(S.b===6){var t3=S.t;STEPSTATE=stepDraw(CON3,"GDL",0.6,11.4);
+    var wk=Math.min(6,Math.max(1,Math.ceil(E(0.6,11.4,t3)*6)));var lm=G.hub.LIM;
+    pill(phone?W-150:8,phone?G.hub.SAO.y:G.mapBot-16,"Rutalia · week "+wk+" of 6",C.lm,C.surface,FS.small);}
+}
+function drawOutcome(){
+  if(S.b!==7||phone)return;var a=ease(E(0.3,1.4,S.t));ctx.globalAlpha=a;
+  var x=ZONES[6].x0+8,y=G.mapTop+10,w=Math.min(W*0.32,280);
+  bubble(x,y,w,["1 duty capsule · 2 parameter sets","7 installs across 5 business lines"],C.cap,"ok");
+  bubble(x,y+FS.small*2+26,w,["0 model calls at run time","every answer reproducible"],C.cap,"ok");
+  ctx.globalAlpha=1;
+}
+
+/* ---------- frame ---------- */
+var last=performance.now(),visible=true;
+function frame(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(S.playing&&!reduced){S.t+=dt;S.clock+=dt;if(S.t>=BEATS[S.b].d){go((S.b+1)%BEATS.length,true);}}
+  if(visible)draw();
+  requestAnimationFrame(frame);
+}
+function draw(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  drawBackground();drawEdges();drawVaults();drawHubs();
+  if(S.b===0)drawBeat0();
+  drawForge();drawInstalls();drawConstellation();drawOutcome();
+  syncPanel();
+  document.getElementById("prog").style.width=(Math.min(1,S.t/BEATS[S.b].d)*100)+"%";
+}
+
+/* ---------- panel ---------- */
+var panel=document.getElementById("panel");
+function stepsHTML(list){return '<ol class="steps">'+list.map(function(s,i){return '<li data-i="'+i+'"'+(s.dp?' class="dp"':'')+'><div><b>'+s.n+'</b><span class="m">'+s.m+'</span></div></li>';}).join("")+'</ol>';}
+var PANELS=[
+ function(){return '<p class="bk">Beat 1 of 8 · Today</p><h3>One parcel, five answers</h3><div class="qcard">A parcel to Milan: three T-shirts and a watch, declared at $41. What EU duty is owed?</div>'+
+  '<ul class="ans"><li style="--c:var(--parcel)"><i class="sw"></i><span>Parcel &amp; Express, Rotterdam: counts parcels</span><span class="v bad">€3</span></li>'+
+  '<li style="--c:var(--fwd)"><i class="sw"></i><span>Air Forwarding, Rotterdam: counts units</span><span class="v bad">€12</span></li>'+
+  '<li style="--c:var(--cust)"><i class="sw"></i><span>Customs Brokerage: one €3 per tariff classification</span><span class="v good">€6</span></li>'+
+  '<li style="--c:var(--cl)"><i class="sw"></i><span>Contract Logistics, Milan: parcel held, rule not built</span><span class="v bad">held</span></li>'+
+  '<li style="--c:var(--parcel)"><i class="sw"></i><span>Parcel US, Chicago, same parcel to the US: old de minimis code</span><span class="v bad">$0</span></li></ul>'+
+  '<p>Six business lines, six versions of one rule. The group change backlog holds 412 tickets, 31 of them this rule in different systems.</p><p class="illus">Kestova figures are illustrative. The €6 follows the Commission\'s own example.</p>';},
+ function(){return '<p class="bk">Beat 2 of 8 · Spheres</p><h3>Thirteen spheres, each behind a contract</h3><p>Seven <b>group spheres</b> hold what every line shares: customers, rates, finance, people, carriers, trade rules and emissions. Six <b>line spheres</b> hold what one business knows best.</p><p>Each contract names its sources, schema, rules, access and owner. The source systems stay where they are. As the day moves round the time zones, fresh data flows in along the spine; nothing is copied between spheres.</p><p class="illus">Contract ids are illustrative, e.g. trade.v7 is owned by the Head of Trade Compliance.</p>';},
+ function(){return '<p class="bk">Beat 3 of 8 · The Forge</p><h3>One request becomes one capsule</h3><div class="req">"Every EU-bound consignment up to €150 needs the €3 duty per tariff classification. Give me one function every line can call, with the rule values in a file my team owns."<small>Head of Customs Operations EU · Rotterdam · against trade.v7</small></div>'+
+  '<pre class="code" id="code"><span><i class="k">def</i> low_value_duty(c, rules):</span><span>  <i class="k">if</i> c.value_eur &gt; rules.ceiling:   <i class="c"># 150</i></span><span>    <i class="k">return</i> Route.STANDARD_ENTRY</span><span>  <i class="k">if</i> any(i.tariff <i class="k">is</i> None <i class="k">for</i> i <i class="k">in</i> c.items):</span><span>    <i class="k">return</i> Route.CLASSIFY_FIRST</span><span>  classes = {i.tariff[:6] <i class="k">for</i> i <i class="k">in</i> c.items}</span><span>  <i class="k">return</i> Duty(len(classes) * rules.flat)  <i class="c"># 3.00</i></span></pre>'+
+  '<div class="meter"><span>Tests: golden, edge, permission</span><span class="ok" id="tests">0 / 48</span></div><div class="appr" id="appr">Approved · Group Head of Trade Compliance · runtime model calls: none</div>';},
+ function(){return '<p class="bk">Beat 4 of 8 · Reuse</p><h3>Installed from the Exchange, not rebuilt</h3><p>Five business lines install the same capsule. Country rules arrive as parameter sets owned by trade compliance, so the code stays one.</p><ul class="xlist" id="xl">'+INSTALLS.map(function(x,i){return '<li data-i="'+i+'"><span>'+x.who+'</span><span class="pm">'+x.p+'</span></li>';}).join("")+'</ul><p class="illus">US set: no de minimis since 29 Aug 2025. EU-27 set: €3 per tariff classification up to €150.</p>';},
+ function(){return '<p class="bk">Beat 5 of 8 · Constellation 1</p><h3>A shipment held at customs</h3><p>Air freight from Shanghai is held on arrival in Los Angeles. Seven steps across five spheres, written once by the Forge.</p>'+stepsHTML(CON1);},
+ function(){return '<p class="bk">Beat 6 of 8 · Constellation 2</p><h3>One invoice dispute</h3><p>A customer disputes an $18,420 ocean and road invoice, Shanghai to Milan via Rotterdam.</p>'+stepsHTML(CON2)+'<p class="illus">Amounts illustrative. Outcome: $2,310 credit, closed in one day.</p>';},
+ function(){return '<p class="bk">Beat 7 of 8 · Constellation 3</p><h3>Onboarding Rutalia in six weeks</h3><p>The acquired last-mile company keeps its systems. Its data gets contracts, and the group\'s capsules run on it.</p>'+stepsHTML(CON3)+'<p class="illus">Week 6: 14 group capsules running on Rutalia data. Illustrative.</p>';},
+ function(){return '<p class="bk">Beat 8 of 8 · The group, a year in</p><h3>One rule, one owner, every line</h3><div class="outc"><div><b>6 → 1</b><span>versions of the low-value duty rule</span></div><div><b>412 → 148</b><span>routine tickets in the change backlog</span></div><div><b>next day → 35 min</b><span>to tell a customer about a customs hold</span></div><div><b>41 → 9 days</b><span>invoice dispute cycle</span></div><div><b>6 weeks</b><span>for Rutalia to run 14 group capsules</span></div><div><b>0</b><span>model calls at run time</span></div></div><p class="illus">All Kestova outcomes are illustrative, not measurements.</p>';}
+];
+var shownBeat=-1,lastSig="";
+function syncPanel(){
+  if(shownBeat!==S.b){panel.innerHTML=PANELS[S.b]();shownBeat=S.b;lastSig="";}
+  var t=S.t,sig="";
+  if(S.b===2){var lines=panel.querySelectorAll("#code span");var on=Math.floor(E(2.4,5,t)*lines.length+0.001);for(var i=0;i<lines.length;i++)lines[i].classList.toggle("on",i<on);var n=Math.round(E(5,8.2,t)*48);var te=document.getElementById("tests");if(te)te.textContent=n+" / 48";var ap=document.getElementById("appr");if(ap)ap.classList.toggle("on",t>8.4);}
+  if(S.b===3){var li=panel.querySelectorAll("#xl li");for(var j=0;j<li.length;j++)li[j].classList.toggle("on",installProgress(j)>=1);}
+  if(S.b>=4&&S.b<=6){var cur=STEPSTATE.cur;sig=S.b+":"+cur;if(sig!==lastSig){lastSig=sig;var ls=panel.querySelectorAll(".steps li");for(var k=0;k<ls.length;k++){ls[k].classList.toggle("done",k<cur);ls[k].classList.toggle("now",k===cur);}}}
+}
+
+/* ---------- controls ---------- */
+var dots=document.getElementById("dots");
+BEATS.forEach(function(b,i){var d=document.createElement("button");d.type="button";d.className="dot";d.textContent=i+1;d.title=b.k;d.setAttribute("aria-label","Beat "+(i+1)+": "+b.k);d.onclick=function(){go(i);};dots.appendChild(d);});
+function go(i,auto){S.b=(i+BEATS.length)%BEATS.length;S.t=(reduced||(!S.playing&&!auto))?BEATS[S.b].d-0.001:0;if(S.b===0&&!reduced&&S.playing)S.t=0;
+  var ds=dots.children;for(var k=0;k<ds.length;k++){if(k===S.b)ds[k].setAttribute("aria-current","step");else ds[k].removeAttribute("aria-current");}
+  if(reduced||!S.playing)draw();}
+var bPlay=document.getElementById("bPlay");
+function setPlay(p){S.playing=p;bPlay.textContent=p?"Pause":"Play";bPlay.setAttribute("aria-pressed",p?"true":"false");}
+bPlay.onclick=function(){if(reduced){reduced=false;}if(!S.playing&&S.t>=BEATS[S.b].d-0.01)S.t=0;setPlay(!S.playing);};
+document.getElementById("bPrev").onclick=function(){go(S.b-1);};
+document.getElementById("bNext").onclick=function(){go(S.b+1);};
+
+/* legend */
+var lg=document.getElementById("legend");
+LORDER.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="lg";b.style.setProperty("--c","var(--"+LINES[k].t+")");b.innerHTML="<i></i>"+LINES[k].n;b.setAttribute("aria-pressed","false");
+  b.onclick=function(){S.focus=S.focus===k?null:k;Array.prototype.forEach.call(lg.children,function(x){x.setAttribute("aria-pressed","false");});if(S.focus)b.setAttribute("aria-pressed","true");showLine(S.focus);if(!S.playing)draw();};lg.appendChild(b);});
+
+/* selects */
+var selHub=document.getElementById("selHub"),selSph=document.getElementById("selSph");
+selHub.innerHTML='<option value="">Choose a hub</option>'+Object.keys(HUBS).map(function(id){return '<option value="'+id+'">'+HUBS[id].c+(HUBS[id].acq?" (Rutalia)":"")+'</option>';}).join("");
+selSph.innerHTML='<option value="">Choose a sphere</option>'+SPH.map(function(s){return '<option value="'+s.id+'">'+s.n+' · '+s.c+'</option>';}).join("");
+selHub.onchange=function(){if(selHub.value)select({type:"hub",id:selHub.value});};
+selSph.onchange=function(){if(selSph.value)select({type:"sph",id:selSph.value});};
+
+var det=document.getElementById("detail");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function select(sel){S.sel=sel;var h="";
+  if(sel.type==="hub"){var hb=HUBS[sel.id];var z=ZONES.filter(function(z){return z.hubs.indexOf(sel.id)>=0;})[0];var zi=zoneInfo(z);
+    var ls=hb.acq?"Rutalia last mile (acquired 2026)":hb.l.split("").map(function(k){return LINES[k].n;}).join(" · ");
+    var ins=INSTALLS.filter(function(x){return x.h===sel.id;});
+    h="<h4>"+esc(hb.c)+", "+esc(hb.k)+"</h4><p class='mm'>local time "+zi.txt+" · "+zi.off+"</p><p>"+esc(hb.d)+"</p><p><b>Lines:</b> "+esc(ls)+"</p><p><b>Legacy systems:</b> "+esc(hb.s)+"</p>"+(ins.length?"<p><b>Capsule installs:</b> low-value-duty, "+ins.map(function(x){return x.p+" for "+LINES[x.ln].n;}).join("; ")+"</p>":"");}
+  if(sel.type==="sph"){var s=SPH[SPHI[sel.id]];var bound=CAPS.filter(function(c){return c[2]===s.id;}).map(function(c){return c[0];});
+    h="<h4>"+esc(s.n)+" sphere · <span class='mono'>"+s.c+"</span></h4><p class='mm'>"+(s.g?"group sphere":"line sphere · "+LINES[s.line].n)+" · owner: "+esc(s.o)+"</p><p><b>Holds:</b> "+esc(s.e)+"</p><p><b>Sources, left in place:</b> "+esc(s.src)+"</p><p><b>Capsules bound:</b> <span class='mono'>"+bound.join(", ")+"</span></p>";}
+  if(sel.type==="forge"){h="<h4>The Forge</h4><p class='mm'>the only place a model runs</p><p>Takes a plain-language request against one sphere, reads its contract, writes the program and its tests, runs them in a sandbox, checks data access and asks a named owner to approve. It also regenerates capsules when a rule or a contract changes.</p>";}
+  if(sel.type==="ins"){var x=INSTALLS[sel.i];h="<h4>Capsule <span class='mono'>low-value-duty 1.0.0</span></h4><p class='mm'>kind: calculation · sphere: trade.v7 · tests 48/48 · runtime model calls: none</p><p><b>Installed by:</b> "+esc(x.who)+"</p><p><b>Parameter set:</b> "+(x.p==="US"?"US · no de minimis since 29 Aug 2025, duty at the tariff rate":"EU-27 · €3 per tariff classification, consignments up to €150, 1 Jul 2026 to 1 Jul 2028")+"</p><p><b>Owner:</b> Group Head of Trade Compliance</p>";}
+  det.innerHTML=h;if(!S.playing)draw();}
+function showLine(k){if(!k){det.innerHTML='<p class="hint">Click a hub, a data sphere, the Forge or an amber capsule tag on the map to see what it holds.</p>';return;}
+  var caps=CAPS.filter(function(c){return c[4].indexOf(k)>=0;}).map(function(c){return c[0];});
+  det.innerHTML="<h4>"+LINES[k].n+"</h4><p class='mm'>installs "+caps.length+" capsules from the Exchange</p><p class='mono' style='font-size:13px'>"+caps.join(", ")+"</p>";}
+
+/* canvas hit test */
+function hit(x,y){
+  var best=null;
+  Object.keys(G.hub).forEach(function(id){var p=G.hub[id];if(Math.hypot(p.x-x,p.y-y)<16)best={type:"hub",id:id};});
+  if(best)return best;
+  INSTALLS.forEach(function(ins,i){var b=ins._box;if(b&&S.b>=3&&x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3])best={type:"ins",i:i};});
+  if(best)return best;
+  SPH.forEach(function(s){if(x>=s.x&&x<=s.x+s.w&&y>=s.y&&y<=s.y+s.h)best={type:"sph",id:s.id};});
+  if(best)return best;
+  if(S.b>=2&&Math.hypot(G.forge.x-x,G.forge.y-y)<G.forge.r+6)return{type:"forge"};
+  return null;
+}
+function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*(W/r.width),(e.clientY-r.top)*(H/r.height)];}
+cv.addEventListener("mousemove",function(e){var p=pos(e);cv.style.cursor=hit(p[0],p[1])?"pointer":"default";});
+cv.addEventListener("click",function(e){var p=pos(e);var h=hit(p[0],p[1]);if(h)select(h);});
+
+/* theme */
+document.getElementById("themeBtn").onclick=function(){var cur=root.getAttribute("data-theme");var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;root.setAttribute("data-theme",dark?"light":"dark");};
+new MutationObserver(function(){readColors();draw();}).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");var h1=function(){readColors();draw();};if(mq.addEventListener)mq.addEventListener("change",h1);else if(mq.addListener)mq.addListener(h1);}
+
+/* capsule list section */
+(function(){
+  var groups=[["G","Shared by the whole group","group"]].concat(LORDER.map(function(k){return[k,LINES[k].n,LINES[k].t];}));
+  var el=document.getElementById("capsList");
+  el.innerHTML=groups.map(function(g){var list=CAPS.filter(function(c){return c[3]===g[0];});
+    return '<div class="cg'+(g[0]==="G"?" wide":"")+'" style="--c:var(--'+g[2]+')"><h4><i></i>'+g[1]+'</h4><div class="cgl">'+list.map(function(c){var n=c[4].length;var sp=SPH[SPHI[c[2]]];return '<div class="cap"><code>'+c[0]+'</code><span class="kd">'+c[1]+' · '+sp.c+'</span><span class="ru" title="business lines that install it">'+n+(n>1?" lines":" line")+'</span></div>';}).join("")+'</div></div>';}).join("");
+})();
+
+/* boot */
+readColors();layout();
+var ro=new ResizeObserver(function(){var w=Math.round(cv.getBoundingClientRect().width);if(w!==W){layout();draw();}});ro.observe(cv.parentElement);
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{rootMargin:"100px"}).observe(cv);}
+setPlay(S.playing);go(0,true);if(!reduced){S.t=3.4;}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw();});
+draw();requestAnimationFrame(frame);
+window.__coe={S:S,go:go,setPlay:setPlay,draw:draw,setT:function(b,t){S.b=b;S.t=t;draw();}};
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Energy</title>
+<meta name="description" content="A whole energy and utilities group on the Compile-Once Enterprise: generation, networks, retail, trading, EV charging and field services in eight countries, drawn as one live single-line diagram. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/energy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Energy">
+<meta property="og:description" content="A whole energy and utilities group on the Compile-Once Enterprise: generation, networks, retail, trading, EV charging and field services in eight countries, drawn as one live single-line diagram. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/energy/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/energy/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Mono:wght@400;500;600;700&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Visual world: an engineer's single-line diagram of the whole group, drawn on a cool drawing sheet.
+   Teal = energised / live data path. Amber = everything new (the Forge, capsules as relays, constellations).
+   Red = today's faults. Light-first; a night-control-room dark theme mirrors every token. */
+:root{
+  --bg:#f1f4f6; --bg2:#e6ecef; --sheet:#fbfcfd; --ink:#0f2233; --ink2:#2d4356; --muted:#566978;
+  --rule:#cdd7de; --rule2:#e0e7eb; --wire:#8797a4; --ghost:#c3cdd4;
+  --live:#0a7a87; --live-soft:rgba(10,122,135,.11);
+  --amber:#9c5600; --amber-fill:#ee9c2e; --amber-soft:rgba(238,156,46,.2); --on-amber:#1d1200;
+  --fault:#bf3528; --fault-soft:rgba(191,53,40,.09);
+  --ok:#1b7546; --ok-soft:rgba(27,117,70,.11);
+  --plate:#e8eef1; --plate-edge:#9aabb8; --hl:rgba(238,156,46,.38);
+  --shadow:rgba(15,34,51,.07);
+  --cta-bg:#0f2233; --cta-ink:#fbfcfd; --cta-mut:#c9d4db; --cta-dim:#93a6b4;
+  --f-disp:"Red Hat Display","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-body:"Red Hat Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"Red Hat Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a141e; --bg2:#0e1b28; --sheet:#0c1925; --ink:#e6eef4; --ink2:#bac9d4; --muted:#8a9dac;
+    --rule:#223647; --rule2:#182a39; --wire:#557085; --ghost:#2a4052;
+    --live:#46c3d1; --live-soft:rgba(70,195,209,.13);
+    --amber:#ffb54a; --amber-fill:#ffb54a; --amber-soft:rgba(255,181,74,.16); --on-amber:#1d1200;
+    --fault:#ff6f60; --fault-soft:rgba(255,111,96,.12);
+    --ok:#5ad095; --ok-soft:rgba(90,208,149,.12);
+    --plate:#132637; --plate-edge:#3b5468; --hl:rgba(255,181,74,.3);
+    --shadow:rgba(0,0,0,.35);
+    --cta-bg:#132a3f; --cta-ink:#f1f5f8; --cta-mut:#bccad5; --cta-dim:#8ea2b2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a141e; --bg2:#0e1b28; --sheet:#0c1925; --ink:#e6eef4; --ink2:#bac9d4; --muted:#8a9dac;
+  --rule:#223647; --rule2:#182a39; --wire:#557085; --ghost:#2a4052;
+  --live:#46c3d1; --live-soft:rgba(70,195,209,.13);
+  --amber:#ffb54a; --amber-fill:#ffb54a; --amber-soft:rgba(255,181,74,.16); --on-amber:#1d1200;
+  --fault:#ff6f60; --fault-soft:rgba(255,111,96,.12);
+  --ok:#5ad095; --ok-soft:rgba(90,208,149,.12);
+  --plate:#132637; --plate-edge:#3b5468; --hl:rgba(255,181,74,.3);
+  --shadow:rgba(0,0,0,.35);
+    --cta-bg:#132a3f; --cta-ink:#f1f5f8; --cta-mut:#bccad5; --cta-dim:#8ea2b2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+a{color:var(--live);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amber-fill);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-disp);margin:0;letter-spacing:-.012em}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--amber);font-weight:600}
+sup a{text-decoration:none;font-family:var(--f-mono);font-size:.72em;color:var(--live);padding-left:1px}
+.ill{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.topbar .brand{font-family:var(--f-disp);font-weight:700;font-size:1rem}
+.topbar .brand span{font-weight:600;color:var(--muted)}
+.topbar .right{display:flex;align-items:center;gap:14px;min-width:0}
+.topbar .note{font-size:.84rem;color:var(--muted);text-align:right}
+.btn-theme{font:600 .8rem var(--f-mono);color:var(--ink2);background:var(--sheet);border:1px solid var(--rule);padding:7px 11px;cursor:pointer;border-radius:3px;white-space:nowrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:56px;padding-block:64px 40px;align-items:start}
+.hero>div{min-width:0}
+.hero h1{font-weight:800;font-size:clamp(2.35rem,5vw,4.5rem);line-height:1.02;margin:16px 0 26px}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .lede{font-size:1.12rem;color:var(--ink2);max-width:62ch}
+.hero .answer{margin-top:22px;padding:16px 0 16px 20px;border-left:4px solid var(--amber-fill);font-size:1.08rem;max-width:62ch}
+.hero .answer b{font-family:var(--f-disp)}
+.hero .tagline{font-family:var(--f-mono);font-weight:600;color:var(--amber);margin-top:8px;font-size:1rem}
+.credit{margin-top:22px;font-size:.95rem;color:var(--muted)}
+.credit b{color:var(--ink)}
+.fict{margin-top:10px;font-size:.86rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:10px}
+.meters{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);background:var(--sheet);box-shadow:0 10px 30px var(--shadow)}
+.meter{padding:20px 20px 18px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);min-width:0}
+.meter:nth-child(2n){border-right:0}
+.meter:nth-last-child(-n+2){border-bottom:0}
+.meter .v{font-family:var(--f-mono);font-weight:700;font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.05;color:var(--ink);letter-spacing:-.02em}
+.meter .v small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+.meter .v.red{color:var(--fault)}
+.meter p{font-size:.9rem;color:var(--ink2);margin-top:8px;line-height:1.45}
+.meters-cap{grid-column:1/-1;padding:10px 20px;font-family:var(--f-mono);font-size:.74rem;color:var(--muted);border-top:1px solid var(--rule)}
+
+section{padding-block:72px 8px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:30px}
+.sec-head>div{min-width:0}
+.sec-head h2{font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.08;margin-top:10px;font-weight:800}
+.sec-head p{color:var(--ink2);font-size:1.02rem}
+
+/* group map */
+.gmap{border:1px solid var(--rule);background:var(--sheet);padding:26px 26px 22px;position:relative}
+.gm-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
+.gm-top h3{font-size:1.45rem;font-weight:800}
+.gm-top span{font-family:var(--f-mono);font-size:.84rem;color:var(--muted)}
+.gm-shared{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gm-shared .lbl{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.gm-shared .fn{font-size:.9rem;font-weight:600;padding:4px 10px;border:1px solid var(--rule);background:var(--bg);border-radius:2px}
+.gm-bus{height:6px;background:var(--ink2);margin:22px 0 0;border-radius:1px}
+.gm-lines{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.gm-line{position:relative;padding-top:30px;min-width:0}
+.gm-line::before{content:"";position:absolute;left:18px;top:0;width:2px;height:30px;background:var(--ink2)}
+.gm-line::after{content:"";position:absolute;left:12px;top:9px;width:14px;height:14px;background:var(--ink2)}
+.gm-line.acq::before{background:none;border-left:2px dashed var(--wire)}
+.gm-line.acq::after{background:var(--sheet);border:2px solid var(--wire)}
+.gm-card{border-top:3px solid var(--ink2);padding:12px 2px 0}
+.gm-line.acq .gm-card{border-top:3px dashed var(--amber-fill)}
+.gm-card h4{margin:0;font:800 1.08rem/1.2 var(--f-disp)}
+.gm-card .what{font-size:.88rem;color:var(--ink2);margin-top:6px;line-height:1.45}
+.gm-card .ccs{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.cc{font:600 .74rem var(--f-mono);padding:2px 6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink2);border-radius:2px}
+.gm-card .sys{margin-top:10px;font-family:var(--f-mono);font-size:.76rem;color:var(--muted);line-height:1.55}
+.gm-card .acqtag{display:inline-block;margin-top:2px;font:600 .72rem var(--f-mono);color:var(--amber);letter-spacing:.08em;text-transform:uppercase}
+.gm-foot{margin-top:24px;padding-top:16px;border-top:1px dashed var(--rule);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;font-size:.93rem;color:var(--ink2)}
+.gm-foot>div{min-width:0}
+.gm-foot b{color:var(--ink)}
+.gm-legend{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);margin-top:10px}
+
+/* stage */
+.stage{border:1px solid var(--rule);background:var(--sheet);box-shadow:0 14px 40px var(--shadow)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.ctrl button{font:600 .86rem var(--f-mono);color:var(--ink);background:var(--bg);border:1px solid var(--rule);min-height:38px;padding:6px 12px;border-radius:3px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.ctrl button:hover{border-color:var(--ink2)}
+.ctrl .play{background:var(--amber-fill);color:var(--on-amber);border-color:var(--amber-fill)}
+.ctrl .play svg{width:14px;height:14px}
+.ctrl .sep{flex:1}
+.ctrl .beats{display:flex;flex-wrap:wrap;gap:6px}
+.ctrl .beats button[aria-pressed="true"],.cons button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.cons{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.cons .lbl{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.cons button{font:600 .84rem var(--f-body);color:var(--ink);background:var(--sheet);border:1px solid var(--rule);min-height:36px;padding:5px 12px;border-radius:3px;cursor:pointer}
+
+.band{min-height:196px;padding:20px 22px 18px;border-bottom:1px solid var(--rule);position:relative}
+.b-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.b-grid>div{min-width:0}
+.b-eye{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.b-eye b{color:var(--amber);font-weight:600}
+.b-q{font:800 clamp(1.35rem,2.3vw,1.95rem)/1.15 var(--f-disp);margin-top:8px}
+.b-sub{margin-top:8px;color:var(--ink2);font-size:1rem}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule)}
+.reads.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ro{padding:12px 14px;border-right:1px solid var(--rule);min-width:0}
+.ro:last-child{border-right:0}
+.ro b{display:block;font:700 1.75rem/1.1 var(--f-mono);letter-spacing:-.02em}
+.ro b.red{color:var(--fault)} .ro b.amb{color:var(--amber)} .ro b.grn{color:var(--ok)} .ro b.tl{color:var(--live)}
+.ro span{display:block;font-size:.85rem;color:var(--ink2);margin-top:5px;line-height:1.35}
+.forge3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.85fr);gap:14px}
+.forge3>div{min-width:0;border:1px solid var(--rule);padding:12px 14px;background:var(--sheet)}
+.fx-h{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fx-req{font-size:.98rem;line-height:1.45;min-height:5.8em}
+.fx-req .cur{display:inline-block;width:8px;height:1.05em;background:var(--amber-fill);vertical-align:-2px;margin-left:1px}
+.fx-code{font:500 .8rem/1.55 var(--f-mono);white-space:pre;overflow:hidden;color:var(--ink2);margin:0}
+.fx-code .k{color:var(--live);font-weight:600}
+.fx-code .ln{opacity:0;transition:opacity .25s}
+.fx-code .ln.on{opacity:1}
+.fx-tests b{font:700 1.7rem var(--f-mono);color:var(--ok)}
+.fx-tests .bar{height:8px;background:var(--rule2);margin:8px 0 6px;border-radius:2px;overflow:hidden}
+.fx-tests .bar i{display:block;height:100%;width:0;background:var(--ok)}
+.fx-tests small{display:block;font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.stamp{margin-top:10px;font:700 .82rem var(--f-mono);color:var(--ok);border:2px solid var(--ok);padding:5px 8px;display:inline-block;transform:rotate(-2deg);opacity:0;transition:opacity .3s}
+.stamp.on{opacity:1}
+.zero{margin-top:8px;font:600 .82rem var(--f-mono);color:var(--amber);opacity:0;transition:opacity .3s}
+.zero.on{opacity:1}
+.ptab{width:100%;border-collapse:collapse;font-size:.9rem}
+.ptab td{padding:6px 8px;border-top:1px solid var(--rule);vertical-align:top;opacity:.18;transition:opacity .3s}
+.ptab tr.on td{opacity:1}
+.ptab td:first-child{font:700 .86rem var(--f-mono);color:var(--amber);white-space:nowrap}
+.ptab td:nth-child(2){font-family:var(--f-mono);font-size:.84rem;white-space:nowrap}
+.ptab td:last-child{color:var(--muted);font-size:.84rem}
+.listing{border:1px solid var(--amber-fill);padding:10px 12px;background:var(--amber-soft)}
+.listing .nm{font:700 1.15rem var(--f-mono);color:var(--ink)}
+.listing .meta{font-family:var(--f-mono);font-size:.8rem;color:var(--ink2);margin-top:4px;line-height:1.5}
+.csteps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+.cs{border:1px solid var(--rule);padding:8px 10px;min-width:0;opacity:.42;transition:opacity .25s,border-color .25s,background .25s}
+.cs.done{opacity:.85}
+.cs.on{opacity:1;border-color:var(--amber-fill);background:var(--amber-soft)}
+.cs .n{font:700 .76rem var(--f-mono);color:var(--amber)}
+.cs .c{font:700 .86rem var(--f-mono);margin-left:4px}
+.cs .tt{display:block;font-weight:700;font-size:.9rem;line-height:1.25;margin-top:3px}
+.cs .dp{display:block;font:600 .72rem var(--f-mono);color:var(--fault);margin-top:4px;line-height:1.3}
+.cs .dp::before{content:"\25C7 ";}
+
+.sld-wrap{padding:8px 10px 4px}
+#sld{display:block;width:100%;height:auto;margin:0 auto;font-family:var(--f-body)}
+#sld.portrait{max-width:560px}
+.below{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-top:1px solid var(--rule)}
+.below>div{padding:18px 22px 20px;min-width:0}
+.below .narr{border-right:1px solid var(--rule)}
+.narr h3{font-size:1.3rem;font-weight:800;margin-top:6px}
+.narr p{margin-top:8px;color:var(--ink2);font-size:1rem}
+.insp h3{font-size:1.12rem;font-weight:800;margin-top:6px}
+.insp p{margin-top:6px;color:var(--ink2);font-size:.94rem}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:.9rem}
+.insp dt{font-family:var(--f-mono);font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+.insp dd{margin:0;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 22px;border-top:1px solid var(--rule);font-size:.86rem;color:var(--ink2);align-items:center}
+.legend i{display:inline-block;vertical-align:middle;margin-right:7px}
+.lg-live{width:22px;height:4px;background:var(--live)}
+.lg-wire{width:22px;height:3px;background:var(--wire)}
+.lg-sub{width:18px;height:14px;border:1.5px dashed var(--ink2)}
+.lg-relay{width:15px;height:15px;border-radius:50%;border:2.5px solid var(--amber-fill)}
+.lg-path{width:22px;height:5px;background:var(--amber-fill);border-radius:3px}
+.lg-brk{width:11px;height:11px;background:var(--ink2)}
+
+/* svg */
+#sld .w{fill:none;stroke:var(--wire);stroke-width:2}
+#sld .w.live{stroke:var(--live)}
+#sld .w.ghost{stroke:var(--ghost);stroke-dasharray:5 6}
+#sld .w.amb{stroke:var(--amber-fill)}
+#sld .bus{stroke-width:7;stroke-linecap:square}
+#sld .lbus{stroke-width:4.5;stroke-linecap:square}
+#sld .flow{fill:none;stroke:var(--sheet);stroke-width:2;stroke-dasharray:3 15;opacity:0}
+#sld .flow.on{opacity:.85;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+#sld .brk{fill:var(--ink2);stroke:var(--ink2);stroke-width:1.5}
+#sld .brk.open{fill:var(--sheet);stroke:var(--wire)}
+#sld .box{fill:var(--sheet);stroke:var(--ink2);stroke-width:1.6;stroke-dasharray:7 4}
+#sld .legacy .box{fill:var(--bg2);stroke:var(--wire);stroke-dasharray:none}
+#sld .grp-ghost .box{stroke:var(--ghost)}
+#sld .tn{font-family:var(--f-disp);font-weight:700;fill:var(--ink)}
+#sld .ts{font-family:var(--f-body);fill:var(--muted)}
+#sld .tm{font-family:var(--f-mono);fill:var(--ink2)}
+#sld .tred{font-family:var(--f-mono);font-weight:600;fill:var(--fault)}
+#sld .halo{paint-order:stroke;stroke:var(--sheet);stroke-width:7px;stroke-linejoin:round}
+#sld .plate rect{fill:var(--plate);stroke:var(--plate-edge);stroke-width:1}
+#sld .plate text{font-family:var(--f-mono);font-weight:600;fill:var(--ink)}
+#sld .relay circle{fill:var(--sheet);stroke:var(--amber-fill);stroke-width:2.6}
+#sld .relay text{font-family:var(--f-mono);font-weight:700;fill:var(--amber)}
+#sld .relay.hot circle{fill:var(--amber-fill)}
+#sld .relay.hot text{fill:var(--on-amber)}
+#sld .chip rect{fill:var(--sheet);stroke:var(--amber-fill);stroke-width:1.3;stroke-dasharray:3 2}
+#sld .chip text{font-family:var(--f-mono);font-weight:600;fill:var(--amber)}
+#sld .ccx rect{fill:var(--plate);stroke:var(--rule);stroke-width:1}
+#sld .ccx text{font-family:var(--f-mono);font-weight:600;fill:var(--ink2)}
+#sld .ccx.inst rect{fill:var(--amber-soft);stroke:var(--amber-fill);stroke-width:2}
+#sld .ccx.inst text{fill:var(--ink)}
+#sld .flag rect{fill:var(--fault-soft);stroke:var(--fault);stroke-width:1.3}
+#sld .flag text{font-family:var(--f-mono);font-weight:600;fill:var(--fault)}
+#sld .cpath{fill:none;stroke:var(--amber-fill);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+#sld .cpath-bg{fill:none;stroke:var(--amber-soft);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+#sld .pulse{fill:var(--amber-fill);stroke:var(--sheet);stroke-width:3}
+#sld .forge-sym{fill:var(--amber-soft);stroke:var(--amber-fill);stroke-width:3}
+#sld .forge-sym.hot{fill:var(--amber-fill)}
+#sld .forge-wave{fill:none;stroke:var(--amber);stroke-width:2.6}
+#sld .forge-sym.hot + .forge-wave{stroke:var(--on-amber)}
+#sld .exch-cell{fill:var(--sheet);stroke:var(--amber-fill);stroke-width:1.6}
+#sld .exch-cell.on{fill:var(--amber-fill)}
+#sld .acq-frame{fill:none;stroke:var(--amber-fill);stroke-width:1.4;stroke-dasharray:6 5}
+#sld .hit{cursor:pointer}
+#sld .hit:focus{outline:none}
+#sld .hit:focus-visible .box,#sld .hit.sel .box{stroke:var(--amber-fill);stroke-width:3;stroke-dasharray:none}
+#sld .hit:focus-visible circle,#sld .relay.sel circle{stroke-width:4.5}
+#sld .hit:focus-visible .lbl-u{text-decoration:underline}
+#sld .stepon .box{stroke:var(--amber-fill);stroke-width:3.2;stroke-dasharray:none;fill:var(--amber-soft)}
+#sld .fade{transition:opacity .35s}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.pain{border-top:2px solid var(--ink);padding:18px 0 24px;min-width:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px}
+.pain .no{font:700 .86rem var(--f-mono);color:var(--muted);padding-top:4px}
+.pain h3{font-size:1.24rem;font-weight:800;line-height:1.2}
+.pain p{margin-top:8px;color:var(--ink2);font-size:.98rem}
+.pain .fig{font-family:var(--f-mono);font-weight:700;color:var(--ink);background:var(--hl);padding:0 3px}
+.pain .with{margin-top:12px;padding:10px 12px;background:var(--sheet);border-left:3px solid var(--amber-fill);font-size:.95rem;color:var(--ink)}
+.pain .with b{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:3px}
+.code{font:600 .86em var(--f-mono);color:var(--amber);white-space:nowrap}
+
+/* on compile-once */
+.sub-h{font:800 1.25rem var(--f-disp);margin:36px 0 6px}
+.sub-p{color:var(--ink2);font-size:.98rem;max-width:80ch}
+.plates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.plates.lines{grid-template-columns:repeat(8,minmax(0,1fr))}
+.np{border:1px solid var(--plate-edge);background:var(--plate);padding:10px 11px 11px;min-width:0;position:relative}
+.np::before,.np::after{content:"";position:absolute;top:6px;width:5px;height:5px;border-radius:50%;background:var(--plate-edge)}
+.np::before{left:6px}.np::after{right:6px}
+.np h4{margin:4px 0 0;font:800 1.02rem var(--f-disp)}
+.np .cid{font:700 .9rem var(--f-mono);color:var(--live);margin-top:2px}
+.np .ow{font-size:.8rem;color:var(--ink2);margin-top:6px;line-height:1.35}
+.np .hd{font-size:.78rem;color:var(--muted);margin-top:5px;line-height:1.35}
+.np.acq{border-style:dashed;border-color:var(--amber-fill)}
+.tier{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.sched{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+.sched th{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 8px;border-bottom:2px solid var(--ink)}
+.sched th.ln{text-align:center;width:52px}
+.sched td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.sched tr.grp td{font:800 .98rem var(--f-disp);padding-top:18px;border-bottom:1px solid var(--ink2);color:var(--ink)}
+.sched td.cd{font:700 .86rem var(--f-mono);color:var(--amber);white-space:nowrap}
+.sched td.nm{font-family:var(--f-mono);font-size:.86rem;font-weight:600}
+.sched td.nm small{display:block;font-family:var(--f-body);font-weight:400;font-size:.8rem;color:var(--muted);margin-top:2px}
+.sched td.kd{color:var(--ink2);font-size:.86rem}
+.sched td.ct{font-family:var(--f-mono);font-size:.84rem;color:var(--live);white-space:nowrap}
+.sched td.dot{text-align:center}
+.sched td.dot i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--live)}
+.sched td.dot i.own{background:var(--amber-fill);box-shadow:0 0 0 2px var(--amber-soft)}
+.sched td.dot span{display:none}
+.sched .reuse{font:600 .7rem var(--f-mono);color:var(--live);border:1px solid var(--live);padding:1px 5px;margin-left:6px;border-radius:2px;white-space:nowrap}
+.sched-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:.84rem;color:var(--ink2)}
+.sched-key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cons3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:16px}
+.con{min-width:0;border-top:3px solid var(--amber-fill);padding-top:12px}
+.con h4{margin:0;font:800 1.15rem var(--f-disp)}
+.con .ci{font-size:.92rem;color:var(--ink2);margin-top:6px}
+.con ol{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.con ol::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;background:var(--amber-soft)}
+.con li{position:relative;padding:0 0 14px 44px;font-size:.92rem}
+.con li .k{position:absolute;left:0;top:0;width:33px;height:33px;border-radius:50%;border:2.5px solid var(--amber-fill);background:var(--sheet);font:700 .7rem/28px var(--f-mono);text-align:center;color:var(--amber)}
+.con li b{display:block;font-size:.95rem}
+.con li .d{color:var(--ink2);display:block;margin-top:2px}
+.con li .dp{display:block;margin-top:4px;font:600 .78rem var(--f-mono);color:var(--fault)}
+.con li .dp::before{content:"\25C7  decision point: "}
+
+/* people / edges */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}
+.role{border-top:1px solid var(--rule);padding:16px 0 20px;min-width:0}
+.role h3{font-size:1.08rem;font-weight:800}
+.role p{margin-top:6px;font-size:.95rem;color:var(--ink2)}
+.edges{counter-reset:e;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.edge{min-width:0;border:1px solid var(--rule);background:var(--sheet);padding:16px 16px 18px;position:relative}
+.edge::before{counter-increment:e;content:"E" counter(e);font:700 .78rem var(--f-mono);color:var(--fault);display:block;margin-bottom:6px}
+.edge h3{font-size:1.04rem;font-weight:800;line-height:1.25}
+.edge p{margin-top:7px;font-size:.92rem;color:var(--ink2)}
+
+/* cta */
+.cta{margin-top:10px;background:var(--cta-bg);color:var(--cta-ink);border:1px solid var(--rule);padding:44px 40px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px}
+.cta>div{min-width:0}
+.cta .eyebrow{color:var(--cta-dim)}
+.cta h2{font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.1;margin-top:10px;font-weight:800;color:var(--cta-ink)}
+.cta p{margin-top:14px;color:var(--cta-mut);font-size:1.02rem}
+.btn-li{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--amber-fill);color:var(--on-amber);font:700 1.02rem var(--f-disp);padding:14px 22px;text-decoration:none;border-radius:3px}
+.btn-li:hover{filter:brightness(1.06)}
+.cta .small{font-size:.84rem;color:var(--cta-dim);margin-top:12px}
+.pilot{list-style:none;margin:0;padding:0;border-left:3px solid var(--amber-fill)}
+.pilot li{padding:0 0 18px 22px;position:relative}
+.pilot li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;background:var(--cta-bg);border:3px solid var(--amber-fill);border-radius:50%}
+.pilot .wk{font:700 .8rem var(--f-mono);color:var(--amber-fill);letter-spacing:.08em;text-transform:uppercase}
+.pilot b{display:block;color:var(--cta-ink);font-size:1.02rem;margin-top:2px}
+.pilot span{display:block;color:var(--cta-mut);font-size:.93rem;margin-top:3px}
+.cta .pilot-cap{font-family:var(--f-mono);font-size:.76rem;color:var(--cta-dim);margin-top:4px}
+
+/* sources / footer */
+.src{columns:2;column-gap:40px;font-size:.86rem;color:var(--ink2);padding-left:22px;margin:0}
+.src li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.src li::marker{font-family:var(--f-mono);color:var(--muted)}
+.src a{word-break:break-word}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-size:.86rem;color:var(--muted);display:grid;gap:6px}
+footer b{color:var(--ink2)}
+
+@media (max-width:1100px){
+  .gm-lines{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}
+  .plates.lines{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .edges{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .forge3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .forge3>div:first-child{grid-column:1/-1}
+}
+@media (max-width:900px){
+  body{font-size:16px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:40px 24px}
+  .sec-head{grid-template-columns:minmax(0,1fr);gap:12px}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cons3{grid-template-columns:minmax(0,1fr)}
+  .roles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cta{grid-template-columns:minmax(0,1fr);padding:32px 22px;gap:28px}
+  .src{columns:1}
+  .b-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .below{grid-template-columns:minmax(0,1fr)}
+  .below .narr{border-right:0;border-bottom:1px solid var(--rule)}
+  .csteps{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gm-foot{grid-template-columns:minmax(0,1fr)}
+  .topbar{flex-direction:column;align-items:flex-start;gap:8px}
+  .topbar .note{text-align:left}
+}
+@media (max-width:640px){
+  .gmap{padding:18px 14px}
+  .gm-bus{display:none}
+  .gm-lines{grid-template-columns:minmax(0,1fr);border-left:5px solid var(--ink2);gap:0;margin-top:18px;padding-left:0}
+  .gm-line{padding:0 0 18px 34px}
+  .gm-line::before{left:0;top:14px;width:30px;height:2px}
+  .gm-line::after{left:10px;top:8px}
+  .gm-line.acq::before{border-left:0;border-top:2px dashed var(--wire);background:none}
+  .gm-card{border-top-width:3px}
+  .plates,.plates.lines{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .meters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .meter{padding:14px 14px 12px}
+  .band{padding:16px 14px;min-height:0}
+  .reads{grid-template-columns:minmax(0,1fr)}
+  .reads.r2{grid-template-columns:minmax(0,1fr)}
+  .ro{border-right:0;border-bottom:1px solid var(--rule)}
+  .ro:last-child{border-bottom:0}
+  .ro b{font-size:1.45rem}
+  .forge3{grid-template-columns:minmax(0,1fr)}
+  .fx-code{font-size:.72rem;white-space:pre-wrap;word-break:break-word}
+  .csteps{grid-template-columns:minmax(0,1fr)}
+  .ctrl{padding:10px}
+  .ctrl .sep{display:none}
+  .ctrl .beats button{padding:6px 9px}
+  .sld-wrap{padding:6px 0 2px}
+  .below>div{padding:16px 14px}
+  .legend{padding:12px 14px}
+  /* schedule becomes stacked rows */
+  .sched thead{display:none}
+  .sched,.sched tbody,.sched tr,.sched td{display:block;width:100%}
+  .sched tr{border-bottom:1px solid var(--rule);padding:10px 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 10px}
+  .sched tr.grp{display:block;padding:18px 0 4px;border-bottom:1px solid var(--ink2)}
+  .sched td{border:0;padding:0}
+  .sched td.cd{grid-row:1/span 4}
+  .sched td.dot{display:none}
+  .sched td.usedby{display:block!important}
+  .pain{grid-template-columns:minmax(0,1fr)}
+  .pain .no{padding-top:0;margin-bottom:4px}
+}
+.sched td.usedby{display:none;font-size:.82rem;color:var(--ink2)}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="topbar">
+  <div class="brand">The Compile-Once Enterprise <span>· Energy and utility groups</span></div>
+  <div class="right">
+    <div class="note">Estravia Energy Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="btn-theme" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h1" style="padding-top:56px">
+  <div>
+    <div class="eyebrow"><b>Energy &amp; utilities</b> · group-wide · planning for 2027</div>
+    <h1 id="h1">2,500 GW waiting to connect. Eight countries. <span class="hl">Eight answers to one question.</span></h1>
+    <p class="lede">More than 2,500 GW of renewable, storage and large-load projects are stalled in grid queues worldwide, the IEA counted in February 2026.<sup><a href="#s1">1</a></sup> Behind that number sit questions an energy group answers thousands of times a day. When can this project connect? Who is on the priority register? Can we still bill this? Is this plant outage inside information? In a group built by acquisition, every business line and every country answers them in its own system, with its own code and its own change backlog.</p>
+    <p class="answer"><b>The Compile-Once Enterprise</b> uses a model to build each of those answers once, as a small tested program with a named owner. Every business line and country installs it from one catalogue, with local rules as parameters. At run time it is plain code, with zero model calls.</p>
+    <p class="tagline">The LLM builds. Code runs.</p>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <p class="fict">Estravia Energy Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <div class="meters" role="list" aria-label="Sourced industry figures">
+    <div class="meter" role="listitem"><div class="v">2,500<small>GW+</small></div><p>of projects stalled in grid connection queues worldwide<sup><a href="#s1">1</a></sup></p></div>
+    <div class="meter" role="listitem"><div class="v red">11<small>hours</small></div><p>average US customer without power in 2024; three hurricanes caused 80% of it<sup><a href="#s3">3</a></sup></p></div>
+    <div class="meter" role="listitem"><div class="v">3.1<small>million</small></div><p>smart meters in Great Britain running in traditional mode, June 2026<sup><a href="#s5">5</a></sup></p></div>
+    <div class="meter" role="listitem"><div class="v red">£5.02<small>bn</small></div><p>household energy debt and arrears in Great Britain, Q2 2026, up 13% in a year<sup><a href="#s8">8</a></sup></p></div>
+    <div class="meters-cap">Sourced industry figures · numbered sources at the foot of the page</div>
+  </div>
+</section>
+
+<!-- ============ MEET THE GROUP ============ -->
+<section aria-labelledby="h-group">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>01</b> · Meet the group</div>
+      <h2 id="h-group">Estravia Energy Group: six businesses, eight countries, one acquisition still settling in</h2></div>
+    <p>Think of the group the way its board sees it. Power plants on three continents, regulated networks in three countries, a retail brand that grew by buying smaller suppliers, a trading floor, a charging network and thousands of field technicians. Every line runs its own systems. The shared functions sit across all of them and feel every inconsistency first.</p>
+  </div>
+  <div class="gmap">
+    <div class="gm-top"><h3>Estravia Energy Group</h3><span>holding company · 8 countries · about 21,000 people · 9.6 million customer accounts (illustrative)</span></div>
+    <div class="gm-shared"><span class="lbl">Shared functions</span>
+      <span class="fn">Asset management</span><span class="fn">Trading risk</span><span class="fn">Finance</span><span class="fn">HR</span><span class="fn">Procurement</span><span class="fn">Regulatory affairs</span><span class="fn">Legal</span><span class="fn">Cyber (OT and IT)</span>
+    </div>
+    <div class="gm-bus" aria-hidden="true"></div>
+    <div class="gm-lines">
+      <div class="gm-line"><div class="gm-card"><h4>Generation</h4><p class="what">Gas, onshore and offshore wind, solar, hydro in Chile, grid-scale batteries.</p>
+        <div class="ccs"><span class="cc">ES</span><span class="cc">DE</span><span class="cc">US</span><span class="cc">AU</span><span class="cc">CL</span><span class="cc">ZA</span></div>
+        <div class="sys">plant SCADA · historians · EAM · scheduling</div></div></div>
+      <div class="gm-line"><div class="gm-card"><h4>Networks</h4><p class="what">Regulated distribution in Great Britain and Spain; transmission and distribution in Chile.</p>
+        <div class="ccs"><span class="cc">GB</span><span class="cc">ES</span><span class="cc">CL</span></div>
+        <div class="sys">SCADA/ADMS · OMS · GIS · connections portal</div></div></div>
+      <div class="gm-line"><div class="gm-card"><h4>Retail</h4><p class="what">Homes and businesses. Three billing platforms inherited from past mergers.</p>
+        <div class="ccs"><span class="cc">GB</span><span class="cc">IE</span><span class="cc">ES</span><span class="cc">DE</span><span class="cc">AU</span><span class="cc">US</span></div>
+        <div class="sys">CIS/billing ×3 · MDM and head-ends · CRM · payments</div></div></div>
+      <div class="gm-line"><div class="gm-card"><h4>Trading</h4><p class="what">Desks in London, Madrid and Houston: hedging, optimisation, market access.</p>
+        <div class="ccs"><span class="cc">GB</span><span class="cc">ES</span><span class="cc">US</span></div>
+        <div class="sys">ETRM · market gateways · risk engine</div></div></div>
+      <div class="gm-line"><div class="gm-card"><h4>EV Charging</h4><p class="what">Public rapid hubs and workplace charging, roaming with other networks.</p>
+        <div class="ccs"><span class="cc">GB</span><span class="cc">ES</span><span class="cc">DE</span><span class="cc">AU</span></div>
+        <div class="sys">charge-point management · roaming links</div></div></div>
+      <div class="gm-line"><div class="gm-card"><h4>Field Services</h4><p class="what">Metering, network and installation crews, plus contractors in storms.</p>
+        <div class="ccs"><span class="cc">GB</span><span class="cc">ES</span><span class="cc">AU</span><span class="cc">US</span></div>
+        <div class="sys">workforce management · mobile job apps · parts</div></div></div>
+      <div class="gm-line acq"><div class="gm-card"><span class="acqtag">Acquired 2026</span><h4>Sunquay</h4><p class="what">Home solar and battery installer, about 38,400 customers.</p>
+        <div class="ccs"><span class="cc">AU</span><span class="cc">GB</span></div>
+        <div class="sys">own job system · own CRM · device makers' clouds</div></div></div>
+    </div>
+    <div class="gm-foot">
+      <div><b>Partners.</b> System and market operators in every country, meter data hubs, roaming hubs for charging, mutual-aid utilities and storm contractors, community energy schemes, and business customers on long contracts, such as Larkmere, whose stores in Spain and the UK buy power from Estravia.</div>
+      <div><b>Why Sunquay.</b> Home batteries are moving fast: Australia's Cheaper Home Batteries Program passed 500,000 installations in 2026 after starting on 1 July 2025.<sup><a href="#s20">20</a></sup> The regulator rated most of the battery installations it inspected "substandard", mainly for missing or wrong labels.<sup><a href="#s21">21</a></sup> Estravia bought an installer and its evidence problem with it.</div>
+    </div>
+    <div class="gm-legend">GB Great Britain · IE Ireland · ES Spain · DE Germany · US United States · AU Australia · CL Chile · ZA South Africa</div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE ANIMATION ============ -->
+<section aria-labelledby="h-story">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>02</b> · The group as a live single-line diagram</div>
+      <h2 id="h-story">One schematic for the whole group: shared spheres on the bus, capsules as relays</h2></div>
+    <p>Engineers read a grid from its single-line diagram. Here the same drawing carries Estravia's data. Substations are Data Spheres with a contract plate. Each capsule is drawn like a protective relay: a small numbered device that does one job, the same way, every time. Press play, step through, or click a business line, a sphere or a relay.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="ctrl" role="group" aria-label="Animation controls">
+      <button class="play" id="bPlay" type="button" aria-label="Pause"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg><span>Pause</span></button>
+      <button id="bPrev" type="button" aria-label="Previous step">&#9664;</button>
+      <button id="bNext" type="button" aria-label="Next step">&#9654;</button>
+      <span class="sep"></span>
+      <div class="beats" id="beats" role="group" aria-label="Jump to step"></div>
+    </div>
+    <div class="cons" id="cons" role="group" aria-label="Choose a constellation"><span class="lbl">Constellations</span></div>
+    <div class="band" id="band" aria-live="polite"></div>
+    <div class="sld-wrap"><svg id="sld" role="img" aria-labelledby="sldT" xmlns="http://www.w3.org/2000/svg"><title id="sldT">Single-line diagram of Estravia Energy Group's data: group spheres on a shared bus, business-line spheres below, capsules drawn as relays.</title></svg></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="lg-live"></i>live contract path</span>
+      <span><i class="lg-wire"></i>not yet connected</span>
+      <span><i class="lg-sub"></i>Data Sphere (substation) with contract plate</span>
+      <span><i class="lg-relay"></i>capsule, drawn as a relay (amber = new)</span>
+      <span><i class="lg-path"></i>constellation path</span>
+      <span><i class="lg-brk"></i>breaker closed (hollow = open)</span>
+      <span class="ill">All Estravia figures in the diagram are illustrative.</span>
+    </div>
+    <div class="below">
+      <div class="narr" id="narr"></div>
+      <div class="insp" id="insp" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAINS ============ -->
+<section aria-labelledby="h-pains">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>03</b> · Ten alarms on the board</div>
+      <h2 id="h-pains">What's hurting energy and utility groups right now</h2></div>
+    <p>These sit on the desks of CEOs, COOs, CFOs, CIOs and chief risk officers across the industry in 2026. Each names the capsule or constellation that would carry the routine part, and says plainly where a model or a person has to stay.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><div class="no">A-01</div><div>
+      <h3>Grid connection queues</h3>
+      <p>More than <span class="fig">2,500 GW</span> of renewable, storage and large-load projects are stalled in grid queues worldwide (IEA, February 2026).<sup><a href="#s1">1</a></sup> In the US alone about <span class="fig">2,061 GW</span> of generation and storage was seeking connection at the end of 2025.<sup><a href="#s2">2</a></sup> A group that owns networks and develops projects sits on both sides of that queue, answering "where is my application?" from spreadsheets.</p>
+      <p class="with"><b>With Compile-Once</b><span class="code">CQS</span> connection-queue-status on <span class="code">network.v7</span> gives outside applicants and the group's own developers the same answer from the same data. Hosting-capacity studies and connection offers stay with planning engineers.</p></div></article>
+    <article class="pain"><div class="no">A-02</div><div>
+      <h3>Storm restoration</h3>
+      <p>The average US customer spent <span class="fig">11 hours</span> without power in 2024, nearly twice the previous decade's average; hurricanes Beryl, Helene and Milton caused 80% of those hours.<sup><a href="#s3">3</a></sup> In a storm the slowest questions are lookups: who is off, who depends on medical equipment, which crew is qualified, what do we owe.</p>
+      <p class="with"><b>With Compile-Once</b>The storm constellation: <span class="code">OSC</span> <span class="code">PRC</span> <span class="code">RST</span> <span class="code">PTW</span> <span class="code">DSP</span> <span class="code">PAY</span>. The restoration order is a control engineer's decision point, every time.</p></div></article>
+    <article class="pain"><div class="no">A-03</div><div>
+      <h3>System events and missing data</h3>
+      <p>The final report on the <span class="fig">28 April 2025</span> Iberian blackout, published on 20 March 2026, found no single cause. Loss of voltage control was central, and incomplete data left some generator disconnections unexplained.<sup><a href="#s4">4</a></sup></p>
+      <p class="with"><b>With Compile-Once</b>The <span class="code">plant.v4</span> and <span class="code">network.v7</span> contracts state which event data every site must record, and <span class="code">EVD</span> event-data-completeness flags gaps within a day. Voltage control itself stays in the control systems.</p></div></article>
+    <article class="pain"><div class="no">A-04</div><div>
+      <h3>Smart meter data quality</h3>
+      <p>Great Britain had about <span class="fig">3.1 million</span> smart meters operating in traditional mode at the end of June 2026, out of roughly 40 million.<sup><a href="#s5">5</a></sup> Each one means estimated bills today and a catch-up bill risk later.</p>
+      <p class="with"><b>With Compile-Once</b><span class="code">SMH</span> smart-mode-health and <span class="code">RAN</span> read-anomaly-detect on <span class="code">meter.v5</span>. Fixing the meter still takes a field visit, booked by <span class="code">DSP</span>.</p></div></article>
+    <article class="pain"><div class="no">A-05</div><div>
+      <h3>Back-billing</h3>
+      <p>In Great Britain, suppliers can't bill homes and microbusinesses for energy used more than <span class="fig">12 months</span> before the bill unless the customer obstructed things.<sup><a href="#s6">6</a></sup> Under Australia's national retail rules, a retailer that caused an undercharge can recover only <span class="fig">9 months</span>.<sup><a href="#s7">7</a></sup> Groups often enforce each limit in a different billing platform, coded separately.</p>
+      <p class="with"><b>With Compile-Once</b><span class="code">BBG</span> backbill-guard: one capsule, each country's limit a parameter owned by a local rule owner. Disputed "obstruction" cases go to a billing specialist.</p></div></article>
+    <article class="pain"><div class="no">A-06</div><div>
+      <h3>Debt and customers in vulnerable circumstances</h3>
+      <p>Household energy debt and arrears in Great Britain reached <span class="fig">£5.02bn</span> in Q2 2026, up 13% in a year.<sup><a href="#s8">8</a></sup> Regulators expect suppliers to know who is struggling and to treat them accordingly, in every channel and every brand the group owns.</p>
+      <p class="with"><b>With Compile-Once</b><span class="code">PRC</span> priority-register-check and <span class="code">AFF</span> repayment-affordability give every line the same view. Hardship decisions stay with trained people.</p></div></article>
+    <article class="pain"><div class="no">A-07</div><div>
+      <h3>Price-cap and tariff rule changes</h3>
+      <p>Ofgem has reset Great Britain's price cap every quarter since late 2022.<sup><a href="#s9">9</a></sup> It covers about <span class="fig">22 million</span> households on default tariffs; the latest change, a 4% rise from 1 October 2026, was announced on 26 August.<sup><a href="#s10">10</a></sup> Each reset is a rules change with a hard date, in every billing platform at once.</p>
+      <p class="with"><b>With Compile-Once</b><span class="code">CAP</span> tariff-cap-check takes the cap levels as parameters set by the regulatory team. The Forge regenerates and retests it before the effective date.</p></div></article>
+    <article class="pain"><div class="no">A-08</div><div>
+      <h3>REMIT II and market abuse</h3>
+      <p>The revised EU REMIT entered into force on <span class="fig">7 May 2024</span>,<sup><a href="#s11">11</a></sup> giving ACER its own powers to investigate cross-border cases.<sup><a href="#s12">12</a></sup> Updated reporting rules followed on 29 April 2026.<sup><a href="#s13">13</a></sup> Desks must publish inside information, such as plant outages, promptly and be able to prove they did.</p>
+      <p class="with"><b>With Compile-Once</b><span class="code">INS</span> inside-info-check on <span class="code">trades.v3</span> flags unavailability events that may need disclosure and keeps the evidence. Whether something is inside information is a compliance officer's call.</p></div></article>
+    <article class="pain"><div class="no">A-09</div><div>
+      <h3>OT cybersecurity rules</h3>
+      <p>NIS2 had to be in national law by <span class="fig">17 October 2024</span>;<sup><a href="#s14">14</a></sup> the EU network code on cybersecurity for electricity has been in force since 13 June 2024;<sup><a href="#s15">15</a></sup> and on 26 June 2025 FERC approved NERC's CIP-015-1 for internal network security monitoring.<sup><a href="#s16">16</a></sup> Auditors ask the same question everywhere: who can reach the control systems, and why?</p>
+      <p class="with"><b>With Compile-Once</b><span class="code">OTA</span> ot-access-review on <span class="code">people.v2</span> compares OT access with roles and permits every day. Capsules run outside OT networks and never write to control systems.</p></div></article>
+    <article class="pain"><div class="no">A-10</div><div>
+      <h3>Constraints and curtailment</h3>
+      <p>Balancing Great Britain's grid cost <span class="fig">£2.7bn</span> in 2024-25, up 10%,<sup><a href="#s17">17</a></sup> and transmission constraints made up about 71% of it.<sup><a href="#s18">18</a></sup> Generation, trading and finance each reconcile curtailment instructions, metered output and payments on their own.</p>
+      <p class="with"><b>With Compile-Once</b><span class="code">CUR</span> curtailment-reconcile on <span class="code">plant.v4</span> matches instruction, output and payment per site, used by Generation and Trading. Bidding strategy stays with traders and their models.</p></div></article>
+  </div>
+</section>
+
+<!-- ============ ON COMPILE-ONCE ============ -->
+<section aria-labelledby="h-onco">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>04</b> · The group on Compile-Once</div>
+      <h2 id="h-onco">Estravia on Compile-Once: 14 spheres, 24 capsules, 3 constellations</h2></div>
+    <p>Group spheres hold what every line shares. Business-line spheres hold what one line owns. Every sphere has a versioned contract and a named owner. Capsules are listed in the Exchange with the lines that run them. Owners, versions and counts here are illustrative.</p>
+  </div>
+
+  <div class="tier">Group spheres · shared by every business line</div>
+  <div class="plates" id="platesG"></div>
+  <div class="tier">Business-line spheres</div>
+  <div class="plates lines" id="platesL"></div>
+
+  <h3 class="sub-h">The relay schedule: 24 capsules and who runs them</h3>
+  <p class="sub-p">Grouped by the team that owns each capsule. Amber marks the owning line; teal marks lines that installed it from the Exchange. Seventeen of the 24 run in two or more business lines.</p>
+  <div class="sched-key"><span><i style="background:var(--amber-fill)"></i>owner</span><span><i style="background:var(--live)"></i>installed from the Exchange</span><span>GEN Generation · NET Networks · RET Retail · TRD Trading · EVC EV Charging · FLD Field Services · SQY Sunquay</span></div>
+  <table class="sched" id="sched"></table>
+
+  <h3 class="sub-h">Three constellations that cross the group</h3>
+  <p class="sub-p">Each is a composition the Forge wrote and tested once. Every run is plain code that calls the capsules in order, records each step and stops where a person decides.</p>
+  <div class="cons3" id="cons3"></div>
+</section>
+
+<!-- ============ PEOPLE ============ -->
+<section aria-labelledby="h-people">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>05</b> · The people side</div>
+      <h2 id="h-people">Who owns what once code runs the routine</h2></div>
+    <p>Most of the change is in who answers for what. Utilities already have a culture for this: nobody energises a feeder without a settings review and a test. The same habits carry over to contracts and capsules.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><h3>Sphere contract owners</h3><p>A named business owner per sphere. The Head of Metering Data owns <span class="code">meter.v5</span>; the Group Customer Data Officer owns <span class="code">customer.v4</span>. A contract change is a controlled event, like a protection-setting change.</p></div>
+    <div class="role"><h3>Country rule owners</h3><p>A regulatory specialist in each country owns that country's parameters: Great Britain's 12 months, Australia's nine. They change a parameter and the tests run again. They never fork the code.</p></div>
+    <div class="role"><h3>Forge governance board</h3><p>The CIO, the CISO, the OT security lead, regulatory affairs and internal audit decide what the Forge may build, and review every capsule that reads data replicated from operational systems.</p></div>
+    <div class="role"><h3>Exchange curators</h3><p>They keep one capsule per job. They merge near-duplicates, retire capsules without owners or users, and publish usage so a line can see what exists before it asks for something new.</p></div>
+    <div class="role"><h3>Forward deployed engineers</h3><p>An FDE is an engineer who sits with a business team, in a control room, on a billing floor or beside a trading desk, and turns its needs into contracts and Forge requests. The title is new and still settling across the industry.</p></div>
+    <div class="role"><h3>IT and OT engineering</h3><p>Their work moves from coding each ticket to owning contracts, the Forge pipeline and the run-time platform. Fewer change requests, more ownership of what every request is built on.</p></div>
+  </div>
+</section>
+
+<!-- ============ EDGES ============ -->
+<section aria-labelledby="h-edges">
+  <div class="sec-head">
+    <div><div class="eyebrow"><b>06</b> · Edges, honestly</div>
+      <h2 id="h-edges">Where code alone isn't enough in energy</h2></div>
+    <p>These are the places where the idea needs care in this industry. Some are limits of the architecture; some are costs a group has to accept.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Capsules stay out of the control loop</h3><p>Protection, SCADA control and voltage regulation stay in operational systems. Capsules read replicas and propose. They never operate a breaker.</p></div>
+    <div class="edge"><h3>OT data has a price</h3><p>Reading historian or SCADA replicas pulls capsules into cyber-compliance scope. The replica path has to be designed with the OT security team, and some sites will refuse it.</p></div>
+    <div class="edge"><h3>Forecasts and trading need judgement</h3><p>Load, wind and price forecasts are models. Whether an outage is inside information, or a bid is acceptable, is a person's decision. Capsules gather the facts.</p></div>
+    <div class="edge"><h3>Rules are written in prose</h3><p>"Obstructive" behaviour, vulnerability, hardship: the capsule assembles the evidence and a person decides disputed cases. Every parameter needs a named owner in every country.</p></div>
+    <div class="edge"><h3>Contracts expose bad data</h3><p>Meters in traditional mode, missing event records, half-filled install files from an acquisition: a contract shows the gaps on day one. Closing them still takes field visits and money.</p></div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section aria-labelledby="h-cta">
+  <div class="cta">
+    <div>
+      <div class="eyebrow">07 · For energy and utility leaders</div>
+      <h2 id="h-cta">Planning 2027 at energy-group scale? Let's map your first Data Sphere.</h2>
+      <p>Start with one business line in one country, one sphere and its contract. Forge the routine answers that line asks for every week, prove one of them in a second line, and measure what changes. If it works there, the rest of the group can install it.</p>
+      <a class="btn-li" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      <p class="small">A conversation about your architecture. No sales pitch, no slide deck required.</p>
+    </div>
+    <div>
+      <ol class="pilot">
+        <li><span class="wk">Weeks 1–2</span><b>One business line, one sphere, one contract</b><span>For example Retail in one country and <code class="code" style="color:var(--amber-fill)">billing.v8</code>: connection reference, schema, rules, access and a named owner.</span></li>
+        <li><span class="wk">Weeks 3–6</span><b>Forge 10–20 capsules with tests and owners</b><span>Back-billing guard, tariff-cap check, affordability, payment calculation: the requests sitting in the backlog today.</span></li>
+        <li><span class="wk">Week 7</span><b>One cross-line reuse</b><span>Networks or Field Services installs a capsule from the Exchange with its own parameters, without a new ticket.</span></li>
+        <li><span class="wk">Week 8</span><b>Measure</b><span>Run-time cost per call, latency, routine backlog and audit readiness, against the old path.</span></li>
+      </ol>
+      <p class="pilot-cap">Illustrative pilot plan. Scope and results depend on your systems and data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section aria-labelledby="h-src">
+  <div class="eyebrow"><b>08</b> · Sources</div>
+  <h2 id="h-src" style="font-size:clamp(1.5rem,2.6vw,2rem);margin:10px 0 18px;font-weight:800">Behind every figure, rule and date</h2>
+  <ol class="src">
+    <li id="s1">IEA, <i>Electricity 2026: Grids</i> (February 2026). <a href="https://www.iea.org/reports/electricity-2026/grids" target="_blank" rel="noopener">iea.org/reports/electricity-2026/grids</a></li>
+    <li id="s2">Lawrence Berkeley National Laboratory, <i>Queued Up: 2026 Edition</i> (as of the end of 2025). <a href="https://emp.lbl.gov/publications/queued-2026-edition-characteristics" target="_blank" rel="noopener">emp.lbl.gov/publications/queued-2026-edition-characteristics</a></li>
+    <li id="s3">U.S. EIA, <i>Hurricanes in 2024 led to the most hours without power in the United States in 10 years</i> (1 December 2025). <a href="https://www.eia.gov/todayinenergy/detail.php?id=66744" target="_blank" rel="noopener">eia.gov/todayinenergy/detail.php?id=66744</a></li>
+    <li id="s4">ENTSO-E, <i>28 April 2025 Blackout</i>, expert panel final report (20 March 2026). <a href="https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/" target="_blank" rel="noopener">entsoe.eu/publications/blackout/28-april-2025-iberian-blackout</a></li>
+    <li id="s5">DESNZ, <i>Smart meters in Great Britain, quarterly update June 2026</i>. <a href="https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-june-2026/smart-meters-in-great-britain-quarterly-update-june-2026-statistical-bulletin" target="_blank" rel="noopener">gov.uk, smart meters quarterly update June 2026</a></li>
+    <li id="s6">Ofgem, <i>Ofgem bans suppliers backbilling customers beyond 12 months</i> (2018). <a href="https://www.ofgem.gov.uk/press-release/ofgem-bans-suppliers-backbilling-customers-beyond-12-months" target="_blank" rel="noopener">ofgem.gov.uk, back-billing press release</a></li>
+    <li id="s7">Australian Energy Regulator, <i>Compliance check: billing complaints and incorrect charges</i> (National Energy Retail Rules, rule 30). <a href="https://www.aer.gov.au/system/files/AER%20Compliance%20Check%20-%20billing%20complaints%20and%20incorrect%20charges%20-%20June%202017.PDF" target="_blank" rel="noopener">aer.gov.au, compliance check (PDF)</a></li>
+    <li id="s8">Ofgem, <i>Debt and arrears indicators</i> (Q2 2026). <a href="https://www.ofgem.gov.uk/data/debt-and-arrears-indicators" target="_blank" rel="noopener">ofgem.gov.uk/data/debt-and-arrears-indicators</a></li>
+    <li id="s9">Ofgem, <i>Ofgem confirms changes to the price cap methodology and frequency</i> (August 2022). <a href="https://www.ofgem.gov.uk/press-release/ofgem-confirms-changes-price-cap-methodology-and-frequency-ahead-new-rate-be-announced-later-month" target="_blank" rel="noopener">ofgem.gov.uk, price cap frequency</a></li>
+    <li id="s10">Ofgem, <i>Energy price cap will rise by 4% from October 2026</i> (26 August 2026). <a href="https://www.ofgem.gov.uk/press-release/energy-price-cap-will-rise-4-october-2026" target="_blank" rel="noopener">ofgem.gov.uk, price cap October 2026</a></li>
+    <li id="s11">ACER, <i>Revised REMIT protects EU energy market from manipulation</i> (17 April 2024). <a href="https://www.acer.europa.eu/news/revised-remit-protects-eu-energy-market-manipulation-acer-addresses-stakeholders-questions" target="_blank" rel="noopener">acer.europa.eu, revised REMIT</a></li>
+    <li id="s12">ACER, <i>REMIT investigations</i>. <a href="https://acer.europa.eu/remit/remit-investigations" target="_blank" rel="noopener">acer.europa.eu/remit/remit-investigations</a></li>
+    <li id="s13">ACER, <i>Updated REMIT framework strengthens trust in EU energy markets</i> (9 April 2026). <a href="https://acer.europa.eu/news/updated-remit-framework-strengthens-trust-eu-energy-markets" target="_blank" rel="noopener">acer.europa.eu, updated REMIT framework</a></li>
+    <li id="s14">U.S. International Trade Administration, <i>EU Cybersecurity: NIS2 Directive to be transposed into national law by October 2024</i>. <a href="https://www.trade.gov/market-intelligence/eu-cybersecurity-nis2-directive-be-transposed-national-law-october-2024" target="_blank" rel="noopener">trade.gov, NIS2</a></li>
+    <li id="s15">ACER, <i>Cybersecurity network code for electricity</i> (Delegated Regulation (EU) 2024/1366). <a href="https://www.acer.europa.eu/electricity/cybersecurity-network-code" target="_blank" rel="noopener">acer.europa.eu/electricity/cybersecurity-network-code</a></li>
+    <li id="s16">FERC, <i>Order No. 907, Supply chain and internal network security monitoring: CIP-015-1</i>, Docket RM24-7-000 (26 June 2025). <a href="https://www.ferc.gov/sites/default/files/2025-06/RM24-7-000.pdf" target="_blank" rel="noopener">ferc.gov, RM24-7-000 (PDF)</a></li>
+    <li id="s17">pv magazine, <i>Grid balancing costs up 10% in Great Britain, may hit GBP 8 billion in 2030</i> (13 June 2025, citing NESO). <a href="https://www.pv-magazine.com/2025/06/13/grid-balancing-costs-up-10-in-great-britain-may-hit-gbp-8-billion-in-2030/" target="_blank" rel="noopener">pv-magazine.com, GB balancing costs</a></li>
+    <li id="s18">Modo Energy, <i>Constraints in Great Britain: Scottish wind curtailment and what it means for BESS</i> (4 March 2026). <a href="https://modoenergy.com/research/gb-great-britain-battery-energy-storage-curtailment-wind-constraint-scotland-costs" target="_blank" rel="noopener">modoenergy.com, GB constraints</a></li>
+    <li id="s19">Ofgem, <i>Check if you can get a payment for a power cut</i> (guaranteed standards and Priority Services Register help). <a href="https://www.ofgem.gov.uk/information-consumers/check-if-you-can-get-payment-power-cut" target="_blank" rel="noopener">ofgem.gov.uk, power cut payments</a></li>
+    <li id="s20">Energy-Storage.news, <i>Australia's Cheaper Home Batteries Program officially passes 500,000 installations</i> (2026). <a href="https://www.energy-storage.news/australias-cheaper-home-batteries-program-officially-passes-500000-installations/" target="_blank" rel="noopener">energy-storage.news, 500,000 installations</a></li>
+    <li id="s21">pv magazine Australia, <i>Regulator ramps up inspections as solar battery installations surge</i> (2 March 2026). <a href="https://www.pv-magazine-australia.com/2026/03/02/regulator-ramps-up-inspections-as-solar-battery-installations-surge/" target="_blank" rel="noopener">pv-magazine-australia.com, CER inspections</a></li>
+  </ol>
+</section>
+
+<footer>
+  <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Estravia Energy Group and Sunquay are fictional composites. Industry facts are sourced; company figures are illustrative.</div>
+  <div>Figures marked illustrative are examples, not measurements.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function $(s){return document.querySelector(s);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function ramp(t,a,b){return clamp((t-a)/(b-a),0,1);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* ---------------- data ---------------- */
+var GS=[
+ {id:"customer",name:"Customer",c:"customer.v4",owner:"Group Customer Data Officer",holds:"Accounts, premises, priority-register flags, consents, contact preferences",from:"Three billing platforms, CRM; Sunquay CRM after onboarding",relays:["PRC","CMT","CNS"]},
+ {id:"assets",name:"Assets",c:"asset.v6",owner:"Group Head of Asset Management",holds:"Plants, lines, transformers, chargers, condition and maintenance history",from:"EAM, GIS, historian replicas",relays:["AHS"]},
+ {id:"finance",name:"Finance",c:"finance.v3",owner:"Group Financial Controller",holds:"Ledgers, invoices, settlements, accruals",from:"ERP (two instances), treasury",relays:["3WM"]},
+ {id:"people",name:"People",c:"people.v2",owner:"Group HR Director, with the CISO for OT access",holds:"Staff, contractors, competences, permits to work, OT access rights",from:"HR system, training records, identity and access management",relays:["PTW","OTA"]},
+ {id:"supplier",name:"Supplier",c:"supplier.v3",owner:"Group Procurement Director",holds:"Vendors, contracts, sanctions status, certifications",from:"Procurement suite, supplier portal",relays:["SSC"]},
+ {id:"rules",name:"Regulation",c:"rules.v2",owner:"Group Regulatory Affairs",holds:"Obligations, deadlines, cap levels and rule parameters per country",from:"Regulatory register, legal library",relays:["OBL"]}
+];
+var LINES=[
+ {id:"gen",code:"GEN",name:"Generation",what:"Gas, wind, solar, hydro and storage",cc:["ES","DE","US","AU","CL","ZA"],legacy:"Plant SCADA · historians",tickets:120,answer:null,
+  spheres:[{id:"plant",name:"Plant",c:"plant.v4",owner:"Head of Generation Performance",holds:"Output, availability, curtailment instructions, event records",from:"Plant SCADA replicas, historians",relays:["CUR","EVD"]}]},
+ {id:"net",code:"NET",name:"Networks",what:"Distribution in GB and Spain; transmission and distribution in Chile",cc:["GB","ES","CL"],legacy:"ADMS · OMS · GIS",tickets:260,answer:"Yes · March list",
+  spheres:[{id:"network",name:"Network",c:"network.v7",owner:"Head of Network Operations",holds:"Topology, feeders, outages, fault events, connection applications",from:"ADMS and OMS replicas, GIS, connections portal",relays:["OSC","CQS","RST"]}]},
+ {id:"ret",code:"RET",name:"Retail",what:"Homes and businesses in six countries",cc:["GB","IE","ES","DE","AU","US"],legacy:"CIS ×3 · MDM · CRM",tickets:410,answer:"No · flag cleared",
+  spheres:[{id:"meter",name:"Metering",c:"meter.v5",owner:"Head of Metering Data",holds:"Reads, meter events, smart-mode status",from:"MDM, head-end systems",relays:["RAN","SMH"]},
+           {id:"billing",name:"Billing",c:"billing.v8",owner:"Head of Billing Operations",holds:"Bills, tariffs, payments, debt and payment plans",from:"Three CIS and billing platforms",relays:["BBG","CAP","AFF","PAY"]}]},
+ {id:"trd",code:"TRD",name:"Trading",what:"Desks in London, Madrid and Houston",cc:["GB","ES","US"],legacy:"ETRM · market gateways",tickets:95,answer:null,
+  spheres:[{id:"trades",name:"Trades",c:"trades.v3",owner:"Head of Trading Operations",holds:"Orders, positions, unavailability events, disclosures",from:"ETRM, market gateways",relays:["INS"]}]},
+ {id:"evc",code:"EVC",name:"EV Charging",what:"Public hubs and workplace charging",cc:["GB","ES","DE","AU"],legacy:"CPMS · roaming links",tickets:80,answer:"Not recorded",
+  spheres:[{id:"charge",name:"Charging",c:"charge.v2",owner:"Head of EV Charging Operations",holds:"Chargers, sessions, faults, roaming partners",from:"Charge-point management system",relays:["CUP"]}]},
+ {id:"fld",code:"FLD",name:"Field Services",what:"Metering, network and install crews",cc:["GB","ES","AU","US"],legacy:"WFM · mobile job apps",tickets:135,answer:"Ask call centre",
+  spheres:[{id:"work",name:"Field work",c:"work.v3",owner:"Head of Field Planning",holds:"Jobs, crews, skills, parts, appointments",from:"Workforce management, mobile apps",relays:["DSP"]}]},
+ {id:"sqy",code:"SQY",name:"Sunquay",acq:true,what:"Home solar and battery installer, acquired 2026",cc:["AU","GB"],legacy:"Job system · own CRM",tickets:40,answer:"Own CRM · unknown",
+  spheres:[{id:"home",name:"Home energy",c:"home.v1",owner:"Sunquay Head of Operations",holds:"Installs, devices, warranties, install evidence",from:"Sunquay job system, device makers' clouds",relays:["IEV"]}]}
+];
+var ALL=["gen","net","ret","trd","evc","fld","sqy"];
+var CAPS={
+ PRC:{n:"priority-register-check",k:"lookup",sp:"customer",ow:"Group Customer Data Officer",t:29,v:"2.1.0",by:["net","ret","evc","fld","sqy"],d:"Is this person or premises on a priority services or medical register, from which source, since when. One answer for every line."},
+ CMT:{n:"customer-match",k:"match",sp:"customer",ow:"Group Customer Data Officer",t:41,v:"3.0.2",by:["net","ret","evc","sqy"],d:"Finds the same customer across brands, countries and acquired systems, with the match evidence."},
+ CNS:{n:"consent-check",k:"rules check",sp:"customer",ow:"Group Data Protection Officer",t:24,v:"1.4.0",by:["ret","evc","sqy"],d:"May we contact this customer, for this purpose, on this channel? Returns the consent record used."},
+ AHS:{n:"asset-health-score",k:"calculation",sp:"assets",ow:"Group Head of Asset Management",t:33,v:"1.2.1",by:["gen","net","evc"],d:"Condition score from age, inspections, faults and loading, with the inputs that drove it."},
+ "3WM":{n:"invoice-three-way-match",k:"match",sp:"finance",ow:"Group Financial Controller",t:38,v:"2.0.0",by:ALL,d:"Matches purchase order, goods or service receipt and invoice before payment."},
+ PTW:{n:"permit-to-work-check",k:"rules check",sp:"people",ow:"Group Head of Health and Safety",t:36,v:"1.6.0",by:["gen","net","fld","sqy"],d:"Does this person hold valid competences and authorisations for this job, in this country, today?"},
+ OTA:{n:"ot-access-review",k:"monitor",sp:"people",ow:"Chief Information Security Officer",t:27,v:"1.1.0",by:["gen","net","trd"],d:"Daily comparison of OT access rights with roles, permits and leavers. Flags go to the OT security lead."},
+ SSC:{n:"supplier-sanctions-screen",k:"rules check",sp:"supplier",ow:"Group Procurement Director",t:30,v:"1.3.0",by:ALL,d:"Screens suppliers and their owners against the sanctions lists the group subscribes to."},
+ OBL:{n:"obligation-calendar",k:"lookup",sp:"rules",ow:"Group Regulatory Affairs",t:18,v:"1.0.4",by:ALL,d:"Which regulatory deadlines and reports fall due, per country and business line."},
+ OSC:{n:"outage-scope",k:"calculation",sp:"network",ow:"Head of Network Operations",t:44,v:"2.2.0",by:["net","ret"],d:"Which feeders and premises are off supply, from breaker and fault events."},
+ CQS:{n:"connection-queue-status",k:"lookup",sp:"network",ow:"Head of Connections",t:26,v:"1.5.0",by:["net","gen","sqy"],d:"Where is this connection application, what is it waiting for, and what is the next milestone."},
+ RST:{n:"restoration-order",k:"calculation",sp:"network",ow:"Head of Network Operations",t:31,v:"1.1.2",by:["net"],d:"Ranks switching steps by premises and priority customers restored. A control engineer confirms."},
+ CUR:{n:"curtailment-reconcile",k:"match",sp:"plant",ow:"Head of Generation Performance",t:35,v:"1.3.0",by:["gen","trd"],d:"Matches curtailment instructions, metered output and payments per site and settlement period."},
+ EVD:{n:"event-data-completeness",k:"monitor",sp:"plant",ow:"Head of Generation Performance",t:22,v:"1.0.1",by:["gen"],d:"Checks that every site recorded the event data its contract requires, within a day of any event."},
+ RAN:{n:"read-anomaly-detect",k:"monitor",sp:"meter",ow:"Head of Metering Data",t:39,v:"2.4.0",by:["ret","net"],d:"Flags reads far from history or estimates, with the read sequence that triggered it."},
+ SMH:{n:"smart-mode-health",k:"monitor",sp:"meter",ow:"Head of Metering Data",t:21,v:"1.2.0",by:["ret","fld"],d:"Which smart meters stopped communicating, since when, and how many bills were estimated since."},
+ BBG:{n:"backbill-guard",k:"rules check",sp:"billing",ow:"Head of Billing Operations, GB",t:34,v:"1.2.0",by:["ret"],d:"Holds charges older than the country's back-billing limit; sends access-refusal cases to a billing specialist."},
+ CAP:{n:"tariff-cap-check",k:"rules check",sp:"billing",ow:"Head of Pricing",t:28,v:"3.1.0",by:["ret"],d:"Checks every default tariff against the cap levels in force for its period and region."},
+ AFF:{n:"repayment-affordability",k:"calculation",sp:"billing",ow:"Head of Customer Financial Support",t:32,v:"1.4.0",by:["ret"],d:"Proposes instalments from stated income, debt and the country's rules. A person approves."},
+ PAY:{n:"outage-payment-calc",k:"calculation",sp:"billing",ow:"Head of Customer Care",t:30,v:"1.2.0",by:["ret","net"],d:"Guaranteed-standard payments after supply interruptions, each country's scheme as parameters."},
+ INS:{n:"inside-info-check",k:"rules check",sp:"trades",ow:"Head of Trading Compliance",t:26,v:"1.1.0",by:["trd"],d:"Flags unavailability events that may need disclosure and records when and where they were published."},
+ CUP:{n:"charger-uptime",k:"calculation",sp:"charge",ow:"Head of EV Charging Operations",t:20,v:"1.0.3",by:["evc"],d:"Uptime per charger and site against each country's reporting rules."},
+ DSP:{n:"crew-dispatch-rank",k:"calculation",sp:"work",ow:"Head of Field Planning",t:37,v:"2.0.1",by:["fld","net","ret","sqy"],d:"Ranks qualified crews for a job by distance, skills, permits and workload."},
+ IEV:{n:"install-evidence-check",k:"extraction",sp:"home",ow:"Sunquay Head of Installation Quality",t:25,v:"1.0.0",by:["sqy","fld"],lm:true,d:"Checks each install has the required photos and labels. Wraps a small, declared local image model, tested like everything else."}
+};
+var SPH={};GS.forEach(function(g){SPH[g.id]={s:g,group:true};});
+LINES.forEach(function(l){l.spheres.forEach(function(s){SPH[s.id]={s:s,line:l};});});
+function ownerLine(code){var sp=SPH[CAPS[code].sp];return sp.line?sp.line.id:null;}
+function usesOf(ln){var out=[];Object.keys(CAPS).forEach(function(c){var cp=CAPS[c];if(cp.by===ALL)return;if(cp.by.indexOf(ln.id)>=0&&ownerLine(c)!==ln.id)out.push(c);});return out;}
+var LBYID={};LINES.forEach(function(l){LBYID[l.id]=l;});
+
+var CONS=[
+ {id:"storm",name:"Storm outage",title:"Storm on two networks",intro:"An illustrative storm crosses Great Britain and northern Spain overnight. 41,800 premises lose supply.",
+  steps:[
+   {cap:"OSC",t:"Scope the outage",d:"Feeders and premises off supply from breaker and fault events. Both countries, one list."},
+   {cap:"PRC",t:"Find priority customers",d:"1,240 priority-register households, 212 relying on medical equipment. Networks and Retail see the same list."},
+   {cap:"RST",t:"Propose restoration order",d:"Switching steps ranked by premises and priority customers restored.",dp:"Control engineer confirms"},
+   {cap:"PTW",t:"Check crews and contractors",d:"Only people with valid permits and competences, mutual-aid contractors included."},
+   {cap:"DSP",t:"Dispatch",d:"Nearest qualified crews get the jobs; welfare visits to priority customers go first."},
+   {cap:"PAY",t:"Calculate payments",d:"Guaranteed-standard payments per country, each scheme a parameter.",dp:"Care lead approves exceptions"}]},
+ {id:"meter",name:"Meter anomaly",title:"A meter read that doesn't fit",intro:"A smart meter in Manchester has been in traditional mode for 14 months. Bills were estimated. An actual read finally arrives.",
+  steps:[
+   {cap:"RAN",t:"Spot the anomaly",d:"The read implies 3.1 times the estimated use. Flagged with the read history."},
+   {cap:"SMH",t:"Check the meter",d:"Not communicating since last September: a communications fault, no tampering pattern."},
+   {cap:"BBG",t:"Apply the back-billing limit",d:"14 months unbilled. The GB parameter allows 12, so two months come off the bill."},
+   {cap:"PRC",t:"Check circumstances",d:"The customer is on the priority register: phone first, no letter-only contact."},
+   {cap:"AFF",t:"Offer a payment plan",d:"Instalments sized to stated income and the country's debt rules.",dp:"Billing specialist reviews"},
+   {cap:"DSP",t:"Book the fix",d:"A field visit to restore smart mode, booked with the qualified crew nearest."}]},
+ {id:"sqy",name:"Sunquay onboarding",title:"Onboarding the acquired installer",intro:"Sunquay installs home solar and batteries in Australia and the UK. Its data sits in a job system, its own CRM and device makers' clouds.",
+  steps:[
+   {cap:null,sp:"home",t:"Write the contracts",d:"home.v1 for installs and devices; Sunquay's CRM mapped to customer.v4, its jobs to work.v3. Week 1.",dp:"Contract owners sign"},
+   {cap:"CMT",t:"Match customers",d:"38,400 Sunquay customers; 9,100 already buy power from Estravia Retail. Week 2."},
+   {cap:"PTW",t:"Check installers",d:"Licences and competences checked with Australian and UK parameters. Week 3."},
+   {cap:"IEV",t:"Check install evidence",d:"Photo and label evidence per install, read by a small declared local model. Week 4."},
+   {cap:"CNS",t:"Offer a battery programme",d:"Battery owners who consented become eligible for a virtual power plant offer. Week 6.",dp:"Retail product owner approves"}]}
+];
+var BEATS=[
+ {id:"today",label:"Today",dur:9000,title:"Today: one question, five answers",
+  text:"Estravia grew by acquisition: six businesses, eight countries and three billing platforms in Retail alone. Ask “is this customer on a priority register?” and Networks, Retail, EV Charging, Field Services and the newly bought Sunquay each answer from their own system, on their own date. Every new rule becomes a ticket in each line's backlog. The same back-billing check has been hand-coded four times, once per country."},
+ {id:"spheres",label:"Spheres",dur:8000,title:"Data Spheres on a shared bus",
+  text:"The group draws Data Spheres around its real domains. Six are group spheres that every line shares: Customer, Assets, Finance, People, Supplier and Regulation. Seven belong to business lines, and Sunquay's will be the eighth. Each is reached only through a versioned contract, such as customer.v4. Source systems stay where they are, data keeps flowing in, and nothing is copied across spheres."},
+ {id:"forge",label:"Forge",dur:11000,title:"The Forge builds one capsule",
+  text:"Billing Operations in Great Britain asks in plain English. The Forge, the only place a model runs, reads the billing.v8 contract, writes a small program and 34 tests, runs them in a sandbox and checks data access against the contract. The Head of Billing Operations approves. Then the isolator opens: from here on, backbill-guard is plain code with zero model calls."},
+ {id:"reuse",label:"Reuse",dur:9000,title:"Installed across the group, with parameters",
+  text:"backbill-guard goes into the Capsule Exchange. Ireland, Spain and Australia install it instead of raising tickets. Each country's limit is a parameter owned by a local rule owner, so there is one program and four settings. Group capsules spread the same way: priority-register-check now answers Networks, Retail, EV Charging and Field Services from one place, and Sunquay joins after onboarding."},
+ {id:"cons",label:"Constellations",dur:13000,title:"Constellations cross the group",text:""},
+ {id:"outcome",label:"Outcome",dur:9000,title:"Twelve months later (illustrative)",
+  text:"The routine backlog falls because lines install capsules instead of raising tickets. One back-billing capsule with four parameter sets replaces four hand-built checks. Sunquay's data runs on group capsules within six weeks. The model still builds and regenerates; every routine answer at run time is plain code. All figures here are illustrative."}
+];
+
+/* ---------------- state ---------------- */
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var S={beat:0,t:0,playing:!reduce,con:0,sel:null,mode:null,visible:true};
+if(reduce){S.beat=4;S.con=0;S.t=1;}else{S.t=0.72;}
+var svg=$("#sld"),R={},Lo=null;
+
+/* ---------------- layout ---------------- */
+function textW(s,fs,mono){return s.length*fs*(mono?0.62:0.56);}
+function layout(mode){
+ var L={mode:mode};
+ if(mode==="L"){
+  L.W=1200;var top=12,bh=112;L.busY=162;
+  L.forge={x:20,y:top,w:134,h:bh,cx:87,cy:top+42,r:27,label:[87,top+87],sub:[87,top+103],fsL:15,fsS:12};
+  L.exch={x:1046,y:top,w:134,h:bh,cx:1113,label:[1113,top+87],sub:[1113,top+103],fsL:15,fsS:12,grid:{x:1083,y:top+14,cols:5,rows:3,s:11,g:4}};
+  L.busX0=87;L.busX1=1113;
+  L.forgeLink=[[87,top+bh],[87,L.busY]];L.sw={x:87,y:top+bh+8,len:26,vertical:true};
+  L.exchLink=[[1113,top+bh],[1113,L.busY]];L.exBrk={x:1113,y:top+bh+25};
+  var gx0=166,gslot=(1036-166)/6;
+  L.gs=GS.map(function(g,i){var w=gslot-10,x=gx0+i*gslot+5,y=top,cx=x+w/2;
+   return {x:x,y:y,w:w,h:bh,cx:cx,cy:y+bh/2,tap:[[cx,y+bh],[cx,L.busY]],brk:{x:cx,y:y+bh+25},route:[[cx,y+bh/2],[cx,L.busY]],
+    nameY:y+26,plateY:y+36,plateH:22,relayY:y+85,relayR:15,fsN:16,fsP:13,fsR:12};});
+  var colW=(1200-40)/7,lb=220;
+  L.lines=LINES.map(function(ln,i){
+   var cx=20+colW*(i+0.5),w=150,x=cx-75,o={cx:cx};
+   o.drop=[[cx,L.busY],[cx,lb]];o.brk={x:cx,y:(L.busY+lb)/2};o.lbus=[[cx-68,lb],[cx+68,lb]];
+   o.name={x:cx,y:lb+24,anchor:"middle",fs:16};
+   var y=lb+40;o.tapIn=[[cx,lb],[cx,y]];
+   o.sp=ln.spheres.map(function(){var b={x:x,y:y,w:w,h:86,cx:cx,cy:y+43,nameY:y+22,plateY:y+31,plateH:20,relayY:y+67,relayR:15,fsN:15,fsP:13,fsR:11};b.route=[[cx,b.cy],[cx,L.busY]];y+=94;return b;});
+   o.legacy={x:x,y:lb+40,w:w,h:86,fs:13};
+   o.flag={cx:cx,y:lb+40+86+10,maxw:w,fs:11.5};
+   o.src={x:cx,y:y+8,anchor:"middle",fs:12,maxc:24};
+   var u=usesOf(ln),rows=Math.max(1,Math.ceil(u.length/4));
+   o.uses={x:x+(w-(4*33+3*6))/2,y:y+24,perRow:4,cw:33,ch:19,g:6,fs:11.5};
+   o.usesBottom=o.uses.y+rows*25;
+   o.cc={y:0,cw:22,ch:20,g:3,fs:11.5,n:ln.cc.length};
+   o.frame=ln.acq?{x:cx-79,y:L.busY+14,w:158}:null;
+   return o;});
+  var maxB=0;L.lines.forEach(function(o){if(o.usesBottom>maxB)maxB=o.usesBottom;});
+  L.H=maxB+62;
+  L.lines.forEach(function(o){o.feed=[[o.cx,o.usesBottom+2],[o.cx,L.H-36]];o.cc.y=L.H-30;o.cc.x0=o.cx-(o.cc.n*(o.cc.cw+o.cc.g)-o.cc.g)/2;if(o.frame)o.frame.h=L.H-6-o.frame.y;});
+ } else {
+  L.W=360;L.busY=186;
+  L.forge={x:8,y:8,w:160,h:58,cx:36,cy:37,r:19,label:[64,33],sub:[64,50],anchor:"start",fsL:14,fsS:11};
+  L.exch={x:192,y:8,w:160,h:58,cx:272,label:[248,33],sub:[248,50],anchor:"start",fsL:14,fsS:11,grid:{x:200,y:19,cols:3,rows:3,s:9,g:3}};
+  L.busX0=9;L.busX1=351;
+  L.forgeLink=[[88,66],[88,74],[128,74],[128,L.busY]];L.sw={x:96,y:74,len:22,vertical:false};
+  L.exchLink=[[272,66],[272,74],[240,74],[240,L.busY]];L.exBrk={x:256,y:74};
+  var xs=[20,132,244];
+  L.gs=GS.map(function(g,i){var col=i%3,row=i<3?0:1,w=104,h=84,x=xs[col],y=row?204:84,cx=x+w/2;
+   var tap=row?[[cx,y],[cx,L.busY]]:[[cx,y+h],[cx,L.busY]];
+   return {x:x,y:y,w:w,h:h,cx:cx,cy:y+h/2,tap:tap,brk:{x:cx,y:row?(y+L.busY)/2:(y+h+L.busY)/2},route:[[cx,y+h/2],[cx,L.busY]],
+    nameY:y+19,plateY:y+26,plateH:18,relayY:y+63,relayR:12,fsN:13.5,fsP:11,fsR:10};});
+  var left=[0,1,3,4],right=[2,5,6],yL=312,yR=312,cells=[];
+  function cell(i,side,y0){
+   var ln=LINES[i],cx0=side?184:18,w=158,o={side:side};
+   var riserX=side?351:9,tapY=y0+10;
+   o.cx=cx0+w/2;o.tapY=tapY;
+   o.drop=side?[[riserX,tapY],[cx0+w-6,tapY]]:[[riserX,tapY],[cx0+6,tapY]];
+   o.brk={x:side?cx0+w-6:cx0+6,y:tapY};
+   o.lbus=null;
+   o.name={x:side?cx0+2:cx0+18,y:y0+15,anchor:"start",fs:14};
+   o.cc={x0:side?cx0+2:cx0+18,y:y0+22,cw:21,ch:17,g:3,fs:10.5,n:ln.cc.length};
+   var y=y0+46;
+   o.sp=ln.spheres.map(function(){var b={x:cx0,y:y,w:w,h:72,cx:cx0+w/2,cy:y+36,nameY:y+18,plateY:y+25,plateH:18,relayY:y+56,relayR:12.5,fsN:13,fsP:11,fsR:9.5};
+     b.route=side?[[b.cx,b.cy],[cx0+w,b.cy],[riserX,b.cy],[riserX,L.busY]]:[[b.cx,b.cy],[cx0,b.cy],[riserX,b.cy],[riserX,L.busY]];y+=78;return b;});
+   o.legacy={x:cx0,y:y0+46,w:w,h:72,fs:11.5};
+   o.flag={cx:cx0+w/2,y:y0+46+72+6,maxw:w,fs:11};
+   o.src={x:cx0+2,y:y+7,anchor:"start",fs:11,maxc:30};
+   var u=usesOf(ln),rows=Math.max(1,Math.ceil(u.length/4));
+   o.uses={x:cx0+2,y:y+15,perRow:4,cw:34,ch:17,g:4,fs:10.5};
+   o.usesBottom=o.uses.y+rows*21;
+   o.bottom=o.usesBottom+10;
+   o.frame=ln.acq?{x:cx0-4,y:y0-4,w:w+8,h:o.bottom-y0+4}:null;
+   o.feed=null;
+   cells[i]=o;return o.bottom;
+  }
+  left.forEach(function(i){yL=cell(i,0,yL)+8;});
+  right.forEach(function(i){yR=cell(i,1,yR)+8;});
+  L.lines=cells;L.H=Math.max(yL,yR)+4;
+  L.riserL=[[9,L.busY],[9,cells[4].tapY]];L.riserR=[[351,L.busY],[351,cells[6].tapY]];
+ }
+ return L;
+}
+
+/* ---------------- build svg ---------------- */
+function pts(a){return a.map(function(p){return p[0]+","+p[1];}).join(" ");}
+function line(a,cls,parent){return el("polyline",{points:pts(a),"class":cls},parent);}
+function wrapLines(s,maxc){var w=s.split(" "),out=[],cur="";w.forEach(function(x){if((cur+" "+x).trim().length>maxc&&cur){out.push(cur);cur=x;}else cur=(cur+" "+x).trim();});if(cur)out.push(cur);return out;}
+function plate(g,x,y,h,txt,fs){var pg=el("g",{"class":"plate"},g);var w=textW(txt,fs,true)+14;el("rect",{x:x,y:y,width:w,height:h,rx:2},pg);el("text",{x:x+7,y:y+h/2+fs*0.36,"font-size":fs},pg,txt);return pg;}
+function relayRow(g,codes,cx,y,r,fs,store){var n=codes.length,step=2*r+5,x0=cx-(n*step-5)/2+r;
+ codes.forEach(function(c,i){var rg=el("g",{"class":"relay hit fade",tabindex:"0",role:"button","aria-label":"Capsule "+c+", "+CAPS[c].n},g);
+  el("circle",{cx:x0+i*step,cy:y,r:r},rg);el("text",{x:x0+i*step,y:y+fs*0.36,"text-anchor":"middle","font-size":fs},rg,c);
+  rg.dataset.kind="cap";rg.dataset.id=c;store[c]=rg;});}
+
+function build(){
+ var w=svg.parentNode.clientWidth||svg.clientWidth||1200;
+ var mode=w>=980?"L":"P";
+ S.mode=mode;Lo=layout(mode);
+ while(svg.lastChild&&svg.lastChild.tagName!=="title")svg.removeChild(svg.lastChild);
+ svg.setAttribute("viewBox","0 0 "+Lo.W+" "+Lo.H);
+ svg.setAttribute("class",mode==="P"?"portrait":"");
+ R={relays:{},spheres:{},lines:{},flows:[],chips:{},cc:{}};
+ var gWires=el("g",{},svg),gPath=el("g",{},svg),gBoxes=el("g",{},svg),gTop=el("g",{},svg);
+ R.gPath=gPath;
+ /* bus */
+ R.bus=line([[Lo.busX0,Lo.busY],[Lo.busX1,Lo.busY]],"w bus",gWires);
+ R.busFlow=line([[Lo.busX0,Lo.busY],[Lo.busX1,Lo.busY]],"flow",gWires);R.flows.push(R.busFlow);
+ R.busLen=Lo.busX1-Lo.busX0;
+ var bl=el("text",{x:Lo.mode==="L"?Lo.busX0+14:14,y:Lo.mode==="L"?Lo.busY-9:Lo.busY-7,"class":"tm","font-size":Lo.mode==="L"?12:9.5,"letter-spacing":Lo.mode==="L"?"1.2":"0",style:"font-weight:600"},gTop,"GROUP BUS");
+ R.busLbl=bl;if(Lo.mode!=="L")bl.style.display="none";
+ if(Lo.riserL){R.risers=[line(Lo.riserL,"w bus",gWires),line(Lo.riserR,"w bus",gWires)];R.risers.forEach(function(r){r.setAttribute("style","stroke-width:5");});}
+ /* forge */
+ var fg=el("g",{"class":"hit",tabindex:"0",role:"button","aria-label":"The Forge"},gBoxes);fg.dataset.kind="forge";
+ el("rect",{x:Lo.forge.x,y:Lo.forge.y,width:Lo.forge.w,height:Lo.forge.h,"class":"box",style:"stroke:var(--amber-fill)"},fg);
+ R.forgeSym=el("circle",{cx:Lo.forge.cx,cy:Lo.forge.cy,r:Lo.forge.r,"class":"forge-sym"},fg);
+ var r=Lo.forge.r,cx=Lo.forge.cx,cy=Lo.forge.cy;
+ el("path",{d:"M"+(cx-r*0.6)+","+cy+" C"+(cx-r*0.3)+","+(cy-r*0.7)+" "+(cx-r*0.05)+","+(cy-r*0.7)+" "+cx+","+cy+" S"+(cx+r*0.3)+","+(cy+r*0.7)+" "+(cx+r*0.6)+","+cy,"class":"forge-wave"},fg);
+ el("text",{x:Lo.forge.label[0],y:Lo.forge.label[1],"text-anchor":Lo.forge.anchor||"middle","class":"tn","font-size":Lo.forge.fsL},fg,"THE FORGE");
+ el("text",{x:Lo.forge.sub[0],y:Lo.forge.sub[1],"text-anchor":Lo.forge.anchor||"middle","class":"ts","font-size":Lo.forge.fsS},fg,"model runs here only");
+ R.forge=fg;
+ R.forgeLink=line(Lo.forgeLink,"w",gWires);
+ /* switch blade */
+ R.swBlade=el("line",{"class":"w",style:"stroke-width:3.5;stroke-linecap:round"},gTop);
+ el("circle",{cx:Lo.sw.x,cy:Lo.sw.y,r:3.5,style:"fill:var(--ink2)"},gTop);
+ /* exchange */
+ var xg=el("g",{"class":"hit",tabindex:"0",role:"button","aria-label":"Capsule Exchange"},gBoxes);xg.dataset.kind="exch";
+ el("rect",{x:Lo.exch.x,y:Lo.exch.y,width:Lo.exch.w,height:Lo.exch.h,"class":"box",style:"stroke:var(--amber-fill)"},xg);
+ R.exCells=[];var gd=Lo.exch.grid;
+ for(var rr=0;rr<gd.rows;rr++)for(var cc=0;cc<gd.cols;cc++){R.exCells.push(el("rect",{x:gd.x+cc*(gd.s+gd.g),y:gd.y+rr*(gd.s+gd.g),width:gd.s,height:gd.s,rx:gd.s/2,"class":"exch-cell"},xg));}
+ el("text",{x:Lo.exch.label[0],y:Lo.exch.label[1],"text-anchor":Lo.exch.anchor||"middle","class":"tn","font-size":Lo.exch.fsL},xg,Lo.mode==="L"?"EXCHANGE":"EXCHANGE");
+ el("text",{x:Lo.exch.sub[0],y:Lo.exch.sub[1],"text-anchor":Lo.exch.anchor||"middle","class":"ts","font-size":Lo.exch.fsS},xg,Lo.mode==="L"?"capsule catalogue":"install, don't ticket");
+ R.exch=xg;
+ R.exchLink=line(Lo.exchLink,"w",gWires);
+ R.exBrk=el("rect",{x:Lo.exBrk.x-6,y:Lo.exBrk.y-6,width:12,height:12,"class":"brk"},gTop);
+ /* group spheres */
+ R.gs=[];
+ GS.forEach(function(g,i){var b=Lo.gs[i];
+  var tap=line(b.tap,"w",gWires);
+  var brk=el("rect",{x:b.brk.x-6,y:b.brk.y-6,width:12,height:12,"class":"brk"},gTop);
+  var hg=el("g",{"class":"hit fade",tabindex:"0",role:"button","aria-label":"Group sphere "+g.name+", contract "+g.c},gBoxes);hg.dataset.kind="sphere";hg.dataset.id=g.id;
+  el("rect",{x:b.x,y:b.y,width:b.w,height:b.h,"class":"box"},hg);
+  el("text",{x:b.x+9,y:b.nameY,"class":"tn","font-size":b.fsN},hg,g.name);
+  var pl=plate(hg,b.x+9,b.plateY,b.plateH,g.c,b.fsP);
+  var rg=el("g",{},hg);relayRow(rg,g.relays,b.cx,b.relayY,b.relayR,b.fsR,R.relays);
+  R.gs.push({g:hg,tap:tap,brk:brk,plate:pl,relays:rg});R.spheres[g.id]=hg;});
+ /* lines */
+ LINES.forEach(function(ln,i){var o=Lo.lines[i],rec={};R.lines[ln.id]=rec;
+  if(o.frame){rec.frame=el("rect",{x:o.frame.x,y:o.frame.y,width:o.frame.w,height:o.frame.h,"class":"acq-frame",rx:3},gWires);
+   if(Lo.mode==="L"){rec.frameLbl=el("text",{x:o.cx+10,y:o.frame.y+19,"class":"tm","font-size":11,style:"fill:var(--amber);font-weight:600"},gTop);el("tspan",{x:o.cx+9},rec.frameLbl,"ACQUIRED");el("tspan",{x:o.cx+9,dy:13},rec.frameLbl,"2026");}
+   else rec.frameLbl=el("text",{x:o.frame.x+o.frame.w-6,y:o.cc.y+o.cc.ch-4,"text-anchor":"end","class":"tm","font-size":10,style:"fill:var(--amber);font-weight:600"},gTop,"ACQUIRED 2026");}
+  rec.drop=line(o.drop,"w",gWires);
+  rec.dropFlow=line(o.drop,"flow",gWires);R.flows.push(rec.dropFlow);
+  rec.brk=el("rect",{x:o.brk.x-6.5,y:o.brk.y-6.5,width:13,height:13,"class":"brk"},gTop);
+  if(o.lbus){rec.lbus=line(o.lbus,"w lbus",gWires);rec.tapIn=line(o.tapIn,"w",gWires);}
+  if(o.feed){rec.feed=line(o.feed,"w",gWires);
+   var fx=o.feed[1][0],fy=o.feed[1][1];rec.arrow=el("path",{d:"M"+(fx-6)+","+(fy-8)+" L"+fx+","+fy+" L"+(fx+6)+","+(fy-8),"class":"w"},gWires);}
+  var hg=el("g",{"class":"hit",tabindex:"0",role:"button","aria-label":"Business line "+ln.name},gTop);hg.dataset.kind="line";hg.dataset.id=ln.id;
+  rec.name=el("text",{x:o.name.x,y:o.name.y,"text-anchor":o.name.anchor,"class":"tn halo lbl-u","font-size":o.name.fs},hg,ln.name);
+  /* country chips */
+  rec.cc={};var ccg=el("g",{},gTop);
+  ln.cc.forEach(function(c,k){var x=o.cc.x0+k*(o.cc.cw+o.cc.g);var g2=el("g",{"class":"ccx"},ccg);
+   el("rect",{x:x,y:o.cc.y,width:o.cc.cw,height:o.cc.ch,rx:2},g2);el("text",{x:x+o.cc.cw/2,y:o.cc.y+o.cc.ch/2+o.cc.fs*0.36,"text-anchor":"middle","font-size":o.cc.fs},g2,c);rec.cc[c]=g2;});
+  /* legacy box */
+  var lg=el("g",{"class":"legacy fade"},gBoxes);
+  el("rect",{x:o.legacy.x,y:o.legacy.y,width:o.legacy.w,height:o.legacy.h,"class":"box"},lg);
+  var ll=wrapLines(ln.legacy,Lo.mode==="L"?16:19);
+  ll.forEach(function(t,k){el("text",{x:o.legacy.x+9,y:o.legacy.y+20+k*(o.legacy.fs+4),"class":"tm","font-size":o.legacy.fs,style:"font-weight:600"},lg,t);});
+  el("text",{x:o.legacy.x+9,y:o.legacy.y+o.legacy.h-12,"class":"tred","font-size":o.legacy.fs},lg,"tickets: "+ln.tickets);
+  rec.legacy=lg;
+  /* flag */
+  if(ln.answer){var fgp=el("g",{"class":"flag fade"},gTop);var tw=Math.min(textW("“"+ln.answer+"”",o.flag.fs,true)+14,o.flag.maxw);
+   el("rect",{x:o.flag.cx-tw/2,y:o.flag.y,width:tw,height:o.flag.fs+12,rx:2},fgp);
+   el("text",{x:o.flag.cx,y:o.flag.y+(o.flag.fs+12)/2+o.flag.fs*0.36,"text-anchor":"middle","font-size":o.flag.fs},fgp,"“"+ln.answer+"”");rec.flag=fgp;}
+  /* spheres */
+  rec.sp=[];
+  ln.spheres.forEach(function(s,k){var b=o.sp[k];
+   var sg=el("g",{"class":"hit fade",tabindex:"0",role:"button","aria-label":ln.name+" sphere "+s.name+", contract "+s.c},gBoxes);sg.dataset.kind="sphere";sg.dataset.id=s.id;
+   el("rect",{x:b.x,y:b.y,width:b.w,height:b.h,"class":"box"},sg);
+   el("text",{x:b.x+9,y:b.nameY,"class":"tn","font-size":b.fsN},sg,s.name);
+   plate(sg,b.x+9,b.plateY,b.plateH,s.c,b.fsP);
+   relayRow(sg,s.relays,b.cx,b.relayY,b.relayR,b.fsR,R.relays);
+   rec.sp.push(sg);R.spheres[s.id]=sg;});
+  /* sources caption */
+  rec.src=el("text",{x:o.src.x,y:o.src.y,"text-anchor":o.src.anchor,"class":"ts fade","font-size":o.src.fs},gBoxes,"from "+ln.legacy);
+  /* uses chips */
+  rec.uses=[];var u=usesOf(ln);
+  u.forEach(function(c,k){var row=Math.floor(k/o.uses.perRow),col=k%o.uses.perRow;var x=o.uses.x+col*(o.uses.cw+o.uses.g),y=o.uses.y+row*(o.uses.ch+(Lo.mode==="L"?6:4));
+   var cg=el("g",{"class":"chip hit fade",tabindex:"0",role:"button","aria-label":ln.name+" installed "+c},gBoxes);cg.dataset.kind="cap";cg.dataset.id=c;
+   el("rect",{x:x,y:y,width:o.uses.cw,height:o.uses.ch,rx:2},cg);el("text",{x:x+o.uses.cw/2,y:y+o.uses.ch/2+o.uses.fs*0.36,"text-anchor":"middle","font-size":o.uses.fs},cg,c);
+   rec.uses.push(cg);});
+ });
+ /* constellation path */
+ R.cpBg=el("polyline",{"class":"cpath-bg",points:""},gPath);
+ R.cp=el("polyline",{"class":"cpath",points:""},gPath);
+ R.pulse=el("circle",{r:Lo.mode==="L"?8:6.5,"class":"pulse",cx:-50,cy:-50},gTop);
+ R.conKey=null;
+ bindHits();
+ apply();
+}
+
+/* ---------------- constellation geometry ---------------- */
+function nodeRoute(spId){
+ var gi=GS.findIndex(function(g){return g.id===spId;});
+ if(gi>=0)return Lo.gs[gi].route;
+ for(var i=0;i<LINES.length;i++){var k=LINES[i].spheres.findIndex(function(s){return s.id===spId;});if(k>=0)return Lo.lines[i].sp[k].route;}
+ return null;}
+function conGeom(ci){
+ var con=CONS[ci],P=[],marks=[];
+ con.steps.forEach(function(st,k){var sp=st.cap?CAPS[st.cap].sp:st.sp;var r=nodeRoute(sp);
+  if(k===0){P.push(r[0]);marks.push(0);return;}
+  var prev=con.steps[k-1],psp=prev.cap?CAPS[prev.cap].sp:prev.sp;
+  if(psp===sp){marks.push(P.length-1);return;}
+  var pr=nodeRoute(psp);
+  for(var a=1;a<pr.length;a++)P.push(pr[a]);
+  for(var b=r.length-1;b>=0;b--)P.push(r[b]);
+  marks.push(P.length-1);});
+ var Q=[];P.forEach(function(p){var l=Q[Q.length-1];if(!l||l[0]!==p[0]||l[1]!==p[1])Q.push(p);});
+ /* recompute marks on deduped array by matching cumulative order */
+ var cum=[0];for(var i=1;i<Q.length;i++)cum.push(cum[i-1]+Math.abs(Q[i][0]-Q[i-1][0])+Math.abs(Q[i][1]-Q[i-1][1]));
+ var mk=[];var j=0;
+ marks.forEach(function(m){var p=P[m];while(j<Q.length&&(Q[j][0]!==p[0]||Q[j][1]!==p[1]))j++;if(j>=Q.length)j=Q.length-1;mk.push(cum[j]);});
+ return {pts:Q,cum:cum,total:cum[cum.length-1]||1,marks:mk};}
+function pointAt(G,len){var c=G.cum,p=G.pts;if(len<=0)return p[0];for(var i=1;i<p.length;i++){if(c[i]>=len){var f=(len-c[i-1])/((c[i]-c[i-1])||1);return [p[i-1][0]+(p[i][0]-p[i-1][0])*f,p[i-1][1]+(p[i][1]-p[i-1][1])*f];}}return p[p.length-1];}
+function partial(G,len){var out=[G.pts[0]];for(var i=1;i<G.pts.length;i++){if(G.cum[i]<=len)out.push(G.pts[i]);else{out.push(pointAt(G,len));break;}}return out;}
+
+/* ---------------- apply state ---------------- */
+function setO(e,v){if(e)e.style.opacity=v;}
+function cls(e,c,on){if(e)e.classList.toggle(c,!!on);}
+function sqyConnected(){return S.beat===5||(S.beat===4&&S.con===2);}
+function apply(){
+ if(!Lo)return;
+ var b=S.beat,t=S.t;
+ var live=b>=1;
+ /* bus */
+ cls(R.bus,"live",live);cls(R.bus,"ghost",!live);
+ if(b===1){var d=ramp(t,0,0.3);R.bus.style.strokeDasharray=R.busLen;R.bus.style.strokeDashoffset=R.busLen*(1-d);cls(R.bus,"ghost",false);}
+ else{R.bus.style.strokeDasharray="";R.bus.style.strokeDashoffset="";}
+ setO(R.busLbl,b===0?0.45:1);
+ if(R.risers)R.risers.forEach(function(r){cls(r,"live",live);cls(r,"ghost",!live);});
+ R.flows.forEach(function(f){cls(f,"on",live&&!reduce);});
+ /* forge */
+ setO(R.forge,b<2?0.42:1);
+ var closed=(b===2&&t>0.1&&t<0.8);
+ cls(R.forgeSym,"hot",closed);
+ cls(R.forgeLink,"amb",closed);cls(R.forgeLink,"ghost",!closed);
+ var sw=Lo.sw,len=sw.len,ang=closed?0:-0.62;
+ var x2,y2;
+ if(sw.vertical){x2=sw.x+Math.sin(-ang)*len*0;x2=sw.x+len*Math.sin(closed?0:0.62);y2=sw.y+len*Math.cos(closed?0:0.62);}
+ else{x2=sw.x+len*Math.cos(closed?0:0.62);y2=sw.y-len*Math.sin(closed?0:0.62);}
+ R.swBlade.setAttribute("x1",sw.x);R.swBlade.setAttribute("y1",sw.y);R.swBlade.setAttribute("x2",x2);R.swBlade.setAttribute("y2",y2);
+ cls(R.swBlade,"amb",closed);
+ /* exchange */
+ setO(R.exch,b<3?0.42:1);
+ var exOn=b>=4?R.exCells.length:(b===3?Math.round(ramp(t,0.05,0.9)*R.exCells.length):0);
+ R.exCells.forEach(function(c,i){cls(c,"on",i<exOn);});
+ cls(R.exchLink,"live",b>=3);cls(R.exchLink,"ghost",b<3);
+ cls(R.exBrk,"open",b<3);
+ /* group spheres */
+ R.gs.forEach(function(g,i){
+  var vis=b===0?0.28:(b===1?ramp(t,0.12+i*0.05,0.3+i*0.05):1);
+  setO(g.g,Math.max(vis,b===0?0.28:0));
+  cls(g.g,"grp-ghost",b===0);
+  setO(g.plate,b===0?0:(b===1?ramp(t,0.3+i*0.06,0.45+i*0.06):1));
+  cls(g.tap,"live",live);cls(g.tap,"ghost",!live);cls(g.brk,"open",!live);
+ });
+ /* relays visibility */
+ Object.keys(R.relays).forEach(function(c){var e=R.relays[c],v;
+  if(b<=1)v=0;
+  else if(b===2)v=c==="BBG"?ramp(t,0.74,0.82):0;
+  else if(b===3)v=(c==="BBG"||c==="PRC")?1:ramp(t,0.3+(c.charCodeAt(0)%7)*0.06,0.42+(c.charCodeAt(0)%7)*0.06);
+  else v=1;
+  if(c==="IEV"&&!sqyConnected())v=0;
+  setO(e,v);
+  cls(e,"hot",(b===2&&c==="BBG"&&t>0.74)||(b===3&&(c==="BBG"||c==="PRC")));});
+ /* lines */
+ var sqC=sqyConnected();
+ LINES.forEach(function(ln,i){var rec=R.lines[ln.id],o=Lo.lines[i];
+  var conn=ln.acq?sqC:live;
+  cls(rec.drop,"live",conn);cls(rec.drop,"ghost",!conn);cls(rec.dropFlow,"on",conn&&!reduce);
+  cls(rec.brk,"open",!conn);
+  if(rec.lbus){cls(rec.lbus,"live",conn);cls(rec.tapIn,"live",conn);}
+  if(rec.feed){cls(rec.feed,"live",conn);cls(rec.arrow,"live",conn);}
+  var showSp=ln.acq?(sqC?(b===4?ramp(t,0,0.12):1):0):(b===0?0:(b===1?ramp(t,0.35,0.6):1));
+  var showLeg=ln.acq?(sqC?(b===4?1-ramp(t,0,0.12):0):1):(b===0?1:(b===1?1-ramp(t,0.3,0.45):0));
+  rec.sp.forEach(function(s){setO(s,showSp);s.style.pointerEvents=showSp>0.5?"":"none";});
+  setO(rec.legacy,showLeg);
+  if(rec.flag)setO(rec.flag,b===0?ramp(t,0.12+i*0.06,0.2+i*0.06):0);
+  setO(rec.src,showSp*(b>=1?0.95:0));
+  var showU=ln.acq&&!sqC?0:(b<3?0:(b===3?1:1));
+  rec.uses.forEach(function(cg,k){var v=b===3?ramp(t,0.35+k*0.04,0.45+k*0.04):showU;if(ln.acq&&!sqC)v=0;setO(cg,v);cg.style.pointerEvents=v>0.5?"":"none";});
+  /* country chips: BBG installs for retail */
+  Object.keys(rec.cc).forEach(function(c){var inst=false;
+   if(ln.id==="ret"&&["GB","IE","ES","AU"].indexOf(c)>=0){var order={GB:0,IE:1,ES:2,AU:3}[c];
+    inst=(b===2&&c==="GB"&&t>0.8)||(b===3&&t>0.1+order*0.08)||(b>=4);}
+   cls(rec.cc[c],"inst",inst);});
+ });
+ /* constellation */
+ var spOn={};
+ if(b===4){
+  var key=S.mode+":"+S.con;
+  if(R.conKey!==key){R.G=conGeom(S.con);R.conKey=key;R.cpBg.setAttribute("points",pts(R.G.pts));}
+  var G=R.G,n=CONS[S.con].steps.length;
+  var k=Math.min(n-1,Math.floor(t*n*0.999)),local=t*n-k;
+  var start=G.marks[Math.max(0,k-1)],end=G.marks[k];
+  var len=k===0?0:start+(end-start)*ramp(local,0,0.55);
+  R.cp.setAttribute("points",pts(partial(G,len)));
+  var p=pointAt(G,len);R.pulse.setAttribute("cx",p[0]);R.pulse.setAttribute("cy",p[1]);setO(R.pulse,(k>0&&local<0.6)?1:0);
+  setO(R.cpBg,0.9);setO(R.cp,1);
+  CONS[S.con].steps.forEach(function(st,j){var sp=st.cap?CAPS[st.cap].sp:st.sp;if(j<=k)spOn[sp]=(spOn[sp]||0)+1;});
+  var cur=CONS[S.con].steps[k];R.curStep=k;
+  Object.keys(R.relays).forEach(function(c){var on=CONS[S.con].steps.some(function(st,j){return st.cap===c&&j<=k;});cls(R.relays[c],"hot",on);});
+  var curSp=cur.cap?CAPS[cur.cap].sp:cur.sp;
+  Object.keys(R.spheres).forEach(function(id){cls(R.spheres[id],"stepon",id===curSp);});
+  Object.keys(R.spheres).forEach(function(id){var e=R.spheres[id];var inv=CONS[S.con].steps.some(function(st){return (st.cap?CAPS[st.cap].sp:st.sp)===id;});
+   if(!inv&&e.style.opacity!=="0")e.style.opacity=0.38;});
+ } else {
+  R.cp.setAttribute("points","");setO(R.cpBg,0);setO(R.pulse,0);
+  Object.keys(R.spheres).forEach(function(id){cls(R.spheres[id],"stepon",false);});
+ }
+ /* selection */
+ svg.querySelectorAll(".sel").forEach(function(e){e.classList.remove("sel");});
+ if(S.sel){var q=svg.querySelectorAll('[data-kind="'+S.sel.kind+'"]'+(S.sel.id?'[data-id="'+S.sel.id+'"]':""));q.forEach(function(e){e.classList.add("sel");});}
+ updateBand();
+}
+
+/* ---------------- band (HTML readout over the schematic) ---------------- */
+var bandKey=null;
+var REQ="Before any catch-up bill goes out, hold every charge for energy used more than 12 months before the bill date. If the account shows the customer refused meter access, send it to a billing specialist instead.";
+var CODE=[
+ '<span class="k">def</span> backbill_guard(bill, account, p):',
+ '    cutoff = bill.issue_date - months(p.limit_months)',
+ '    <span class="k">if</span> account.access_refused(since=cutoff):',
+ '        <span class="k">return</span> Refer("billing specialist")',
+ '    late = [l <span class="k">for</span> l <span class="k">in</span> bill.lines <span class="k">if</span> l.start &lt; cutoff]',
+ '    <span class="k">return</span> Hold(late) <span class="k">if</span> late <span class="k">else</span> Allow()'];
+function bandHTML(){
+ var b=S.beat;
+ if(b===0)return '<div class="b-grid"><div><div class="b-eye"><b>Step 1</b> · Today · illustrative</div><div class="b-q">“Is this customer on a priority register?”</div><div class="b-sub">Five business lines ask. Five systems answer. The answers disagree, and the change requests pile up in every line.</div></div>'+
+  '<div class="reads"><div class="ro"><b class="red" data-c="agree">1 of 5</b><span>answers agree</span></div><div class="ro"><b class="red">4&times;</b><span>the same back-billing check, hand-coded per country</span></div><div class="ro"><b class="red" data-c="tix">0</b><span>routine change tickets waiting</span></div></div></div>';
+ if(b===1)return '<div class="b-grid"><div><div class="b-eye"><b>Step 2</b> · Data Spheres</div><div class="b-q">Six spheres the whole group shares. One per domain each line owns.</div><div class="b-sub">A versioned contract at every boundary: connection reference, schema, rules, access and an owner.</div></div>'+
+  '<div class="reads"><div class="ro"><b class="tl" data-c="sph">0</b><span>spheres drawn (6 group, 7 line)</span></div><div class="ro"><b class="tl" data-c="ctr">0</b><span>contracts with named owners</span></div><div class="ro"><b class="grn">0</b><span>records copied across spheres</span></div></div></div>';
+ if(b===2)return '<div class="b-eye" style="margin-bottom:10px"><b>Step 3</b> · The Forge · request from Billing Operations, Great Britain</div><div class="forge3">'+
+  '<div><div class="fx-h">Request, in plain English</div><div class="fx-req" data-c="req"></div></div>'+
+  '<div><div class="fx-h">Generated against billing.v8 (glimpse)</div><pre class="fx-code">'+CODE.map(function(l){return '<span class="ln">'+l+'</span>';}).join("\n")+'</pre></div>'+
+  '<div class="fx-tests"><div class="fx-h">Proof</div><b data-c="tests">0 / 34</b><div class="bar"><i data-c="bar"></i></div><small>golden 18 · edge 11 · permission 5</small><div class="stamp" data-c="stamp">Approved · Head of Billing Operations, GB</div><div class="zero" data-c="zero">Run-time model calls: 0</div></div></div>';
+ if(b===3)return '<div class="b-grid"><div><div class="b-eye"><b>Step 4</b> · Capsule Exchange · installs, not tickets</div><div class="listing" style="margin-top:10px"><div class="nm">backbill-guard &middot; BBG &middot; v1.2.0</div><div class="meta">rules check · reads billing.v8 · 34/34 tests · owner: Head of Billing Operations, GB · zero model calls</div></div>'+
+  '<div class="b-sub" style="margin-top:10px">Same program, four parameter sets. Also spreading: <span class="code">PRC</span> priority-register-check, now used by four lines, five once Sunquay joins.</div></div>'+
+  '<div><table class="ptab"><tbody>'+
+  '<tr data-r="0"><td>GB</td><td>limit 12 months</td><td>Ofgem back-billing rule<sup><a href="#s6">6</a></sup></td></tr>'+
+  '<tr data-r="1"><td>IE</td><td>set locally</td><td>Irish rule owner sets the limit</td></tr>'+
+  '<tr data-r="2"><td>ES</td><td>set locally</td><td>Spanish rule owner sets the limit</td></tr>'+
+  '<tr data-r="3"><td>AU</td><td>9 months if retailer at fault</td><td>NERR rule 30, national rules states<sup><a href="#s7">7</a></sup></td></tr>'+
+  '</tbody></table></div></div>';
+ if(b===4){var con=CONS[S.con];
+  return '<div class="b-eye"><b>Step 5</b> · Constellation '+(S.con+1)+' of 3 · '+esc(con.title)+'</div><div class="b-sub" style="margin-top:6px">'+esc(con.intro)+' <span class="ill">Illustrative.</span></div><div class="csteps">'+
+   con.steps.map(function(st,j){return '<div class="cs" data-s="'+j+'"><span class="n">'+(j+1)+'</span><span class="c">'+(st.cap||"home.v1")+'</span><span class="tt">'+esc(st.t)+'</span>'+(st.dp?'<span class="dp">'+esc(st.dp)+'</span>':"")+'</div>';}).join("")+'</div>';}
+ return '<div class="b-eye"><b>Step 6</b> · Outcome after twelve months · illustrative</div><div class="reads" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px">'+
+  '<div class="ro"><b class="grn">1,140 &rarr; 310</b><span>routine change tickets waiting</span></div>'+
+  '<div class="ro"><b class="amb">1 &times; 4</b><span>back-billing capsule, four country parameter sets</span></div>'+
+  '<div class="ro"><b class="tl">212</b><span>capsules live; 58% used by two or more lines</span></div>'+
+  '<div class="ro"><b class="amb">0</b><span>model calls at run time</span></div>'+
+  '<div class="ro"><b class="grn">week 6</b><span>Sunquay data running on group capsules</span></div></div>';
+}
+var band=$("#band");
+function updateBand(){
+ var key=S.beat+":"+S.con+":"+(S.mode==="P"?"p":"l");
+ if(key!==bandKey){band.innerHTML=bandHTML();bandKey=key;
+  if(S.beat===5&&S.mode==="P"){var rd=band.querySelector(".reads");if(rd)rd.style.gridTemplateColumns="minmax(0,1fr)";}
+  else if(S.beat===5&&window.innerWidth<1100){var rd2=band.querySelector(".reads");if(rd2)rd2.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";}
+  renderNarr();}
+ var t=S.t,b=S.beat;
+ function q(c){return band.querySelector('[data-c="'+c+'"]');}
+ if(b===0){var tx=q("tix");if(tx)tx.textContent=Math.round(1140*ramp(t,0.05,0.7)).toLocaleString("en-US");}
+ if(b===1){var s1=q("sph");if(s1)s1.textContent=Math.round(13*ramp(t,0.1,0.65));var c1=q("ctr");if(c1)c1.textContent=Math.round(13*ramp(t,0.3,0.8));}
+ if(b===2){var rq=q("req");if(rq){var n=Math.round(REQ.length*ramp(t,0,0.3));rq.innerHTML=esc(REQ.slice(0,n))+(n<REQ.length?'<span class="cur"></span>':"");}
+  band.querySelectorAll(".fx-code .ln").forEach(function(l,i){cls(l,"on",t>0.3+i*0.04);});
+  var ts=Math.round(34*ramp(t,0.5,0.68));var te=q("tests");if(te)te.textContent=ts+" / 34";var br=q("bar");if(br)br.style.width=(ts/34*100)+"%";
+  cls(q("stamp"),"on",t>0.72);cls(q("zero"),"on",t>0.82);}
+ if(b===3){band.querySelectorAll(".ptab tr").forEach(function(r,i){var order=[0,1,2,3][i];cls(r,"on",t>0.1+order*0.08);});}
+ if(b===4){var n2=CONS[S.con].steps.length,k=Math.min(n2-1,Math.floor(t*n2*0.999));
+  band.querySelectorAll(".cs").forEach(function(c,j){cls(c,"on",j===k);cls(c,"done",j<k);});
+  if(R.lastStep!==k||R.lastCon!==S.con){R.lastStep=k;R.lastCon=S.con;renderNarr();}}
+}
+
+/* ---------------- narrative + inspector ---------------- */
+var narr=$("#narr"),insp=$("#insp");
+function renderNarr(){
+ var B=BEATS[S.beat],txt=B.text,title=B.title;
+ if(S.beat===4){var con=CONS[S.con],n=con.steps.length,k=Math.min(n-1,Math.floor(S.t*n*0.999)),st=con.steps[k];
+  title=con.title;txt=con.intro+" Step "+(k+1)+" of "+n+": "+st.t+". "+st.d+(st.dp?" Decision point: "+st.dp.toLowerCase()+".":"");}
+ narr.innerHTML='<div class="eyebrow"><b>Step '+(S.beat+1)+' of 6</b> · '+esc(B.label)+'</div><h3>'+esc(title)+'</h3><p>'+esc(txt)+'</p>';
+}
+function defaultInsp(){insp.innerHTML='<div class="eyebrow">Inspector</div><h3>Click anything on the schematic</h3><p>A business-line name, a sphere (dashed substation), a relay (amber circle), an installed capsule (dashed amber tag), the Forge or the Exchange. Each opens its owner, contract and reuse here. Keyboard: Tab to an element, then Enter.</p>';}
+function lineNames(ids){return ids.map(function(i){return LBYID[i].name;}).join(", ");}
+function showInsp(kind,id){
+ var h="";
+ if(kind==="cap"){var c=CAPS[id],sp=SPH[c.sp];var by=c.by===ALL?"Every business line":lineNames(c.by);
+  h='<div class="eyebrow">Capsule · '+esc(id)+'</div><h3 class="mono">'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p><dl><dt>Kind</dt><dd>'+esc(c.k)+'</dd><dt>Reads</dt><dd class="mono">'+esc(sp.s.c)+'</dd><dt>Owner</dt><dd>'+esc(c.ow)+'</dd><dt>Used by</dt><dd>'+esc(by)+'</dd><dt>Tests</dt><dd>'+c.t+' / '+c.t+' · v'+c.v+'</dd><dt>Run time</dt><dd>'+(c.lm?'zero LLM calls · one declared local image model':'zero model calls')+'</dd></dl>';}
+ else if(kind==="sphere"){var s=SPH[id];var g=s.s;
+  h='<div class="eyebrow">'+(s.group?"Group sphere":"Business-line sphere · "+esc(s.line.name))+'</div><h3>'+esc(g.name)+' <span class="mono" style="color:var(--live);font-size:.9em">'+esc(g.c)+'</span></h3><dl><dt>Holds</dt><dd>'+esc(g.holds)+'</dd><dt>Sources</dt><dd>'+esc(g.from)+' (they stay where they are)</dd><dt>Owner</dt><dd>'+esc(g.owner)+'</dd><dt>Capsules</dt><dd class="mono">'+g.relays.join(" · ")+'</dd></dl>';}
+ else if(kind==="line"){var l=LBYID[id];var own=[];l.spheres.forEach(function(s){own=own.concat(s.relays);});
+  h='<div class="eyebrow">Business line'+(l.acq?" · acquired 2026":"")+'</div><h3>'+esc(l.name)+'</h3><p>'+esc(l.what)+'.</p><dl><dt>Countries</dt><dd class="mono">'+l.cc.join(" ")+'</dd><dt>Spheres</dt><dd class="mono">'+l.spheres.map(function(s){return s.c;}).join(" · ")+'</dd><dt>Owns</dt><dd class="mono">'+own.join(" · ")+'</dd><dt>Installs</dt><dd class="mono">'+usesOf(l).join(" · ")+' + 3WM SSC OBL</dd><dt>Today</dt><dd>'+l.tickets+' routine change tickets waiting (illustrative)</dd></dl>';}
+ else if(kind==="forge")h='<div class="eyebrow">Build environment</div><h3>The Forge</h3><p>The only place a model runs. It reads one sphere’s contract, drafts a program and its tests (golden, edge and permission cases), runs them in a sandbox, checks data access, and asks a named owner to approve. It regenerates capsules when a rule or a contract changes. In the schematic its isolator opens after every build: run time never depends on it.</p>';
+ else if(kind==="exch")h='<div class="eyebrow">Internal catalogue</div><h3>Capsule Exchange</h3><p>An app store for business functions. Every listing shows owner, version, tests, usage and dependencies, so a line installs what exists instead of raising a ticket, and curators can see duplicates and retire unused capsules.</p>';
+ insp.innerHTML=h;
+}
+function bindHits(){
+ svg.querySelectorAll(".hit").forEach(function(e){
+  function go(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();S.sel={kind:e.dataset.kind,id:e.dataset.id||null};showInsp(S.sel.kind,S.sel.id);apply();}
+  e.addEventListener("click",go);
+  e.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go(ev);}});
+ });
+}
+
+/* ---------------- controls ---------------- */
+var beatsEl=$("#beats"),consEl=$("#cons"),bPlay=$("#bPlay");
+BEATS.forEach(function(B,i){var bt=document.createElement("button");bt.type="button";bt.textContent=(i+1)+" "+B.label;bt.setAttribute("aria-pressed","false");
+ bt.addEventListener("click",function(){go(i,0);});beatsEl.appendChild(bt);});
+CONS.forEach(function(C,i){var bt=document.createElement("button");bt.type="button";bt.textContent=C.name;bt.setAttribute("aria-pressed","false");
+ bt.addEventListener("click",function(){go(4,i);});consEl.appendChild(bt);});
+function syncCtrl(){
+ Array.prototype.forEach.call(beatsEl.children,function(bt,i){bt.setAttribute("aria-pressed",i===S.beat?"true":"false");});
+ Array.prototype.forEach.call(consEl.querySelectorAll("button"),function(bt,i){bt.setAttribute("aria-pressed",(S.beat===4&&i===S.con)?"true":"false");});
+ bPlay.querySelector("span").textContent=S.playing?"Pause":"Play";
+ bPlay.setAttribute("aria-label",S.playing?"Pause":"Play");
+ bPlay.querySelector("svg").innerHTML=S.playing?'<rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/>':'<path d="M2 1 L13 7 L2 13 Z" fill="currentColor"/>';
+}
+function go(beat,con){S.beat=beat;if(con!=null)S.con=con;S.t=S.playing?0:1;R.lastStep=-1;renderNarr();syncCtrl();apply();}
+bPlay.addEventListener("click",function(){S.playing=!S.playing;if(S.playing&&S.t>=1)S.t=0;syncCtrl();});
+$("#bNext").addEventListener("click",function(){if(S.beat===4&&S.con<2)go(4,S.con+1);else go((S.beat+1)%6,0);});
+$("#bPrev").addEventListener("click",function(){if(S.beat===4&&S.con>0)go(4,S.con-1);else{var nb=(S.beat+5)%6;go(nb,nb===4?2:0);}});
+
+/* ---------------- loop ---------------- */
+var last=performance.now();
+function frame(now){
+ var dt=Math.min(100,now-last);last=now;
+ if(S.playing&&S.visible&&!document.hidden){
+  S.t+=dt/BEATS[S.beat].dur;
+  if(S.t>=1){
+   if(S.beat===4&&S.con<2){S.con++;S.t=0;}
+   else{S.beat=(S.beat+1)%6;S.t=0;if(S.beat===4)S.con=0;}
+   R.lastStep=-1;renderNarr();syncCtrl();
+  }
+  apply();
+ }
+ requestAnimationFrame(frame);
+}
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){S.visible=e.isIntersecting;});},{threshold:0.15}).observe($("#stage"));}
+
+/* ---------------- resize / theme ---------------- */
+var rsT=null;
+function onResize(){var w=svg.parentNode.clientWidth;var m=w>=980?"L":"P";if(m!==S.mode){bandKey=null;build();}else{bandKey=null;updateBand();}}
+if("ResizeObserver" in window)new ResizeObserver(function(){clearTimeout(rsT);rsT=setTimeout(onResize,120);}).observe(svg.parentNode);
+else window.addEventListener("resize",function(){clearTimeout(rsT);rsT=setTimeout(onResize,120);});
+$("#themeBtn").addEventListener("click",function(){var r=document.documentElement;var cur=r.getAttribute("data-theme");
+ var sysDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+ var isDark=cur?cur==="dark":sysDark;r.setAttribute("data-theme",isDark?"light":"dark");});
+
+/* ---------------- sections built from data ---------------- */
+function npHTML(s,acq){return '<div class="np'+(acq?" acq":"")+'"><h4>'+esc(s.name)+'</h4><div class="cid">'+esc(s.c)+'</div><div class="ow">'+esc(s.owner)+'</div><div class="hd">'+esc(s.holds)+'</div></div>';}
+$("#platesG").innerHTML=GS.map(function(g){return npHTML(g);}).join("");
+var lp=[];LINES.forEach(function(l){l.spheres.forEach(function(s){lp.push(npHTML({name:s.name+" · "+l.name,c:s.c,owner:s.owner,holds:s.holds},l.acq));});});
+$("#platesL").innerHTML=lp.join("");
+(function(){
+ var groups=[["Shared functions",["PRC","CMT","CNS","AHS","3WM","PTW","OTA","SSC","OBL"]],["Networks",["OSC","CQS","RST"]],["Generation",["CUR","EVD"]],["Retail and metering",["RAN","SMH","BBG","CAP","AFF","PAY"]],["Trading",["INS"]],["EV Charging",["CUP"]],["Field Services",["DSP"]],["Sunquay",["IEV"]]];
+ var h='<thead><tr><th>Code</th><th>Capsule</th><th>Kind</th><th>Contract</th>'+LINES.map(function(l){return '<th class="ln">'+l.code+'</th>';}).join("")+'</tr></thead><tbody>';
+ groups.forEach(function(gp){h+='<tr class="grp"><td colspan="11">'+esc(gp[0])+'</td></tr>';
+  gp[1].forEach(function(c){var cp=CAPS[c],own=ownerLine(c),by=cp.by,n=by.length;
+   h+='<tr><td class="cd">'+c+'</td><td class="nm">'+esc(cp.n)+(n>=2?'<span class="reuse">'+(by===ALL?"all lines":n+" lines")+'</span>':"")+'<small>'+esc(cp.d)+'</small></td><td class="kd">'+esc(cp.k)+(cp.lm?" · local model":"")+'</td><td class="ct">'+esc(SPH[cp.sp].s.c)+'</td>'+
+    LINES.map(function(l){var on=by.indexOf(l.id)>=0;return '<td class="dot">'+(on?'<i class="'+(own===l.id?"own":"")+'" title="'+esc(l.name)+'"></i><span>'+l.code+'</span>':"")+'</td>';}).join("")+
+    '<td class="usedby">Used by: '+(by===ALL?"every business line":esc(lineNames(by)))+'</td></tr>';});});
+ $("#sched").innerHTML=h+'</tbody>';
+})();
+$("#cons3").innerHTML=CONS.map(function(C,i){return '<div class="con"><div class="eyebrow">Constellation '+(i+1)+'</div><h4>'+esc(C.title)+'</h4><p class="ci">'+esc(C.intro)+' <span class="ill">Illustrative.</span></p><ol>'+
+ C.steps.map(function(st){return '<li><span class="k">'+(st.cap||"v1")+'</span><b>'+esc(st.t)+'</b><span class="d">'+esc(st.d)+'</span>'+(st.dp?'<span class="dp">'+esc(st.dp)+'</span>':"")+'</li>';}).join("")+'</ol></div>';}).join("");
+
+/* ---------------- start ---------------- */
+defaultInsp();
+build();
+renderNarr();syncCtrl();
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
