@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Pharma Group</title>
+<meta name="description" content="A whole pharma group on the Compile-Once Enterprise: research, trials, regulatory, plants and CDMOs, quality, supply, commercial and safety, plus an acquired biotech. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/pharma/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Pharma Group">
+<meta property="og:description" content="A whole pharma group on the Compile-Once Enterprise: research, trials, regulatory, plants and CDMOs, quality, supply, commercial and safety, plus an acquired biotech. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/pharma/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/pharma/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* Visual world: a molecule-to-patient landscape. Functions are strata along the journey,
+   group spheres are the bedrock, amber marks the new Compile-Once parts, teal marks contracts. */
+:root{
+  --bg:#F1F4F5; --surface:#FFFFFF; --panel:#E8EDEF; --panel-2:#DEE5E8; --line:#D2DADE; --line-2:#B4BFC5;
+  --ink:#0D1B24; --ink-2:#2C3C46; --muted:#52626C; --faint:#84939B;
+  --amber:#AD5B00; --amber-2:#D27A1E; --amber-soft:#FAEAD3; --on-amber:#FFFFFF;
+  --teal:#0A6C67; --teal-soft:#DAEFEC;
+  --indigo:#3346A0; --indigo-soft:#E2E7F8;
+  --red:#B4302A; --red-soft:#FAE1DD;
+  --green:#137A45; --green-soft:#DAF0E3;
+  --stage:#E9EEF0; --stage-line:#CBD4D9; --stage-bed:#DEE5E9;
+  --s1:#D3E1EF; --s2:#CFE7E2; --s3:#DEDAEF; --s4:#E5E0D2; --s5:#D8E4E8; --s6:#D5E2F0; --s7:#ECDFD4; --s8:#D8E9D5;
+  --code-bg:#0E1C26; --code-ink:#E4EDF1; --code-kw:#F3B566; --code-str:#7FD8C8; --code-com:#8CA1AC; --code-fn:#A9BEFF;
+  --cta-bg:#0C2A32; --cta-ink:#F2F7F8; --cta-muted:#B9D0D4; --cta-line:rgba(255,255,255,.18); --cta-panel:rgba(255,255,255,.06); --cta-btn:#F2A54A; --cta-btn-ink:#1A1004;
+  --shadow:0 1px 2px rgba(13,27,36,.05),0 10px 28px rgba(13,27,36,.07);
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#081117; --surface:#0E1A22; --panel:#13212B; --panel-2:#192A35; --line:#1F313C; --line-2:#2E4552;
+    --ink:#E6EEF1; --ink-2:#C2CFD5; --muted:#92A5AF; --faint:#627783;
+    --amber:#F2A54A; --amber-2:#E08B2E; --amber-soft:#33230E; --on-amber:#1A1004;
+    --teal:#4CC8BD; --teal-soft:#0E2D2C;
+    --indigo:#97A9FF; --indigo-soft:#1A2245;
+    --red:#FF7D70; --red-soft:#3A1713;
+    --green:#5BD08E; --green-soft:#0E2A1B;
+    --stage:#0B171F; --stage-line:#1D2F3A; --stage-bed:#0F1F29;
+    --s1:#172A3E; --s2:#14302E; --s3:#222440; --s4:#2A2820; --s5:#1A2B32; --s6:#18293D; --s7:#30261D; --s8:#1B2F20;
+    --code-bg:#050C11; --code-ink:#E4EDF1; --code-kw:#F3B566; --code-str:#7FD8C8; --code-com:#7F949F; --code-fn:#A9BEFF;
+    --cta-bg:#0D2630; --cta-ink:#F2F7F8; --cta-muted:#AFC7CC; --cta-line:rgba(255,255,255,.14); --cta-panel:rgba(255,255,255,.05); --cta-btn:#F2A54A; --cta-btn-ink:#1A1004;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#081117; --surface:#0E1A22; --panel:#13212B; --panel-2:#192A35; --line:#1F313C; --line-2:#2E4552;
+  --ink:#E6EEF1; --ink-2:#C2CFD5; --muted:#92A5AF; --faint:#627783;
+  --amber:#F2A54A; --amber-2:#E08B2E; --amber-soft:#33230E; --on-amber:#1A1004;
+  --teal:#4CC8BD; --teal-soft:#0E2D2C;
+  --indigo:#97A9FF; --indigo-soft:#1A2245;
+  --red:#FF7D70; --red-soft:#3A1713;
+  --green:#5BD08E; --green-soft:#0E2A1B;
+  --stage:#0B171F; --stage-line:#1D2F3A; --stage-bed:#0F1F29;
+  --s1:#172A3E; --s2:#14302E; --s3:#222440; --s4:#2A2820; --s5:#1A2B32; --s6:#18293D; --s7:#30261D; --s8:#1B2F20;
+  --code-bg:#050C11; --code-ink:#E4EDF1; --code-kw:#F3B566; --code-str:#7FD8C8; --code-com:#7F949F; --code-fn:#A9BEFF;
+  --cta-bg:#0D2630; --cta-ink:#F2F7F8; --cta-muted:#AFC7CC; --cta-line:rgba(255,255,255,.14); --cta-panel:rgba(255,255,255,.05); --cta-btn:#F2A54A; --cta-btn-ink:#1A1004;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+.wrap{max-width:1400px;margin:0 auto}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,canvas:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec{padding-block:clamp(56px,7vw,96px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:900px;margin-bottom:30px}
+.sec-head .idx{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--amber);letter-spacing:.1em}
+.sec-head h2{font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.sec-head p{color:var(--ink-2);font-size:1.06rem;max-width:70ch}
+.ill{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.c-tag{font-family:var(--mono);font-size:.82em;color:var(--teal);background:var(--teal-soft);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.k-tag{font-family:var(--mono);font-size:.82em;color:var(--amber);background:var(--amber-soft);padding:1px 6px;border-radius:5px;white-space:nowrap}
+
+/* top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand svg{flex:none}
+.brand span{color:var(--muted);font-weight:500}
+.topbar .note{font-size:.84rem;color:var(--muted)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr);gap:32px 64px;align-items:end;padding-block:clamp(36px,6vw,80px) 8px}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4.7rem);line-height:1.0;font-weight:800;letter-spacing:-.035em;margin-top:18px}
+.hero h1 .hl{display:block;color:var(--amber)}
+.hero .lede{margin-top:24px;font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--ink-2);max-width:62ch}
+.hero .rule{margin-top:22px;font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.hero .rule b{color:var(--amber)}
+.credit{margin-top:18px;font-size:.95rem;color:var(--muted)}
+.credit strong{color:var(--ink);font-weight:700}
+.fict{margin-top:10px;font-size:.86rem;color:var(--muted);border-left:3px solid var(--line-2);padding-left:10px;max-width:60ch}
+.facts{display:grid;gap:0;border-top:2px solid var(--ink);align-self:center}
+.fact{display:grid;grid-template-columns:minmax(0,7.2rem) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.fact b{font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.fact p{font-size:.94rem;color:var(--ink-2);line-height:1.45}
+.fact p small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+
+/* group map */
+.gmap{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,32px);box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px 30px}
+.gm-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gm-title h3{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+.gm-main{min-width:0;display:grid;gap:22px}
+.gm-row-h{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.unit{border-top:4px solid var(--indigo);background:var(--panel);border-radius:4px 4px 12px 12px;padding:12px 14px;min-width:0}
+.unit b{display:block;font-size:1.05rem;line-height:1.25}
+.unit span{display:block;font-size:.88rem;color:var(--ink-2);margin-top:4px;line-height:1.4}
+.unit.acq{border-top:4px dashed var(--amber);background:var(--amber-soft)}
+.unit.acq b{color:var(--amber)}
+.spine{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;padding-top:30px}
+.spine::before{content:"";position:absolute;left:6px;right:6px;top:11px;height:3px;background:linear-gradient(90deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5),var(--s6),var(--s7),var(--s8));border-radius:3px}
+.spine::after{content:"Molecule  →  Patient";position:absolute;right:0;top:-12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.st{position:relative;min-width:0}
+.st i{position:absolute;top:-25px;left:0;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--ink)}
+.st b{display:block;font-size:.98rem;line-height:1.2}
+.st .where{display:block;font-size:.84rem;color:var(--ink-2);margin-top:6px;line-height:1.35}
+.st .sys{display:block;font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:8px;line-height:1.45}
+.shared{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--stage-bed)}
+.shared div{padding:11px 12px;border-right:1px solid var(--line);min-width:0}
+.shared div:last-child{border-right:0}
+.shared b{display:block;font-size:.92rem;line-height:1.25}
+.shared span{display:block;font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:4px;line-height:1.4}
+.partners{border-left:2px solid var(--line);padding-left:22px;min-width:0;display:grid;align-content:start;gap:14px}
+.partners .p{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:10px;align-items:baseline}
+.partners .p b{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;color:var(--teal)}
+.partners .p span{font-size:.9rem;color:var(--ink-2);line-height:1.35}
+.partners .big{border-top:1px solid var(--line);padding-top:14px;font-size:.9rem;color:var(--ink-2)}
+.partners .big b{display:block;font-size:1rem;color:var(--ink)}
+
+/* stage */
+.stage-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{font:600 .92rem var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.btn:hover{border-color:var(--line-2)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .82rem var(--mono);cursor:pointer}
+.dot[aria-current="step"]{background:var(--amber);color:var(--on-amber);border-color:var(--amber)}
+.dot.done{color:var(--ink);border-color:var(--line-2)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.cv-wrap{position:relative;background:var(--stage)}
+#cv{display:block;width:100%;cursor:default;touch-action:manipulation}
+.stage-ui{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.cap{padding:20px 22px 24px;min-width:0;border-right:1px solid var(--line)}
+.cap .bn{font-family:var(--mono);font-size:.76rem;color:var(--amber);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.cap h3{font-size:1.4rem;font-weight:800;letter-spacing:-.01em;margin-top:6px;line-height:1.2}
+.cap p.bt{margin-top:8px;color:var(--ink-2);font-size:1rem;max-width:68ch}
+.card{margin-top:14px}
+.req{border-left:3px solid var(--amber);padding:6px 0 6px 14px}
+.req q{display:block;font-size:1.06rem;font-weight:600;quotes:"\201C" "\201D"}
+.req small{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}
+pre.code{margin:12px 0 0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 16px;font:500 .8rem/1.6 var(--mono);overflow-x:auto;white-space:pre}
+pre.code .kw{color:var(--code-kw)} pre.code .st{color:var(--code-str)} pre.code .cm{color:var(--code-com)} pre.code .fn{color:var(--code-fn)}
+pre.code .ln{display:block;opacity:.12;transition:opacity .25s}
+pre.code .ln.on{opacity:1}
+.tests{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 .82rem var(--mono);padding:5px 10px;border-radius:999px;background:var(--panel);color:var(--ink-2);border:1px solid var(--line)}
+.pill.ok{background:var(--green-soft);color:var(--green);border-color:transparent}
+.pill.am{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.pill.bad{background:var(--red-soft);color:var(--red);border-color:transparent}
+.approve{opacity:0;transition:opacity .3s}
+.approve.on{opacity:1}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:.96rem;opacity:.35;transition:opacity .3s}
+.steps li.on{opacity:1}
+.steps li b.n{width:24px;height:24px;border-radius:50%;background:var(--amber);color:var(--on-amber);display:grid;place-items:center;font:700 .78rem var(--mono)}
+.steps li.dec b.n{border-radius:4px;transform:rotate(45deg) scale(.82);background:var(--teal);color:var(--surface)}
+.steps li.dec b.n span{transform:rotate(-45deg)}
+.steps li em{font-style:normal;font-family:var(--mono);font-size:.82rem;color:var(--amber)}
+.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.out{background:var(--panel);border-radius:12px;padding:12px 14px;min-width:0}
+.out b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.out span{font-size:.88rem;color:var(--ink-2)}
+.answers{display:grid;gap:6px}
+.answers div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px;font-size:.95rem}
+.answers div b{color:var(--red);font-weight:700;text-align:right}
+.explore{padding:20px 22px 24px;min-width:0}
+.explore h4{font-size:.76rem;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font:600 .84rem var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:34px}
+.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--teal-soft);color:var(--teal);border-color:var(--teal)}
+.detail{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;min-height:150px}
+.detail h5{margin:0;font-size:1.15rem;font-weight:800}
+.detail .sub{font-size:.9rem;color:var(--muted);margin-top:2px}
+.detail dl{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:6px 12px;margin:12px 0 0;font-size:.93rem}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;min-width:0}
+.detail .hint{color:var(--muted);font-size:.95rem}
+
+/* pains */
+.pains{border-top:2px solid var(--ink)}
+.pain{display:grid;grid-template-columns:64px minmax(0,780px) minmax(0,260px);justify-content:start;gap:12px 56px;padding:24px 0;border-bottom:1px solid var(--line)}
+.pain .n{font:700 .9rem var(--mono);color:var(--muted);padding-top:4px}
+.pain h3{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.pain p{margin-top:8px;color:var(--ink-2);max-width:72ch}
+.pain .with{margin-top:10px;font-size:.98rem;color:var(--ink);max-width:72ch}
+.pain .with strong{color:var(--amber)}
+.pain .fig{border-left:3px solid var(--teal);padding-left:14px;align-self:start}
+.pain .fig b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.pain .fig span{display:block;font-size:.86rem;color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* strata of spheres */
+.strata{display:grid;gap:14px}
+.tier{border-radius:16px;padding:18px;border:1px solid var(--line)}
+.tier.fn{background:var(--surface)}
+.tier.grp{background:var(--stage-bed)}
+.tier-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+.tier-h b{font-size:1.05rem}
+.tier-h span{font-size:.9rem;color:var(--muted)}
+.sph-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.tier.grp .sph-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sph{min-width:0;display:grid;gap:4px;padding:10px 4px 4px;border-top:4px solid var(--teal)}
+.sph b{font-size:1rem;line-height:1.2}
+.sph .c-tag{justify-self:start}
+.sph span.s{font-size:.8rem;color:var(--muted);line-height:1.35}
+.tier.grp .sph{border-top-color:var(--indigo)}
+.tier.grp .sph .c-tag{color:var(--indigo);background:var(--indigo-soft)}
+
+.cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin-top:34px}
+.cat-g{min-width:0}
+.cat-g h3{font-size:1.02rem;font-weight:800;padding-bottom:8px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;gap:10px}
+.cat-g h3 span{font:600 .72rem var(--mono);color:var(--muted);letter-spacing:.08em;align-self:end}
+.cap-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.cap-row .nm{font:600 .92rem var(--mono);color:var(--ink);word-break:break-word}
+.cap-row .nm.forged::after{content:"forged in the animation";font:600 .66rem var(--sans);color:var(--on-amber);background:var(--amber);padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.cap-row .what{grid-column:1/2;font-size:.9rem;color:var(--ink-2);line-height:1.4}
+.cap-row .meta{grid-column:1/2;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cap-row .reuse{grid-row:1/4;grid-column:2;display:flex;gap:4px}
+.ru{width:28px;height:22px;border-radius:6px;font:700 .64rem var(--mono);display:grid;place-items:center;border:1px solid var(--line);color:var(--faint)}
+.ru.on{background:var(--indigo-soft);color:var(--indigo);border-color:transparent}
+.ru.on.ob{background:var(--amber-soft);color:var(--amber)}
+.kind{font:600 .72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ru-key{display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);margin-top:14px}
+.ru-key span{display:inline-flex;gap:6px;align-items:center}
+
+.consts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.const{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface);min-width:0}
+.const .eyebrow{color:var(--amber)}
+.const h3{font-size:1.2rem;font-weight:800;margin-top:6px;line-height:1.25}
+.const .crosses{font-size:.86rem;color:var(--muted);margin-top:6px}
+.const ol{list-style:none;margin:16px 0 0;padding:0;counter-reset:s;display:grid;gap:0}
+.const li{position:relative;padding:0 0 14px 34px;font-size:.94rem;color:var(--ink-2);counter-increment:s}
+.const li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--amber);color:var(--on-amber);font:700 .72rem var(--mono);display:grid;place-items:center}
+.const li::after{content:"";position:absolute;left:10px;top:26px;bottom:2px;width:2px;background:var(--line)}
+.const li:last-child::after{display:none}
+.const li.dec::before{content:"";border-radius:4px;transform:rotate(45deg) scale(.78);background:var(--teal)}
+.const li strong{color:var(--ink)}
+.const li code{font-family:var(--mono);font-size:.82rem;color:var(--amber)}
+.const .res{margin-top:4px;border-top:1px solid var(--line);padding-top:12px;font-size:.9rem;color:var(--ink)}
+
+/* people */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.role{padding:20px 22px 22px 0;border-bottom:1px solid var(--line);min-width:0}
+.role:nth-child(3n+2),.role:nth-child(3n+3){padding-left:22px;border-left:1px solid var(--line)}
+.role h3{font-size:1.12rem;font-weight:800}
+.role .from{font-size:.86rem;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+.role p{margin-top:8px;color:var(--ink-2);font-size:.97rem}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.edge{min-width:0;border-top:4px solid var(--red);padding-top:14px}
+.edge h3{font-size:1.06rem;font-weight:800;line-height:1.25}
+.edge p{margin-top:8px;font-size:.94rem;color:var(--ink-2)}
+
+/* cta */
+.cta{background:var(--cta-bg);color:var(--cta-ink);border-radius:24px;padding:clamp(26px,4.5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px 56px;margin-top:clamp(56px,7vw,96px)}
+.cta .eyebrow{color:var(--cta-muted)}
+.cta h2{font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+.cta p{color:var(--cta-muted);margin-top:16px;font-size:1.04rem;max-width:54ch}
+.cta .go{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--cta-btn);color:var(--cta-btn-ink);font-weight:800;font-size:1.06rem;padding:15px 22px;border-radius:12px;text-decoration:none;min-height:48px}
+.cta .go:hover{filter:brightness(1.06)}
+.cta .go:focus-visible{outline:2px solid var(--cta-ink)}
+.pilot{display:grid;gap:0;border-top:1px solid var(--cta-line)}
+.pw{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--cta-line)}
+.pw b{font-family:var(--mono);font-size:.84rem;color:var(--cta-btn);padding-top:3px}
+.pw h3{font-size:1.04rem;font-weight:700}
+.pw p{margin-top:4px;font-size:.93rem;color:var(--cta-muted)}
+.cta p.ill{color:var(--cta-muted);margin-top:12px;font-size:.74rem}
+
+/* sources + footer */
+.src{columns:2;column-gap:40px;margin:0;padding:0 0 0 20px;font-size:.88rem;color:var(--ink-2)}
+.src li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.src a{word-break:break-word}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;font-size:.88rem;color:var(--muted);display:grid;gap:6px}
+footer b{color:var(--ink)}
+
+@media (max-width:1180px){
+  .stage-ui{grid-template-columns:minmax(0,1fr)}
+  .cap{border-right:0;border-bottom:1px solid var(--line)}
+  .edges{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sph-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .consts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .gmap{grid-template-columns:minmax(0,1fr)}
+  .partners{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partners .big{grid-column:1/-1}
+  .units{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spine{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:34px}
+  .spine::before{display:none}
+  .st i{top:-22px}
+  .shared{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .shared div{border-bottom:1px solid var(--line)}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .role,.role:nth-child(3n+2),.role:nth-child(3n+3){padding:18px 18px 18px 0;border-left:0}
+  .role:nth-child(2n){padding-left:18px;border-left:1px solid var(--line)}
+  .cat{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .units{grid-template-columns:minmax(0,1fr)}
+  .spine{grid-template-columns:minmax(0,1fr);row-gap:0;padding-top:0;padding-left:26px}
+  .spine::before{display:block;left:6px;top:8px;bottom:8px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5),var(--s6),var(--s7),var(--s8))}
+  .spine::after{display:none}
+  .st{padding:0 0 16px}
+  .st i{top:3px;left:-26px}
+  .shared{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partners{grid-template-columns:minmax(0,1fr)}
+  .pain{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pain .fig{order:2}
+  .pain .n{padding-top:0}
+  .sph-row,.tier.grp .sph-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .role,.role:nth-child(2n),.role:nth-child(3n+2),.role:nth-child(3n+3){padding:18px 0;border-left:0}
+  .src{columns:1}
+  .outs{grid-template-columns:minmax(0,1fr)}
+  .fact{grid-template-columns:minmax(0,6.2rem) minmax(0,1fr)}
+  .stage-top{padding:12px}
+  .ctrls{gap:8px}
+  .dots{order:3;width:100%;gap:4px}
+  .dot{width:32px;height:32px}
+  .legend{gap:6px 14px;font-size:.8rem}
+  .cap,.explore{padding:18px 16px 20px}
+  .detail dl{grid-template-columns:minmax(0,1fr)}
+  .detail dt{margin-top:6px}
+  .pw{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="9" cy="13" r="6.5" fill="none" stroke="var(--teal)" stroke-width="2.4"/><rect x="14" y="7" width="10" height="12" rx="3.5" fill="var(--amber)"/></svg>
+      Compile-Once Enterprise <span>· Pharma group</span>
+    </div>
+    <div class="note">Halvorne Pharmaceuticals is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div>
+      <div class="eyebrow">Pharma and life sciences · the whole enterprise</div>
+      <h1 id="hero-h">About $300 billion of drug revenue loses exclusivity by 2030. <span class="hl">Every change still waits in one queue.</span></h1>
+      <p class="lede">That estimate, from Evaluate and reported in January 2026, is why pharma groups are buying late-stage assets, amending trials, filing variations in dozens of markets and defending gross-to-net, all at once. Each of those changes lands on the same systems and the same IT backlog. Compile-Once is an architecture for clearing it across the whole group: a language model builds small, tested programs once, and plain code runs them in every unit, plant and country.</p>
+      <p class="rule">The LLM builds. <b>Code runs.</b></p>
+      <p class="credit">An architecture concept by <strong>Muthukumar Subramanian</strong> · Agentic AI Architect</p>
+      <p class="fict">Halvorne Pharmaceuticals is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+    </div>
+    <div class="facts" aria-label="Industry facts">
+      <div class="fact"><b>$300bn</b><p>of industry revenue exposed to patent expiry by 2030, about a sixth of the total<small>Evaluate, via PharmaVoice, Jan 2026</small></p></div>
+      <div class="fact"><b>76%</b><p>of phase I–IV protocols now have at least one amendment, up from 57% in 2015<small>Tufts CSDD, 2024</small></p></div>
+      <div class="fact"><b>227</b><p>active US drug shortages in Q2 2026; 48% of new 2026 shortages were sole-source<small>ASHP drug shortage statistics</small></p></div>
+      <div class="fact"><b>15 Jan</b><p>2026: new EU Variations Guidelines apply to post-approval changes<small>European Medicines Agency</small></p></div>
+    </div>
+  </section>
+
+  <!-- 01 the group -->
+  <section class="sec" aria-labelledby="grp-h">
+    <div class="sec-head">
+      <div class="idx">01 · Meet the group</div>
+      <h2 id="grp-h">Halvorne Pharmaceuticals: three business units, one new acquisition, one value chain from molecule to patient</h2>
+      <p>Think of the whole company, not one production line. Research in three countries, trials in thirty, plants on four continents, partners everywhere, and an acquired biotech that joined this year. Every box below runs its own systems, and most of them answer the same questions in their own way.</p>
+    </div>
+    <div class="gmap">
+      <div class="gm-title"><h3>Group map</h3><span class="ill">All company figures illustrative</span></div>
+      <div class="gm-main">
+        <div>
+          <div class="gm-row-h">Business units</div>
+          <div class="units">
+            <div class="unit"><b>Specialty Medicines</b><span>Oncology and immunology · US, EU, Japan</span></div>
+            <div class="unit"><b>Vaccines</b><span>Plants in Belgium and Singapore · supplies 60 markets</span></div>
+            <div class="unit"><b>Established Brands</b><span>Off-patent and branded generics · Brazil, India, Türkiye</span></div>
+            <div class="unit acq"><b>Osmira Bio · acquired 2026</b><span>Boston biotech with one Phase 3 antibody, OB-301, and its own CRO and CDMO</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="gm-row-h">The value chain and the systems each step runs</div>
+          <div class="spine">
+            <div class="st"><i></i><b>R&amp;D and discovery</b><span class="where">Boston, Cambridge (UK), Singapore</span><span class="sys">ELN · assay data · compound registry</span></div>
+            <div class="st"><i></i><b>Clinical trials</b><span class="where">30 countries, 3 CROs, 140 studies</span><span class="sys">CTMS · EDC · eTMF · IRT</span></div>
+            <div class="st"><i></i><b>Regulatory affairs</b><span class="where">Licences in 70 markets</span><span class="sys">RIM · eCTD publishing</span></div>
+            <div class="st"><i></i><b>Plants and CDMOs</b><span class="where">8 own plants, 14 CDMOs</span><span class="sys">MES · two ERP instances · CDMO portals</span></div>
+            <div class="st"><i></i><b>Quality</b><span class="where">QA at every site, QPs in the EU</span><span class="sys">QMS · LIMS · audit trails</span></div>
+            <div class="st"><i></i><b>Supply and serialisation</b><span class="where">9 distribution centres</span><span class="sys">ERP · serialisation hub · 3PL feeds</span></div>
+            <div class="st"><i></i><b>Commercial, access, medical</b><span class="where">Affiliates in 70 markets</span><span class="sys">CRM · contracts and rebates</span></div>
+            <div class="st"><i></i><b>Safety</b><span class="where">Global PV hub, local safety officers</span><span class="sys">Safety database · literature feeds</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="gm-row-h">Shared functions under every unit</div>
+          <div class="shared">
+            <div><b>Finance and group reporting</b><span>ERP ×2 · consolidation</span></div>
+            <div><b>People and GxP training</b><span>HRIS · LMS</span></div>
+            <div><b>Procurement</b><span>sourcing · supplier master</span></div>
+            <div><b>Legal and IP</b><span>contracts · patents</span></div>
+            <div><b>Risk and compliance</b><span>controls · audits</span></div>
+            <div><b>IT and cyber</b><span>identity · SOC</span></div>
+            <div><b>Management</b><span>portfolio · board packs</span></div>
+          </div>
+        </div>
+      </div>
+      <aside class="partners" aria-label="Partners">
+        <div class="gm-row-h" style="margin:0">Partners</div>
+        <div class="p"><b>3</b><span>contract research organisations running trials</span></div>
+        <div class="p"><b>14</b><span>CDMOs making drug substance, product and packs</span></div>
+        <div class="p"><b>120</b><span>API, excipient and packaging suppliers</span></div>
+        <div class="p"><b>9</b><span>logistics providers and cold-chain carriers</span></div>
+        <div class="p"><b>70</b><span>markets of wholesalers, distributors and payers</span></div>
+        <div class="big"><b>41,000 people · 8 plants on 4 continents</b>Ireland, Belgium, Germany, Puerto Rico, Singapore, India, Brazil, Japan</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 02 animation -->
+  <section class="sec" aria-labelledby="ani-h">
+    <div class="sec-head">
+      <div class="idx">02 · The group, compiled once</div>
+      <h2 id="ani-h">From molecule to patient: one landscape, thirteen spheres, one capsule reused across the group</h2>
+      <p>Each band is a function along the journey. The bedrock holds the group spheres every unit shares. Press play, step through the nine beats, or click a band, a sphere, a capsule or a business unit to see its details.</p>
+    </div>
+    <div class="stage-card">
+      <div class="stage-top">
+        <div class="ctrls">
+          <button class="btn primary" id="play" type="button" aria-label="Play animation"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path id="playIcon" d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span id="playTxt">Play</span></button>
+          <button class="btn" id="prev" type="button" aria-label="Previous beat">‹</button>
+          <div class="dots" id="dots" role="group" aria-label="Beats"></div>
+          <button class="btn" id="next" type="button" aria-label="Next beat">›</button>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:var(--teal)"></i>Function sphere</span>
+          <span><i style="background:var(--indigo)"></i>Group sphere</span>
+          <span><i style="background:var(--amber);border-radius:3px"></i>Capsule (new)</span>
+          <span><i style="background:var(--red)"></i>Today's pain</span>
+        </div>
+      </div>
+      <div class="cv-wrap" id="cvWrap">
+        <canvas id="cv" role="img" tabindex="0" aria-label="Animated landscape of the Halvorne group from molecule to patient. Use the beat buttons and the explore chips below for the same content."></canvas>
+      </div>
+      <div class="stage-ui">
+        <div class="cap" aria-live="polite">
+          <div class="bn" id="bn">Beat 1 of 9</div>
+          <h3 id="bt">Today</h3>
+          <p class="bt" id="bx"></p>
+          <div class="card" id="bc"></div>
+        </div>
+        <div class="explore">
+          <h4>Explore</h4>
+          <div class="chips" id="chips"></div>
+          <div class="detail" id="detail" aria-live="polite"><p class="hint">Pick a function, a sphere, a business unit or the capsule, here or on the landscape.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 pains -->
+  <section class="sec" aria-labelledby="pain-h">
+    <div class="sec-head">
+      <div class="idx">03 · What's hurting pharma right now</div>
+      <h2 id="pain-h">Ten problems a CEO, CFO, head of quality or CIO will recognise</h2>
+      <p>They run across the whole enterprise: deals, trials, filings, plants, supply, pricing, safety and partners. For each one, where Compile-Once helps, and where a person or a model has to stay.</p>
+    </div>
+    <div class="pains">
+      <article class="pain"><div class="n">01</div><div><h3>Loss of exclusivity, and the deals that follow</h3><p>Evaluate estimates that about $300 billion of industry revenue is exposed to patent expiry by 2030, roughly a sixth of the total. Groups answer with acquisitions, and every acquired company brings its own trial systems, regulatory archive, suppliers and people to integrate.</p><p class="with"><strong>With Compile-Once:</strong> the onboarding constellation maps the acquired company's systems to existing contracts, so group capsules run on its data within weeks. Which asset to buy stays a decision for the board.</p></div><div class="fig"><b>$300bn</b><span>revenue exposed to patent expiry by 2030</span></div></article>
+      <article class="pain"><div class="n">02</div><div><h3>Protocol amendments</h3><p>A 2024 Tufts CSDD study found that 76% of phase I–IV protocols now have at least one amendment, up from 57% in 2015, and the mean number per protocol rose to 3.3. Each one means new versions at every site, re-consent, and changes to EDC and IRT set-up.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">protocol-version-gap</span> lists every site still on an old version and every subject due for re-consent, across CRO-run studies too. Protocol design stays with the clinical team.</p></div><div class="fig"><b>76%</b><span>of protocols amended at least once (57% in 2015)</span></div></article>
+      <article class="pain"><div class="n">03</div><div><h3>ICH E6(R3) and risk-based quality management</h3><p>The revised GCP guideline's principles and Annex 1 took effect in the EU on 23 July 2025, and Annex 2 follows on 15 January 2027. Sponsors are expected to manage trial quality by risk, which means watching key risk indicators across every site and every CRO, continuously.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">kri-monitor</span> runs the same indicators on every study in the studies sphere. People decide what a signal means for a site and what to do about it.</p></div><div class="fig"><b>23 Jul 2025</b><span>E6(R3) principles and Annex 1 in effect in the EU</span></div></article>
+      <article class="pain"><div class="n">04</div><div><h3>Post-approval variations in 70 markets</h3><p>One manufacturing change can trigger a filing in every market where the product is registered, each with its own categories and clock. In the EU, new Variations Guidelines under Regulation (EU) 2024/1701 apply from 15 January 2026, and the Council adopted the wider EU pharma package on 28 September 2026, with the Parliament's final vote still pending at the time of writing.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">variation-scope</span>, the capsule forged in the animation, proposes the filing for each market from that region's rule table. Where a change type isn't covered, it says so and routes the case to Regulatory Affairs.</p></div><div class="fig"><b>15 Jan 2026</b><span>new EU Variations Guidelines apply</span></div></article>
+      <article class="pain"><div class="n">05</div><div><h3>Deviations, CAPA and data integrity</h3><p>Failing to thoroughly investigate discrepancies (21 CFR 211.192) was cited 116 times on FDA Form 483s in FY2024, second only to not following written procedures. In August 2024 an FDA compliance officer called data integrity the biggest issue investigators find at drug and API firms.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">deviation-aging</span> and <span class="k-tag">audit-trail-review</span> run the same checks at every plant and CDMO, and the deviation-impact constellation traces batches, markets and filings in minutes. Root cause stays with the investigators.</p></div><div class="fig"><b>116</b><span>FY2024 Form 483 citations of 21 CFR 211.192</span></div></article>
+      <article class="pain"><div class="n">06</div><div><h3>Serialisation and traceability</h3><p>US DSCSA exemptions ended for manufacturers on 27 May 2025, wholesale distributors on 27 August 2025 and larger dispensers on 27 November 2025; small dispensers have until 27 November 2027. The EU has verified packs at unit level since 9 February 2019 under the Falsified Medicines Directive.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">serial-asn-match</span> is one capsule with each market's rules as parameters. A mismatch becomes a named exception with its data attached, for a person to resolve.</p></div><div class="fig"><b>27 May 2025</b><span>DSCSA exemption ended for manufacturers</span></div></article>
+      <article class="pain"><div class="n">07</div><div><h3>Shortages and single points of supply</h3><p>ASHP counted 227 active US drug shortages in Q2 2026, below the all-time high of 323 in Q1 2024, and 48% of new 2026 shortages involved sole-source products. In Europe, the pharma package adds new duties on supply and shortages for authorisation holders.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">stock-cover</span> and <span class="k-tag">sole-source-exposure</span> show days of cover and single-supplier products for every market each morning. Adding capacity is still a plant and supplier decision.</p></div><div class="fig"><b>227</b><span>active US shortages, Q2 2026 (peak 323, Q1 2024)</span></div></article>
+      <article class="pain"><div class="n">08</div><div><h3>Price negotiation and gross-to-net</h3><p>The first ten Medicare negotiated prices took effect on 1 January 2026, fifteen more apply from 1 January 2027, and the third cycle, announced in January 2026, includes Part B drugs for the first time. Each one moves rebates, accruals and gross-to-net forecasts across contracts and finance.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">mfp-refund-match</span> and <span class="k-tag">gross-to-net-accrual</span> run the same rules for Commercial and Finance, with every input traceable. Pricing and access strategy stay with people.</p></div><div class="fig"><b>1 Jan 2026</b><span>first Medicare negotiated prices in effect</span></div></article>
+      <article class="pain"><div class="n">09</div><div><h3>Pharmacovigilance case volume</h3><p>EudraVigilance managed 1,757,524 individual case safety reports in 2024 and assessed 205,187 pairs of possible duplicates. In the US, a serious and unexpected adverse experience must reach the FDA within 15 calendar days.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">duplicate-case-finder</span> and <span class="k-tag">reporting-clock</span> keep the queue moving; <span class="k-tag">case-intake-extractor</span> wraps a declared small local model, checked by a person. Causality assessment stays with the safety physician.</p></div><div class="fig"><b>1.76m</b><span>case reports in EudraVigilance, 2024</span></div></article>
+      <article class="pain"><div class="n">10</div><div><h3>CDMO and supplier exposure</h3><p>The BIOSECURE Act became law on 18 December 2025 in the FY2026 National Defense Authorization Act, restricting federal contracting involving designated biotechnology companies of concern; the first list is due within a year. Few groups can say quickly which products, batches and contracts depend on a given CDMO or supplier.</p><p class="with"><strong>With Compile-Once:</strong> <span class="k-tag">supplier-designation-screen</span> checks the partner sphere against a restricted list as soon as it is published, and <span class="k-tag">sole-source-exposure</span> shows what depends on each supplier. Legal reads the designation and decides.</p></div><div class="fig"><b>18 Dec 2025</b><span>BIOSECURE Act enacted</span></div></article>
+    </div>
+  </section>
+
+  <!-- 04 catalogue -->
+  <section class="sec" aria-labelledby="map-h">
+    <div class="sec-head">
+      <div class="idx">04 · The group on Compile-Once</div>
+      <h2 id="map-h">Thirteen spheres, twenty-two capsules, three constellations</h2>
+      <p>Function spheres sit where each part of the value chain keeps its data. Group spheres sit underneath and are shared by every unit and country. Each sphere is reached through one versioned contract; source systems stay where they are.</p>
+    </div>
+    <div class="strata">
+      <div class="tier fn">
+        <div class="tier-h"><b>Function spheres, along the journey</b><span>owned by each function, used by every unit</span></div>
+        <div class="sph-row">
+          <div class="sph" style="--tint:var(--s1)"><b>Discovery</b><span class="c-tag">discovery.v3</span><span class="s">compounds, assays, notebooks</span></div>
+          <div class="sph" style="--tint:var(--s2)"><b>Studies</b><span class="c-tag">studies.v5</span><span class="s">protocols, sites, subjects, versions</span></div>
+          <div class="sph" style="--tint:var(--s3)"><b>Registrations</b><span class="c-tag">registrations.v8</span><span class="s">licences, dossiers, commitments, labels</span></div>
+          <div class="sph" style="--tint:var(--s4)"><b>Batches</b><span class="c-tag">batch.v6</span><span class="s">batch records, genealogy, CDMO batches</span></div>
+          <div class="sph" style="--tint:var(--s5)"><b>Quality events</b><span class="c-tag">quality.v9</span><span class="s">deviations, CAPA, change controls, results</span></div>
+          <div class="sph" style="--tint:var(--s6)"><b>Supply</b><span class="c-tag">supply.v4</span><span class="s">stock, shipments, serial numbers</span></div>
+          <div class="sph" style="--tint:var(--s7)"><b>Market access</b><span class="c-tag">access.v3</span><span class="s">prices, contracts, rebates, claims</span></div>
+          <div class="sph" style="--tint:var(--s8)"><b>Safety cases</b><span class="c-tag">safety.v7</span><span class="s">case reports, signals, safety information</span></div>
+        </div>
+      </div>
+      <div class="tier grp">
+        <div class="tier-h"><b>Group spheres, the bedrock</b><span>shared by every unit, country and acquisition</span></div>
+        <div class="sph-row">
+          <div class="sph"><b>Product</b><span class="c-tag">product.v12</span><span class="s">substances, presentations, SKUs, markets</span></div>
+          <div class="sph"><b>Partner</b><span class="c-tag">partner.v4</span><span class="s">CROs, CDMOs, suppliers, distributors</span></div>
+          <div class="sph"><b>Customer</b><span class="c-tag">customer.v5</span><span class="s">payers, wholesalers, hospitals, HCPs</span></div>
+          <div class="sph"><b>Finance</b><span class="c-tag">finance.v10</span><span class="s">ledgers, entities, accruals, budgets</span></div>
+          <div class="sph"><b>People</b><span class="c-tag">people.v6</span><span class="s">roles, sites, GxP training records</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ru-key"><span><span class="ru on">SP</span>Specialty Medicines</span><span><span class="ru on">VX</span>Vaccines</span><span><span class="ru on">EB</span>Established Brands</span><span><span class="ru on ob">OB</span>Osmira Bio (acquired)</span><span class="ill">Installs illustrative</span></div>
+    <div class="cat" id="cat"></div>
+
+    <div class="consts">
+      <article class="const">
+        <div class="eyebrow">Constellation 1</div>
+        <h3>A deviation at one plant, traced to batches, markets and filings</h3>
+        <div class="crosses">Crosses Quality, Plants and CDMOs, Supply, Regulatory</div>
+        <ol>
+          <li><code>deviation-aging</code> reads <strong>quality.v9</strong>: deviation DV-4471 at the Cork plant and the material lot it affects.</li>
+          <li><code>batch-genealogy</code> reads <strong>batch.v6</strong>: 14 batches used that lot, at two plants and one CDMO.</li>
+          <li><code>stock-cover</code> reads <strong>supply.v4</strong>: 6 batches in warehouses, 8 shipped to 11 markets.</li>
+          <li><code>variation-scope</code> reads <strong>registrations.v8</strong>: 3 markets hold a filed commitment on that process step.</li>
+          <li class="dec"><strong>Person decides:</strong> the Head of Quality decides hold or recall; Regulatory decides what to file.</li>
+        </ol>
+        <p class="res">Answer in about 40 minutes instead of 9 days. <span class="ill">Illustrative</span></p>
+      </article>
+      <article class="const">
+        <div class="eyebrow">Constellation 2</div>
+        <h3>A safety signal, followed to every country, label and pack</h3>
+        <div class="crosses">Crosses Safety, Product, Regulatory, Supply, Customer</div>
+        <ol>
+          <li class="dec"><strong>Person decides:</strong> the safety physician validates the signal in <strong>safety.v7</strong>.</li>
+          <li><code>presentation-finder</code> reads <strong>product.v12</strong>: 9 presentations in 41 markets contain the substance.</li>
+          <li><code>label-version-map</code> reads <strong>registrations.v8</strong>: label version and deadline for each authority.</li>
+          <li><code>packs-in-channel</code> reads <strong>supply.v4</strong>: packs with the old leaflet, by market.</li>
+          <li><code>hcp-contact-list</code> reads <strong>customer.v5</strong>: who each affiliate must inform.</li>
+          <li class="dec"><strong>Person decides:</strong> the labelling committee approves the wording; affiliates send it.</li>
+        </ol>
+        <p class="res">41 label tasks opened in one pass, each with an owner and a date. <span class="ill">Illustrative</span></p>
+      </article>
+      <article class="const">
+        <div class="eyebrow">Constellation 3</div>
+        <h3>Onboarding Osmira Bio, the acquired biotech</h3>
+        <div class="crosses">Crosses Studies, Registrations, Partner, People, Finance</div>
+        <ol>
+          <li><strong>Week 1:</strong> Osmira's trial exports map to <strong>studies.v5</strong>, its eCTD archive to <strong>registrations.v8</strong>, its CRO and CDMO to <strong>partner.v4</strong>, its HR system to <strong>people.v6</strong>.</li>
+          <li><strong>Week 2:</strong> contract tests run on Osmira data; every gap goes to a named owner.</li>
+          <li><strong>Week 3:</strong> 38 existing capsules run on Osmira data, including <code>kri-monitor</code>, <code>gxp-training-gap</code> and <code>supplier-designation-screen</code>.</li>
+          <li><strong>Week 6:</strong> OB-301's trial, supply and cost lines appear in the group's monthly reporting.</li>
+          <li class="dec"><strong>Person decides:</strong> the integration lead signs off each sphere before its data counts.</li>
+        </ol>
+        <p class="res">Nothing rebuilt; Osmira gets the catalogue. <span class="ill">Illustrative</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 people -->
+  <section class="sec" aria-labelledby="ppl-h">
+    <div class="sec-head">
+      <div class="idx">05 · The people side</div>
+      <h2 id="ppl-h">Who does what changes, and some new roles appear</h2>
+      <p>The software team stops writing one-off reports and integrations. Its work moves to owning contracts, governing the Forge and curating the Exchange. In a regulated company, quality and validation sit inside that loop from day one.</p>
+    </div>
+    <div class="roles">
+      <div class="role"><h3>Sphere contract owner</h3><div class="from">one per sphere</div><p>A named person in the function, such as the head of Regulatory Operations for <span class="c-tag">registrations.v8</span>. Owns the schema, the rules and who may read what. A contract change is a controlled event.</p></div>
+      <div class="role"><h3>Forge governance board</h3><div class="from">IT, QA, CSV, security</div><p>Sets what the Forge may build, which test suites are mandatory for GxP capsules, and how computerised-system validation evidence is produced for each release.</p></div>
+      <div class="role"><h3>Capsule owner</h3><div class="from">the requester's function</div><p>Approves each version after reading the tests, and answers for the capsule in an inspection. No owner, no deployment.</p></div>
+      <div class="role"><h3>Exchange curator</h3><div class="from">group-level</div><p>Merges near-duplicates, retires unused capsules and makes sure Vaccines finds what Specialty already built, so nobody forges the same function twice.</p></div>
+      <div class="role"><h3>Forward deployed engineer</h3><div class="from">title still settling</div><p>An engineer who sits with a plant, an affiliate or a newly acquired company and turns their requests into Forge-ready specs. The titles are still settling; some groups call a similar role an AgentOps engineer.</p></div>
+      <div class="role"><h3>Validation lead</h3><div class="from">from document-heavy CSV</div><p>Validates capsules and their regeneration path once, then reviews small, specific test reports per change, instead of re-validating whole systems.</p></div>
+    </div>
+  </section>
+
+  <!-- 06 edges -->
+  <section class="sec" aria-labelledby="edge-h">
+    <div class="sec-head">
+      <div class="idx">06 · Edges, honestly</div>
+      <h2 id="edge-h">Where this gets hard in pharma</h2>
+    </div>
+    <div class="edges">
+      <div class="edge"><h3>Validation doesn't go away</h3><p>A capsule used in a GxP process is a computerised system. The EU's draft Annex 22 (consulted on until 7 October 2025) would keep generative AI out of critical GMP uses; here the model stays in the Forge at build time, and the code that runs is validated like any other.</p></div>
+      <div class="edge"><h3>Medical judgement stays medical</h3><p>Signal validation, causality, benefit-risk and label wording belong to physicians and committees. Capsules gather and check; they don't decide.</p></div>
+      <div class="edge"><h3>A person releases the batch</h3><p>QA and, in the EU, the Qualified Person certify each batch. A capsule can assemble the evidence in seconds. It can't sign.</p></div>
+      <div class="edge"><h3>Partner data is messy and contracts drift</h3><p>CDMOs, CROs and acquired companies send data in their own shapes. Contract tests catch the drift, but someone has to fix the mapping, and that work never fully ends.</p></div>
+      <div class="edge"><h3>Some questions stay open</h3><p>Reading scanned certificates of analysis needs a small local model, declared and tested. Pricing strategy, deal choices and complaint replies need a model or a person on purpose, with someone accountable.</p></div>
+    </div>
+  </section>
+
+  <!-- 07 cta -->
+  <section class="cta" aria-labelledby="cta-h">
+    <div>
+      <div class="eyebrow">For pharma and life-sciences leaders</div>
+      <h2 id="cta-h">Planning 2027 at pharma scale? Let's map your first Data Sphere.</h2>
+      <p>Start with one business unit and one sphere where the backlog hurts most: quality events across two plants, registrations for one region, or the studies of one therapy area. Prove it there, then reuse it across the group.</p>
+      <a class="go" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">→</span></a>
+    </div>
+    <div>
+      <div class="pilot">
+        <div class="pw"><b>Weeks 1–2</b><div><h3>One unit, one sphere, one contract</h3><p>Pick the sphere, name its owner, write its first contract with sources, schema, rules and access.</p></div></div>
+        <div class="pw"><b>Weeks 3–6</b><div><h3>Forge 10–20 capsules</h3><p>Real requests from the backlog, each with golden, edge and permission tests and a named owner. Validation evidence produced as you go.</p></div></div>
+        <div class="pw"><b>Week 7</b><div><h3>One cross-line reuse</h3><p>Install one capsule in a second unit, plant or CDMO with its local rules as parameters, not a copy.</p></div></div>
+        <div class="pw"><b>Week 8</b><div><h3>Measure</h3><p>Runtime cost, latency, backlog movement and audit readiness, against the same work done the old way.</p></div></div>
+      </div>
+      <p class="ill">Illustrative pilot plan. No prices, no promised results.</p>
+    </div>
+  </section>
+
+  <!-- sources -->
+  <section class="sec" aria-labelledby="src-h">
+    <div class="sec-head"><div class="idx">Sources</div><h2 id="src-h" style="font-size:1.5rem">Every industry figure, regulation and date</h2></div>
+    <ol class="src">
+      <li><a href="https://www.pharmavoice.com/news/big-pharma-navigating-patent-cliff-300-billion-jnj-merck-abbvie/810915/" target="_blank" rel="noopener">How Big Pharma is navigating a $300 billion patent cliff</a> · PharmaVoice, Jan 2026 (Evaluate estimate)</li>
+      <li><a href="https://link.springer.com/article/10.1007/s43441-024-00622-9" target="_blank" rel="noopener">New benchmarks on protocol amendment practices, trends and their impact on clinical trial performance</a> · Therapeutic Innovation &amp; Regulatory Science, 2024 (Tufts CSDD)</li>
+      <li><a href="https://www.ema.europa.eu/en/ich-e6-good-clinical-practice-scientific-guideline" target="_blank" rel="noopener">ICH E6 Good clinical practice, scientific guideline</a> · European Medicines Agency</li>
+      <li><a href="https://www.hpra.ie/news-events/news/article/revised-good-clinical-practice-guideline-ich-e6-(r3)" target="_blank" rel="noopener">Revised good clinical practice guideline ICH E6(R3)</a> · HPRA</li>
+      <li><a href="https://www.ema.europa.eu/en/guidance-application-revised-variations-framework" target="_blank" rel="noopener">Guidance on the application of the revised variations framework</a> · European Medicines Agency</li>
+      <li><a href="https://www.consilium.europa.eu/en/press/press-releases/2025/12/11/pharma-package-council-and-parliament-reach-a-deal-on-new-rules-for-a-fairer-and-more-competitive-eu-pharmaceutical-sector/" target="_blank" rel="noopener">Pharma package: Council and Parliament reach a deal</a> · Council of the EU, 11 Dec 2025</li>
+      <li><a href="https://www.raps.org/resource/euro-roundup-council-of-the-eu-adopts-pharma-package-to-advance-legislative-reform-agenda.html" target="_blank" rel="noopener">Euro Roundup: Council of the EU adopts pharma package</a> · RAPS, 1 Oct 2026</li>
+      <li><a href="https://www.gmp-compliance.org/gmp-news/eu-pharma-package-council-adopts-new-rules" target="_blank" rel="noopener">EU Pharma Package: Council adopts new rules</a> · ECA GMP News, Oct 2026</li>
+      <li><a href="https://raps.org/resource/fda-official-details-top-gmp-violations-cited-in-i.html" target="_blank" rel="noopener">FDA official details top GMP violations cited in inspection reports</a> · RAPS</li>
+      <li><a href="https://www.raps.org/resource/fda-official-data-integrity-is-biggest-issue-for.html" target="_blank" rel="noopener">FDA official: data integrity is biggest issue for drug, API firms</a> · RAPS, Aug 2024</li>
+      <li><a href="https://www.fda.gov/drugs/drug-supply-chain-security-act-dscsa/exemptions-under-drug-supply-chain-security-act" target="_blank" rel="noopener">Exemptions under the Drug Supply Chain Security Act</a> · US FDA</li>
+      <li><a href="https://www.fda.gov/media/194424/download" target="_blank" rel="noopener">DSCSA exemptions for small dispensers, letter of 6 Aug 2026</a> · US FDA</li>
+      <li><a href="https://www.afslaw.com/perspectives/alerts/refill-relief-fda-extends-dscsa-exemption-small-dispensers-assessment-begins" target="_blank" rel="noopener">FDA extends DSCSA exemption for small dispensers</a> · ArentFox Schiff</li>
+      <li><a href="https://www.ema.europa.eu/en/news/new-safety-features-medicines-sold-eu" target="_blank" rel="noopener">New safety features for medicines sold in the EU</a> · European Medicines Agency</li>
+      <li><a href="https://www.ashp.org/Drug-Shortages/Shortage-Resources/Drug-Shortages-Statistics" target="_blank" rel="noopener">Drug shortages statistics</a> · ASHP</li>
+      <li><a href="https://www.kff.org/medicare/key-facts-about-medicare-drug-price-negotiation/" target="_blank" rel="noopener">Key facts about Medicare drug price negotiation</a> · KFF</li>
+      <li><a href="https://www.cms.gov/newsroom/press-releases/cms-announces-selection-drugs-third-cycle-medicare-drug-price-negotiation-program-including-first" target="_blank" rel="noopener">CMS announces selection of drugs for the third cycle of negotiation, including the first Part B drugs</a> · CMS, 27 Jan 2026</li>
+      <li><a href="https://www.ema.europa.eu/system/files/documents/report/2024-annual-report-eudravigilance-en.pdf" target="_blank" rel="noopener">2024 annual report on EudraVigilance</a> · European Medicines Agency</li>
+      <li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-B/section-314.80" target="_blank" rel="noopener">21 CFR 314.80, postmarketing reporting of adverse drug experiences</a> · eCFR</li>
+      <li><a href="https://www.ropesgray.com/en/insights/alerts/2026/01/biosecure-act-enacted" target="_blank" rel="noopener">BIOSECURE Act enacted</a> · Ropes &amp; Gray, Jan 2026</li>
+      <li><a href="https://www.arnoldporter.com/en/perspectives/advisories/2025/12/the-biosecure-act-becomes-law-in-the-united-states" target="_blank" rel="noopener">The BIOSECURE Act becomes law in the United States</a> · Arnold &amp; Porter, Dec 2025</li>
+      <li><a href="https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en" target="_blank" rel="noopener">Stakeholders' consultation on EudraLex Vol. 4: Chapter 4, Annex 11 and new Annex 22</a> · European Commission</li>
+      <li><a href="https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en" target="_blank" rel="noopener">EudraLex Volume 4, EU GMP guidelines (Annex 16, QP certification)</a> · European Commission</li>
+    </ol>
+  </section>
+
+  <footer>
+    <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+    <div>Figures marked illustrative are examples, not measurements.</div>
+    <div>Halvorne Pharmaceuticals and Osmira Bio are fictional composites. Industry facts are sourced; company figures are illustrative.</div>
+  </footer>
+</div>
+
+<script>
+(()=>{
+"use strict";
+/* ---------------- data ---------------- */
+const LANES=[
+ {id:'rd', short:'R&D', sys:'ELN · assay data', range:[0,.34], tint:'--s1', sph:{id:'discovery',name:'Discovery',c:'discovery.v3',x:.12}, full:'R&D and discovery', where:'Boston, Cambridge (UK), Singapore', systems:'Electronic lab notebooks, assay databases, compound registry'},
+ {id:'tr', short:'Trials', sys:'CTMS · EDC · eTMF', range:[.12,.54], tint:'--s2', sph:{id:'studies',name:'Studies',c:'studies.v5',x:.30}, full:'Clinical trials', where:'30 countries, 3 CROs, 140 studies', systems:'CTMS, EDC, eTMF, IRT, CRO data feeds'},
+ {id:'rg', short:'Regulatory', sys:'RIM · eCTD', range:[.30,.99], tint:'--s3', sph:{id:'registrations',name:'Registrations',c:'registrations.v8',x:.52}, full:'Regulatory affairs', where:'Licences in 70 markets', systems:'RIM, eCTD publishing, submission archive'},
+ {id:'mf', short:'Plants & CDMOs', sys:'MES · ERP ×2', range:[.40,.78], tint:'--s4', sph:{id:'batch',name:'Batches',c:'batch.v6',x:.50}, full:'Plants and CDMOs', where:'8 own plants, 14 CDMOs', systems:'MES, two ERP instances from past mergers, CDMO portals'},
+ {id:'qa', short:'Quality', sys:'QMS · LIMS', range:[.40,.84], tint:'--s5', sph:{id:'quality',name:'Quality events',c:'quality.v9',x:.38}, full:'Quality', where:'QA at every site, QPs in the EU', systems:'QMS, LIMS, audit trails, document control'},
+ {id:'su', short:'Supply', sys:'ERP · serial hub', range:[.56,.93], tint:'--s6', sph:{id:'supply',name:'Supply',c:'supply.v4',x:.70}, full:'Supply and serialisation', where:'9 distribution centres, 9 logistics partners', systems:'ERP, serialisation hub, 3PL and carrier feeds'},
+ {id:'cm', short:'Commercial', sys:'CRM · rebates', range:[.62,1], tint:'--s7', sph:{id:'access',name:'Market access',c:'access.v3',x:.84}, full:'Commercial, market access and medical affairs', where:'Affiliates in 70 markets', systems:'CRM, contracts and rebates, pricing tools'},
+ {id:'sf', short:'Safety', sys:'Safety DB', range:[.24,1], tint:'--s8', sph:{id:'safety',name:'Safety cases',c:'safety.v7',x:.62}, full:'Safety (pharmacovigilance)', where:'Global PV hub, local safety officers', systems:'Safety database, literature screening, partner case feeds'}
+];
+const GROUP=[
+ {id:'product',name:'Product',c:'product.v12',src:'Product and material master in both ERPs, RIM product list',owner:'Head of Master Data'},
+ {id:'partner',name:'Partner',c:'partner.v4',src:'Supplier master, CDMO and CRO contracts, quality agreements',owner:'Chief Procurement Officer'},
+ {id:'customer',name:'Customer',c:'customer.v5',src:'CRM, wholesaler and payer contracts, HCP master',owner:'Head of Commercial Operations'},
+ {id:'finance',name:'Finance',c:'finance.v10',src:'Two ERP ledgers, consolidation, accruals',owner:'Group Financial Controller'},
+ {id:'people',name:'People',c:'people.v6',src:'HRIS, learning system with GxP training records',owner:'Head of People Operations'}
+];
+const SPH_OWNER={discovery:'Head of Research Informatics',studies:'Head of Clinical Operations',registrations:'Head of Regulatory Operations',batch:'Head of Manufacturing Systems',quality:'Head of Quality Systems',supply:'Head of Supply Chain Planning',access:'Head of Market Access Operations',safety:'Head of PV Operations'};
+const UNITS=[
+ {id:'sp',today:'own shelf-life calc · SAS',name:'Specialty Medicines',sub:'US · Japan · EU',line:'Oncology · immunology',rules:'US, JP',detail:'Oncology and immunology. Largest unit; its US contracts carry the Medicare negotiated prices.'},
+ {id:'vx',today:'own shelf-life calc · Excel',name:'Vaccines',sub:'Belgium · Singapore',line:'2 plants · 60 markets',rules:'EU, SG',detail:'Two plants, cold chain to 60 markets, batch release by QPs in the EU.'},
+ {id:'eb',today:'own shelf-life calc · ERP',name:'Established Brands',sub:'Brazil · India · Türkiye',line:'Generics · 40 markets',rules:'BR, IN',detail:'Off-patent and branded generics, many local registrations, thin margins.'},
+ {id:'ob',name:'Osmira Bio',sub:'Acquired 2026 · Boston',line:'Phase 3 antibody OB-301',rules:'US',acq:true,detail:'Boston biotech with one Phase 3 antibody, OB-301, its own CRO, one CDMO and its own systems.'}
+];
+// capsule catalogue: [name, kind, sphere contract, what, units, group label]
+const CAT=[
+ ['Trials and R&D',[
+  ['site-enrolment-pace','monitor','studies.v5','Enrolment per site against plan, every night',['sp','vx','ob']],
+  ['protocol-version-gap','query','studies.v5','Sites on an old protocol version and subjects due for re-consent',['sp','vx','eb','ob']],
+  ['kri-monitor','monitor','studies.v5','ICH E6(R3) key risk indicators per site and CRO',['sp','vx','eb','ob']],
+  ['assay-lookup','lookup','discovery.v3','Assay results for a compound across the three research centres',['sp','vx']]
+ ]],
+ ['Regulatory',[
+  ['variation-scope','rules','registrations.v8','Which markets need which filing for a change, with lead times',['sp','vx','eb','ob'],true],
+  ['commitment-tracker','monitor','registrations.v8','Post-approval commitments due, by market and owner',['sp','vx','eb']],
+  ['label-version-map','lookup','registrations.v8','Current label version and pending changes per market',['sp','vx','eb','ob']]
+ ]],
+ ['Plants, CDMOs and Quality',[
+  ['deviation-aging','monitor','quality.v9','Open deviations by due date, at every plant and CDMO',['sp','vx','eb']],
+  ['batch-genealogy','lookup','batch.v6','Every batch that used a material lot, own plants and CDMOs',['sp','vx','eb']],
+  ['audit-trail-review','rules','quality.v9','Edits after signature and out-of-sequence entries',['sp','vx','eb']],
+  ['capa-effectiveness','calculation','quality.v9','Repeat deviations within 12 months of a closed CAPA',['sp','vx','eb']]
+ ]],
+ ['Supply',[
+  ['serial-asn-match','match','supply.v4','Serial numbers against advance ship notices, per market rules',['sp','vx','eb']],
+  ['stock-cover','calculation','supply.v4','Days of cover per market and SKU, each morning',['sp','vx','eb','ob']],
+  ['sole-source-exposure','query','partner.v4','Products that depend on a single supplier or CDMO',['sp','vx','eb','ob']]
+ ]],
+ ['Commercial and Finance',[
+  ['mfp-refund-match','match','access.v3','Medicare claims matched to refunds owed at negotiated prices (US)',['sp']],
+  ['gross-to-net-accrual','calculation','access.v3','Rebate and chargeback accruals by contract, for Finance',['sp','vx','eb']],
+  ['intercompany-recharge','calculation','finance.v10','R&D cost recharges between group entities',['sp','vx','eb','ob']]
+ ]],
+ ['Safety and group-wide',[
+  ['duplicate-case-finder','match','safety.v7','Possible duplicate case reports across sources',['sp','vx','eb','ob']],
+  ['reporting-clock','monitor','safety.v7','Days left to report each case, per authority',['sp','vx','eb','ob']],
+  ['case-intake-extractor','extraction','safety.v7','Reads case forms with a declared small local model, checked by a person',['sp','vx','eb']],
+  ['gxp-training-gap','query','people.v6','People on a GxP task without current training',['sp','vx','eb','ob']],
+  ['supplier-designation-screen','match','partner.v4','Suppliers and CDMOs against a restricted-entity list',['sp','vx','eb','ob']]
+ ]]
+];
+// counts of capsules per sphere contract
+const COUNT={};CAT.forEach(g=>g[1].forEach(c=>{const s=c[2].split('.')[0];COUNT[s]=(COUNT[s]||0)+1;}));
+
+const BEATS=[
+ {t:'Today: one question, four answers',d:7500,
+  x:'A deviation is raised at the Cork plant. The COO asks which batches, markets and filings it touches. The MES says 7 batches, the QMS says 5, the ERP can\'t say where they shipped, and Regulatory needs two weeks. Meanwhile 1,860 change requests wait in the IT queue, and six teams have each built their own shelf-life calculation.',
+  card:'<div class="answers"><div><span>Plant MES</span><b>7 batches</b></div><div><span>QMS</span><b>5 batches</b></div><div><span>ERP</span><b>markets unknown</b></div><div><span>RIM</span><b>filings in 2 weeks</b></div></div><p class="ill" style="margin-top:10px">Figures illustrative</p>'},
+ {t:'Spheres where the data already lives',d:7000,
+  x:'Eight function spheres sit along the journey, from Discovery to Safety cases. Five group spheres sit underneath, shared by every unit and country: Product, Partner, Customer, Finance and People. Each is reached through one versioned contract, such as registrations.v8. Source systems stay where they are and keep feeding the spheres every day.',
+  card:'<div class="tests"><span class="pill" style="color:var(--teal)">8 function spheres</span><span class="pill" style="color:var(--indigo)">5 group spheres</span><span class="pill">13 contracts</span><span class="pill">0 data copied across spheres</span></div>'},
+ {t:'The Forge turns one request into a capsule',d:10000,
+  x:'Global Regulatory CMC in Dublin asks in plain English. The Forge reads the registrations.v8 contract, writes a small program and its tests, runs them in a sandbox, checks data access, and the owner approves. This is the only place a model runs.',
+  card:'forge'},
+ {t:'Plain code runs it, thousands of times',d:6500,
+  x:'Every change control at every plant and CDMO now calls variation-scope. Same input, same answer, in milliseconds, with no model call. Where a change type isn\'t in a market\'s rule table, the capsule answers "RA review" instead of guessing.',
+  card:'<div class="tests"><span class="pill am">12,480 checks this quarter</span><span class="pill">p95 41 ms</span><span class="pill ok">0 model calls at run time</span></div><p class="ill" style="margin-top:10px">Figures illustrative</p>'},
+ {t:'Installed across the group, local rules as parameters',d:8500,
+  x:'Specialty installs it with the US and Japan rule tables, Vaccines with the EU and Singapore tables, Established Brands with Brazil and India. One capsule, one owner, one test suite. When the EU Variations Guidelines changed on 15 January 2026, one rule table changed and the tests ran again.',
+  card:'<div class="answers"><div><span>Specialty Medicines</span><b style="color:var(--amber)">rules: US, JP</b></div><div><span>Vaccines</span><b style="color:var(--amber)">rules: EU, SG</b></div><div><span>Established Brands</span><b style="color:var(--amber)">rules: BR, IN</b></div><div><span>Copies made</span><b style="color:var(--green)">none</b></div></div>'},
+ {t:'Constellation 1: a deviation, traced in minutes',d:9000,
+  x:'Four capsules in four spheres answer the COO\'s question from beat one. The Forge wrote the composition and its tests once; each run is plain code that records every step and stops where a person decides.',
+  card:'c1'},
+ {t:'Constellation 2: a safety signal, followed to every label',d:9000,
+  x:'Once the safety physician validates a signal, capsules find every presentation, every market\'s label and deadline, the packs already in the channel and the people each affiliate must inform.',
+  card:'c2'},
+ {t:'Constellation 3: Osmira Bio joins the group',d:9500,
+  x:'Osmira\'s trial exports, eCTD archive, CRO and CDMO feeds and HR system are mapped to existing contracts in week one. By week three, 38 existing capsules run on its data. Nothing is rebuilt.',
+  card:'c3'},
+ {t:'What changes across the group',d:8000,
+  x:'The same landscape, with spheres, a catalogue and three constellations working across units and countries. The model builds; plain code runs every routine answer.',
+  card:'<div class="outs"><div class="out"><b>9 days → 40 min</b><span>to trace a deviation to batches, markets and filings</span></div><div class="out"><b>1,860 → 1,150</b><span>change requests waiting, after two quarters</span></div><div class="out"><b>22 capsules</b><span>reused by 4 units in 23 countries</span></div><div class="out"><b>0</b><span>model calls at run time</span></div></div><p class="ill" style="margin-top:10px">All figures illustrative</p>'}
+];
+const STEPS={
+ c1:[['deviation-aging','quality.v9','DV-4471 and the affected material lot'],['batch-genealogy','batch.v6','14 batches, two plants, one CDMO'],['stock-cover','supply.v4','6 in warehouses, 8 shipped to 11 markets'],['variation-scope','registrations.v8','3 markets hold a filed commitment'],['DEC','Head of Quality','decides hold or recall; Regulatory decides filings']],
+ c2:[['DEC','Safety physician','validates the signal in safety.v7'],['presentation-finder','product.v12','9 presentations in 41 markets'],['label-version-map','registrations.v8','label version and deadline per authority'],['packs-in-channel','supply.v4','packs with the old leaflet, by market'],['hcp-contact-list','customer.v5','who each affiliate must inform'],['DEC','Labelling committee','approves the wording; affiliates send it']],
+ c3:[['Week 1','contracts','studies.v5, registrations.v8, partner.v4, people.v6 mapped'],['Week 2','contract tests','run on Osmira data; gaps go to owners'],['Week 3','38 capsules','running on Osmira data'],['DEC','Integration lead','signs off each sphere before its data counts']]
+};
+
+/* ---------------- canvas setup ---------------- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),wrapEl=document.getElementById('cvWrap');
+let W=800,H=600,DPR=1,G=null,C={};
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+const TOK=['--stage','--stage-line','--stage-bed','--surface','--panel','--line','--line-2','--ink','--ink-2','--muted','--faint','--amber','--amber-2','--amber-soft','--on-amber','--teal','--teal-soft','--indigo','--indigo-soft','--red','--red-soft','--green','--green-soft','--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+function readColors(){const s=getComputedStyle(document.documentElement);TOK.forEach(t=>{C[t.slice(2)]=s.getPropertyValue(t).trim()||'#888';});}
+function rgba(hex,a){let h=hex.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+const SANS='"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+const MONO='"JetBrains Mono",ui-monospace,Consolas,monospace';
+const font=(w,s,m)=>`${w} ${s}px ${m?MONO:SANS}`;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+function geom(){
+ const g={};
+ if(W>=760){
+  g.wide=true; g.top=100; g.bedH=122; g.left=154; g.rail=212;
+  g.x0=g.left; g.x1=W-g.rail-18;
+  g.lanesBottom=H-g.bedH-8;
+  g.laneH=(g.lanesBottom-g.top)/8;
+  g.laneTop=i=>g.top+i*g.laneH;
+  g.bandTop=i=>g.laneTop(i)+4; g.bandH=g.laneH-8;
+  g.laneMid=i=>g.laneTop(i)+g.laneH/2;
+  g.jx=f=>g.x0+14+f*(g.x1-g.x0-28);
+  g.r=15; g.fs=1;
+  g.bedTop=H-g.bedH;
+  g.bedPos=k=>({x:g.x0+(k+.5)*(g.x1-g.x0)/5,y:g.bedTop+50});
+  const rx=W-g.rail, rt=g.top+2, rh=(H-12-rt-3*10)/4;
+  g.unit=k=>({x:rx,y:rt+k*(rh+10),w:g.rail-12,h:rh});
+  g.unitAnchor=k=>{const u=g.unit(k);return{x:u.x,y:u.y+u.h/2};};
+  g.banner={x:12,y:10,w:Math.min(620,g.jx(.6)-12),h:50};
+  g.forge={x:g.jx(.78)-100,y:10,w:200,h:50};
+ }else{
+  g.wide=false; g.top=112; g.laneH=72; g.x0=14; g.x1=W-14;
+  g.laneTop=i=>g.top+i*g.laneH;
+  g.bandTop=i=>g.laneTop(i)+24; g.bandH=42;
+  g.laneMid=i=>g.laneTop(i)+45;
+  g.lanesBottom=g.top+8*g.laneH;
+  g.jx=f=>g.x0+8+f*(g.x1-g.x0-16);
+  g.r=11; g.fs=.86;
+  g.bedTop=g.lanesBottom+10; g.bedH=176;
+  const bw=g.x1-g.x0;
+  g.bedPos=k=>k<3?{x:g.x0+(k+.5)*bw/3,y:g.bedTop+58}:{x:g.x0+(k-2)*bw/3,y:g.bedTop+128};
+  g.railTop=g.bedTop+g.bedH+10;
+  const uw=(bw-10)/2,uh=66;
+  g.unit=k=>({x:g.x0+(k%2)*(uw+10),y:g.railTop+28+Math.floor(k/2)*(uh+10),w:uw,h:uh});
+  g.unitAnchor=k=>{const u=g.unit(k);return{x:u.x+u.w/2,y:u.y};};
+  g.banner={x:12,y:8,w:W-24-136,h:58};
+  g.forge={x:W-12-126,y:8,w:126,h:58};
+ }
+ return g;
+}
+function sizeCanvas(){
+ const r=wrapEl.getBoundingClientRect();
+ W=Math.max(320,Math.round(r.width));
+ if(W>=760){H=Math.round(clamp(W*.54,600,740));}else{H=112+8*72+10+176+10+28+2*66+10+14;}
+ DPR=Math.min(2,window.devicePixelRatio||1);
+ cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.height=H+'px';
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+ G=geom();
+}
+function sphereById(id){
+ const li=LANES.findIndex(l=>l.sph.id===id);
+ if(li>=0)return{x:G.jx(LANES[li].sph.x),y:G.laneMid(li),r:G.r,lane:li};
+ const k=GROUP.findIndex(s=>s.id===id);
+ const p=G.bedPos(k);return{x:p.x,y:p.y,r:G.r,group:k};
+}
+function capPos(){
+ const s=sphereById('registrations');ctx.font=font(600,G.wide?12.5:11,true);
+ const w=ctx.measureText('variation-scope').width+(G.wide?22:16),h=G.wide?26:22;
+ return{x:s.x-s.r-10-w,y:s.y-h/2,w,h,cx:s.x-s.r-10-w/2,cy:s.y};
+}
+
+/* ---------------- drawing helpers ---------------- */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function wrapText(t,maxW){const words=t.split(' ');const lines=[];let cur='';words.forEach(w=>{const test=cur?cur+' '+w:w;if(ctx.measureText(test).width>maxW&&cur){lines.push(cur);cur=w;}else cur=test;});if(cur)lines.push(cur);return lines;}
+function pill(x,y,text,o){ // x,y centre
+ ctx.font=o.font;const tw=ctx.measureText(text).width;const pw=tw+(o.pad||16),ph=o.h||24;
+ const bx=o.align==='left'?x:o.align==='right'?x-pw:x-pw/2;
+ rr(bx,y-ph/2,pw,ph,o.r!=null?o.r:ph/2);ctx.fillStyle=o.bg;ctx.fill();if(o.stroke){ctx.strokeStyle=o.stroke;ctx.lineWidth=o.lw||1.2;ctx.stroke();}
+ ctx.fillStyle=o.fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,bx+pw/2,y+.5);
+ return{x:bx,y:y-ph/2,w:pw,h:ph};
+}
+let HITS=[];
+function hit(type,id,x,y,w,h){HITS.push({type,id,x,y,w,h});}
+
+/* ---------------- state ---------------- */
+let beat=0,prog=0,playing=false,lastTs=0,amb=0,selected=null;
+
+/* ---------------- main draw ---------------- */
+function draw(){
+ if(!G)return;
+ HITS=[];
+ const b=beat,p=prog;
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle=C.stage;ctx.fillRect(0,0,W,H);
+ drawAxis();
+ for(let i=0;i<LANES.length;i++)drawLane(i,b,p);
+ drawBedrock(b,p);
+ drawUnits(b,p);
+ drawForge(b,p);
+ // spheres
+ const sphA=b===0?0:b===1?ease(seg(p,0,.55)):1;
+ if(sphA>0){
+  if(b===5)drawConst('c1',p,1,'path');
+  if(b===6)drawConst('c2',p,1,'path');
+  if(b===8){drawConst('c1',1,.28,'path');drawConst('c2',1,.28,'path');drawOnboard(1,.35,'path');}
+  if(b===7)drawOnboard(p,1,'path');
+  LANES.forEach((l,i)=>drawSphere(l.sph.id,l.sph.name,l.sph.c,'teal',sphA,i));
+  GROUP.forEach((s,k)=>drawSphere(s.id,s.name,s.c,'indigo',b===1?ease(seg(p,.3,.8)):1,-1,k));
+ }
+ if(b===0)drawToday(p);
+ if(b===2)drawForgeBeam(p);
+ const capA=b>=3?1:b===2?ease(seg(p,.86,1)):0;
+ if(b>=4||b===3)drawRunFlows(b,p);
+ if(capA>0)drawCapsule(capA,b,p);
+ if(b===4)drawReuse(p);
+ if(b>=4)drawCounts(b===4?ease(seg(p,.6,1)):1);
+ if(b===5)drawConst('c1',p,1,'badge');
+ if(b===6)drawConst('c2',p,1,'badge');
+ if(b===7)drawOnboard(p,1,'badge');
+ if(b===8){drawConst('c1',1,.45,'badge');drawConst('c2',1,.45,'badge');}
+ drawBanner(b,p);
+ if(selected)drawSelection();
+}
+function drawAxis(){
+ const y=G.wide?88:100;
+ ctx.strokeStyle=C['line-2'];ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(G.jx(0),y);ctx.lineTo(G.jx(1),y);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(G.jx(1)+2,y);ctx.lineTo(G.jx(1)-6,y-4.5);ctx.lineTo(G.jx(1)-6,y+4.5);ctx.closePath();ctx.fillStyle=C['line-2'];ctx.fill();
+ const ticks=G.wide?[[0,'Discover'],[.17,'Develop'],[.34,'Approve'],[.48,'Make'],[.6,'Release'],[.72,'Distribute'],[.85,'Access'],[1,'Monitor']]:[[0,'Discover'],[.34,'Approve'],[.62,'Make'],[1,'Monitor']];
+ ctx.font=font(600,G.wide?12.5:11.5);ctx.fillStyle=C.muted;ctx.textBaseline='alphabetic';
+ ticks.forEach(([f,t],i)=>{const x=G.jx(f);ctx.textAlign=i===0?'left':i===ticks.length-1?'right':'center';ctx.fillText(t,x,y-9);ctx.fillRect(x-.75,y-3,1.5,6);});
+ ctx.textAlign='left';
+ if(G.wide){ctx.font=font(700,12);ctx.fillStyle=C.ink;ctx.fillText('MOLECULE',12,y-9);ctx.font=font(500,12);ctx.fillStyle=C.muted;ctx.fillText('to patient →',12,y+8);
+  ctx.font=font(700,12);ctx.fillStyle=C.ink;ctx.fillText('BUSINESS UNITS',W-G.rail,y-9);}
+}
+function drawLane(i,b,p){
+ const l=LANES[i],y0=G.laneTop(i),bt=G.bandTop(i),bh=G.bandH;
+ // separator
+ ctx.strokeStyle=C['stage-line'];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(G.wide?0:G.x0,y0+.5);ctx.lineTo(G.wide?G.x1+8:G.x1,y0+.5);ctx.stroke();
+ // stretch
+ const xa=G.jx(l.range[0])-10,xb=G.jx(l.range[1])+10,tint=C[l.tint.slice(2)];
+ const gr=ctx.createLinearGradient(xa,0,xb,0);const e=Math.min(.12,40/(xb-xa));
+ gr.addColorStop(0,rgba(tint,0));gr.addColorStop(e,rgba(tint,1));gr.addColorStop(1-e,rgba(tint,1));gr.addColorStop(1,rgba(tint,0));
+ rr(xa,bt,xb-xa,bh,bh/2);ctx.fillStyle=gr;ctx.fill();
+ // flow dots (data keeps flowing in)
+ const n=Math.max(3,Math.round((xb-xa)/90));ctx.fillStyle=rgba(C.muted,.45);
+ const dy=bt+bh-6;
+ for(let k=0;k<n;k++){const f=((amb*.035*(1+i*.07))+k/n)%1;const x=lerp(xa+24,xb-24,f);ctx.beginPath();ctx.arc(x,dy,1.7,0,7);ctx.fill();}
+ // labels
+ const sel=selected&&selected.type==='lane'&&selected.id===l.id;
+ if(G.wide){
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.font=font(700,15);ctx.fillStyle=sel?C.teal:C.ink;ctx.fillText(l.short,12,y0+G.laneH/2-1);
+  ctx.font=font(500,12);ctx.fillStyle=C.muted;ctx.fillText(l.sys,12,y0+G.laneH/2+15);
+  hit('lane',l.id,0,y0,G.left-6,G.laneH);
+ }else{
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.font=font(700,13);ctx.fillStyle=sel?C.teal:C.ink;ctx.fillText(l.short,G.x0,y0+17);
+  const w=ctx.measureText(l.short).width;ctx.font=font(500,11.5);ctx.fillStyle=C.muted;ctx.fillText('  ·  '+l.sys,G.x0+w,y0+17);
+  hit('lane',l.id,G.x0,y0,G.x1-G.x0,22);
+ }
+ hit('lane',l.id,xa,bt,xb-xa,bh);
+}
+function drawBedrock(b,p){
+ const y=G.bedTop;
+ ctx.fillStyle=C['stage-bed'];
+ if(G.wide){rr(G.x0-4,y,G.x1-G.x0+8,G.bedH-10,14);ctx.fill();
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font=font(700,15);ctx.fillStyle=C.ink;ctx.fillText('Group',12,y+40);ctx.fillText('spheres',12,y+58);
+  ctx.font=font(500,12);ctx.fillStyle=C.muted;ctx.fillText('shared by every',12,y+78);ctx.fillText('unit and country',12,y+93);
+ }else{rr(G.x0-4,y,G.x1-G.x0+8,G.bedH,14);ctx.fill();
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font=font(700,13);ctx.fillStyle=C.ink;ctx.fillText('Group spheres',G.x0+6,y+20);const gw=ctx.measureText('Group spheres').width;
+  ctx.font=font(500,11.5);ctx.fillStyle=C.muted;ctx.fillText('  ·  shared by every unit and country',G.x0+6+gw,y+20);
+ }
+ if(b===0){
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const cx=(G.x0+G.x1)/2,cy=G.wide?y+(G.bedH-10)/2:y+G.bedH/2+8;
+  ctx.font=font(800,G.wide?22:17);ctx.fillStyle=C.red;ctx.fillText('1,860 change requests waiting',cx,cy-(G.wide?14:16));
+  ctx.font=font(500,G.wide?14:12);ctx.fillStyle=C['ink-2'];
+  const t='One shelf-life calculation, built six times · illustrative';
+  if(G.wide)ctx.fillText(t,cx,cy+14);else{ctx.fillText('One shelf-life calculation, built six times',cx,cy+8);ctx.fillStyle=C.muted;ctx.fillText('illustrative',cx,cy+26);}
+ }
+}
+function drawUnits(b,p){
+ UNITS.forEach((u,k)=>{
+  const r=G.unit(k),acq=!!u.acq,joined=b>=7;
+  const sel=selected&&selected.type==='unit'&&selected.id===u.id;
+  rr(r.x,r.y,r.w,r.h,12);
+  ctx.fillStyle=acq&&!joined?rgba(C['amber-soft'],.55):C.surface;ctx.fill();
+  ctx.lineWidth=sel?2.2:1.2;ctx.strokeStyle=sel?C.teal:acq?C.amber:C.line;
+  if(acq&&!joined)ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+  // left accent
+  ctx.fillStyle=acq?C.amber:C.indigo;rr(r.x,r.y+10,4,r.h-20,2);ctx.fill();
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  const px=r.x+(G.wide?16:12);
+  ctx.font=font(700,G.wide?15:12.5);ctx.fillStyle=C.ink;ctx.fillText(u.name,px,r.y+(G.wide?26:19));
+  ctx.font=font(500,G.wide?12.5:11);ctx.fillStyle=C.muted;ctx.fillText(u.sub,px,r.y+(G.wide?45:35));
+  // installed chips
+  let show=0;
+  if(!acq){if(b===4){show=seg(prog,.3+k*.12,.45+k*.12);}else if(b>4)show=1;}
+  else if(G.wide){if(b===7)show=seg(prog,.55,.7);else if(b>7)show=1;}
+  if(show>0){
+   ctx.globalAlpha=show;
+   const label=G.wide?'variation-scope · '+u.rules:'v-scope · '+u.rules;
+   pill(px,r.y+(G.wide?92:52),label,{font:font(600,G.wide?11.5:10.5,true),bg:C['amber-soft'],fg:C.amber,h:G.wide?22:18,pad:14,align:'left'});
+   ctx.globalAlpha=1;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  }
+  if(G.wide){ctx.font=font(500,12.5);ctx.fillStyle=C['ink-2'];ctx.fillText(u.line,px,r.y+65);}
+  if(b===0&&u.today){pill(px,r.y+(G.wide?92:52),G.wide?u.today:u.today.replace('own ',''),{font:font(600,G.wide?12:10.5),bg:C['red-soft'],fg:C.red,h:G.wide?24:18,pad:14,align:'left'});ctx.textAlign='left';ctx.textBaseline='alphabetic';}
+  if(G.wide&&b>=5&&!acq){ctx.font=font(500,12);ctx.fillStyle=C.muted;ctx.fillText(`${[19,17,16][k]} capsules installed`,px,r.y+r.h-14);}
+  if(acq&&b>=7){
+   const n=b===7?Math.round(38*ease(seg(prog,.5,.95))):38;
+   ctx.font=font(800,G.wide?13:11.5);ctx.fillStyle=C.amber;
+   const t=`${n} capsules running`+(G.wide?' · week 3':'');
+   ctx.textAlign='left';ctx.fillText(t,px,G.wide?r.y+r.h-14:r.y+54);
+  }
+  hit('unit',u.id,r.x,r.y,r.w,r.h);
+ });
+ if(!G.wide){ctx.textAlign='left';ctx.font=font(700,13);ctx.fillStyle=C.ink;ctx.fillText('Business units',G.x0,G.railTop+16);}
+}
+function drawForge(b,p){
+ const f=G.forge,act=b===2,glow=act?(.5+.5*Math.sin(amb*5)):0;
+ rr(f.x,f.y,f.w,f.h,12);
+ ctx.fillStyle=act?C['amber-soft']:b>=2?C.surface:rgba(C.surface,.6);ctx.fill();
+ ctx.lineWidth=act?2+glow:1.2;ctx.strokeStyle=b>=2?C.amber:C.line;ctx.stroke();
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';
+ const px=f.x+(G.wide?14:10);
+ ctx.font=font(800,G.wide?15:13);ctx.fillStyle=b>=2?C.amber:C.muted;ctx.fillText('The Forge',px,f.y+(G.wide?22:21));
+ ctx.font=font(500,G.wide?12:10.5);ctx.fillStyle=C['ink-2'];
+ let t=G.wide?'the only place a model runs':'model at build time';
+ if(act){const tp=seg(p,.45,.8),n=Math.round(48*tp);
+  if(p<.2)t='reading registrations.v8';else if(p<.45)t='writing code and tests';else if(p<.85)t='tests '+n+'/48 passing';else t='approved · v1.0.0';}
+ if(G.wide)ctx.fillText(t,px,f.y+40);else{const ls=wrapText(t,f.w-18);ls.slice(0,2).forEach((s,i)=>ctx.fillText(s,px,f.y+37+i*13));}
+ hit('forge','forge',f.x,f.y,f.w,f.h);
+}
+function drawSphere(id,name,c,col,a,lane,k){
+ if(a<=0)return;
+ const s=sphereById(id),r=s.r*(.4+.6*a);
+ const sel=selected&&selected.type==='sphere'&&selected.id===id;
+ ctx.globalAlpha=a;
+ const main=C[col],soft=C[col+'-soft'];
+ ctx.beginPath();ctx.arc(s.x,s.y,r+5,0,7);ctx.fillStyle=rgba(main,.12);ctx.fill();
+ ctx.beginPath();ctx.arc(s.x,s.y,r,0,7);ctx.fillStyle=soft;ctx.fill();ctx.lineWidth=sel?3:2;ctx.strokeStyle=sel?C.ink:main;ctx.stroke();
+ ctx.beginPath();ctx.arc(s.x,s.y,r*.34,0,7);ctx.fillStyle=main;ctx.fill();
+ // label
+ ctx.textBaseline='alphabetic';
+ if(lane>=0){
+  ctx.font=font(700,G.wide?13.5:12);const tw1=ctx.measureText(name).width;ctx.font=font(500,G.wide?12:10.5,true);const tw2=ctx.measureText(c).width;const tw=Math.max(tw1,tw2);
+  const right=s.x+s.r+8+tw<=G.x1-2;const lx=right?s.x+s.r+8:s.x-s.r-8;ctx.textAlign=right?'left':'right';
+  ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=rgba(C.stage,.85);
+  ctx.font=font(700,G.wide?13.5:12);ctx.strokeText(name,lx,s.y-2);ctx.fillStyle=C.ink;ctx.fillText(name,lx,s.y-2);
+  ctx.font=font(500,G.wide?12:10.5,true);ctx.strokeText(c,lx,s.y+(G.wide?13:12));ctx.fillStyle=main;ctx.fillText(c,lx,s.y+(G.wide?13:12));
+  hit('sphere',id,right?s.x-s.r-4:lx-tw-4,s.y-s.r-4,tw+2*s.r+16,2*s.r+8);
+ }else{
+  ctx.textAlign='center';
+  ctx.font=font(700,G.wide?13.5:12);ctx.fillStyle=C.ink;ctx.fillText(name,s.x,s.y+s.r+(G.wide?20:17));
+  ctx.font=font(500,G.wide?12:10.5,true);ctx.fillStyle=main;ctx.fillText(c,s.x,s.y+s.r+(G.wide?36:31));
+  hit('sphere',id,s.x-50,s.y-s.r-4,100,2*s.r+(G.wide?44:38));
+ }
+ ctx.globalAlpha=1;
+}
+function drawToday(p){
+ const tags=G.wide?[[3,.58,'MES: 7 batches'],[4,.64,'QMS: 5 batches'],[5,.76,'ERP: markets unknown'],[2,.66,'RIM: filings in 2 weeks']]:[[3,.66,'MES: 7 batches'],[4,.68,'QMS: 5 batches'],[5,.70,'ERP: markets unknown'],[2,.64,'RIM: filings in 2 weeks']];
+ const pulse=.5+.5*Math.sin(amb*3.2);
+ tags.forEach(([li,f,t],i)=>{
+  const a=clamp(.75+seg(p,i*.08,i*.08+.25)*.25);
+  ctx.globalAlpha=a;
+  const y=G.laneMid(li),x=G.jx(f);
+  pill(x,y,t,{font:font(700,G.wide?13.5:11.5),bg:C['red-soft'],fg:C.red,stroke:rgba(C.red,.5+.4*pulse),h:G.wide?28:24,pad:G.wide?22:16});
+  ctx.globalAlpha=1;
+ });
+ // duplicated calculation
+ const dups=G.wide?[[2,.93],[3,.45],[4,.47],[5,.9],[6,.94],[6,.72]]:[[2,.97],[3,.40],[4,.40],[6,.72],[6,.95],[7,.40]];
+ dups.forEach(([li,f])=>{const x=G.jx(f),y=G.laneMid(li);const s=G.wide?16:13;rr(x-s/2,y-s/2,s,s,3);ctx.fillStyle=rgba(C.muted,.18);ctx.fill();ctx.setLineDash([3,2]);ctx.strokeStyle=C.muted;ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);});
+}
+function drawForgeBeam(p){
+ const f=G.forge,s=sphereById('registrations');
+ const a=ease(seg(p,0,.2));
+ const sx=f.x+24,sy=f.y+f.h;
+ ctx.globalAlpha=a;ctx.strokeStyle=C.amber;ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.lineDashOffset=-amb*30;
+ ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx,s.y-40,s.x+s.r+2,s.y-s.r+2);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;
+ // contract highlight
+ ctx.beginPath();ctx.arc(s.x,s.y,s.r+9+3*Math.sin(amb*6),0,7);ctx.strokeStyle=rgba(C.amber,.7);ctx.lineWidth=2;ctx.stroke();
+ ctx.globalAlpha=1;
+ // test ticks near forge (wide)
+ if(G.wide){const tp=seg(p,.45,.8);const n=Math.round(48*tp);const bx=f.x+f.w+14,by=f.y+8;
+  for(let k=0;k<48;k++){const cx=bx+(k%12)*8.3,cy=by+Math.floor(k/12)*9;ctx.fillStyle=k<n?C.green:rgba(C.muted,.25);ctx.fillRect(cx,cy,6,5);}
+ }
+}
+function drawCapsule(a,b,p){
+ const c=capPos();
+ const pop=b===2?1+.18*Math.sin(seg(p,.86,1)*Math.PI):1;
+ ctx.save();ctx.globalAlpha=a;ctx.translate(c.cx,c.cy);ctx.scale(pop,pop);
+ const sel=selected&&selected.type==='capsule';
+ rr(-c.w/2,-c.h/2,c.w,c.h,7);ctx.fillStyle=C.amber;ctx.fill();
+ if(sel){ctx.lineWidth=2.5;ctx.strokeStyle=C.ink;ctx.stroke();}
+ ctx.fillStyle=C['on-amber'];ctx.font=font(600,G.wide?12.5:11,true);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('variation-scope',0,.5);
+ ctx.restore();
+ // link to sphere
+ const s=sphereById('registrations');ctx.globalAlpha=a;ctx.strokeStyle=C.amber;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c.x+c.w,c.cy);ctx.lineTo(s.x-s.r-2,s.y);ctx.stroke();ctx.globalAlpha=1;
+ hit('capsule','variation-scope',c.x,c.y,c.w,c.h);
+}
+function drawRunFlows(b,p){
+ if(b!==3)return;
+ const c=capPos();
+ const srcs=[sphereById('quality'),sphereById('batch')];
+ // plus units
+ for(let k=0;k<3;k++)srcs.push(G.unitAnchor(k));
+ srcs.forEach((s,i)=>{
+  for(let j=0;j<3;j++){
+   const f=((amb*.5+i*.21+j/3)%1);const t=ease(f);
+   const mx=(s.x+c.cx)/2,my=Math.min(s.y,c.cy)-30;
+   const x=(1-t)*(1-t)*s.x+2*(1-t)*t*mx+t*t*c.cx, y=(1-t)*(1-t)*s.y+2*(1-t)*t*my+t*t*c.cy;
+   ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle=rgba(C.amber,.85*(1-Math.abs(f-.5)*1.2));ctx.fill();
+  }
+ });
+}
+function bez(a,b2,t,bend){const mx=(a.x+b2.x)/2+(bend||0),my=(a.y+b2.y)/2-(bend?0:30);const x=(1-t)*(1-t)*a.x+2*(1-t)*t*mx+t*t*b2.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*my+t*t*b2.y;return{x,y,mx,my};}
+function drawReuse(p){
+ const c=capPos();const from={x:c.cx,y:c.cy};
+ for(let k=0;k<3;k++){
+  const to=G.unitAnchor(k);const st=.12+k*.12,t=ease(seg(p,st,st+.3));
+  if(t<=0)continue;
+  const {mx,my}=bez(from,to,0);
+  ctx.strokeStyle=rgba(C.amber,.55);ctx.lineWidth=1.6;ctx.setLineDash([4,5]);
+  ctx.beginPath();ctx.moveTo(from.x,from.y);
+  const N=24;for(let i=1;i<=Math.round(N*t);i++){const q=bez(from,to,i/N);ctx.lineTo(q.x,q.y);}ctx.stroke();ctx.setLineDash([]);
+  if(t<1){const q=bez(from,to,t);rr(q.x-9,q.y-7,18,14,4);ctx.fillStyle=C.amber;ctx.fill();}
+ }
+}
+function drawCounts(a){
+ ctx.globalAlpha=a;
+ [...LANES.map(l=>l.sph.id),...GROUP.map(g=>g.id)].forEach(id=>{
+  const n=COUNT[id];if(!n)return;const s=sphereById(id);
+  const x=s.x-s.r*.85,y=s.y+s.r*.85;const r=G.wide?9:8;
+  ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=C.amber;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=C.stage;ctx.stroke();
+  ctx.fillStyle=C['on-amber'];ctx.font=font(800,G.wide?11:10);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(n),x,y+.5);
+ });
+ ctx.globalAlpha=1;
+}
+const CONST={
+ c1:{nodes:['quality','batch','supply','registrations'],dec:{at:3,label:'Head of Quality decides'}},
+ c2:{nodes:['safety','product','registrations','supply','customer'],dec:{at:0,label:'Physician validates'}}
+};
+function drawConst(id,p,alpha,layer){
+ const k=CONST[id],pts=k.nodes.map(sphereById);
+ const segs=pts.length-1;const total=.8;
+ ctx.globalAlpha=alpha;
+ if(layer==='path'){
+ for(let i=0;i<segs;i++){
+  const t=ease(seg(p,i*total/segs+.04,(i+1)*total/segs));
+  if(t<=0)continue;
+  const a=pts[i],b2=pts[i+1];const mx=(a.x+b2.x)/2+(b2.y-a.y)*.18,my=(a.y+b2.y)/2-(b2.x-a.x)*.12;
+  ctx.strokeStyle=C.amber;ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);
+  const N=30;for(let j=1;j<=Math.round(N*t);j++){const q=j/N;ctx.lineTo((1-q)*(1-q)*a.x+2*(1-q)*q*mx+q*q*b2.x,(1-q)*(1-q)*a.y+2*(1-q)*q*my+q*q*b2.y);}ctx.stroke();
+  if(t<1&&alpha===1){const q=t;const x=(1-q)*(1-q)*a.x+2*(1-q)*q*mx+q*q*b2.x,y=(1-q)*(1-q)*a.y+2*(1-q)*q*my+q*q*b2.y;ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fillStyle=C.amber;ctx.fill();}
+ }
+ ctx.globalAlpha=1;ctx.lineCap='butt';return;}
+ // numbered badges (a decision step shows a diamond)
+ const d=k.dec;const r=G.wide?11:9.5;
+ const diamond=(x,y)=>{ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);rr(-r*.75,-r*.75,r*1.5,r*1.5,3);ctx.fillStyle=C.teal;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=C.stage;ctx.stroke();ctx.restore();};
+ pts.forEach((s,i)=>{
+  const on=p>=i*total/segs;if(!on)return;
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r+4,0,7);ctx.strokeStyle=C.amber;ctx.lineWidth=2.5;ctx.stroke();
+  const x=s.x-s.r-6,y=s.y-s.r-6;
+  if(id==='c2'&&i===0){diamond(x,y);return;}
+  ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=C.amber;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=C.stage;ctx.stroke();
+  ctx.fillStyle=C['on-amber'];ctx.font=font(800,G.wide?12:10.5);ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(String(i+1),x,y+.5);
+ });
+ if(id==='c1'&&p>=.86){const ds=pts[d.at];diamond(ds.x-ds.r-6-2*r-4,ds.y-ds.r-10);}
+ ctx.globalAlpha=1;ctx.lineCap='butt';
+}
+function drawOnboard(p,alpha,layer){
+ alpha=alpha==null?1:alpha;
+ const u=G.unit(3),an=G.unitAnchor(3);
+ const targets=['studies','registrations','partner','people'].map(sphereById);
+ ctx.globalAlpha=alpha;
+ // highlight box
+ if(alpha===1&&layer==='badge'){rr(u.x-3,u.y-3,u.w+6,u.h+6,14);ctx.strokeStyle=C.amber;ctx.lineWidth=2.4;ctx.stroke();}
+ if(layer==='path')targets.forEach((s,i)=>{
+  const t=ease(seg(p,.05+i*.08,.3+i*.08));if(t<=0)return;
+  const from={x:an.x,y:an.y+(G.wide?(i-1.5)*14:0)};
+  const mx=(from.x+s.x)/2,my=Math.min(from.y,s.y)-(G.wide?20:40);
+  ctx.strokeStyle=C.teal;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(from.x,from.y);
+  const N=30;for(let j=1;j<=Math.round(N*t);j++){const q=j/N;ctx.lineTo((1-q)*(1-q)*from.x+2*(1-q)*q*mx+q*q*s.x,(1-q)*(1-q)*from.y+2*(1-q)*q*my+q*q*s.y);}ctx.stroke();ctx.setLineDash([]);
+  if(t>=1){ctx.beginPath();ctx.arc(s.x,s.y,s.r+5,0,7);ctx.strokeStyle=C.teal;ctx.lineWidth=2.5;ctx.stroke();}
+ });
+ // capsules flowing into Osmira
+ if(alpha===1&&layer==='badge'&&p>.45){
+  const srcs=[sphereById('studies'),sphereById('registrations'),sphereById('quality'),sphereById('supply'),sphereById('people'),sphereById('partner')];
+  srcs.forEach((s,i)=>{for(let j=0;j<2;j++){const f=(amb*.45+i*.17+j*.5)%1;const t=ease(f);const mx=(s.x+an.x)/2,my=Math.min(s.y,an.y)-30;
+   const x=(1-t)*(1-t)*s.x+2*(1-t)*t*mx+t*t*an.x,y=(1-t)*(1-t)*s.y+2*(1-t)*t*my+t*t*an.y;rr(x-6,y-4.5,12,9,3);ctx.fillStyle=rgba(C.amber,.9*(1-Math.abs(f-.5)*1.4));ctx.fill();}});
+ }
+ ctx.globalAlpha=1;
+}
+function drawBanner(b,p){
+ const bn=G.banner;let text='',tone='ink',sub='';
+ switch(b){
+  case 0:text='Deviation DV-4471 at the Cork plant: which batches, markets and filings does it touch?';tone='red';sub='Asked by the COO · four systems, four answers';break;
+  case 1:text='13 spheres, 13 versioned contracts. Source systems stay where they are.';tone='teal';break;
+  case 2:text='Regulatory CMC: "When a plant raises a change control, list every market and the filing each needs."';tone='amber';break;
+  case 3:text='12,480 checks this quarter · p95 41 ms · 0 model calls';tone='amber';sub='Illustrative';break;
+  case 4:text='Capsule Exchange: one capsule, six rule tables, three installs, no copies';tone='amber';break;
+  case 5:text='Deviation DV-4471: 14 batches · 11 markets · 3 filings, in about 40 minutes';tone='amber';sub='Illustrative · the Head of Quality decides';break;
+  case 6:text='Signal validated: 9 presentations · 41 markets · 41 label tasks opened';tone='amber';sub='Illustrative · the labelling committee approves wording';break;
+  case 7:text='Osmira Bio: 4 systems mapped to contracts in week 1, 38 capsules running by week 3';tone='teal';sub='Illustrative';break;
+  case 8:text='Illustrative outcome: deviation answers 9 days → 40 min · backlog 1,860 → 1,150 · 0 model calls';tone='amber';break;
+ }
+ const col=tone==='red'?C.red:tone==='teal'?C.teal:tone==='amber'?C.amber:C.ink;
+ const soft=tone==='red'?C['red-soft']:tone==='teal'?C['teal-soft']:C['amber-soft'];
+ ctx.font=font(700,G.wide?14.5:12);
+ const lines=wrapText(text,bn.w-26).slice(0,G.wide?2:3);
+ rr(bn.x,bn.y,bn.w,bn.h,10);ctx.fillStyle=soft;ctx.fill();ctx.fillStyle=col;rr(bn.x,bn.y,4,bn.h,2);ctx.fill();
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle=C.ink;
+ const lh=G.wide?18:14.5;let y0=bn.y+(G.wide?(lines.length===1&&sub?22:lines.length===1?30:21):16);
+ lines.forEach((l,i)=>ctx.fillText(l,bn.x+14,y0+i*lh));
+ if(sub&&(G.wide?lines.length<2:lines.length<3)){ctx.font=font(500,G.wide?12:10.5);ctx.fillStyle=C.muted;ctx.fillText(sub,bn.x+14,y0+lines.length*lh+(G.wide?0:-1));}
+}
+function drawSelection(){}
+
+/* ---------------- UI ---------------- */
+const dotsEl=document.getElementById('dots'),bnEl=document.getElementById('bn'),btEl=document.getElementById('bt'),bxEl=document.getElementById('bx'),bcEl=document.getElementById('bc');
+const playBtn=document.getElementById('play'),playTxt=document.getElementById('playTxt'),playIcon=document.getElementById('playIcon');
+BEATS.forEach((B,i)=>{const d=document.createElement('button');d.className='dot';d.type='button';d.textContent=i+1;d.setAttribute('aria-label','Beat '+(i+1)+': '+B.t);d.addEventListener('click',()=>goBeat(i,true));dotsEl.appendChild(d);});
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+const CODE=[
+ '<span class="cm"># variation_scope 1.0.0 · bound to registrations.v8</span>',
+ '<span class="kw">def</span> <span class="fn">variation_scope</span>(change, rules):',
+ '    regs = sphere.registrations(product=change.product,',
+ '                                status=<span class="st">"active"</span>)',
+ '    <span class="kw">for</span> reg <span class="kw">in</span> regs:',
+ '        rule = rules[reg.region].get(change.type)',
+ '        <span class="kw">yield</span> Filing(market=reg.country,',
+ '            category=rule.category <span class="kw">if</span> rule <span class="kw">else</span> <span class="st">"RA review"</span>,',
+ '            lead_days=rule.lead_days <span class="kw">if</span> rule <span class="kw">else</span> <span class="kw">None</span>)'
+];
+function cardHTML(k){
+ if(k==='forge')return '<div class="req"><q>When a plant raises a change control, list every market where the product is registered and the filing each one needs, with the lead time.</q><small>Global Regulatory CMC, Dublin · against registrations.v8</small></div><pre class="code" id="code">'+CODE.map(l=>'<span class="ln">'+l+'</span>').join('')+'</pre><div class="tests"><span class="pill" id="tcount">tests 0/48</span><span class="pill">golden 30 · edge 12 · permission 6</span><span class="pill ok approve" id="appr">Approved · Head of Regulatory CMC · v1.0.0</span></div>';
+ if(STEPS[k])return '<ol class="steps" id="steps">'+STEPS[k].map((s,i)=>{const dec=s[0]==='DEC';const n=k==='c3'?(i+1):(i+1);return `<li class="${dec?'dec':''}"><b class="n"><span>${dec?'':n}</span></b><div>${dec?'<strong>'+esc(s[1])+'</strong>':'<em>'+esc(s[0])+'</em> · '+esc(s[1])}: ${esc(s[2])}</div></li>`;}).join('')+'</ol>';
+ return k;
+}
+function onBeat(){
+ const B=BEATS[beat];
+ bnEl.textContent='Beat '+(beat+1)+' of '+BEATS.length;btEl.textContent=B.t;bxEl.textContent=B.x;bcEl.innerHTML=cardHTML(B.card);
+ [...dotsEl.children].forEach((d,i)=>{d.toggleAttribute('aria-current',false);if(i===beat)d.setAttribute('aria-current','step');d.classList.toggle('done',i<beat);});
+ updateCard();
+}
+function updateCard(){
+ const B=BEATS[beat],p=prog;
+ if(B.card==='forge'){
+  const lines=document.querySelectorAll('#code .ln');const n=Math.round(lines.length*seg(p,.18,.45));lines.forEach((l,i)=>l.classList.toggle('on',i<n));
+  const tc=document.getElementById('tcount');const t=Math.round(48*seg(p,.45,.8));if(tc){tc.textContent='tests '+t+'/48';tc.className='pill'+(t===48?' ok':'');}
+  const ap=document.getElementById('appr');if(ap)ap.classList.toggle('on',p>=.85);
+ }else if(STEPS[B.card]){
+  const li=document.querySelectorAll('#steps li');const N=li.length;li.forEach((l,i)=>l.classList.toggle('on',p>=i*.8/Math.max(1,N-1)*.98||p>=.99));
+ }
+}
+function setPlaying(v){playing=v;playTxt.textContent=v?'Pause':'Play';playBtn.setAttribute('aria-label',v?'Pause animation':'Play animation');playIcon.setAttribute('d',v?'M3 1.5h3v11H3zM8 1.5h3v11H8z':'M3 1.5v11l9-5.5z');if(v){lastTs=performance.now();requestAnimationFrame(loop);}}
+function goBeat(i,user){beat=clamp(i,0,BEATS.length-1);prog=playing?0:1;onBeat();draw();}
+playBtn.addEventListener('click',()=>{if(playing){setPlaying(false);return;}if(beat===BEATS.length-1&&prog>=1){beat=0;prog=0;onBeat();}else if(prog>=1){prog=0;}setPlaying(true);});
+document.getElementById('prev').addEventListener('click',()=>goBeat(beat-1,true));
+document.getElementById('next').addEventListener('click',()=>goBeat(beat+1,true));
+function loop(ts){
+ if(!playing)return;
+ const dt=Math.min(64,ts-lastTs);lastTs=ts;amb+=dt/1000;
+ prog+=dt/BEATS[beat].d;
+ if(prog>=1){if(beat<BEATS.length-1){beat++;prog=0;onBeat();}else{prog=1;setPlaying(false);}}
+ updateCard();draw();
+ if(playing)requestAnimationFrame(loop);
+}
+
+/* ---------------- explore ---------------- */
+const chipsEl=document.getElementById('chips'),detailEl=document.getElementById('detail');
+const CHIPS=[...LANES.map(l=>['lane',l.id,l.short]),['group','all','Group spheres'],...UNITS.map(u=>['unit',u.id,u.name]),['capsule','variation-scope','variation-scope']];
+CHIPS.forEach(([t,id,lab])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=lab;b.dataset.t=t;b.dataset.id=id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>select(t,id));chipsEl.appendChild(b);});
+function capsFor(contract){const out=[];CAT.forEach(g=>g[1].forEach(c=>{if(c[2]===contract)out.push(c[0]);}));return out;}
+function dl(rows){return '<dl>'+rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';}
+function tagList(a,cls){return a.map(x=>`<span class="${cls||'k-tag'}">${x}</span>`).join(' ');}
+function select(t,id){
+ selected=(t==='group')?null:{type:t,id};
+ [...chipsEl.children].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.t===t&&c.dataset.id===id)));
+ let h='';
+ if(t==='lane'){const l=LANES.find(x=>x.id===id);h=`<h5>${l.full}</h5><div class="sub">${l.where}</div>`+dl([['Systems today',l.systems],['Sphere',`${l.sph.name} <span class="c-tag">${l.sph.c}</span>`],['Owner',SPH_OWNER[l.sph.id]],['Capsules',tagList(capsFor(l.sph.c))||'none yet']]);}
+ else if(t==='sphere'){const li=LANES.find(x=>x.sph.id===id);if(li){h=`<h5>${li.sph.name}</h5><div class="sub">Function sphere · ${li.full}</div>`+dl([['Contract',`<span class="c-tag">${li.sph.c}</span>`],['Fed by',li.systems],['Contract owner',SPH_OWNER[id]],['Bound capsules',tagList(capsFor(li.sph.c))||'none yet']]);}
+  else{const g=GROUP.find(x=>x.id===id);h=`<h5>${g.name}</h5><div class="sub">Group sphere · shared by every unit and country</div>`+dl([['Contract',`<span class="c-tag">${g.c}</span>`],['Fed by',g.src],['Contract owner',g.owner],['Bound capsules',tagList(capsFor(g.c))||'used by constellations']]);}}
+ else if(t==='group'){h='<h5>Group spheres</h5><div class="sub">The bedrock under every unit, country and acquisition</div>'+dl(GROUP.map(g=>[g.name,`<span class="c-tag">${g.c}</span> ${g.src}`]));}
+ else if(t==='unit'){const u=UNITS.find(x=>x.id===id);const caps=[];CAT.forEach(g=>g[1].forEach(c=>{if(c[4].includes(id))caps.push(c[0]);}));h=`<h5>${u.name}</h5><div class="sub">${u.sub}</div><p style="margin-top:8px;font-size:.95rem;color:var(--ink-2)">${u.detail}</p>`+dl([['Rule tables',`variation-scope runs with <span class="k-tag">rules: ${u.rules}</span>`],['Installed',`${caps.length} catalogue capsules`],['Includes',tagList(caps.slice(0,6))]]);}
+ else if(t==='capsule'){h='<h5>variation-scope 1.0.0</h5><div class="sub">Capsule manifest · forged for Global Regulatory CMC</div>'+dl([['Kind','rules check'],['Sphere',`registrations <span class="c-tag">registrations.v8</span>`],['Inputs','change control id, product, change type'],['Outputs','filing category and lead time per market, or "RA review"'],['Parameters','one rule table per region: US, EU, JP, SG, BR, IN'],['Tests','48/48 · golden 30, edge 12, permission 6'],['Owner','Head of Regulatory CMC'],['Run time','0 model calls · p95 41 ms (illustrative)']]);}
+ else if(t==='forge'){h='<h5>The Forge</h5><div class="sub">The only place a language model runs</div>'+dl([['Takes','a plain-English request against one sphere'],['Reads','that sphere\'s contract'],['Writes','a small program and its golden, edge and permission tests'],['Proves','tests in a sandbox, data access against the contract'],['Ends with','a named owner\'s approval, then a versioned capsule in the Exchange']]);}
+ detailEl.innerHTML=h;draw();
+}
+function pick(e){
+ const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+ const order=['capsule','sphere','unit','forge','lane'];
+ for(const t of order){for(let i=HITS.length-1;i>=0;i--){const h=HITS[i];if(h.type===t&&x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h)return h;}}
+ return null;
+}
+cv.addEventListener('click',e=>{const h=pick(e);if(h)select(h.type,h.id);});
+cv.addEventListener('mousemove',e=>{cv.style.cursor=pick(e)?'pointer':'default';});
+
+/* ---------------- catalogue (HTML) ---------------- */
+const catEl=document.getElementById('cat');
+catEl.innerHTML=CAT.map(([g,rows])=>`<div class="cat-g"><h3>${g}<span>${rows.length} CAPSULES</span></h3>`+rows.map(c=>`<div class="cap-row"><div class="nm${c[5]?' forged':''}">${c[0]}</div><div class="meta"><span class="kind">${c[1]}</span><span class="c-tag">${c[2]}</span></div><div class="what">${c[3]}</div><div class="reuse" aria-label="Used by ${c[4].length} units">${['sp','vx','eb','ob'].map(u=>`<span class="ru${c[4].includes(u)?' on':''}${u==='ob'?' ob':''}">${u.toUpperCase()}</span>`).join('')}</div></div>`).join('')+'</div>').join('');
+
+/* ---------------- init ---------------- */
+function full(){readColors();sizeCanvas();draw();}
+readColors();sizeCanvas();
+if(reduce.matches){beat=BEATS.length-1;prog=1;}else{beat=0;prog=0;}
+onBeat();draw();
+let ro=new ResizeObserver(()=>{const w=Math.round(wrapEl.getBoundingClientRect().width);if(w!==W){sizeCanvas();draw();}});ro.observe(wrapEl);
+const mq=window.matchMedia('(prefers-color-scheme: dark)');const onTheme=()=>{readColors();draw();};
+if(mq.addEventListener)mq.addEventListener('change',onTheme);else if(mq.addListener)mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());
+if(!reduce.matches&&'IntersectionObserver' in window){let started=false;const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!started){started=true;setPlaying(true);}});},{threshold:.35});io.observe(wrapEl);}
+reduce.addEventListener&&reduce.addEventListener('change',()=>{if(reduce.matches)setPlaying(false);});
+})();
+</script>
+
+</body>
+</html>

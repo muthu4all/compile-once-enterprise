@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Telecom Group</title>
+<meta name="description" content="A whole operator group on the Compile-Once Enterprise: mobile, fibre, enterprise, towers and mobile money across seven markets, with one tested SIM-swap capsule reused everywhere. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/telecom/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Telecom Group">
+<meta property="og:description" content="A whole operator group on the Compile-Once Enterprise: mobile, fibre, enterprise, towers and mobile money across seven markets, with one tested SIM-swap capsule reused everywhere. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/telecom/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/telecom/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Telecom group edition. Visual world: a radio planner's hex coverage map seen from above.
+   Each business line has its own coverage colour; the Forge is violet (build time, the only LLM);
+   capsules are bright signal hexes; red is reserved for faults and risky answers. */
+:root{
+  --bg:#EEF1F2; --stage:#F7F9F9; --surface:#FFFFFF; --surface-2:#E5EAEC; --line:#D0D8DC; --line-2:#AEBBC2;
+  --ink:#0E1A21; --muted:#46565F; --faint:#74848D;
+  --hex:#D9E0E3; --hex-2:#C7D1D6; --dot:#C3CDD2;
+  --mobile:#B8620E; --fibre:#1C6FA8; --ent:#0C7A69; --tower:#83662A; --money:#3A7F24; --digital:#A93C73;
+  --group:#22404F; --forge:#5E45C4; --alarm:#C2312A; --ok:#1C7A4B; --cap:#0E1A21; --cap-glow:rgba(14,26,33,.16);
+  --hot:#C2312A; --shadow:0 12px 32px rgba(20,40,50,.10);
+  --f-disp:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#091015; --stage:#0C151B; --surface:#101C23; --surface-2:#16242D; --line:#21323C; --line-2:#36505C;
+    --ink:#E8EEF0; --muted:#9FB1BA; --faint:#6E838D;
+    --hex:#15232B; --hex-2:#1C2D37; --dot:#1E303A;
+    --mobile:#F2A54A; --fibre:#62B8EE; --ent:#40CDB1; --tower:#D8BF85; --money:#9CD970; --digital:#F08FBF;
+    --group:#B9D3DE; --forge:#B6A3FF; --alarm:#FF6E61; --ok:#5ED49B; --cap:#F4F8F9; --cap-glow:rgba(244,248,249,.22);
+    --hot:#FF7A66; --shadow:0 14px 36px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#091015; --stage:#0C151B; --surface:#101C23; --surface-2:#16242D; --line:#21323C; --line-2:#36505C;
+  --ink:#E8EEF0; --muted:#9FB1BA; --faint:#6E838D;
+  --hex:#15232B; --hex-2:#1C2D37; --dot:#1E303A;
+  --mobile:#F2A54A; --fibre:#62B8EE; --ent:#40CDB1; --tower:#D8BF85; --money:#9CD970; --digital:#F08FBF;
+  --group:#B9D3DE; --forge:#B6A3FF; --alarm:#FF6E61; --ok:#5ED49B; --cap:#F4F8F9; --cap-glow:rgba(244,248,249,.22);
+  --hot:#FF7A66; --shadow:0 14px 36px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-disp);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 36px}
+.wrap{max-width:1400px;margin:0 auto}
+a{color:var(--fibre)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--fibre);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;font-family:var(--f-disp);text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+.kick{font:500 .76rem/1.3 var(--f-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+sup.r{font:500 .62em var(--f-mono);margin-left:1px}
+sup.r a{color:var(--muted);text-decoration:none}
+sup.r a:hover{color:var(--ink)}
+.hx{display:inline-block;width:12px;height:13px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:currentColor;flex:none}
+.c-mobile{color:var(--mobile)} .c-fibre{color:var(--fibre)} .c-ent{color:var(--ent)} .c-tower{color:var(--tower)} .c-money{color:var(--money)} .c-digital{color:var(--digital)} .c-group{color:var(--group)}
+
+/* top strip */
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:18px 14px;border-bottom:1px solid var(--line)}
+.topbar .brand{font:600 .92rem var(--f-disp);letter-spacing:.01em}
+.topbar .brand span{color:var(--muted);font-weight:500}
+.topbar .note{font-size:.84rem;color:var(--muted)}
+
+/* hero */
+.hero{padding-block:clamp(30px,5vw,66px) 10px}
+.hero h1{font-size:clamp(2.35rem,5.6vw,5.1rem);line-height:.98;font-weight:760;font-stretch:84%;letter-spacing:-.018em;max-width:23ch;margin-top:16px}
+.hero h1 .hot{color:var(--hot)}
+.hero h1 .soft{color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;margin-top:28px;align-items:start}
+.lede{font-size:clamp(1.04rem,1.35vw,1.2rem);max-width:60ch}
+.answer{font-size:clamp(1.04rem,1.35vw,1.2rem);max-width:58ch;padding:14px 18px;border-left:3px solid var(--forge);background:var(--surface);border-radius:0 10px 10px 0}
+.answer b{font-weight:650}
+.answer .line{display:block;margin-top:8px;font:600 1rem var(--f-mono);color:var(--forge)}
+.credit{margin-top:18px;font-size:.95rem;color:var(--muted)}
+.credit b{color:var(--ink);font-weight:650}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:38px;border-top:2px solid var(--ink)}
+.fact{padding:16px 18px 6px 0;min-width:0}
+.fact+.fact{padding-left:18px;border-left:1px solid var(--line)}
+.fact .n{font:700 clamp(1.7rem,3vw,2.6rem)/1 var(--f-disp);font-stretch:80%;letter-spacing:-.01em}
+.fact .t{margin-top:8px;font-size:.92rem;color:var(--muted);line-height:1.4}
+.fact .t b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact:nth-child(3){padding-left:0;border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* sections */
+section.block{padding-block:clamp(48px,6.5vw,88px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 56px;align-items:end;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:740;font-stretch:86%;line-height:1.02;letter-spacing:-.012em;margin-top:10px}
+.sec-head p{color:var(--muted);max-width:62ch}
+@media (max-width:860px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+
+/* group map */
+.gmap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.gm-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.gm-card h3{font-size:1.05rem;font-weight:650;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.gm-card h3 small{font:500 .75rem var(--f-mono);color:var(--faint);letter-spacing:.06em}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin-top:10px}
+.ln{padding:13px 0;border-top:1px solid var(--line);min-width:0}
+.ln h4{display:flex;align-items:center;gap:9px;font-size:1.02rem;font-weight:650}
+.ln h4 .hx{width:15px;height:17px}
+.ln .scale{font:500 .84rem var(--f-mono);color:var(--ink);margin-top:4px}
+.ln .legacy{font-size:.86rem;color:var(--muted);margin-top:3px;line-height:1.4}
+.mx{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+.mx th{font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);text-align:center;padding:4px 2px 8px;font-weight:500}
+.mx th:first-child,.mx th:last-child{text-align:left}
+.mx td{padding:9px 2px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}
+.mx td:first-child{text-align:left;font-weight:600;white-space:nowrap;padding-right:8px}
+.mx td:last-child{text-align:left;font:500 .78rem var(--f-mono);color:var(--muted);padding-left:10px}
+.mx .hx{width:14px;height:16px}
+.mx .off{color:var(--hex-2)}
+.mx tr.acq td{background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--line) 45%,transparent) 7px 8px)}
+.mx tr.acq td:first-child{color:var(--muted)}
+.rails{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
+.chip .hx{width:10px;height:11px}
+.acqcard{border-style:dashed;border-color:var(--line-2)}
+.acqcard p{margin-top:8px;color:var(--muted);font-size:.95rem}
+.acqcard p b{color:var(--ink);font-weight:600}
+@media (max-width:1100px){.rails{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rails .acqcard{grid-column:1/-1}}
+@media (max-width:900px){.gmap{grid-template-columns:minmax(0,1fr)}.rails{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.lines{grid-template-columns:minmax(0,1fr)}.gm-card{padding:16px}.mx td:last-child{display:none}.mx th:last-child{display:none}}
+.fig-note{margin-top:12px;font-size:.84rem;color:var(--faint)}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--stage);box-shadow:var(--shadow)}
+.cbox{position:relative;height:clamp(540px,46vw,690px);min-width:0}
+.cbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.cbox:focus-visible{outline:2px solid var(--fibre);outline-offset:-3px}
+.panel{border-left:1px solid var(--line);background:var(--surface);padding:22px 22px 20px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.panel .k{font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.panel h3{font-size:1.42rem;font-weight:720;font-stretch:90%;line-height:1.12}
+.panel p{color:var(--muted);font-size:.97rem;line-height:1.5}
+.panel p b{color:var(--ink);font-weight:600}
+.ans{list-style:none;margin:0;padding:0;font-size:.92rem}
+.ans li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.ans li span:last-child{font:600 .84rem var(--f-mono)}
+.ans .risk{color:var(--alarm)}
+.bignum{font:700 2rem/1 var(--f-disp);font-stretch:80%}
+.bignum small{display:block;font:500 .8rem var(--f-mono);color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.req{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.req .who{display:block;font:500 .72rem/1.4 var(--f-mono);color:var(--muted);letter-spacing:.04em}
+.req q{display:block;margin-top:4px;font-size:.98rem;line-height:1.4;quotes:"\201C" "\201D"}
+.code{margin:0;font:500 .76rem/1.55 var(--f-mono);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);white-space:pre;overflow:hidden}
+.code .c{color:var(--faint)} .code .kw{color:var(--forge)}
+.code span.ln2{display:block;opacity:.12;transition:opacity .25s}
+.code span.ln2.on{opacity:1}
+.tests{display:grid;gap:6px}
+.bar{height:8px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok)}
+.tests .row{display:flex;justify-content:space-between;font:500 .8rem var(--f-mono);color:var(--muted)}
+.stamp{font:600 .84rem var(--f-mono);color:var(--ok);border:1.5px solid var(--ok);border-radius:8px;padding:8px 10px;opacity:0;transition:opacity .3s}
+.stamp.on{opacity:1}
+.stamp span{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.inst{list-style:none;margin:0;padding:0;font-size:.88rem}
+.inst li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line);opacity:.25;transition:opacity .3s}
+.inst li.on{opacity:1}
+.inst li .p{font:600 .78rem var(--f-mono);color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:7px 0 7px 34px;border-top:1px solid var(--line);font-size:.92rem;line-height:1.35;color:var(--muted);transition:color .25s}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:7px;width:24px;height:24px;display:grid;place-items:center;font:600 .78rem var(--f-mono);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--surface-2);color:var(--muted)}
+.steps li b{display:block;color:var(--ink);font-weight:600;font-family:var(--f-mono);font-size:.84rem}
+.steps li.on{color:var(--ink)}
+.steps li.on::before{background:var(--cap);color:var(--surface)}
+.steps li.dp b{color:var(--forge);font-family:var(--f-disp);font-size:.92rem}
+.steps li.done::before{background:var(--line-2);color:var(--surface)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.out div{border-top:2px solid var(--ink);padding-top:8px;min-width:0}
+.out b{display:block;font:700 1.5rem/1.05 var(--f-disp);font-stretch:82%}
+.out span{display:block;font-size:.84rem;color:var(--muted);line-height:1.35;margin-top:3px}
+.panel .illus{font:500 .74rem/1.4 var(--f-mono);color:var(--faint);margin-top:auto}
+.tip{position:absolute;z-index:4;pointer-events:none;max-width:290px;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;
+  padding:10px 12px;font-size:.86rem;line-height:1.42;box-shadow:var(--shadow);color:var(--ink);display:none}
+.tip b{display:block;font-size:.98rem;font-weight:650;margin-bottom:2px}
+.tip code{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.tip span{display:block;color:var(--muted)}
+.console{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 22px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);background:var(--surface);grid-column:1/-1}
+.tbtns{display:flex;gap:8px}
+.btn{font:600 .9rem var(--f-disp);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.btn:hover{border-color:var(--line-2)}
+.btn.play{background:var(--ink);color:var(--surface);border-color:var(--ink);min-width:98px;justify-content:center}
+.btn svg{width:13px;height:13px;fill:currentColor}
+.beats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;min-width:0}
+.beat{position:relative;overflow:hidden;text-align:left;font:500 .72rem/1.2 var(--f-mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:7px;padding:6px 8px 8px;cursor:pointer;min-width:0}
+.beat b{display:block;font:600 .84rem/1.2 var(--f-disp);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.beat[aria-current="true"]{border-color:var(--ink);background:var(--surface-2)}
+.beat .fill{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--ink)}
+.layers{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.layers .lab{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.lay{font:600 .86rem var(--f-disp);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.lay .hx{width:10px;height:11px}
+.lay[aria-pressed="true"]{background:var(--surface-2);border-color:var(--ink)}
+.hint{font-size:.84rem;color:var(--faint);margin-left:auto}
+@media (max-width:1100px){.stage{grid-template-columns:minmax(0,1fr) 330px}}
+@media (max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line);min-height:430px}.cbox{height:min(62vw,620px)}
+  .console{grid-template-columns:minmax(0,1fr)}.beats{grid-template-columns:repeat(4,minmax(0,1fr))}.hint{margin-left:0;width:100%}}
+@media (max-width:600px){.cbox{height:auto;aspect-ratio:10/16.5}.panel{padding:18px 16px;min-height:470px}.console{padding:14px}
+  .beat b{font-size:.8rem}.panel h3{font-size:1.28rem}}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;border-top:2px solid var(--ink)}
+.pain{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
+.pain .no{width:44px;height:50px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--surface-2);font:600 .9rem var(--f-mono)}
+.pain .tag{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pain h3{font-size:1.24rem;font-weight:680;line-height:1.2;margin-top:3px}
+.pain p.x{margin-top:8px;color:var(--muted);font-size:.98rem}
+.pain .with{margin-top:12px;padding:10px 14px;border-left:3px solid var(--forge);background:var(--surface);border-radius:0 8px 8px 0;font-size:.95rem}
+.pain .with em{font-style:normal;font:600 .74rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--forge);display:block;margin-bottom:3px}
+.pain .with code{font-family:var(--f-mono);font-size:.86rem}
+@media (max-width:900px){.pains{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.pain{grid-template-columns:minmax(0,1fr)}.pain .no{width:34px;height:39px;font-size:.8rem}}
+
+/* spheres */
+.tiers{display:grid;gap:18px}
+.tier{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start}
+.tier .tl{padding-top:6px}
+.tier .tl b{display:block;font-size:1.08rem;font-weight:680}
+.tier .tl span{font-size:.88rem;color:var(--muted)}
+.sgrid{display:grid;gap:10px}
+.sgrid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sgrid.g7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.sph{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px 13px;min-width:0;position:relative}
+.sph::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:currentColor}
+.sph b{display:block;font-size:1.02rem;font-weight:670;color:var(--ink)}
+.sph code{display:block;font:600 .82rem var(--f-mono);margin-top:2px}
+.sph span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35;margin-top:6px}
+@media (max-width:1180px){.sgrid.g7{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){.tier{grid-template-columns:minmax(0,1fr)}.sgrid.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.sgrid.g5,.sgrid.g7{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.cg{min-width:0}
+.cg h3{font-size:1rem;font-weight:680;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.cg h3 small{display:block;font:500 .74rem var(--f-mono);color:var(--muted);margin-top:3px;letter-spacing:.03em}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.cap .nm{font:600 .86rem var(--f-mono);overflow-wrap:anywhere}
+.cap .nm.star::after{content:" \2605";color:var(--forge)}
+.cap .kd{font:500 .7rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.cap .meta{grid-column:1/-1;display:flex;align-items:center;gap:5px;font:500 .76rem var(--f-mono);color:var(--faint)}
+.cap .meta .hx{width:10px;height:11px}
+.cap .meta .sp{margin-right:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:.86rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:1100px){.cat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cat{grid-template-columns:minmax(0,1fr)}}
+
+.cons{display:grid;gap:18px;margin-top:38px}
+.con{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px;min-width:0}
+.con-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;align-items:baseline}
+.con-h h3{font-size:1.2rem;font-weight:700}
+.con-h span{font:500 .78rem var(--f-mono);color:var(--muted)}
+.con > p{margin-top:6px;color:var(--muted);font-size:.95rem;max-width:90ch}
+.flow{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0}
+.flow li{position:relative;padding:12px 14px 4px 0;min-width:0;border-top:3px solid var(--line-2)}
+.flow li::after{content:"";position:absolute;top:-8px;left:0;width:13px;height:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--ink)}
+.flow li.dp{border-top-style:dashed}
+.flow li.dp::after{background:var(--forge)}
+.flow b{display:block;font:600 .84rem var(--f-mono);overflow-wrap:anywhere}
+.flow li.dp b{font-family:var(--f-disp);font-size:.92rem;color:var(--forge)}
+.flow i{display:block;font-style:normal;font:500 .72rem var(--f-mono);color:var(--faint);margin-top:2px}
+.flow span{display:block;font-size:.86rem;color:var(--muted);margin-top:5px;line-height:1.35}
+.con .res{margin-top:12px;font:600 .82rem var(--f-mono);color:var(--ok)}
+@media (max-width:900px){.flow{grid-auto-flow:row;grid-auto-columns:auto}
+  .flow li{border-top:0;border-left:3px solid var(--line-2);padding:4px 0 12px 18px}
+  .flow li.dp{border-left-style:dashed}
+  .flow li::after{top:4px;left:-8px}}
+
+/* people + edges */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;border-top:2px solid var(--ink)}
+.role{padding:18px 0;border-bottom:1px solid var(--line);min-width:0}
+.role h3{font-size:1.1rem;font-weight:680}
+.role p{margin-top:6px;color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.roles{grid-template-columns:minmax(0,1fr)}}
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.edge{border-top:3px solid var(--alarm);padding-top:12px;min-width:0}
+.edge h3{font-size:1.05rem;font-weight:680;line-height:1.25}
+.edge p{margin-top:6px;color:var(--muted);font-size:.93rem}
+@media (max-width:1100px){.edges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.edges{grid-template-columns:minmax(0,1fr)}}
+
+/* cta */
+.cta{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 52px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,46px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(var(--mobile),var(--fibre),var(--ent),var(--tower),var(--money),var(--digital))}
+.cta h2{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:760;font-stretch:84%;line-height:1.02;margin-top:10px}
+.cta p.s{margin-top:16px;color:var(--muted);max-width:56ch}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font:650 1.04rem var(--f-disp);color:var(--surface);background:var(--ink);text-decoration:none;padding:14px 22px;border-radius:10px}
+.go:hover{opacity:.9}
+.go svg{width:18px;height:18px;fill:currentColor}
+.cta .fine{margin-top:12px;font-size:.84rem;color:var(--faint)}
+.pilot{list-style:none;margin:12px 0 0;padding:0}
+.pilot li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.pilot .wk{font:600 .82rem var(--f-mono);color:var(--muted);padding-top:2px}
+.pilot b{display:block;font-weight:650}
+.pilot span{display:block;color:var(--muted);font-size:.94rem;margin-top:2px}
+@media (max-width:900px){.cta{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.pilot li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* sources + footer */
+.src{columns:2;column-gap:44px;margin:0;padding-left:22px;font-size:.86rem;color:var(--muted)}
+.src li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.src a{color:var(--muted);overflow-wrap:anywhere}
+.src a:hover{color:var(--ink)}
+@media (max-width:820px){.src{columns:1}}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;font-size:.88rem;color:var(--muted)}
+footer b{color:var(--ink);font-weight:650}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="topbar">
+  <div class="brand">The Compile-Once Enterprise <span>· Telecom operator groups</span></div>
+  <div class="note">Norrvik Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+</header>
+
+<section class="hero" aria-labelledby="h1">
+  <p class="kick">Telecom · planning for 2027</p>
+  <h1 id="h1">Operators lost <span class="hot">$41.8&nbsp;billion</span> to fraud in 2025. <span class="soft">The attacks cross business lines. The checks don't.</span></h1>
+  <div class="hero-grid">
+    <div>
+      <p class="lede">That is the CFCA's 2025 survey figure for operator fraud losses.<sup class="r"><a href="#s1">1</a></sup> A SIM swap starts in consumer mobile, empties a mobile-money wallet, gets argued about in customer care and ends up as a dispute with a partner bank. In most operator groups each of those sits in a different stack, in every country, with its own version of the same rule.</p>
+      <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    </div>
+    <div class="answer"><b>The Compile-Once Enterprise</b> uses an LLM to build each check once, as a small tested program a named owner approves. Every business line and every country installs it from one catalogue, with local rules as parameters. At run time it is plain code, with zero model calls.
+      <span class="line">The LLM builds. Code runs.</span></div>
+  </div>
+  <div class="facts" role="list">
+    <div class="fact" role="listitem"><div class="n">1,055%</div><div class="t"><b>Rise in unauthorised SIM swaps</b> in the UK in 2024, Cifas<sup class="r"><a href="#s2">2</a></sup></div></div>
+    <div class="fact" role="listitem"><div class="n">$2&nbsp;trillion</div><div class="t"><b>Moved through mobile money</b> in 2025, across 2.3 billion accounts, GSMA<sup class="r"><a href="#s3">3</a></sup></div></div>
+    <div class="fact" role="listitem"><div class="n">10%</div><div class="t"><b>Of turnover</b>, the maximum fine under the UK Telecommunications Security Act<sup class="r"><a href="#s13">13</a></sup></div></div>
+    <div class="fact" role="listitem"><div class="n">31 Jan 2027</div><div class="t"><b>The UK's main analogue landline network is due to retire</b>, Ofcom<sup class="r"><a href="#s20">20</a></sup></div></div>
+  </div>
+</section>
+
+<section class="block" id="group" aria-labelledby="h-group">
+  <div class="sec-head">
+    <div><p class="kick">Meet the group</p><h2 id="h-group">Norrvik Group: seven markets, six businesses, one acquisition still settling in</h2></div>
+    <p>A fictional operator group across Europe, the Middle East, Africa and Asia-Pacific, built from what large operator groups look like. Every market grew its own stack. Every business line bought its own platforms. The same customer shows up in four of them.</p>
+  </div>
+  <div class="gmap">
+    <div class="gm-card">
+      <h3>Business lines <small>ILLUSTRATIVE SCALE</small></h3>
+      <div class="lines">
+        <div class="ln"><h4><span class="hx c-mobile"></span>Consumer mobile</h4><div class="scale">52M subscribers · prepaid and postpaid</div><div class="legacy">Prepaid charging ×5, postpaid billing ×4, HLR/HSS provisioning, SIM inventory, mediation</div></div>
+        <div class="ln"><h4><span class="hx c-fibre"></span>Home fibre and FWA</h4><div class="scale">3.4M homes connected · 9M passed</div><div class="legacy">Order management, provisioning, OSS inventory ×3, field service</div></div>
+        <div class="ln"><h4><span class="hx c-ent"></span>Enterprise and wholesale</h4><div class="scale">26,000 business customers · 600 roaming partners</div><div class="legacy">Connectivity, IoT, private 5G, SD-WAN; CPQ, interconnect billing, TAP and BCE clearing, NOC fault management</div></div>
+        <div class="ln"><h4><span class="hx c-tower"></span>TowerCo</h4><div class="scale">21,500 sites · 1.6 tenants per site</div><div class="legacy">Site database, generator and battery telemetry, tenancy billing, fuel logistics</div></div>
+        <div class="ln"><h4><span class="hx c-money"></span>Mobile money</h4><div class="scale">17M active wallets · 160,000 agents</div><div class="legacy">Wallet platforms ×3, agent network management, AML transaction monitoring</div></div>
+        <div class="ln"><h4><span class="hx c-digital"></span>Digital services</h4><div class="scale">Streaming and cloud bundles with partners</div><div class="legacy">Entitlement platform, partner revenue-share statements</div></div>
+      </div>
+    </div>
+    <div class="gm-card">
+      <h3>Markets and their stacks <small>WHICH LINE RUNS WHERE</small></h3>
+      <table class="mx">
+        <thead><tr><th scope="col">Market</th>
+          <th scope="col" title="Consumer mobile"><span class="hx c-mobile"></span></th><th scope="col" title="Home fibre"><span class="hx c-fibre"></span></th><th scope="col" title="Enterprise"><span class="hx c-ent"></span></th><th scope="col" title="TowerCo"><span class="hx c-tower"></span></th><th scope="col" title="Mobile money"><span class="hx c-money"></span></th><th scope="col" title="Digital services"><span class="hx c-digital"></span></th>
+          <th scope="col">Core stack</th></tr></thead>
+        <tbody id="mxbody"></tbody>
+      </table>
+      <p class="fig-note">Five billing platforms, four CRMs, three inventories and seven dealer-commission tools across the group. All illustrative.</p>
+    </div>
+    <div class="rails">
+      <div class="gm-card"><h3>Shared functions</h3>
+        <div class="chips"><span class="chip"><span class="hx c-group"></span>Finance</span><span class="chip"><span class="hx c-group"></span>Procurement</span><span class="chip"><span class="hx c-group"></span>HR</span><span class="chip"><span class="hx c-group"></span>Legal and regulatory</span><span class="chip"><span class="hx c-group"></span>Network planning</span><span class="chip"><span class="hx c-group"></span>Cyber</span><span class="chip"><span class="hx c-group"></span>Retail and dealer channel</span></div></div>
+      <div class="gm-card"><h3>Partners</h3>
+        <div class="chips"><span class="chip">600 roaming partners</span><span class="chip">Interconnect carriers</span><span class="chip">Streaming partners</span><span class="chip">Partner banks</span><span class="chip">Tower tenants</span><span class="chip">38,000 dealers and retailers</span></div></div>
+      <div class="gm-card acqcard"><h3>Acquired in 2025 <small>NOT YET ON GROUP SYSTEMS</small></h3>
+        <p><b>A regional fibre ISP in Southern Europe</b>: 410,000 homes connected, with its own billing, CRM and provisioning. The integration plan on file says two years.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="story" aria-labelledby="h-story">
+  <div class="sec-head">
+    <div><p class="kick">The coverage map · eight beats</p><h2 id="h-story">One fraud check, built once, running across the group</h2></div>
+    <p>Seen from above like a radio planner's map: each hex cluster is a market, each colour a business line. Spheres sit underneath as coverage clusters with their contracts. Capsules travel like signals. Press play, or click a market, a sphere or a capsule.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="cbox" id="cbox" tabindex="0" role="img" aria-label="Animated hex coverage map of Norrvik Group's seven markets, its data spheres, the Forge and the Capsule Exchange. Use the controls below to step through the story.">
+      <canvas id="cv"></canvas>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+    <div class="console">
+      <div class="tbtns">
+        <button class="btn play" id="bplay" type="button"><svg viewBox="0 0 12 12" id="iplay"><path d="M2 1l9 5-9 5z"/></svg><span>Pause</span></button>
+        <button class="btn" id="bprev" type="button" aria-label="Previous beat"><svg viewBox="0 0 12 12"><path d="M9 1L3 6l6 5z"/></svg></button>
+        <button class="btn" id="bnext" type="button" aria-label="Next beat"><svg viewBox="0 0 12 12"><path d="M3 1l6 5-6 5z"/></svg></button>
+      </div>
+      <div class="beats" id="beats"></div>
+      <div class="layers" id="layers"><span class="lab">Coverage layer</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pains" aria-labelledby="h-pains">
+  <div class="sec-head">
+    <div><p class="kick">From the fraud desk to the tower yard</p><h2 id="h-pains">What's hurting telecom groups right now</h2></div>
+    <p>Ten pressures on operator groups going into 2027, across fraud, regulation, finance, wholesale, network, energy, channel and IT. Each says which capsule or constellation takes the load, and where a person or a model has to stay.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><div class="no">01</div><div><p class="tag">Fraud · mobile and money</p><h3>SIM swap and account takeover</h3>
+      <p class="x">The CFCA's 2025 survey puts account takeover losses at $4.73 billion and subscription fraud at $5.31 billion.<sup class="r"><a href="#s1">1</a></sup> Cifas recorded a 1,055% rise in unauthorised SIM swaps in the UK in 2024.<sup class="r"><a href="#s2">2</a></sup> Whoever controls the number receives every one-time passcode tied to it.</p>
+      <p class="with"><em>With Compile-Once</em><code>sim-swap-recency</code> and <code>wallet-hold</code> compose into the SIM-swap guard. A fraud analyst still makes the callback and the final decision.</p></div></article>
+    <article class="pain"><div class="no">02</div><div><p class="tag">Regulation · KYC</p><h3>SIM registration rules in every market</h3>
+      <p class="x">Each country sets its own rules and changes them by decree. Nigeria barred lines that weren't linked to a verified national ID number in 2024, more than 40 million of them.<sup class="r"><a href="#s5">5</a></sup> The Philippines closed its SIM registration window on 25 July 2023 and deactivated unregistered SIMs.<sup class="r"><a href="#s6">6</a></sup></p>
+      <p class="with"><em>With Compile-Once</em><code>kyc-registration-check</code> holds each country's rule as a parameter set owned by the local regulatory lead. A disputed identity goes to a person.</p></div></article>
+    <article class="pain"><div class="no">03</div><div><p class="tag">Mobile money · compliance</p><h3>Bank-grade duties on a telco stack</h3>
+      <p class="x">Mobile money processed over $2 trillion in 2025 across 2.3 billion registered accounts.<sup class="r"><a href="#s3">3</a></sup> Regulators expect transaction monitoring, limits and agent controls that operator IT was never built to run in seven countries at once.</p>
+      <p class="with"><em>With Compile-Once</em><code>aml-velocity-check</code> and <code>agent-float-watch</code> run on <code>wallet.v3</code> with the rule version on every alert. A compliance officer still writes and files each suspicious activity report.</p></div></article>
+    <article class="pain"><div class="no">04</div><div><p class="tag">Finance · revenue assurance</p><h3>Revenue leakage between network and invoice</h3>
+      <p class="x">TM Forum's 2024/25 Business Assurance Survey puts leakage at 0.52% of revenue, down from 1.22% in 2021.<sup class="r"><a href="#s7">7</a></sup> On a group with $11.4 billion of revenue (illustrative) that is still about $59 million a year, chased by a different team with different queries in each country.</p>
+      <p class="with"><em>With Compile-Once</em><code>usage-to-bill-sweep</code> runs the same mediation-to-billing reconciliation in every market. Analysts own its rules and its test cases instead of writing one-off queries.</p></div></article>
+    <article class="pain"><div class="no">05</div><div><p class="tag">Wholesale · settlement</p><h3>Roaming and interconnect disputes</h3>
+      <p class="x">Roaming has been settled through TAP records since 1991, and GSMA's Billing and Charging Evolution (BCE) adds aggregated settlement for 5G and IoT.<sup class="r"><a href="#s9">9</a></sup> In the EU, roam-like-at-home runs until 2032 and the wholesale data cap falls to €1 per GB from 2027.<sup class="r"><a href="#s8">8</a></sup> Every rate change lands on a wholesale team matching invoices line by line.</p>
+      <p class="with"><em>With Compile-Once</em><code>interconnect-variance</code> matches partner invoices with rated traffic by route and day, and opens the dispute with evidence attached. Negotiation stays with people.</p></div></article>
+    <article class="pain"><div class="no">06</div><div><p class="tag">Network · customers</p><h3>Outages, regulator clocks and SLA credits</h3>
+      <p class="x">US providers must notify a reportable outage through NORS within 120 minutes.<sup class="r"><a href="#s10">10</a></sup> In February 2024 a network change with a configuration error took a US carrier down for over 12 hours and blocked more than 92 million calls, the FCC found.<sup class="r"><a href="#s11">11</a></sup> UK automatic compensation pays £10.34 a day once a repair runs past two working days.<sup class="r"><a href="#s12">12</a></sup> Enterprise restore-time credits are usually settled weeks later, in a dispute.</p>
+      <p class="with"><em>With Compile-Once</em>The outage-to-SLA-credit constellation: <code>alarm-correlator</code>, <code>affected-circuits</code>, <code>sla-credit-calc</code>. An account manager approves the large credits.</p></div></article>
+    <article class="pain"><div class="no">07</div><div><p class="tag">Cyber · regulation</p><h3>Security law and state-backed intrusions</h3>
+      <p class="x">Under the UK Telecommunications Security Act, Ofcom can fine up to 10% of turnover,<sup class="r"><a href="#s13">13</a></sup> and the revised code of practice published in July 2026 keeps implementation deadlines running into 2027.<sup class="r"><a href="#s14">14</a></sup> In November 2024 US agencies confirmed a broad espionage campaign inside telecom networks.<sup class="r"><a href="#s15">15</a></sup></p>
+      <p class="with"><em>With Compile-Once</em><code>access-review</code> and <code>config-drift-check</code> run every day and keep the evidence. Threat hunting stays with security analysts, who can use a model on purpose.</p></div></article>
+    <article class="pain"><div class="no">08</div><div><p class="tag">TowerCo · energy</p><h3>Diesel, batteries and the power bill</h3>
+      <p class="x">GSMA puts energy at 20 to 40% of network operating costs.<sup class="r"><a href="#s16">16</a></sup> In many African markets, buying and trucking diesel can be 30 to 60% of an operator's total opex.<sup class="r"><a href="#s17">17</a></sup> Fuel theft, generator run-hours and tenant power recharges are tracked site by site, often in spreadsheets.</p>
+      <p class="with"><em>With Compile-Once</em><code>site-power-watch</code> flags generator hours that don't match grid outages, and <code>tenancy-billing</code> recharges tenants by contract. An engineer still visits the site.</p></div></article>
+    <article class="pain"><div class="no">09</div><div><p class="tag">Channel · churn</p><h3>Dealer commissions and clawbacks</h3>
+      <p class="x">Thousands of dealers sell SIMs, top-ups and fibre orders on plans with tiers, bonuses and clawbacks when a customer leaves early. Leaving keeps getting easier: 1.62 million UK customers used One Touch Switch in its first year.<sup class="r"><a href="#s18">18</a></sup> Commission disputes come round every month.</p>
+      <p class="with"><em>With Compile-Once</em><code>dealer-commission-calc</code> and <code>commission-clawback</code> run one tested rulebook per market, and each dealer sees the line that produced the number. Plan design stays with channel managers.</p></div></article>
+    <article class="pain"><div class="no">10</div><div><p class="tag">IT · M&amp;A</p><h3>Stacks that never retire</h3>
+      <p class="x">Every acquisition brings another billing, CRM and inventory stack. TM Forum's Open Digital Architecture and Open APIs give the industry common interfaces,<sup class="r"><a href="#s19">19</a></sup> and hard dates are arriving: the UK's main analogue landline network is due to retire on 31 January 2027.<sup class="r"><a href="#s20">20</a></sup> Multi-year BSS programmes rarely keep pace.</p>
+      <p class="with"><em>With Compile-Once</em>Contracts map each stack to group spheres, so existing capsules run on an acquired company within weeks (constellation 3). Old systems retire on their own schedule.</p></div></article>
+  </div>
+</section>
+
+<section class="block" id="onco" aria-labelledby="h-onco">
+  <div class="sec-head">
+    <div><p class="kick">12 spheres · 23 capsules · 3 constellations</p><h2 id="h-onco">Norrvik on Compile-Once</h2></div>
+    <p>Group spheres hold what every business shares. Line spheres hold what one business owns. Each is reached only through its versioned contract; billing platforms, CRMs and OSS stay where they are and keep feeding them. Capsules are bound to one sphere each. All names and figures are illustrative.</p>
+  </div>
+  <div class="tiers">
+    <div class="tier"><div class="tl"><b>Group spheres</b><span>Shared by every line and market</span></div>
+      <div class="sgrid g5" id="sgGroup"></div></div>
+    <div class="tier"><div class="tl"><b>Line spheres</b><span>Owned by one business line</span></div>
+      <div class="sgrid g7" id="sgLine"></div></div>
+  </div>
+  <div class="cat" id="cat"></div>
+  <div class="legend"><span>Used by:</span><span><span class="hx c-mobile"></span>Mobile</span><span><span class="hx c-fibre"></span>Fibre</span><span><span class="hx c-ent"></span>Enterprise and wholesale</span><span><span class="hx c-tower"></span>TowerCo</span><span><span class="hx c-money"></span>Money</span><span><span class="hx c-digital"></span>Digital</span><span style="color:var(--forge)">&#9733; forged in the animation</span></div>
+
+  <div class="cons">
+    <div class="con"><div class="con-h"><h3>1 · SIM-swap guard</h3><span>Mobile + Money + Care · 4 capsules · 3 spheres · 1 person</span></div>
+      <p>A wallet transfer of $380 arrives for a number whose SIM changed 19 hours ago, at a dealer. The Forge wrote this composition and its tests once; every run is plain code.</p>
+      <ol class="flow">
+        <li><b>sim-change-event</b><i>sim.v5 · monitor</i><span>SIM changed 19 h ago, dealer channel</span></li>
+        <li><b>identity-match</b><i>customer.v4 · match</i><span>No ID check recorded at the dealer</span></li>
+        <li><b>sim-swap-recency</b><i>sim.v5 · lookup</i><span>Inside the 72 h window: risky</span></li>
+        <li><b>wallet-hold</b><i>wallet.v3 · rules</i><span>$380 transfer held, evidence attached</span></li>
+        <li class="dp"><b>Fraud analyst decides</b><i>decision point</i><span>Calls the registered contact, releases or blocks</span></li>
+      </ol>
+      <p class="res">Held in 140 ms · 0 model calls · illustrative</p></div>
+    <div class="con"><div class="con-h"><h3>2 · Enterprise outage to automatic SLA credit</h3><span>Enterprise + Fibre + Field + Finance · 5 capsules · 4 spheres · 1 person</span></div>
+      <p>A digger cuts a metro fibre ring in the Gulf market at 02:14. Customers on 4-hour restore contracts start a clock nobody tracks until the invoice dispute.</p>
+      <ol class="flow">
+        <li><b>alarm-correlator</b><i>network.v6 · match</i><span>318 alarms become one cut on ring R-12</span></li>
+        <li><b>affected-circuits</b><i>circuits.v3 · query</i><span>46 enterprise circuits, 9 on 4 h restore SLAs</span></li>
+        <li><b>crew-match</b><i>people.v2 · recommend</i><span>Splice crew with the right skills, ETA 50 min</span></li>
+        <li><b>sla-credit-calc</b><i>circuits.v3 · calculate</i><span>Restored at 5 h 12 m: 6 circuits breached</span></li>
+        <li class="dp"><b>Account manager approves</b><i>decision point</i><span>Credits over $5,000 reviewed</span></li>
+        <li><b>credit-note-post</b><i>finance.v3 · rules</i><span>Credit notes on the next invoice</span></li>
+      </ol>
+      <p class="res">Credits issued the same day · 0 model calls · illustrative</p></div>
+    <div class="con"><div class="con-h"><h3>3 · Onboarding the acquired fibre ISP</h3><span>Fibre + Finance + Customer · 3 contracts · 40 capsules · 1 board</span></div>
+      <p>The ISP's billing, CRM and provisioning stay running. They get contracts; the group's capsules come to them.</p>
+      <ol class="flow">
+        <li><b>Week 1 · contracts</b><i>customer.v4 · finance.v3 · premises.v3</i><span>Its CRM, billing and provisioning become new sources on three existing contracts</span></li>
+        <li><b>Week 2 · regenerate</b><i>the Forge</i><span>40 bound capsules retested with golden cases drawn from its data</span></li>
+        <li class="dp"><b>Integration board approves</b><i>decision point</i><span>Cut-over signed per capsule</span></li>
+        <li><b>Week 3 · running</b><i>40 capsules</i><span>Repeat outages, order fallout, compensation, KYC and commissions on its data</span></li>
+      </ol>
+      <p class="res">On group capsules in week 3 · nothing copied · illustrative</p></div>
+  </div>
+</section>
+
+<section class="block" id="people" aria-labelledby="h-people">
+  <div class="sec-head">
+    <div><p class="kick">The people side</p><h2 id="h-people">Who owns what, once code runs the routine</h2></div>
+    <p>The work moves from building the same thing seven times to owning contracts, governing the Forge and curating the catalogue. Some of these titles are still settling across the industry.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><h3>Contract owners, one per sphere</h3><p>The head of revenue assurance owns <code class="mono">usage.v7</code>; the group CISO co-owns access rules on <code class="mono">people.v2</code>. A contract change is their decision, and it triggers retesting of every bound capsule.</p></div>
+    <div class="role"><h3>A Forge governance board</h3><p>Group CTO office, fraud, regulatory and risk decide what the Forge may build, which spheres need extra review, and who can approve a capsule that touches money or identity.</p></div>
+    <div class="role"><h3>Exchange curators</h3><p>They keep one SIM-swap check where there were seven, merge near-duplicates using install data, and retire capsules nobody owns or uses.</p></div>
+    <div class="role"><h3>Market regulatory leads</h3><p>They own local parameter sets: ID rules, hold windows, compensation rates. A new decree becomes a new parameter version with its own tests, and nobody keeps a local copy.</p></div>
+    <div class="role"><h3>Forward deployed engineers</h3><p>An FDE is an engineer who sits inside a business team instead of a central IT queue. At Norrvik, one sits with the acquired ISP's operations team and maps its systems to contracts in days.</p></div>
+    <div class="role"><h3>Fraud and assurance analysts</h3><p>They stop rewriting the same query per country and start owning rules and test cases, reviewing what each capsule flags and feeding new fraud patterns back to the Forge.</p></div>
+  </div>
+</section>
+
+<section class="block" id="edges" aria-labelledby="h-edges">
+  <div class="sec-head">
+    <div><p class="kick">Edges, honestly</p><h2 id="h-edges">Where code alone isn't enough in telecom</h2></div>
+    <p>Compile-Once moves repeatable work into tested code. These are the places an operator group should design for from the first week.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Fraud fights back</h3><p>Rules decay as fraudsters adapt. Spotting SIM-box or Wangiri patterns in call records needs a model; that capsule wraps a small local model, declared and tested, and analysts review what it flags.</p></div>
+    <div class="edge"><h3>A failure nobody has seen</h3><p>The correlator knows the patterns it was tested on. A new kind of outage goes to engineers, who may use a model to search logs and runbooks, on purpose and outside the run path.</p></div>
+    <div class="edge"><h3>Data stays in country</h3><p>Many markets require subscriber data to stay inside the country. Spheres and capsules run per market; the Exchange shares code and tests, never subscriber records.</p></div>
+    <div class="edge"><h3>Vendor releases move schemas</h3><p>A billing upgrade or a new mediation feed can change a schema overnight. The contract version catches it and bound capsules are regenerated and retested, so every contract needs an owner who answers.</p></div>
+    <div class="edge"><h3>Some calls belong to people</h3><p>Blocking a wallet, a large enterprise credit, a dealer dispute, a filing to the regulator. Constellations stop at a decision point and route to a named person.</p></div>
+  </div>
+</section>
+
+<section class="block" id="cta" aria-labelledby="h-cta">
+  <div class="cta">
+    <div>
+      <p class="kick">For CEOs, CTOs, CIOs, CFOs and fraud leaders of operator groups</p>
+      <h2 id="h-cta">Planning 2027 at operator&#8209;group scale? Let's map your first Data Sphere.</h2>
+      <p class="s">Pick the sphere that hurts most across lines: SIM, before the next fraud wave; Usage, before the next assurance audit; Circuits, before the next enterprise renewal round. Eight weeks is enough to see whether this works on your data.</p>
+      <a class="go" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>Talk to Muthukumar on LinkedIn</a>
+      <p class="fine">An illustrative pilot. Results depend on your data, contracts and teams.</p>
+    </div>
+    <div>
+      <p class="kick">A first 8-weeks pilot · illustrative</p>
+      <ol class="pilot">
+        <li><span class="wk">Weeks 1–2</span><div><b>One business line, one sphere, one contract</b><span>For example mobile money in one market, on <code class="mono">sim.v5</code>: connection reference, schema, rules and a named owner.</span></div></li>
+        <li><span class="wk">Weeks 3–6</span><div><b>Forge 10–20 capsules</b><span>Each with tests and an owner, listed in a small Capsule Exchange. Install one of them in a second line or market with its own parameters.</span></div></li>
+        <li><span class="wk">Weeks 7–8</span><div><b>Measure against today</b><span>Runtime cost, p95 latency, change backlog and audit readiness.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sources" aria-labelledby="h-src">
+  <div class="sec-head"><div><p class="kick">Sources</p><h2 id="h-src" style="font-size:clamp(1.5rem,2.6vw,2rem)">Behind every figure, rule and date</h2></div>
+    <p>Industry facts only. Norrvik Group and all of its figures are illustrative.</p></div>
+  <ol class="src">
+    <li id="s1">TNS, "The Telecom Fraud Landscape in 2026: How the Industry Is Fighting Back" (7 Jan 2026; CFCA 2025 Global Fraud Loss Survey figures): <a href="https://tnsi.com/resource/com/the-telecom-fraud-landscape-in-2026-how-the-industry-is-fighting-back-blog" target="_blank" rel="noopener">tnsi.com</a></li>
+    <li id="s2">Cifas, "1,055% surge in unauthorised SIM swaps as mobile and telecoms sector hit hard by rising fraud" (May 2025): <a href="https://www.cifas.org.uk/newsroom/huge-surge-see-sim-swaps-hit-telco-and-mobile" target="_blank" rel="noopener">cifas.org.uk</a></li>
+    <li id="s3">GSMA, "Mobile Money accounted for $2 trillion in transactions in 2025, doubling since 2021" (24 Mar 2026): <a href="https://www.gsma.com/newsroom/press-release/mobile-money-accounted-for-2-trillion-in-transactions-in-2025-doubling-since-2021-as-active-accounts-continue-to-grow/" target="_blank" rel="noopener">gsma.com</a></li>
+    <li id="s4">GSMA Open Gateway, "UK mobile operators collaborating on CAMARA network APIs aimed at consumer safeguarding and tackling online fraud" (SIM Swap API): <a href="https://www.gsma.com/solutions-and-impact/gsma-open-gateway/gsma-open-gateway-initiative-supports-uk-mobile-operators-collaborating-on-camara-network-apis-aimed-at-consumer-safeguarding-and-tackling-online-fraud/" target="_blank" rel="noopener">gsma.com</a></li>
+    <li id="s5">Legit.ng, "SIM-NIN Linkage: NCC Discloses Fate of Over 40 Million Blocked Lines" (2024): <a href="https://www.legit.ng/nigeria/1582139-sim-nin-linkage-ncc-discloses-fate-40-million-blocks-lines" target="_blank" rel="noopener">legit.ng</a></li>
+    <li id="s6">Inquirer, "July 25 deadline for SIM registration will no longer be extended, NTC" (July 2023): <a href="https://newsinfo.inquirer.net/1807144/july-25-deadline-for-sim-registration-will-no-longer-be-extended-ntc" target="_blank" rel="noopener">inquirer.net</a></li>
+    <li id="s7">TM Forum Inform, "The rising wave of business assurance: my reflections on TM Forum's latest survey" (11 Jul 2025): <a href="https://inform.tmforum.org/features-and-opinion/the-rising-wave-of-business-assurance-my-reflections-on-tm-forums-latest-survey/" target="_blank" rel="noopener">inform.tmforum.org</a></li>
+    <li id="s8">EUR-Lex, Regulation (EU) 2022/612 on roaming on public mobile communications networks: <a href="https://eur-lex.europa.eu/eli/reg/2022/612/oj/eng" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s9">GSMA, "Billing and Charging Evolution" (IDS working group): <a href="https://www.gsma.com/get-involved/working-groups/interoperability-data-specifications-and-settlement-group/billing-and-charging-evolution" target="_blank" rel="noopener">gsma.com</a></li>
+    <li id="s10">FCC, "Network Outage Reporting System (NORS)": <a href="https://www.fcc.gov/network-outage-reporting-system-nors" target="_blank" rel="noopener">fcc.gov</a></li>
+    <li id="s11">FCC, "February 22, 2024 AT&amp;T Mobility Network Outage Report and Findings" (July 2024): <a href="https://www.fcc.gov/document/fcc-issues-report-nationwide-att-mobility-outage" target="_blank" rel="noopener">fcc.gov</a></li>
+    <li id="s12">Ofcom, "Automatic compensation: what you need to know": <a href="https://www.ofcom.org.uk/phones-and-broadband/service-quality/automatic-compensation-need-know/" target="_blank" rel="noopener">ofcom.org.uk</a></li>
+    <li id="s13">GOV.UK, "Tougher telecoms security rules to defend UK from cyber attacks": <a href="https://www.gov.uk/government/news/tougher-telecoms-security-rules-to-defend-uk-from-cyber-attacks" target="_blank" rel="noopener">gov.uk</a></li>
+    <li id="s14">GOV.UK, "Telecommunications Security Code of Practice 2026 (version 1.1)": <a href="https://www.gov.uk/government/publications/revised-telecommunications-security-code-of-practice-2026-version-11/telecommunications-security-code-of-practice-2026-version-11" target="_blank" rel="noopener">gov.uk</a></li>
+    <li id="s15">TechCrunch, "US confirms China-backed hackers breached telecom providers to steal wiretap data" (14 Nov 2024): <a href="https://techcrunch.com/2024/11/14/us-confirms-china-backed-hackers-breached-telecom-providers-to-steal-wiretap-data/" target="_blank" rel="noopener">techcrunch.com</a></li>
+    <li id="s16">GSMA Future Networks, "Energy Efficiency: An Overview": <a href="https://www.gsma.com/futurenetworks/wiki/energy-efficiency/" target="_blank" rel="noopener">gsma.com</a></li>
+    <li id="s17">GSMA Mobile for Development, "Why and how mobile operators are looking to renewables to power networks across Africa": <a href="https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/why-and-how-mobile-operators-are-looking-to-renewables-to-power-networks-across-africa/" target="_blank" rel="noopener">gsma.com</a></li>
+    <li id="s18">Ofcom, "1.6 million Brits hit switch on their broadband provider" (Sep 2025): <a href="https://www.ofcom.org.uk/phones-and-broadband/switching-provider/1.6-million-brits-hit-switch-on-their-broadband-provider" target="_blank" rel="noopener">ofcom.org.uk</a></li>
+    <li id="s19">TM Forum, "Open Digital Architecture": <a href="https://www.tmforum.org/oda/" target="_blank" rel="noopener">tmforum.org</a></li>
+    <li id="s20">Ofcom, "The future of landline calls": <a href="https://www.ofcom.org.uk/phones-and-broadband/landline-phones/future-of-landline-calls" target="_blank" rel="noopener">ofcom.org.uk</a></li>
+  </ol>
+</section>
+
+<footer>
+  <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Norrvik Group is a fictional composite. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------------- data ---------------- */
+const LINES=[
+ {id:"mobile",name:"Consumer mobile",short:"Mobile"},
+ {id:"fibre",name:"Home fibre and FWA",short:"Fibre"},
+ {id:"ent",name:"Enterprise and wholesale",short:"Enterprise"},
+ {id:"tower",name:"TowerCo",short:"TowerCo"},
+ {id:"money",name:"Mobile money",short:"Money"},
+ {id:"digital",name:"Digital services",short:"Digital"}];
+const LN=Object.fromEntries(LINES.map(l=>[l.id,l]));
+const MARKETS=[
+ {id:"NE",name:"Northern Europe",lines:["mobile","fibre","ent","digital"],stack:"Billing A · CRM 1 · OSS 2",scale:"7.2M subscribers",ans:"Hold 24 h",ansS:"24 h",risk:false,param:"24 h",L:[.13,.16],P:[.18,.08],R:3,seed:3},
+ {id:"SE",name:"Southern Europe",lines:["mobile","fibre","ent","tower","digital"],stack:"Billing B · CRM 2 · OSS 1",scale:"9.8M subscribers",ans:"Allow, flag later",ansS:"Allow",risk:true,param:"24 h + port-out",L:[.09,.42],P:[.14,.235],R:3,seed:7},
+ {id:"ACQ",name:"Acquired fibre ISP",lines:["fibre"],stack:"Own billing · own CRM · own provisioning",scale:"410,000 homes connected",ans:null,param:null,L:[.235,.24],P:[.42,.2],R:2,seed:11,acq:true},
+ {id:"LV",name:"Levant",lines:["mobile","tower","money"],stack:"Billing C · CRM 3 · OSS 3",scale:"5.1M subscribers",ans:"No rule",ansS:"No rule",risk:true,param:"48 h",L:[.385,.15],P:[.55,.075],R:3,seed:13},
+ {id:"GF",name:"Gulf",lines:["mobile","fibre","ent","digital"],stack:"Billing B · CRM 1 · OSS 2",scale:"6.4M subscribers",ans:"Hold 48 h",ansS:"48 h",risk:false,param:"48 h",L:[.6,.24],P:[.76,.225],R:3,seed:17},
+ {id:"EA",name:"East Africa",lines:["mobile","ent","tower","money"],stack:"Billing D · CRM 4 · OSS 1",scale:"11.3M subscribers",ans:"Hold 72 h",ansS:"72 h",risk:false,param:"72 h",L:[.49,.44],P:[.5,.365],R:3,seed:19},
+ {id:"WA",name:"West Africa",lines:["mobile","tower","money"],stack:"Billing D · CRM 3 · OSS 3",scale:"8.7M subscribers",ans:"Manual review, 2 days",ansM:"Manual review",ansS:"Manual",risk:false,param:"72 h + ID link",L:[.3,.5],P:[.2,.375],R:3,seed:23},
+ {id:"SA",name:"Southeast Asia",lines:["mobile","fibre","tower","money","digital"],stack:"Billing E · CRM 2 · OSS 2",scale:"3.5M subscribers",ans:"Allow",ansS:"Allow",risk:true,param:"48 h",L:[.79,.41],P:[.82,.375],R:3,seed:29}];
+const MK=Object.fromEntries(MARKETS.map(m=>[m.id,m]));
+const SPH=[
+ {id:"customer",name:"Customer",c:"customer.v4",tier:"group",tok:"group",owner:"Group Customer Data Office",src:"4 CRMs, KYC records, consent, the acquired ISP's CRM (from week 1)",n:"62M customer records · hourly"},
+ {id:"finance",name:"Finance",c:"finance.v3",tier:"group",tok:"group",owner:"Group Finance",src:"ERP, general ledger, interconnect and roaming settlements, credit notes",n:"daily close · 15 min feeds"},
+ {id:"partner",name:"Partner",c:"partner.v3",tier:"group",tok:"group",owner:"Group Procurement and Channel",src:"38,000 dealers, roaming and interconnect partners, suppliers, tower tenants",n:"commission runs monthly"},
+ {id:"people",name:"People",c:"people.v2",tier:"group",tok:"group",owner:"Group HR, with the CISO for access",src:"HR systems, rosters, field crews and skills, privileged access",n:"23,000 staff · hourly"},
+ {id:"network",name:"Network",c:"network.v6",tier:"group",tok:"group",owner:"Group Network Planning",src:"OSS inventories, alarms, change tickets, topology",n:"2.6M elements · streaming"},
+ {id:"sim",name:"SIM",c:"sim.v5",tier:"line",tok:"mobile",line:"mobile",owner:"Consumer Mobile",src:"HLR/HSS provisioning, SIM inventory, SIM change and port events",n:"52M SIMs · events in seconds"},
+ {id:"usage",name:"Usage",c:"usage.v7",tier:"line",tok:"mobile",line:"mobile",owner:"Head of Revenue Assurance",src:"Mediation, rated usage, billing extracts",n:"3.1B records a day"},
+ {id:"premises",name:"Premises",c:"premises.v3",tier:"line",tok:"fibre",line:"fibre",owner:"Home Fibre",src:"Homes passed, orders, ONT status, appointments",n:"9M premises · 15 min"},
+ {id:"circuits",name:"Circuits",c:"circuits.v3",tier:"line",tok:"ent",line:"ent",owner:"Enterprise and Wholesale",src:"Circuit inventory, contracts, SLA terms",n:"180,000 circuits · 5 min"},
+ {id:"sites",name:"Sites",c:"sites.v4",tier:"line",tok:"tower",line:"tower",owner:"TowerCo",src:"Site records, generator and battery telemetry, tenancies, fuel deliveries",n:"21,500 sites · 5 min"},
+ {id:"wallet",name:"Wallet",c:"wallet.v3",tier:"line",tok:"money",line:"money",owner:"Mobile Money",src:"3 wallet platforms, transfers, agents and float",n:"17M wallets · real time"},
+ {id:"bundles",name:"Bundles",c:"bundles.v2",tier:"line",tok:"digital",line:"digital",owner:"Digital Services",src:"Entitlements, partner usage, revenue-share terms",n:"6M entitlements · hourly"}];
+const SP=Object.fromEntries(SPH.map(s=>[s.id,s]));
+const CAPS=[
+ {g:0,nm:"sim-swap-recency",k:"lookup",s:"sim",u:["mobile","money","ent","digital"],star:1},
+ {g:0,nm:"identity-match",k:"match",s:"customer",u:["mobile","money","fibre"]},
+ {g:0,nm:"kyc-registration-check",k:"rules",s:"customer",u:["mobile","money"]},
+ {g:0,nm:"win-back-eligibility",k:"rules",s:"customer",u:["mobile","fibre","digital"]},
+ {g:0,nm:"access-review",k:"rules",s:"people",u:["mobile","fibre","ent","tower","money","digital"]},
+ {g:0,nm:"dealer-commission-calc",k:"calculate",s:"partner",u:["mobile","fibre","money"]},
+ {g:0,nm:"commission-clawback",k:"rules",s:"partner",u:["mobile","fibre"]},
+ {g:1,nm:"port-out-validator",k:"rules",s:"sim",u:["mobile"]},
+ {g:1,nm:"usage-to-bill-sweep",k:"monitor",s:"usage",u:["mobile","ent"]},
+ {g:1,nm:"wallet-hold",k:"rules",s:"wallet",u:["money"]},
+ {g:1,nm:"aml-velocity-check",k:"monitor",s:"wallet",u:["money"]},
+ {g:1,nm:"agent-float-watch",k:"monitor",s:"wallet",u:["money"]},
+ {g:2,nm:"affected-circuits",k:"query",s:"circuits",u:["ent","fibre"]},
+ {g:2,nm:"sla-credit-calc",k:"calculate",s:"circuits",u:["ent"]},
+ {g:2,nm:"repeat-outage-finder",k:"query",s:"premises",u:["fibre","mobile"]},
+ {g:2,nm:"order-fallout-finder",k:"rules",s:"premises",u:["fibre"]},
+ {g:2,nm:"auto-comp-calc",k:"calculate",s:"premises",u:["fibre"]},
+ {g:3,nm:"alarm-correlator",k:"match",s:"network",u:["mobile","fibre","ent","tower"]},
+ {g:3,nm:"config-drift-check",k:"monitor",s:"network",u:["mobile","fibre","ent"]},
+ {g:3,nm:"site-power-watch",k:"monitor",s:"sites",u:["tower"]},
+ {g:3,nm:"tenancy-billing",k:"calculate",s:"sites",u:["tower"]},
+ {g:3,nm:"interconnect-variance",k:"match",s:"finance",u:["ent"]},
+ {g:3,nm:"partner-revenue-share",k:"calculate",s:"bundles",u:["digital"]}];
+const CGROUPS=[["Group-wide","customer, people, partner, SIM"],["Mobile and money","SIM, usage, wallet"],["Fibre and enterprise","circuits, premises"],["Network, towers and finance","network, sites, finance, bundles"]];
+
+/* ---------------- static sections ---------------- */
+const hx=c=>'<span class="hx c-'+c+'"></span>';
+document.getElementById("mxbody").innerHTML=MARKETS.map(m=>'<tr'+(m.acq?' class="acq"':'')+'><td>'+(m.acq?'Acquired ISP':m.name)+'</td>'+
+  LINES.map(l=>'<td>'+(m.lines.includes(l.id)?hx(l.id):'<span class="hx off"></span>')+'</td>').join("")+'<td>'+m.stack+'</td></tr>').join("");
+const sphCard=s=>'<div class="sph c-'+s.tok+'"><b>'+s.name+'</b><code>'+s.c+'</code><span>'+s.src+'</span><span>Owner: '+s.owner+'</span></div>';
+document.getElementById("sgGroup").innerHTML=SPH.filter(s=>s.tier==="group").map(sphCard).join("");
+document.getElementById("sgLine").innerHTML=SPH.filter(s=>s.tier==="line").map(sphCard).join("");
+document.getElementById("cat").innerHTML=CGROUPS.map((g,i)=>'<div class="cg"><h3>'+g[0]+'<small>'+CAPS.filter(c=>c.g===i).length+' capsules · '+g[1]+'</small></h3>'+
+  CAPS.filter(c=>c.g===i).map(c=>'<div class="cap"><span class="nm'+(c.star?' star':'')+'">'+c.nm+'</span><span class="kd">'+c.k+'</span><span class="meta"><span class="sp">'+SP[c.s].c+'</span>'+c.u.map(hx).join("")+'</span></div>').join("")+'</div>').join("");
+
+/* ---------------- canvas ---------------- */
+const cbox=document.getElementById("cbox"), cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+const tip=document.getElementById("tip"), panel=document.getElementById("panel");
+const REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TOK=["stage","surface","surface-2","line","line-2","ink","muted","faint","hex","hex-2","dot","mobile","fibre","ent","tower","money","digital","group","forge","alarm","ok","cap","cap-glow","f-disp","f-mono"];
+let C={};
+function readTokens(){const cs=getComputedStyle(document.documentElement);TOK.forEach(k=>C[k]=cs.getPropertyValue("--"+k).trim());}
+readTokens();
+if(window.matchMedia){const mq=matchMedia("(prefers-color-scheme: dark)");(mq.addEventListener?mq.addEventListener("change",readTokens):mq.addListener(readTokens));}
+new MutationObserver(readTokens).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class","style"]});
+
+let W=800,H=500,DPR=1,PORT=false,S=10;
+const N={m:{},s:{}};
+function hash(a,b,c){let h=(a*374761393+b*668265263+c*1442695040)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967295;}
+MARKETS.forEach(m=>{const cells=[];const R=m.R;
+  for(let q=-R-1;q<=R+1;q++)for(let r=-R-1;r<=R+1;r++){const d=(Math.abs(q)+Math.abs(r)+Math.abs(q+r))/2;const h=hash(q+40,r+40,m.seed);
+    if(d<=R-1||(d===R&&h>.33)||(d===R+1&&h>.9)){
+      const has=[];m.lines.forEach(l=>{const hh=hash(q,r,m.seed+l.length*7);
+        if(l==="mobile"||(l==="tower"&&hh>.3)||(l==="fibre"&&(d<=1||hh>.72))||(l==="ent"&&d<=1)||(l==="money"&&hh>.35)||(l==="digital"&&d<=2&&hh>.5))has.push(l);});
+      if(!has.length)has.push(m.lines[0]);
+      cells.push({q,r,d,h,has,dom:has[Math.floor(hash(q,r,m.seed+5)*has.length)]});}}
+  m.cells=cells;m.rMin=Math.min(...cells.map(c=>c.r));m.rMax=Math.max(...cells.map(c=>c.r));});
+
+function layout(){
+  const rect=cbox.getBoundingClientRect();W=Math.max(300,rect.width);H=Math.max(300,rect.height);DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+  PORT=W<600;
+  S=PORT?Math.max(5.2,W/62):Math.min(W/92,H/58);
+  MARKETS.forEach(m=>{const p=PORT?m.P:m.L;N.m[m.id]={x:p[0]*W,y:p[1]*H};});
+  const gx=PORT?[.1,.3,.5,.7,.9]:[.14,.29,.44,.59,.74], gy=PORT?.62:.705;
+  SPH.filter(s=>s.tier==="group").forEach((s,i)=>N.s[s.id]={x:gx[i]*W,y:gy*H,size:PORT?S*1.25:S*1.38});
+  const lines=SPH.filter(s=>s.tier==="line");
+  lines.forEach((s,i)=>{let x,y;
+    if(PORT){x=[.12,.37,.62,.87,.12,.37,.62][i];y=i<4?.765:.9;} else {x=.07+i*.12;y=.885;}
+    N.s[s.id]={x:x*W,y:y*H,size:PORT?S*1.05:S*1.12};});
+  N.forge=PORT?{x:.87*W,y:.9*H}:{x:.885*W,y:.705*H};
+  N.exch=PORT?{x:.86*W,y:.5*H}:{x:.92*W,y:.885*H};
+  N.bank=PORT?{x:.88*W,y:.085*H}:{x:.9*W,y:.11*H};
+  N.person=PORT?{x:.14*W,y:.5*H}:{x:.65*W,y:.5*H};
+  N.bus=PORT?.5*H:.615*H;
+}
+
+/* ---------------- drawing helpers ---------------- */
+const TAU=Math.PI*2;
+function hexPath(x,y,s){ctx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);const px=x+s*Math.cos(a),py=y+s*Math.sin(a);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();}
+function cellXY(c,base,s){return{x:base.x+s*Math.sqrt(3)*(c.q+c.r/2),y:base.y+s*1.5*c.r};}
+function alpha(col,a){ctx.globalAlpha=a;return col;}
+function font(sz,w,mono){return (w||600)+" "+sz+"px "+(mono?C["f-mono"]:C["f-disp"]);}
+function text(t,x,y,o){o=o||{};ctx.font=font(o.size||13,o.weight||600,o.mono);ctx.textAlign=o.align||"center";ctx.textBaseline=o.base||"middle";
+  if(o.halo){ctx.lineJoin="round";ctx.lineWidth=4;ctx.strokeStyle=C.stage;ctx.globalAlpha=(o.a==null?1:o.a)*.9;ctx.strokeText(t,x,y);}
+  ctx.globalAlpha=o.a==null?1:o.a;ctx.fillStyle=o.color||C.ink;ctx.fillText(t,x,y);ctx.globalAlpha=1;}
+function pill(t,x,y,o){o=o||{};ctx.font=font(o.size||12,o.weight||600,o.mono!==false);const w=ctx.measureText(t).width+(o.pad||16),h=(o.size||12)+11;
+  ctx.globalAlpha=o.a==null?1:o.a;ctx.fillStyle=o.bg||C.surface;ctx.strokeStyle=o.border||C["line-2"];ctx.lineWidth=1.3;
+  const r=h/2,x0=x-w/2,y0=y-h/2;ctx.beginPath();ctx.moveTo(x0+r,y0);ctx.arcTo(x0+w,y0,x0+w,y0+h,r);ctx.arcTo(x0+w,y0+h,x0,y0+h,r);ctx.arcTo(x0,y0+h,x0,y0,r);ctx.arcTo(x0,y0,x0+w,y0,r);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle=o.color||C.ink;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(t,x,y+.5);ctx.globalAlpha=1;return w;}
+function qp(a,b,u,bend){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y;const cx=mx-dy*bend,cy=my+dx*bend;const v=1-u;
+  return{x:v*v*a.x+2*v*u*cx+u*u*b.x,y:v*v*a.y+2*v*u*cy+u*u*b.y};}
+function curve(a,b,bend,u0,u1,col,w,dash,al){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.globalAlpha=al==null?1:al;if(dash)ctx.setLineDash(dash);ctx.beginPath();
+  const n=28;for(let i=0;i<=n;i++){const p=qp(a,b,u0+(u1-u0)*i/n,bend);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}ctx.stroke();ctx.restore();}
+function capsule(x,y,s,a,col){ctx.save();ctx.globalAlpha=(a==null?1:a);ctx.fillStyle=C["cap-glow"];hexPath(x,y,s*2.1);ctx.fill();
+  ctx.fillStyle=col||C.cap;hexPath(x,y,s);ctx.fill();ctx.restore();}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2, seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+
+/* ---------------- story ---------------- */
+const BEATS=[
+ {k:"Today",t:"Seven markets, seven answers",d:9000},
+ {k:"Spheres",t:"Group and line spheres",d:9000},
+ {k:"Forge",t:"One request, one capsule",d:11000},
+ {k:"Reuse",t:"Installed across the group",d:10500},
+ {k:"Guard",t:"SIM-swap guard",d:10000},
+ {k:"Credit",t:"Outage to SLA credit",d:10500},
+ {k:"Onboard",t:"Acquired ISP onboarded",d:11000},
+ {k:"Outcome",t:"The group, a year in",d:9000}];
+const INSTALLS=[
+ {m:"EA",line:"money",who:"East Africa · Money · transfers",p:"72 h",ps:"72 h"},
+ {m:"WA",line:"money",who:"West Africa · Money · transfers",p:"72 h + ID link",ps:"72 h+ID"},
+ {m:"LV",line:"money",who:"Levant · Money · transfers",p:"48 h",ps:"48 h"},
+ {m:"SA",line:"money",who:"Southeast Asia · Money",p:"48 h",ps:"48 h"},
+ {m:"GF",line:"mobile",who:"Gulf · Care · port-out",p:"48 h",ps:"48 h"},
+ {m:"SE",line:"mobile",who:"Southern Europe · Care",p:"24 h + port-out",ps:"24 h+"},
+ {m:"NE",line:"digital",who:"Northern Europe · Digital · account recovery",p:"24 h",ps:"24 h"},
+ {m:"bank",line:"ent",who:"Enterprise · partner banks · SIM Swap API",p:"CAMARA",ps:"API"}];
+const C1=[{n:"EA",l:"SIM change event"},{n:"sim",l:"sim-change-event"},{n:"customer",l:"identity-match"},{n:"sim",l:"sim-swap-recency"},{n:"wallet",l:"wallet-hold"},{n:"person",l:"Fraud analyst"}];
+const C2=[{n:"GF",l:"Ring R-12 cut"},{n:"network",l:"alarm-correlator"},{n:"circuits",l:"affected-circuits"},{n:"people",l:"crew-match"},{n:"circuits",l:"sla-credit-calc"},{n:"person",l:"Account manager"},{n:"finance",l:"credit-note-post"}];
+const C3C=["customer","finance","premises"];
+
+let beat=0, el=0, playing=!REDUCED, last=0, layer=null, hits=[], hover=null, pinned=null;
+function P(id){if(id==="person")return N.person;if(id==="bank")return N.bank;return N.m[id]||N.s[id];}
+
+function drawLattice(){ctx.fillStyle=C.dot;const s=S,w=Math.sqrt(3)*s,h=1.5*s,ymax=N.bus-6;
+  for(let r=0,y=s;y<ymax;r++,y+=h){for(let x=(r%2?w/2:0)+4;x<W;x+=w){ctx.fillRect(x-1,y-1,2,2);}}}
+
+function mTop(m){return N.m[m.id].y+(m.rMin*1.5-1)*S;}
+function mBot(m){return N.m[m.id].y+(m.rMax*1.5+1)*S;}
+function drawMarket(m,st){
+  const base=N.m[m.id],s=S;const acq=m.acq;
+  const onboard=acq?(beat>6?1:beat===6?seg(st.t,.62,.98):0):1;
+  m.cells.forEach(c=>{const p=cellXY(c,base,s);
+    let fill=C.hex,a=1,tint=null,inner=null,ia=1;
+    if(acq&&onboard<1){const lit=hash(c.q,c.r,99)<onboard;
+      if(!lit){ctx.save();ctx.strokeStyle=C["line-2"];ctx.lineWidth=1;ctx.setLineDash([3,3]);hexPath(p.x,p.y,s*.86);ctx.stroke();ctx.restore();return;}
+      fill=C.fibre;a=.85;}
+    else if(layer){if(c.has.includes(layer)){fill=C[layer];a=.9;}else{fill=C.hex;a=.5;}}
+    else if(st.full){fill=C[c.dom];a=.8;}
+    else{tint=C[c.dom];inner=C[c.dom];ia=st.dim?.55:.95;}
+    ctx.globalAlpha=a;ctx.fillStyle=fill;hexPath(p.x,p.y,s*.88);ctx.fill();
+    if(tint){ctx.globalAlpha=st.dim?.1:.2;ctx.fillStyle=tint;hexPath(p.x,p.y,s*.88);ctx.fill();}
+    if(inner){ctx.globalAlpha=ia;ctx.fillStyle=inner;hexPath(p.x,p.y,s*.36);ctx.fill();}
+    ctx.globalAlpha=1;});
+  const ly=mBot(m)+(PORT?7:10);
+  text(PORT?shortName(m):m.name,base.x,ly,{size:PORT?11:13.5,weight:650,halo:true,color:acq&&onboard<1?C.muted:C.ink});
+  hits.push({x:base.x,y:base.y,r:(m.R+1)*s*1.6,type:"m",id:m.id});
+}
+function pillY(m,b){return PORT?b.y:mTop(m)-13;}
+function shortName(m){return {NE:"N. Europe",SE:"S. Europe",ACQ:"Acq. ISP",LV:"Levant",GF:"Gulf",EA:"E. Africa",WA:"W. Africa",SA:"SE Asia"}[m.id];}
+
+function drawSphere(s,g,hl){
+  if(g<=0)return;const p=N.s[s.id];const sz=p.size*ease(g);const col=C[s.tok];
+  const dimmed=(layer&&s.line&&s.line!==layer)||(focus&&!focus.includes(s.id));
+  const a=(dimmed?.32:1)*Math.min(1,g*1.4);
+  const ring=[[0,0],[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];
+  ctx.globalAlpha=a;ctx.fillStyle=C.stage;ctx.beginPath();ctx.arc(p.x,p.y,sz*2.75,0,TAU);ctx.fill();
+  ring.forEach(([q,r],i)=>{const c=cellXY({q,r},p,sz);ctx.globalAlpha=a*(i?.55:.95)*(hl?1:.9);ctx.fillStyle=col;hexPath(c.x,c.y,sz*.9);ctx.fill();});
+  ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=hl?2.4:1.3;ctx.beginPath();ctx.arc(p.x,p.y,sz*2.75,0,TAU);ctx.setLineDash(hl?[]:[2,3]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  const lab=sz*2.75+(PORT?9:11);
+  text(s.name,p.x,p.y+lab,{size:PORT?11:13.5,weight:680,a:a,halo:true});
+  text(s.c,p.x,p.y+lab+(PORT?13:16),{size:PORT?10.5:12,weight:500,mono:true,color:C.muted,a:a,halo:true});
+  hits.push({x:p.x,y:p.y,r:sz*2.8,type:"s",id:s.id});
+}
+function drawForge(a,pulse){const p=N.forge,s=S*1.5;
+  for(let i=0;i<3;i++){ctx.strokeStyle=C.forge;ctx.lineWidth=1.6;ctx.globalAlpha=a*(pulse?(.25+.75*Math.abs(Math.sin(pulse*TAU+i))):.55-i*.15);hexPath(p.x,p.y,s*(1+i*.5));ctx.stroke();}
+  ctx.globalAlpha=a;ctx.fillStyle=C.forge;hexPath(p.x,p.y,s*.7);ctx.fill();ctx.globalAlpha=1;
+  text("The Forge",p.x,p.y+s*2.1+(PORT?6:8),{size:PORT?11:13.5,weight:700,color:C.forge,a:a,halo:true});
+  if(!PORT)text("build time · the only LLM",p.x,p.y+s*2.1+24,{size:11,weight:500,mono:true,color:C.muted,a:a,halo:true});
+  hits.push({x:p.x,y:p.y,r:s*2,type:"forge"});}
+function drawExch(a,n){const p=N.exch,s=S*1.35;ctx.globalAlpha=a;ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;
+  for(let i=0;i<3;i++)for(let j=0;j<2;j++){const x=p.x+(i-1)*s*1.75+(j?s*.87:0),y=p.y+(j?s*1.5:0)-s*.75;hexPath(x,y,s*.8);ctx.stroke();}
+  ctx.globalAlpha=1;
+  text(PORT?"Exchange":"Capsule Exchange",p.x,p.y+s*2.4+(PORT?4:6),{size:PORT?11:13.5,weight:700,a:a,halo:true});
+  if(!PORT)text(n+" capsules listed",p.x,p.y+s*2.4+22,{size:11,weight:500,mono:true,color:C.muted,a:a,halo:true});
+  hits.push({x:p.x,y:p.y,r:s*2.4,type:"exch"});}
+function drawBank(a){const p=N.bank;ctx.globalAlpha=a;ctx.strokeStyle=C.ent;ctx.lineWidth=1.6;ctx.setLineDash([4,3]);hexPath(p.x,p.y,S*1.6);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  text("Partner banks",p.x,p.y+S*1.6+(PORT?10:13),{size:PORT?10.5:12.5,weight:650,a:a,halo:true});
+  text("SIM Swap API",p.x,p.y+S*1.6+(PORT?23:29),{size:PORT?9.5:11,weight:500,mono:true,color:C.muted,a:a,halo:true});
+  hits.push({x:p.x,y:p.y,r:S*2,type:"bank"});}
+function drawPerson(a,label,active){const p=N.person,r=PORT?S*1.9:S*1.5;ctx.globalAlpha=a;ctx.fillStyle=C.stage;ctx.beginPath();ctx.arc(p.x,p.y,r,0,TAU);ctx.fill();
+  ctx.strokeStyle=C.forge;ctx.lineWidth=active?2.6:1.6;ctx.beginPath();ctx.arc(p.x,p.y,r,0,TAU);ctx.stroke();ctx.fillStyle=C.forge;ctx.beginPath();ctx.arc(p.x,p.y-r*.24,r*.3,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.arc(p.x,p.y+r*.5,r*.53,Math.PI,TAU);ctx.fill();ctx.globalAlpha=1;
+  text(label,p.x,p.y+r+(PORT?10:13),{size:PORT?10.5:12.5,weight:700,color:C.forge,a:a,halo:true});
+  if(!PORT)text("decision point",p.x,p.y+r+29,{size:11,weight:500,mono:true,color:C.muted,a:a,halo:true});
+  hits.push({x:p.x,y:p.y,r:r+4,type:"person",label});}
+
+function drawBus(a){ctx.save();ctx.globalAlpha=a*.55;ctx.strokeStyle=C["line-2"];ctx.lineWidth=1;ctx.setLineDash([2,4]);
+  ctx.beginPath();ctx.moveTo(W*(PORT?.2:.03),N.bus);ctx.lineTo(W*(PORT?.8:.83),N.bus);ctx.stroke();
+  MARKETS.forEach(m=>{if(m.acq&&beat<6)return;const b=N.m[m.id];ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x,N.bus);ctx.stroke();});
+  SPH.forEach(s=>{const p=N.s[s.id];ctx.beginPath();ctx.moveTo(p.x,N.bus);ctx.lineTo(p.x,p.y-p.size*2.8);ctx.stroke();});
+  ctx.restore();
+  if(!PORT)text("contracts only · nothing copied between spheres",W*.83,N.bus-9,{size:11,weight:500,mono:true,color:C.faint,align:"right",a:a,halo:true});}
+
+const BEND=.14;
+function drawPath(seq,t,phase){
+  const pts=seq.map(s=>P(s.n));const n=pts.length-1;const prog=t*n;
+  if(phase==="under"){for(let i=0;i<n;i++){const a=pts[i],b=pts[i+1];
+      curve(a,b,BEND,0,1,C["line-2"],1.4,[3,4],.9);
+      if(prog>i)curve(a,b,BEND,0,clamp(prog-i,0,1),C.cap,2.4,null,.95);}return;}
+  if(prog<n){const i=Math.floor(prog),u=prog-i;const p=qp(pts[i],pts[i+1],u,BEND);capsule(p.x,p.y,S*.6,1);}
+  seq.forEach((s,i)=>{if(!i)return;const p=pts[i];const on=prog>=i-.02;const off=badgeOff(seq,i);
+    const bx=p.x+off.x,by=p.y+off.y;ctx.globalAlpha=on?1:.6;ctx.fillStyle=on?C.cap:C["surface-2"];hexPath(bx,by,PORT?8:10.5);ctx.fill();
+    ctx.strokeStyle=C["line-2"];ctx.lineWidth=1;ctx.stroke();
+    text(String(i),bx,by+.5,{size:PORT?9.5:11.5,weight:700,mono:true,color:on?C.surface:C.muted,a:on?1:.8});});
+}
+function badgeOff(seq,i){const id=seq[i].n;let k=0;for(let j=0;j<i;j++)if(seq[j].n===id)k++;
+  const base=(N.s[id]?N.s[id].size*2.75:(PORT?S*1.9:S*1.5))+2;const ang=-Math.PI/2-.8+k*1.6;return{x:Math.cos(ang)*base,y:Math.sin(ang)*base};}
+
+let lastBeatRendered=-1, focus=null;
+function layerFx(phase,t){
+  if(beat===0&&phase==="top")drawAnswers(t);
+  if(beat===2)drawForgeBeat(t,phase);
+  if(beat===3)drawReuse(t,phase);
+  if(beat>3&&beat!==6&&phase==="top")drawInstalled(beat===7?1:.55);
+  if(beat===4){if(phase==="top")drawPerson(seg(t,.6,.8),PORT?"Analyst":"Fraud analyst",t>.78);drawPath(C1,seg(t,.05,.92),phase);}
+  if(beat===5){if(phase==="top"){drawCut(t);drawPerson(seg(t,.55,.7),PORT?"Manager":"Account manager",t>.62&&t<.82);}drawPath(C2,seg(t,.08,.95),phase);}
+  if(beat===6)drawOnboard(t,phase);
+  if(beat===7&&phase==="top")drawOutcome(t);
+}
+function draw(){
+  const t=clamp(el/BEATS[beat].d,0,1);hits=[];
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=C.stage;ctx.fillRect(0,0,W,H);
+  drawLattice();
+  const st={t,full:beat===7,dim:beat===0};
+  focus=beat===4?C1.map(x=>x.n):beat===5?C2.map(x=>x.n):beat===6?C3C.slice():null;
+  if(beat>=1)drawBus(beat===1?seg(t,0,.3):1);
+  layerFx("under",t);
+  MARKETS.forEach(m=>drawMarket(m,st));
+  if(beat>=1){SPH.forEach((s,i)=>{let g=beat===1?seg(t,.08+i*.045,.35+i*.045):1;let hl=false;
+      if(beat===2&&s.id==="sim")hl=t>.8;
+      if(focus)hl=focus.includes(s.id);
+      if(layer&&s.line===layer)hl=true;
+      drawSphere(s,g,hl);});}
+  else drawToday0(t);
+  if(beat>=2){drawForge(beat===2?seg(t,0,.15):(beat===6&&t>.33&&t<.62?1:.7),(beat===2&&t>.25&&t<.8)||(beat===6&&t>.33&&t<.62)?el/1600:0);}
+  if(beat>=3)drawExch(beat===3?seg(t,0,.15):1,beat===7?214:186);
+  if(beat>=3)drawBank(beat===3?seg(t,.75,.9):1);
+  layerFx("top",t);
+  const h=pinned||hover;if(h){ctx.save();ctx.strokeStyle=C.ink;ctx.lineWidth=1.5;ctx.globalAlpha=.6;ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(h.x,h.y,h.r+4,0,TAU);ctx.stroke();ctx.restore();}
+  updatePanel(t);
+}
+function drawToday0(t){
+  const y=PORT?.64*H:.8*H;const n=7;const span=PORT?W*.8:W*.56;const x0=PORT?W*.1:W*.08;
+  text(PORT?"One check, built seven times":"The same SIM-swap check, built seven times",PORT?W/2:x0,y-(PORT?40:60),{size:PORT?12.5:15,weight:680,align:PORT?"center":"left",halo:true});
+  const mk=MARKETS.filter(m=>!m.acq);
+  for(let i=0;i<n;i++){const x=x0+span*i/(n-1);const m=mk[i];const hs=PORT?S*1.8:S*1.3;
+    ctx.globalAlpha=.9;ctx.strokeStyle=C.muted;ctx.lineWidth=1.4;ctx.setLineDash([3,2]);hexPath(x,y,hs);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=C.muted;ctx.globalAlpha=.35;hexPath(x,y,hs*.46);ctx.fill();ctx.globalAlpha=1;
+    text(m.id,x,y+hs+(PORT?10:13),{size:PORT?10.5:12,weight:600,mono:true,color:C.muted});}
+  const bx=PORT?W/2:W*.76,by=PORT?.83*H:.78*H;
+  const v=Math.round(1690+150*ease(REDUCED?1:t));
+  text(v.toLocaleString("en-US"),bx,by,{size:PORT?36:46,weight:760,color:C.alarm,halo:true});
+  text("change requests waiting",bx,by+(PORT?27:34),{size:PORT?12:13,weight:600,color:C.ink});
+  text("across 7 IT teams · illustrative",bx,by+(PORT?44:52),{size:PORT?10.5:11.5,weight:500,mono:true,color:C.muted});
+}
+function drawAnswers(t){
+  MARKETS.forEach((m,i)=>{if(m.acq)return;const b=N.m[m.id];const ph=(el/1400+i*.17)%1;
+    ctx.strokeStyle=m.risk?C.alarm:C.ink;ctx.globalAlpha=(1-ph)*.45;ctx.lineWidth=1.4;hexPath(b.x,b.y,S*(2+ph*4));ctx.stroke();ctx.globalAlpha=1;
+    const a=REDUCED?1:Math.max(seg(t,.04+i*.05,.14+i*.05),.0001);
+    pill(PORT?m.ansS:(m.ansM||m.ans),b.x,pillY(m,b),{size:PORT?10:12.5,a:a,color:m.risk?C.alarm:C.ink,border:m.risk?C.alarm:C["line-2"]});});
+}
+function drawForgeBeat(t,phase){const ea=N.m.EA,f=N.forge,sim=N.s.sim;
+  const u=seg(t,.03,.25),v=seg(t,.8,.97);
+  if(phase==="under"){if(u>0&&u<1)curve(ea,f,-.2,0,u,C.money,2,null,.9);if(v>0)curve(f,sim,BEND,0,v,C.cap,2,null,.9);return;}
+  if(u>0&&u<1){const p=qp(ea,f,u,-.2);ctx.fillStyle=C.money;ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,TAU);ctx.fill();}
+  if(t<.3)pill(PORT?"Request":"Request · Fraud Ops, Money",ea.x,pillY(MK.EA,ea),{size:PORT?10:12,color:C.money,border:C.money});
+  if(v>0&&v<1){const p=qp(f,sim,v,BEND);capsule(p.x,p.y,S*.6,1);}
+  if(v>=1)capsule(sim.x,sim.y-sim.size*2.75,S*.6,1);
+}
+function instTarget(x){return x.m==="bank"?N.bank:N.m[x.m];}
+function drawReuse(t,phase){const sim=N.s.sim,ex=N.exch;
+  const u=seg(t,.02,.14);
+  if(phase==="under"){if(u<1)curve(sim,ex,BEND,0,u,C.cap,2,null,.9);
+    INSTALLS.forEach((x,i)=>{const a=.15+i*.08;const v=seg(t,a,a+.16);if(v>0&&v<1)curve(ex,instTarget(x),.12,0,v,C[x.line],1.8,null,.85);});return;}
+  if(u<1){const p=qp(sim,ex,u,BEND);capsule(p.x,p.y,S*.55,1);}
+  INSTALLS.forEach((x,i)=>{const a=.15+i*.08;const v=seg(t,a,a+.16);const tg=instTarget(x);
+    if(v>0&&v<1){const p=qp(ex,tg,v,.12);capsule(p.x,p.y,S*.5,1,C[x.line]);}
+    if(v>=1)installedBadge(x,1);});
+}
+function installedBadge(x,a){const tg=instTarget(x);const m=MK[x.m];const isB=x.m==="bank";
+  const cx=tg.x+(isB?0:S*1.3),cy=tg.y+(isB?0:-S*.6);
+  capsule(cx,cy,PORT?S*.7:S*.5,a);
+  if(beat===3)pill(PORT?x.ps:x.p,tg.x,isB?tg.y-S*1.6-14:pillY(m,tg),{size:PORT?10:12,a:a,color:C[x.line],border:C[x.line]});
+  hits.push({x:cx,y:cy,r:S*1.8,type:"c",inst:x});}
+function drawInstalled(a){INSTALLS.forEach(x=>installedBadge(x,a));}
+function drawCut(t){const g=N.m.GF;const c=MK.GF.cells.find(c=>c.d===2&&c.q>0)||MK.GF.cells[0];const p=cellXY(c,g,S);
+  const blink=t<.2&&!REDUCED?(Math.sin(el/120)>0?1:.3):1;const k=PORT?1.6:1;ctx.globalAlpha=blink;ctx.strokeStyle=C.alarm;ctx.lineWidth=2.4;hexPath(p.x,p.y,S*1.05*k);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(p.x-S*.5*k,p.y-S*.5*k);ctx.lineTo(p.x+S*.5*k,p.y+S*.5*k);ctx.moveTo(p.x+S*.5*k,p.y-S*.5*k);ctx.lineTo(p.x-S*.5*k,p.y+S*.5*k);ctx.stroke();ctx.globalAlpha=1;
+  pill(PORT?"R-12 cut":"02:14 · ring R-12 cut",g.x,pillY(MK.GF,g),{size:PORT?10:12,color:C.alarm,border:C.alarm});}
+function drawOnboard(t,phase){const acq=N.m.ACQ,ex=N.exch;
+  if(phase==="under"){C3C.forEach((id,i)=>{const u=seg(t,.04+i*.08,.24+i*.08);if(u>0)curve(acq,N.s[id],BEND,0,u,C[SP[id].tok],2,[5,4],.95);});
+    if(t>.62&&t<.97)curve(ex,acq,-.12,0,1,C.fibre,1.2,[2,4],.6);return;}
+  C3C.forEach((id,i)=>{const u=seg(t,.04+i*.08,.24+i*.08);if(u>=1){const s=N.s[id];
+      const R=s.size*2.75;if(SP[id].tier==="line"||PORT)pill("+ ISP",s.x+R*.72+(PORT?10:22),s.y-R*.72-(PORT?4:8),{size:PORT?9.5:11,color:C.ink,border:C[SP[id].tok]});
+      else pill("+ ISP source",s.x,s.y-R-12,{size:11,color:C.ink,border:C[SP[id].tok]});}});
+  const wk=t<.33?1:t<.62?2:3;
+  pill("Week "+wk,acq.x,pillY(MK.ACQ,acq),{size:PORT?11:13,color:C.surface,bg:C.ink,border:C.ink});
+  const n=Math.floor(seg(t,.62,.95)*40);
+  if(t>.62&&t<.97&&!REDUCED){for(let i=0;i<6;i++){const v=((el/900)+i/6)%1;const p=qp(ex,acq,v,-.12);capsule(p.x,p.y,S*.42,.9,C.fibre);}}
+  if(t>.62)text(n+" / 40 running",acq.x,mBot(MK.ACQ)+(PORT?20:26),{size:PORT?10.5:12.5,weight:600,mono:true,color:C.fibre,halo:true});
+  else if(t>.33)text("Forge retesting 40",acq.x,mBot(MK.ACQ)+(PORT?20:26),{size:PORT?10.5:12.5,weight:600,mono:true,color:C.forge,halo:true});
+}
+function drawOutcome(t){
+  MARKETS.forEach((m,i)=>{const b=N.m[m.id];const ph=REDUCED?.4:(el/2200+i*.13)%1;ctx.strokeStyle=C.ok;ctx.globalAlpha=(1-ph)*.35;ctx.lineWidth=1.2;hexPath(b.x,b.y,S*(2.5+ph*3));ctx.stroke();ctx.globalAlpha=1;});}
+
+/* ---------------- panel ---------------- */
+const pk=i=>'<p class="k">'+(i+1)+' / 8 · '+BEATS[i].k+'</p>';
+const CODE=['<span class="c"># capsule sim-swap-recency 1.0.0</span>',
+ '<span class="c"># sphere sim.v5 · no model calls</span>',
+ '<span class="kw">def</span> check(msisdn, now, window_h=72):',
+ '    ev = sim.last_change(msisdn)',
+ '    <span class="kw">if</span> ev <span class="kw">is</span> None: <span class="kw">return</span> Clear()',
+ '    age = hours(now - ev.at)',
+ '    <span class="kw">return</span> Result(risky=age &lt;= window_h,',
+ '        age_h=age, channel=ev.channel)'];
+function renderPanel(){const i=beat;let h=pk(i);
+  if(i===0)h+='<h3>Same SIM swap. Seven answers.</h3><p>A SIM was changed 19 hours ago. Now a <b>$380 wallet transfer</b> arrives from that number. Each market\'s stack has its own rule, or none.</p><ul class="ans">'+
+    MARKETS.filter(m=>!m.acq).map(m=>'<li><span>'+m.name+'</span><span class="'+(m.risk?'risk':'')+'">'+m.ans+'</span></li>').join("")+'</ul><p class="illus">All Norrvik figures are illustrative.</p>';
+  if(i===1)h+='<h3>Spheres with contracts</h3><p><b>Group spheres</b> hold what every business shares: Customer, Finance, Partner, People, Network. <b>Line spheres</b> hold what one business owns: SIM, Usage, Premises, Circuits, Sites, Wallet, Bundles.</p><p>Billing platforms, CRMs and OSS stay where they are. Each sphere is reached only through its versioned contract, such as <b class="mono">customer.v4</b> or <b class="mono">sim.v5</b>.</p><p>Use the coverage-layer buttons below to see which markets and spheres each business line touches.</p>';
+  if(i===2)h+='<h3>One request becomes one capsule</h3><div class="req"><span class="who">FRAUD OPERATIONS · MOBILE MONEY · EAST AFRICA</span><q>Before any wallet transfer, tell us whether the number\'s SIM changed in the last 72 hours, when, and through which channel.</q></div>'+
+    '<pre class="code" id="code">'+CODE.map(l=>'<span class="ln2">'+l+'</span>').join("")+'</pre>'+
+    '<div class="tests"><div class="row"><span>tests · golden 18 · edge 16 · permission 8</span></div><div class="bar"><i id="tb"></i></div><div class="row"><span>data access: <span id="ta">checking</span></span><span id="tn">0 / 42</span></div></div>'+
+    '<div class="stamp" id="stamp">Approved · Head of Fraud, Mobile Money<span>v1.0.0 · llm_calls: none · p95 9 ms</span></div>';
+  if(i===3)h+='<h3>One capsule, eight installs</h3><p><b class="mono">sim-swap-recency</b> is listed once on the Exchange. Each market installs it with its own window as a parameter. The Enterprise line also serves it to partner banks as a SIM Swap API, the kind operators now offer through GSMA Open Gateway and CAMARA.<sup class="r"><a href="#s4">4</a></sup></p><ul class="inst" id="inst">'+
+    INSTALLS.map(x=>'<li>'+hx(x.line)+'<span>'+x.who+'</span><span class="p">'+x.p+'</span></li>').join("")+'</ul><p class="illus"><span id="icount">0</span> installs · 1 codebase · 0 copies</p>';
+  if(i===4)h+='<h3>Constellation 1 · SIM-swap guard</h3><p>Mobile, Money and Care, composed once by the Forge. Each run is plain code.</p><ol class="steps" id="steps">'+
+    '<li><b>sim-change-event</b>SIM changed 19 h ago, at a dealer</li><li><b>identity-match</b>No ID check recorded at the dealer</li><li><b>sim-swap-recency</b>Inside the 72 h window: risky</li><li><b>wallet-hold</b>$380 transfer held, evidence attached</li><li class="dp"><b>Fraud analyst decides</b>Calls the registered contact, then releases or blocks</li></ol><p class="illus">Held in 140 ms · 0 model calls · illustrative</p>';
+  if(i===5)h+='<h3>Constellation 2 · Outage to SLA credit</h3><p>A metro fibre ring is cut in the Gulf market at 02:14. Enterprise customers on 4-hour restore contracts are inside it.</p><ol class="steps" id="steps">'+
+    '<li><b>alarm-correlator</b>318 alarms become one cut</li><li><b>affected-circuits</b>46 circuits, 9 on 4 h restore SLAs</li><li><b>crew-match</b>Splice crew, ETA 50 min</li><li><b>sla-credit-calc</b>Restored at 5 h 12 m: 6 breached</li><li class="dp"><b>Account manager approves</b>Credits over $5,000</li><li><b>credit-note-post</b>On the next invoice, same day</li></ol><p class="illus">0 model calls · illustrative</p>';
+  if(i===6)h+='<h3>Constellation 3 · Onboarding the acquired ISP</h3><p>Its billing, CRM and provisioning keep running. They get contracts, and the group\'s capsules come to them.</p><ol class="steps" id="steps">'+
+    '<li><b>Week 1 · contracts</b>Its CRM, billing and provisioning become sources on customer.v4, finance.v3 and premises.v3</li><li><b>Week 2 · regenerate and retest</b>40 bound capsules tested on golden cases from its data</li><li class="dp"><b>Integration board approves</b>Cut-over signed capsule by capsule</li><li><b>Week 3 · running</b>Repeat outages, order fallout, compensation, KYC, commissions</li></ol><p class="illus">Nothing copied · illustrative</p>';
+  if(i===7)h+='<h3>The group, a year in</h3><p>Same stacks, same markets. The routine now runs as owned, tested code that every line can install.</p><div class="out">'+
+    '<div><b>1 build</b><span>of the SIM-swap check, 8 installs (was 7 builds)</span></div><div><b>1,840 → 620</b><span>change requests waiting</span></div>'+
+    '<div><b>Week 3</b><span>acquired ISP on group capsules (plan said year 2)</span></div><div><b>Same day</b><span>enterprise SLA credits (was 30+ days)</span></div>'+
+    '<div><b>0</b><span>model calls at run time</span></div><div><b>214</b><span>capsules on the Exchange, each with an owner</span></div></div><p class="illus">All outcome figures are illustrative.</p>';
+  panel.innerHTML=h;lastBeatRendered=i;}
+function updatePanel(t){if(lastBeatRendered!==beat)renderPanel();
+  if(beat===2){const lines=panel.querySelectorAll(".ln2");const k=Math.floor(seg(t,.22,.55)*lines.length+.001);lines.forEach((l,i)=>l.classList.toggle("on",i<k||t>=.55));
+    const tp=seg(t,.55,.78);const tn=panel.querySelector("#tn"),tb=panel.querySelector("#tb"),ta=panel.querySelector("#ta");
+    if(tn)tn.textContent=Math.round(tp*42)+" / 42"+(tp>=1?" passed":"");if(tb)tb.style.width=(tp*100)+"%";if(ta)ta.textContent=tp>=1?"sim.v5 only, passed":"checking";
+    const s=panel.querySelector("#stamp");if(s)s.classList.toggle("on",t>.8);}
+  if(beat===3){let c=0;panel.querySelectorAll("#inst li").forEach((li,i)=>{const on=t>=.15+i*.08+.16;li.classList.toggle("on",on);if(on)c++;});const ic=panel.querySelector("#icount");if(ic)ic.textContent=c;}
+  if(beat===4||beat===5||beat===6){const li=panel.querySelectorAll("#steps li");let act;
+    if(beat===4)act=Math.floor(seg(t,.05,.92)*(C1.length-1))-1;
+    if(beat===5)act=Math.floor(seg(t,.08,.95)*(C2.length-1))-1;
+    if(beat===6)act=t<.33?0:t<.55?1:t<.62?2:3;
+    act=Math.min(li.length-1,Math.max(0,act));
+    li.forEach((x,i)=>{x.classList.toggle("on",i===act);x.classList.toggle("done",i<act);});}
+}
+
+/* ---------------- controls ---------------- */
+const beatsEl=document.getElementById("beats");
+beatsEl.innerHTML=BEATS.map((b,i)=>'<button class="beat" type="button" data-i="'+i+'">'+(i+1)+'<b>'+b.k+'</b><span class="fill"></span></button>').join("");
+const beatBtns=[...beatsEl.querySelectorAll(".beat")];
+beatBtns.forEach(b=>b.addEventListener("click",()=>go(+b.dataset.i)));
+const layersEl=document.getElementById("layers");
+layersEl.insertAdjacentHTML("beforeend",'<button class="lay" type="button" data-l="" aria-pressed="true">All lines</button>'+LINES.map(l=>'<button class="lay" type="button" data-l="'+l.id+'" aria-pressed="false">'+hx(l.id)+l.short+'</button>').join("")+'<span class="hint">Click a market, sphere or capsule · arrow keys step</span>');
+const layBtns=[...layersEl.querySelectorAll(".lay")];
+layBtns.forEach(b=>b.addEventListener("click",()=>{layer=b.dataset.l||null;layBtns.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));if(!running)frame(performance.now());}));
+const bplay=document.getElementById("bplay");
+function setPlay(p){playing=p;bplay.querySelector("span").textContent=p?"Pause":"Play";bplay.querySelector("svg").innerHTML=p?'<path d="M2 1h3v10H2zM7 1h3v10H7z"/>':'<path d="M2 1l9 5-9 5z"/>';}
+bplay.addEventListener("click",()=>{if(!playing&&beat===BEATS.length-1&&el>=BEATS[beat].d){beat=0;el=0;}setPlay(!playing);});
+document.getElementById("bprev").addEventListener("click",()=>go(beat-1));
+document.getElementById("bnext").addEventListener("click",()=>go(beat+1));
+function go(i){beat=(i+BEATS.length)%BEATS.length;el=(REDUCED||!playing)?BEATS[beat].d:0;pinned=null;tip.style.display="none";syncBeats();if(!running)frame(performance.now());}
+function syncBeats(){beatBtns.forEach((b,i)=>{b.setAttribute("aria-current",String(i===beat));b.querySelector(".fill").style.width=(i<beat?100:i===beat?clamp(el/BEATS[beat].d,0,1)*100:0)+"%";});}
+cbox.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(beat+1);e.preventDefault();}else if(e.key==="ArrowLeft"){go(beat-1);e.preventDefault();}else if(e.key===" "){setPlay(!playing);e.preventDefault();}});
+
+/* ---------------- tooltips ---------------- */
+function hitAt(x,y){let best=null;for(let i=hits.length-1;i>=0;i--){const h=hits[i];const d=Math.hypot(h.x-x,h.y-y);if(d<=h.r&&(!best||d<best.d))best={...h,d};}return best;}
+function tipHTML(h){
+  if(h.type==="m"){const m=MK[h.id];return '<b>'+m.name+(m.acq?' · acquired 2025':'')+'</b><span>'+m.lines.map(l=>LN[l].short).join(" · ")+'</span><span>'+m.scale+' · illustrative</span><code>'+m.stack+'</code>'+(m.ans&&beat===0?'<span>SIM-swap rule today: '+m.ans+'</span>':'')+(m.param&&beat>=3?'<span>Installed: sim-swap-recency, window '+m.param+'</span>':'')+(m.acq&&beat<6?'<span>No contracts yet. Integration plan on file: two years.</span>':'');}
+  if(h.type==="s"){const s=SP[h.id];const caps=CAPS.filter(c=>c.s===s.id).map(c=>c.nm);return '<b>'+s.name+' sphere · '+(s.tier==="group"?"group":LN[s.line].short)+'</b><code>'+s.c+'</code><span>Owner: '+s.owner+'</span><span>Sources: '+s.src+'</span><span>'+s.n+' · illustrative</span><span>Capsules: '+caps.join(", ")+'</span>';}
+  if(h.type==="forge")return '<b>The Forge</b><span>The only place a model runs. Reads the sphere contract, writes the program and its tests, runs them in a sandbox, checks data access, and asks a named owner to approve.</span>';
+  if(h.type==="exch")return '<b>Capsule Exchange</b><span>The group\'s internal catalogue. Teams install capsules instead of raising tickets; every listing shows owner, version, tests and installs.</span>';
+  if(h.type==="bank")return '<b>Partner banks</b><span>The Enterprise and wholesale line serves sim-swap-recency to banks as a SIM Swap API, in the shape of the CAMARA API offered through GSMA Open Gateway.</span>';
+  if(h.type==="person")return '<b>'+h.label+'</b><span>A decision point. The constellation stops here and routes the case, with its evidence, to a named person.</span>';
+  if(h.type==="c"){const x=h.inst;return '<b>sim-swap-recency 1.0.0</b><code>lookup · sim.v5 · llm_calls: none</code><span>'+x.who+'</span><span>Parameter: '+x.p+'</span><span>Owner: Fraud Operations, Mobile Money · 42/42 tests</span>';}
+  return "";}
+function showTip(h,px,py){if(!h){tip.style.display="none";return;}tip.innerHTML=tipHTML(h);tip.style.display="block";
+  const tw=tip.offsetWidth,th=tip.offsetHeight;let x=px+14,y=py+14;if(x+tw>W-6)x=px-tw-14;if(x<6)x=6;if(y+th>H-6)y=py-th-14;if(y<6)y=6;tip.style.left=x+"px";tip.style.top=y+"px";}
+function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+cv.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const p=pos(e);const h=hitAt(p.x,p.y);hover=h;cv.style.cursor=h?"pointer":"default";if(!pinned)showTip(h,p.x,p.y);if(!running)frame(performance.now());});
+cv.addEventListener("pointerleave",()=>{hover=null;if(!pinned)showTip(null);});
+cv.addEventListener("click",e=>{const p=pos(e);const h=hitAt(p.x,p.y);pinned=h&&!(pinned&&pinned.x===h.x&&pinned.y===h.y)?h:null;showTip(pinned,p.x,p.y);if(!running)frame(performance.now());});
+
+/* ---------------- loop ---------------- */
+let running=false,visible=true;
+function frame(now){const dt=last?Math.min(80,now-last):16;last=now;
+  if(playing){el+=dt;if(el>=BEATS[beat].d){if(beat<BEATS.length-1){beat++;el=0;}else{el=BEATS[beat].d;setPlay(false);}}}
+  draw();syncBeats();}
+function loop(now){if(!visible){running=false;last=0;return;}running=true;frame(now);requestAnimationFrame(loop);}
+function start(){if(!running){last=0;requestAnimationFrame(loop);}}
+if("IntersectionObserver" in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();},{threshold:.05}).observe(cbox);}
+new ResizeObserver(()=>{layout();frame(performance.now());}).observe(cbox);
+if(REDUCED){beat=7;el=BEATS[7].d;}
+setPlay(playing);layout();renderPanel();frame(performance.now());start();
+})();
+</script>
+
+</body>
+</html>

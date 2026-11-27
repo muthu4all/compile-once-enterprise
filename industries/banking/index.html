@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Universal Bank</title>
+<meta name="description" content="A universal banking group on the Compile-Once Enterprise: seven business lines in 20 countries, shared financial-crime and reporting spheres, and an acquired digital bank. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/banking/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Universal Bank">
+<meta property="og:description" content="A universal banking group on the Compile-Once Enterprise: seven business lines in 20 countries, shared financial-crime and reporting spheres, and an acquired digital bank. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/banking/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/banking/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Visual world: the banking group as one tall building in cross-section.
+   Business lines are floors, group spheres are sealed rooms in the service core, legacy cores sit in the basement,
+   capsules ride the riser, the Forge is a rooftop workshop and the acquired digital bank stands next door.
+   Colour carries meaning: indigo = group spheres, teal = business-line spheres, brass = capsules,
+   copper = the Forge (build time, the only place a model runs), crimson = today's pain, green = passed. */
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --surface-2:#E3E8ED; --line:#CBD3DC; --line-2:#A6B1BE;
+  --ink:#0D1520; --ink-2:#27323E; --muted:#535F6C; --faint:#85909C;
+  --group:#2A49AE; --group-soft:rgba(42,73,174,.10); --group-ink:#FFFFFF;
+  --lsph:#08766C; --lsph-soft:rgba(8,118,108,.10);
+  --cap:#946010; --cap-soft:rgba(148,96,16,.13); --cap-ink:#FFFFFF;
+  --forge:#BC5116; --forge-soft:rgba(188,81,22,.10);
+  --alert:#B1243A; --alert-soft:rgba(177,36,58,.10);
+  --ok:#1B7C45; --ok-soft:rgba(27,124,69,.12);
+  --steel:#36414F; --glass:#4A7BAA; --glass-soft:rgba(74,123,170,.10);
+  --stage:#F7F9FB; --base:#DCE2E9; --sky:#E7EDF3; --sheet:#FFFFFF; --code:#F1F4F7;
+  --cta-bg:#122238; --cta-ink:#EEF3F9; --cta-muted:#A9B8CB; --cta-accent:#E2B256; --cta-line:rgba(238,243,249,.16);
+  --cta-btn:#E2B256; --cta-btn-ink:#14202F; --focus:#2A49AE; --shadow:rgba(13,21,32,.10);
+  --f-disp:"Archivo","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --f-sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,"Cascadia Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1016; --surface:#121921; --surface-2:#18212B; --line:#26313D; --line-2:#3A4756;
+    --ink:#E5EAF0; --ink-2:#C2CBD5; --muted:#93A0AE; --faint:#66727F;
+    --group:#8EA3F7; --group-soft:rgba(142,163,247,.13); --group-ink:#0B1230;
+    --lsph:#4CC6B5; --lsph-soft:rgba(76,198,181,.12);
+    --cap:#E5B355; --cap-soft:rgba(229,179,85,.14); --cap-ink:#1A1205;
+    --forge:#F08C4E; --forge-soft:rgba(240,140,78,.12);
+    --alert:#F2697C; --alert-soft:rgba(242,105,124,.14);
+    --ok:#5CCF8C; --ok-soft:rgba(92,207,140,.13);
+    --steel:#A3B0BF; --glass:#7FB0DD; --glass-soft:rgba(127,176,221,.10);
+    --stage:#0F151C; --base:#151D27; --sky:#111922; --sheet:#151D26; --code:#0D131A;
+    --cta-bg:#16273D; --cta-ink:#EAF0F7; --cta-muted:#A3B3C7; --cta-accent:#E8BA62; --cta-line:rgba(234,240,247,.14);
+    --cta-btn:#E8BA62; --cta-btn-ink:#14202F; --focus:#8EA3F7; --shadow:rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1016; --surface:#121921; --surface-2:#18212B; --line:#26313D; --line-2:#3A4756;
+  --ink:#E5EAF0; --ink-2:#C2CBD5; --muted:#93A0AE; --faint:#66727F;
+  --group:#8EA3F7; --group-soft:rgba(142,163,247,.13); --group-ink:#0B1230;
+  --lsph:#4CC6B5; --lsph-soft:rgba(76,198,181,.12);
+  --cap:#E5B355; --cap-soft:rgba(229,179,85,.14); --cap-ink:#1A1205;
+  --forge:#F08C4E; --forge-soft:rgba(240,140,78,.12);
+  --alert:#F2697C; --alert-soft:rgba(242,105,124,.14);
+  --ok:#5CCF8C; --ok-soft:rgba(92,207,140,.13);
+  --steel:#A3B0BF; --glass:#7FB0DD; --glass-soft:rgba(127,176,221,.10);
+  --stage:#0F151C; --base:#151D27; --sky:#111922; --sheet:#151D26; --code:#0D131A;
+  --cta-bg:#16273D; --cta-ink:#EAF0F7; --cta-muted:#A3B3C7; --cta-accent:#E8BA62; --cta-line:rgba(234,240,247,.14);
+  --cta-btn:#E8BA62; --cta-btn-ink:#14202F; --focus:#8EA3F7; --shadow:rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:17.5px;line-height:1.58;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 36px}
+.wrap{max-width:1280px;margin:0 auto}
+a{color:var(--group)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:3px}
+h1,h2,h3{margin:0;font-family:var(--f-disp);text-wrap:balance;letter-spacing:-.012em}
+h2{font-size:clamp(1.65rem,3vw,2.4rem);font-weight:600;line-height:1.1}
+h3{font-size:1.14rem;font-weight:600;line-height:1.25}
+p{margin:0}
+.eyebrow{font:500 .76rem/1.4 var(--f-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.ref{font:500 .72rem var(--f-mono);color:var(--muted);vertical-align:super;line-height:0;text-decoration:none}
+.ref:hover{color:var(--group)}
+.ref + .ref::before{content:","}
+section{padding-block:clamp(40px,6vw,78px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 56px;align-items:end;margin-bottom:28px}
+.sec-head p{color:var(--ink-2);max-width:64ch}
+.sec-head > *{min-width:0}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px 14px;border-bottom:1px solid var(--line)}
+.mast .brand{font:600 .95rem var(--f-disp);letter-spacing:.01em}
+.mast .brand span{color:var(--muted);font-weight:500}
+.tbtn{font:500 .8rem var(--f-mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;flex:0 0 auto}
+.tbtn:hover{color:var(--ink);border-color:var(--line-2)}
+
+/* hook */
+.hook{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 60px;padding-block:clamp(28px,5vw,64px) 8px;align-items:start}
+.hook > *{min-width:0}
+.hook h1{font-size:clamp(2.05rem,4.4vw,3.7rem);line-height:1.04;font-weight:700}
+.hook h1 em{font-style:normal;color:var(--alert)}
+.lede{margin-top:22px;font-size:clamp(1.04rem,1.35vw,1.2rem);color:var(--ink-2);max-width:62ch}
+.motto{margin-top:22px;font:700 clamp(1.25rem,2.1vw,1.6rem)/1.2 var(--f-disp);color:var(--cap)}
+.credit{margin-top:12px;font-size:.95rem;color:var(--muted)}
+.credit b{color:var(--ink);font-weight:600}
+.fict{margin-top:16px;display:inline-block;font-size:.86rem;color:var(--muted);border-left:3px solid var(--line-2);padding:2px 0 2px 10px}
+.rail{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--steel);padding:18px 20px 8px}
+.rail-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.rail-h strong{font:600 1rem var(--f-disp)}
+.rail-h span{font:400 .72rem var(--f-mono);color:var(--muted)}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.rail li:last-child{border-bottom:0}
+.rail .d{font:600 .95rem/1.25 var(--f-mono);color:var(--alert)}
+.rail .d small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.rail .t{font-size:.98rem;line-height:1.4;color:var(--ink-2)}
+.rail .t b{color:var(--ink)}
+.rail li.fact .d{color:var(--group);font-family:var(--f-disp);font-size:1.5rem;line-height:1}
+
+/* group map */
+.gm{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px}
+.gm > *{min-width:0}
+.gm-stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-bottom:18px}
+.gm-stats div{min-width:0}
+.gm-stats b{display:block;font:700 1.9rem/1 var(--f-disp)}
+.gm-stats span{font-size:.88rem;color:var(--muted)}
+.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.region{background:var(--surface);border:1px solid var(--line);padding:14px 14px 10px;min-width:0}
+.region h3{font-size:1rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.region h3 span{font:400 .72rem var(--f-mono);color:var(--muted)}
+.pm{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
+.pm th{font:600 .66rem var(--f-mono);color:var(--muted);text-align:center;padding:3px 0 6px;letter-spacing:.02em}
+.pm th:first-child{text-align:left;width:38%}
+.pm td{padding:4px 0;border-top:1px solid var(--line);text-align:center;font-size:.92rem}
+.pm td:first-child{text-align:left;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--group);vertical-align:middle}
+.dot.dig{background:var(--glass)}
+.dot.hub{background:transparent;border:2px solid var(--group)}
+.pm-key{margin-top:12px;font-size:.84rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.pm-key b{font:600 .72rem var(--f-mono);color:var(--ink)}
+.side{display:grid;gap:14px;align-content:start}
+.side .blk{background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.side .blk.acq{border-color:var(--glass);background:linear-gradient(var(--glass-soft),var(--glass-soft)),var(--surface)}
+.side h3{font-size:.98rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.86rem;line-height:1.25;padding:4px 9px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)}
+.side p{font-size:.95rem;color:var(--ink-2)}
+
+/* stage */
+.stage-wrap{background:var(--stage);border:1px solid var(--line);padding:14px 14px 0}
+#stage{display:block;width:100%;margin-inline:auto;cursor:default;touch-action:manipulation}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0 14px;border-top:1px solid var(--line);margin-top:10px}
+.cbtn{font:600 .9rem var(--f-disp);color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:6px;padding:8px 14px;cursor:pointer;min-height:40px}
+.cbtn:hover{border-color:var(--ink-2)}
+.cbtn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.beats{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.beat{font:500 .8rem var(--f-mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:34px}
+.beat[aria-current="step"]{color:var(--bg);background:var(--cap);border-color:var(--cap)}
+.below{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.below > *{min-width:0}
+.narr{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cap);padding:18px 20px;min-height:220px}
+.narr .k{font:500 .76rem var(--f-mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.narr h3{font-size:1.32rem;margin:6px 0 8px}
+.narr p{color:var(--ink-2)}
+.narr ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+.narr ol li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:.97rem;color:var(--ink-2)}
+.narr ol li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--cap);color:var(--cap-ink);font:600 .78rem/24px var(--f-mono);text-align:center}
+.narr ol li.dp::before{content:"P";background:var(--ink);color:var(--bg)}
+.narr ol li b{color:var(--ink)}
+.narr .tag{font:500 .78rem var(--f-mono);color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.kpis div{border-top:2px solid var(--ok);padding-top:8px;min-width:0}
+.kpis b{display:block;font:700 1.45rem/1.1 var(--f-disp)}
+.kpis span{font-size:.88rem;color:var(--muted)}
+.illus{margin-top:12px;font-size:.84rem;color:var(--muted)}
+.explore{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+.explore .k{font:500 .76rem var(--f-mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.xlist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.xbtn{font:500 .82rem var(--f-sans);color:var(--ink-2);background:transparent;border:1px solid var(--line-2);border-radius:5px;padding:5px 9px;cursor:pointer;min-height:32px}
+.xbtn.g{border-color:var(--group);color:var(--group)}
+.xbtn.l{border-color:var(--lsph);color:var(--lsph)}
+.xbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#detail{border-top:1px solid var(--line);padding-top:12px;font-size:.96rem;color:var(--ink-2)}
+#detail h4{margin:0 0 4px;font:600 1.08rem var(--f-disp);color:var(--ink)}
+#detail .id{font:500 .82rem var(--f-mono);color:var(--muted)}
+#detail dl{margin:10px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:5px 12px}
+#detail dt{font:500 .76rem/1.6 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#detail dd{margin:0;min-width:0}
+.hint{font-size:.88rem;color:var(--muted)}
+
+/* pains */
+.docket{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;counter-reset:p}
+.docket li{counter-increment:p;padding:22px 0 24px;border-top:1px solid var(--line-2);display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:4px 14px;min-width:0}
+.docket li::before{content:counter(p,decimal-leading-zero);font:700 1.6rem/1 var(--f-disp);color:var(--alert);grid-row:1 / span 4}
+.docket h3{font-size:1.16rem}
+.docket .where{font:500 .76rem var(--f-mono);color:var(--muted);letter-spacing:.03em}
+.docket p{color:var(--ink-2);font-size:1rem}
+.docket .with{margin-top:8px;padding:10px 12px;background:var(--cap-soft);border-left:3px solid var(--cap);font-size:.97rem}
+.docket .with b{color:var(--cap);font-family:var(--f-disp)}
+
+/* spheres + capsules */
+.sph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+.sph-grid > *{min-width:0}
+.sph-col h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+.sw.g{background:var(--group)} .sw.l{background:var(--lsph)} .sw.c{background:var(--cap)}
+.sph-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sph{border:1.5px solid var(--group);background:var(--group-soft);padding:9px 11px;min-width:0}
+.sph.l{border-color:var(--lsph);background:var(--lsph-soft)}
+.sph b{display:block;font:600 .98rem var(--f-disp);color:var(--ink)}
+.sph code{font:500 .8rem var(--f-mono);color:var(--muted)}
+.sph small{display:block;font-size:.82rem;color:var(--muted);line-height:1.3;margin-top:2px}
+.lgroup{margin-bottom:10px}
+.note-box{margin-top:16px;padding:14px 16px;border-left:3px solid var(--group);background:var(--surface);font-size:.96rem;color:var(--ink-2)}
+.note-box b{color:var(--ink);font-family:var(--f-disp)}
+.lgroup .ln{font:500 .74rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.lgroup .row{display:flex;flex-wrap:wrap;gap:8px}
+.lgroup .row .sph{flex:1 1 180px}
+.cap-table{margin-top:34px;border-top:2px solid var(--ink)}
+.ct-head,.ct-row{display:grid;grid-template-columns:minmax(0,2.2fr) 6.6rem minmax(0,1.1fr) repeat(8,2.6rem);align-items:center;gap:0 6px}
+.ct-head{font:600 .7rem var(--f-mono);color:var(--muted);padding:10px 0 8px;text-transform:uppercase;letter-spacing:.03em}
+.ct-head span:nth-child(n+4){text-align:center}
+.ct-grp{font:600 .8rem var(--f-mono);color:var(--cap);text-transform:uppercase;letter-spacing:.08em;padding:14px 0 6px;border-top:1px solid var(--line-2)}
+.ct-row{padding:7px 0;border-top:1px solid var(--line);font-size:.95rem}
+.ct-row > *{min-width:0}
+.ct-row .nm b{font-weight:600;color:var(--ink)}
+.ct-row .nm small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}
+.ct-row .kd{font:500 .76rem var(--f-mono);color:var(--muted)}
+.ct-row .sp{font:500 .8rem var(--f-mono);color:var(--ink-2);overflow-wrap:anywhere}
+.ct-row .u{text-align:center}
+.ct-row .u i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cap)}
+.ct-row .u i.o{background:transparent;border:1.5px solid var(--line-2);width:8px;height:8px}
+.ct-row .u em{display:none}
+.reuse-note{margin-top:12px;font-size:.9rem;color:var(--muted)}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.con{background:var(--surface);border:1px solid var(--line);padding:18px 18px 12px;min-width:0}
+.con .ck{font:500 .74rem var(--f-mono);color:var(--cap);text-transform:uppercase;letter-spacing:.08em}
+.con h3{margin:6px 0 4px}
+.con > p{font-size:.94rem;color:var(--muted)}
+.con ol{list-style:none;margin:12px 0 0;padding:0;position:relative}
+.con ol::before{content:"";position:absolute;left:11px;top:8px;bottom:14px;width:2px;background:var(--line-2)}
+.con li{position:relative;padding:0 0 12px 34px;font-size:.95rem;color:var(--ink-2)}
+.con li::before{content:"";position:absolute;left:5px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--cap)}
+.con li.dp::before{border-color:var(--ink);background:var(--ink);border-radius:3px}
+.con li b{color:var(--ink);display:block;font-weight:600}
+.con li code{font:400 .9rem/1.45 var(--f-sans);color:var(--muted);display:block}
+
+/* people + edges */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.two > *{min-width:0}
+.roles{list-style:none;margin:0;padding:0}
+.roles li{padding:14px 0;border-top:1px solid var(--line)}
+.roles li b{display:block;font:600 1.04rem var(--f-disp);color:var(--ink)}
+.roles li span{color:var(--ink-2);font-size:.98rem}
+.edges{list-style:none;margin:0;padding:0;counter-reset:e}
+.edges li{counter-increment:e;padding:14px 0 14px 44px;border-top:1px solid var(--line);position:relative;color:var(--ink-2);font-size:.98rem}
+.edges li::before{content:counter(e);position:absolute;left:0;top:14px;width:28px;height:28px;border:1.5px solid var(--alert);color:var(--alert);border-radius:50%;font:600 .82rem/25px var(--f-mono);text-align:center}
+.edges li b{display:block;font:600 1.04rem var(--f-disp);color:var(--ink)}
+
+/* cta */
+.cta{margin-top:clamp(44px,6vw,80px);background:var(--cta-bg);color:var(--cta-ink);padding:clamp(26px,4.5vw,56px)}
+.cta .eyebrow{color:var(--cta-muted)}
+.cta h2{margin-top:8px;max-width:22ch}
+.cta > p{margin-top:14px;color:var(--cta-muted);max-width:66ch}
+.pilot{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--cta-line)}
+.pilot li{padding:16px 18px 6px 0;min-width:0;position:relative}
+.pilot li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--cta-accent)}
+.pilot .w{font:600 .8rem var(--f-mono);color:var(--cta-accent);letter-spacing:.04em}
+.pilot b{display:block;font:600 1.04rem var(--f-disp);margin:4px 0}
+.pilot span{font-size:.95rem;color:var(--cta-muted)}
+.cta-row{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.cta-btn{display:inline-block;background:var(--cta-btn);color:var(--cta-btn-ink);font:700 1.02rem var(--f-disp);text-decoration:none;padding:14px 22px;border-radius:6px}
+.cta-btn:hover{filter:brightness(1.06)}
+.cta-btn:focus-visible{outline-color:var(--cta-ink)}
+.cta-row small{color:var(--cta-muted);font-size:.9rem}
+
+/* sources + footer */
+.sources{columns:2;column-gap:44px;margin:0;padding-left:1.6em;font-size:.88rem;color:var(--muted)}
+.sources li{break-inside:avoid;margin-bottom:7px;overflow-wrap:anywhere}
+.sources a{color:var(--ink-2)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+footer b{color:var(--ink);font-weight:600}
+
+@media (max-width:980px){
+  .hook,.gm,.below,.sph-grid,.two{grid-template-columns:minmax(0,1fr)}
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .cons{grid-template-columns:minmax(0,1fr)}
+  .pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .beats{margin-left:0}
+}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .docket{grid-template-columns:minmax(0,1fr)}
+  .regions{grid-template-columns:minmax(0,1fr)}
+  .stage-wrap{padding:8px 8px 0;margin-inline:-6px}
+  .ct-head{display:none}
+  .ct-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0}
+  .ct-row .kd{text-align:right}
+  .ct-row .sp{grid-column:1 / -1}
+  .ct-row .u{display:inline-flex;align-items:center;gap:4px;font:500 .72rem var(--f-mono);color:var(--muted)}
+  .ct-row .u.off{display:none}
+  .ct-row .u em{display:inline;font-style:normal}
+  .ct-row .u i{width:9px;height:9px}
+  .ct-row .users{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 12px}
+  .sources{columns:1}
+  .pilot{grid-template-columns:minmax(0,1fr)}
+  .sph-list{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:721px){ .ct-row .users{display:contents} }
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important;transition:none!important} }
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">The Compile-Once Enterprise <span>· Universal banking group</span></div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch light or dark theme">Light / dark</button>
+  </header>
+
+  <section class="hook" aria-labelledby="h1" style="padding-top:clamp(28px,5vw,64px)">
+    <div>
+      <div class="eyebrow">Architecture concept · whole banking group · 2027 planning</div>
+      <h1 id="h1" style="margin-top:12px">Three deadlines land in 2027. Most banking groups will <em>build each answer once per business line.</em></h1>
+      <p class="lede">A universal bank asks the same questions in every line and every country. Who is this customer? Is this payment safe? What do we owe this person? What is our total exposure to this client? Today each business line answers with its own code, on its own core, behind its own change backlog. The Compile-Once Enterprise answers each question once: a model builds the function as small, tested code, and plain code runs it wherever the group needs it.</p>
+      <p class="motto">The LLM builds. Code runs.</p>
+      <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+      <p class="fict">Corvalle Bank Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+    </div>
+    <aside class="rail" aria-label="Deadlines and facts">
+      <div class="rail-h"><strong>The 2027 rail</strong><span>sourced dates</span></div>
+      <ol>
+        <li><div class="d">1 Jan<small>2027</small></div><div class="t"><b>Basel 3.1</b> takes effect in the UK under the PRA's final rules, published January 2026.<a class="ref" href="#src-1">1</a></div></li>
+        <li><div class="d">10 Jul<small>2027</small></div><div class="t"><b>EU AML Regulation</b> applies directly to banks across the EU, one rulebook for customer due diligence.<a class="ref" href="#src-2">2</a></div></li>
+        <li><div class="d">11 Oct<small>2027</small></div><div class="t"><b>T+1 settlement</b> in the UK, the EU and Switzerland, three years after the US moved.<a class="ref" href="#src-3">3</a><a class="ref" href="#src-4">4</a></div></li>
+        <li class="fact"><div class="d">2 / 31</div><div class="t">global systemically important banks <b>fully met BCBS 239</b>, the risk-data principles, in the Basel Committee's November 2023 review.<a class="ref" href="#src-5">5</a></div></li>
+      </ol>
+    </aside>
+  </section>
+
+  <section aria-labelledby="h-group">
+    <div class="sec-head">
+      <div><div class="eyebrow">Meet the group</div><h2 id="h-group" style="margin-top:8px">Corvalle Bank Group: seven business lines, twenty countries, one acquisition still settling in</h2></div>
+      <p>Think of the group as it really runs: retail and cards in ten countries, a corporate and transaction bank in eighteen, wealth booking centres, markets operations in five time zones, and a digital bank bought in 2025 that still runs its own stack. Shared functions sit across all of it.</p>
+    </div>
+    <div class="gm-stats" aria-label="Group figures, illustrative">
+      <div><b>20</b><span>countries</span></div>
+      <div><b>7</b><span>business lines</span></div>
+      <div><b>38m</b><span>customers</span></div>
+      <div><b>61,000</b><span>staff</span></div>
+      <div><b>3</b><span>core banking systems</span></div>
+      <div><b>1,140</b><span>open change tickets</span></div>
+    </div>
+    <div class="gm">
+      <div>
+        <div class="regions" id="regions"></div>
+        <div class="pm-key" id="pmKey"></div>
+      </div>
+      <div class="side">
+        <div class="blk"><h3>Shared functions</h3><div class="chips">
+          <span class="chip">Financial crime: AML, sanctions, fraud</span><span class="chip">Risk &amp; capital</span><span class="chip">Finance &amp; regulatory reporting</span><span class="chip">Operations</span><span class="chip">HR</span><span class="chip">Procurement</span><span class="chip">Cyber</span><span class="chip">Legal</span></div></div>
+        <div class="blk"><h3>Legacy estate</h3><p>Three core banking systems (a retail mainframe, a corporate core, an Asia-Pacific core), two card processors, a payment hub on ISO 20022 and local rails, a trade finance platform, a securities settlement platform, a data warehouse and general ledger, CRM and a KYC platform.</p></div>
+        <div class="blk"><h3>Partners</h3><p>Card schemes, domestic and cross-border payment schemes, correspondent banks, custodians and central securities depositories, cloud providers, KYC data vendors and fintech partners.</p></div>
+        <div class="blk acq"><h3>Acquired in 2025: a digital bank</h3><p>Cloud-native core, its own KYC vendor, about 2.1 million customers in the UK, Ireland and the Netherlands. Its screening and reporting still run apart from the group's.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-stage">
+    <div class="sec-head">
+      <div><div class="eyebrow">The signature view</div><h2 id="h-stage" style="margin-top:8px">The group in cross-section</h2></div>
+      <p>Business lines are floors. The group's shared spheres are sealed rooms in the service core, each with a contract on its door. Legacy cores stay in the basement. Capsules ride the riser from the Forge on the roof to whichever floor installs them. Step through eight beats, or click any floor, room or capsule.</p>
+    </div>
+    <div class="stage-wrap">
+      <canvas id="stage" role="img" aria-label="Animated cross-section of Corvalle Bank Group: business-line floors, a service core of group data spheres, legacy cores in the basement, the Forge and Capsule Exchange on the roof, and the acquired digital bank next door." tabindex="0"></canvas>
+      <div class="controls">
+        <button class="cbtn" id="bBack" type="button">Back</button>
+        <button class="cbtn primary" id="bPlay" type="button">Play</button>
+        <button class="cbtn" id="bNext" type="button">Next</button>
+        <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+      </div>
+    </div>
+    <div class="below">
+      <div class="narr" id="narr" aria-live="polite"></div>
+      <div class="explore">
+        <div class="k">Explore the building</div>
+        <div class="xlist" id="xlist"></div>
+        <div id="detail"><p class="hint">Click a floor, a room, a capsule or a basement system, in the drawing or in the list above.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pain">
+    <div class="sec-head">
+      <div><div class="eyebrow">The docket</div><h2 id="h-pain" style="margin-top:8px">What's hurting universal banks right now</h2></div>
+      <p>Ten pressures a group CEO, COO, CRO or CIO will recognise, across financial crime, customers, capital, resilience, technology and markets. Each comes with what Compile-Once does about it, and where a model or a person must stay.</p>
+    </div>
+    <ol class="docket">
+      <li><h3>AML alert overload</h3><div class="where">Financial crime · global</div>
+        <p>Rules-based transaction monitoring returns false positives on roughly 70 to 95% of alerts, and only 2 to 10% become suspicious transaction reports, a SWIFT Institute paper found.<a class="ref" href="#src-6">6</a> US institutions filed 4.7 million SARs in fiscal 2024.<a class="ref" href="#src-7">7</a> Financial-crime compliance costs institutions about $206 billion a year.<a class="ref" href="#src-8">8</a> Industry context: in October 2024 a large bank's US arm pleaded guilty after about 92% of its transactions went unmonitored, with penalties of about $3 billion.<a class="ref" href="#src-9">9</a></p>
+        <p class="with"><b>With Compile-Once:</b> Alert Evidence Triage closes only the alerts a written rule can prove false, and attaches the evidence. Monitoring Coverage Gaps checks every product against the scenarios each night. Filing decisions stay with analysts.</p></li>
+      <li><h3>KYC refresh and the EU single rulebook</h3><div class="where">Customer due diligence · EU from 10 July 2027</div>
+        <p>70% of firms in Fenergo's 2025 survey lost clients to slow, inefficient onboarding, up from 48% in 2023.<a class="ref" href="#src-10">10</a> The EU AML Regulation applies from 10 July 2027, and the new authority, AMLA, is due to start supervising around 40 high-risk groups directly in 2028.<a class="ref" href="#src-2">2</a></p>
+        <p class="with"><b>With Compile-Once:</b> KYC Refresh Due, the capsule forged in the animation, lists reviews falling due by risk tier with the missing documents named. For AMLR, the EU policy files change once and the tests run again. Risk ratings stay with people.</p></li>
+      <li><h3>Scam reimbursement, country by country</h3><div class="where">UK PSR since 7 Oct 2024 · Singapore · Australia</div>
+        <p>UK payment firms reimburse APP scam victims up to £85,000 per claim. Over the 18 months to 31 March 2026, 88% of money lost to in-scope scams, £316 million, was reimbursed, and 82% of claims closed within five business days.<a class="ref" href="#src-11">11</a> Singapore's Shared Responsibility Framework applied from 16 December 2024,<a class="ref" href="#src-12">12</a> and Australia's Scams Prevention Framework passed parliament on 13 February 2025.<a class="ref" href="#src-13">13</a></p>
+        <p class="with"><b>With Compile-Once:</b> the APP-claim constellation runs the deterministic parts: scope, cap, clocks and the 50:50 split. Each country's rules sit in a parameter file, or in a separate capsule where the process itself differs. Gross-negligence calls stay with a person.</p></li>
+      <li><h3>Instant payments and Verification of Payee</h3><div class="where">EU Regulation 2024/886 · 9 Oct 2025 and 9 Jul 2027</div>
+        <p>Euro-area payment providers had to send instant credit transfers and offer Verification of Payee from 9 October 2025; providers in non-euro member states have until 9 July 2027.<a class="ref" href="#src-14">14</a> Every line that sends money needs the same name check before the money moves.</p>
+        <p class="with"><b>With Compile-Once:</b> Payee Name Check returns match, close match or no match in milliseconds, one program for retail, SME, corporate and the digital bank. Matching names across scripts and spellings is the fuzzy part, so a small local model may sit inside, declared and tested.</p></li>
+      <li><h3>Risk data aggregation and Basel 3.1</h3><div class="where">BCBS 239 · UK Basel 3.1 from 1 Jan 2027</div>
+        <p>Only 2 of 31 global systemically important banks fully complied with BCBS 239 in the Basel Committee's November 2023 assessment.<a class="ref" href="#src-5">5</a> In the UK, Basel 3.1 takes effect on 1 January 2027 under the PRA's policy statement PS1/26.<a class="ref" href="#src-1">1</a></p>
+        <p class="with"><b>With Compile-Once:</b> Lineage Stamp writes the contract versions behind every reported figure, and Basel 3.1 Input Check validates new data fields at the source. Capital models stay owned by risk teams and validated as models.</p></li>
+      <li><h3>Operational resilience under DORA</h3><div class="where">EU · applies since 17 Jan 2025</div>
+        <p>DORA has applied since 17 January 2025 with no transition period.<a class="ref" href="#src-15">15</a> An initial notification is due within four hours of classifying an incident as major, and no later than 24 hours after becoming aware of it.<a class="ref" href="#src-16">16</a></p>
+        <p class="with"><b>With Compile-Once:</b> Incident Clock tracks every reporting deadline per legal entity, and ICT Third-Party Register Check keeps the register in line with live contracts. Capsules run on the group's own infrastructure, with no model provider in the run-time path.</p></li>
+      <li><h3>Legacy core modernisation</h3><div class="where">Technology · group-wide</div>
+        <p>Industry context: in December 2022 UK regulators fined a bank £48.65 million over a 2018 IT migration that disrupted services for many of its 5.2 million customers.<a class="ref" href="#src-17">17</a> Most groups run several cores and replace them one at a time, for years.</p>
+        <p class="with"><b>With Compile-Once:</b> contracts decouple capsules from cores. When a core is replaced, the contract's connection reference and mapping change, the Forge regenerates the bound capsules, and the old tests must pass before switch-over. The migration itself still needs engineers and a rehearsed rollback.</p></li>
+      <li><h3>Consumer Duty and complaint outcomes</h3><div class="where">UK FCA · open products 31 Jul 2023, closed 31 Jul 2024</div>
+        <p>The Consumer Duty applied to open products from 31 July 2023 and to closed products from 31 July 2024, with an annual board report on outcomes.<a class="ref" href="#src-18">18</a> Similar outcome rules are spreading, and a group must show the same fair treatment in every line.</p>
+        <p class="with"><b>With Compile-Once:</b> Complaint Clock and Vulnerability Flag behave identically in retail, cards, SME and the digital bank, and their logs become the board's evidence. Whether an outcome is fair remains a judgement for people.</p></li>
+      <li><h3>T+1 settlement</h3><div class="where">US since 28 May 2024 · UK, EU, Switzerland 11 Oct 2027</div>
+        <p>US securities moved to T+1 on 28 May 2024.<a class="ref" href="#src-4">4</a> The UK, the EU and Switzerland move on 11 October 2027,<a class="ref" href="#src-3">3</a> which halves the time to affirm, fund and fix a trade across markets and wealth operations.</p>
+        <p class="with"><b>With Compile-Once:</b> T+1 Affirmation Watch flags trades not affirmed by cut-off for markets and wealth, and Unsettled Trade Exposure feeds risk in real time. Repairing a failed trade stays an operations job.</p></li>
+      <li><h3>Trade finance document checks</h3><div class="where">Transaction banking · UCP 600</div>
+        <p>A commonly quoted estimate is that 65 to 80% of documentary-credit presentations are refused as discrepant on first presentation, though the ICC itself has said the statistics are thin.<a class="ref" href="#src-19">19</a><a class="ref" href="#src-20">20</a> Each refusal delays payment for a client somewhere in the supply chain.</p>
+        <p class="with"><b>With Compile-Once:</b> Trade Document Checker applies field rules as code. Reading a scanned bill of lading uses a small local model declared in its manifest, and uncertain fields go to a document checker. Waiving a discrepancy stays with the applicant and the bank.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-on">
+    <div class="sec-head">
+      <div><div class="eyebrow">The group on Compile-Once</div><h2 id="h-on" style="margin-top:8px">Eight group spheres, twelve line spheres, one Exchange</h2></div>
+      <p>Group spheres are owned by a shared function and used by every line. Line spheres belong to one business line. Each is reached only through its contract. Capsules are listed in the Exchange with an owner and tests, and the dots show who installs each one. Counts and versions are illustrative.</p>
+    </div>
+    <div class="sph-grid">
+      <div class="sph-col"><h3><span class="sw g"></span>Group spheres · in the service core</h3><div class="sph-list" id="gList"></div>
+        <div class="note-box"><b>Why the split matters.</b> A capsule bound to a group sphere is written once and installed by every line and country that needs it. A capsule bound to a line sphere stays with its line. When the acquired digital bank joined, three group contracts gained a new source, moved up one version, and every bound capsule was regenerated and retested against its old tests before it ran on the new data.</div></div>
+      <div class="sph-col"><h3><span class="sw l"></span>Business-line spheres · on their floors</h3><div id="lList"></div></div>
+    </div>
+    <div class="cap-table" id="capTable" role="table" aria-label="Capsules and the business lines that use them"></div>
+    <p class="reuse-note" id="reuseNote"></p>
+
+    <div class="cons">
+      <div class="con"><div class="ck">Constellation 1 · retail, fraud, payments, complaints</div><h3>An APP scam claim</h3><p>A UK customer reports being tricked into a Faster Payment. Illustrative.</p><ol id="c1"></ol></div>
+      <div class="con"><div class="ck">Constellation 2 · corporate, trade, cash, markets, risk</div><h3>One client's exposure, in seconds</h3><p>Client CX-4471, a shipping group. Amounts illustrative.</p><ol id="c2"></ol></div>
+      <div class="con"><div class="ck">Constellation 3 · the acquisition</div><h3>Onboarding the digital bank</h3><p>Its data stays in its cloud core. Timings illustrative.</p><ol id="c3"></ol></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-people">
+    <div class="two">
+      <div>
+        <div class="eyebrow">The people side</div>
+        <h2 id="h-people" style="margin:8px 0 14px">Who changes jobs</h2>
+        <ul class="roles">
+          <li><b>Sphere contract owners</b><span>One named owner per sphere. The Customer contract sits with Group Operations' data lead, Financial crime with the MLRO's office. A contract change they approve triggers regeneration and retesting of every bound capsule.</span></li>
+          <li><b>A Forge governance board</b><span>Risk, compliance, model risk management, architecture and internal audit decide what the Forge may build and which capsules need a model-risk review, for example under the UK PRA's SS1/23 principles, in effect since 17 May 2024.<a class="ref" href="#src-21">21</a></span></li>
+          <li><b>Capsule owners in every line</b><span>The Head of KYC Operations owns kyc-refresh-due. Owners read the tests before they approve; small, specific reviews keep approval from becoming a rubber stamp.</span></li>
+          <li><b>Exchange curators</b><span>They merge near-duplicates, retire capsules nobody owns or uses, and keep each country's policy files clean.</span></li>
+          <li><b>Forward deployed engineers</b><span>An FDE is an engineer who sits inside a business team, say trade operations in Singapore, and turns its backlog into Forge requests and contract changes. The title is still settling across the industry.</span></li>
+        </ul>
+        <p style="margin-top:12px;color:var(--ink-2)">Software teams stop rebuilding the same check for each line. Their work moves to owning contracts, running the Forge and curating the Exchange.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Edges, honestly</div>
+        <h2 style="margin:8px 0 14px">Where this stops</h2>
+        <ol class="edges">
+          <li><b>Judgement stays with people</b>Filing a suspicious activity report, approving credit, judging suitability, deciding gross negligence or a fair outcome. Constellations mark these points and hand over the evidence.</li>
+          <li><b>Supervisors may call it a model</b>Generated code that wraps a small local model, or that feeds capital and risk figures, can fall inside model risk management. Plan validation with the model-risk team from the first capsule.</li>
+          <li><b>Data residency and banking secrecy</b>Some countries require customer or payment data to stay in country. Capsules run where the data lives; the Exchange moves code, never data.</li>
+          <li><b>Parameters have limits</b>When a country's rule is a different process, it gets its own capsule. Forcing it into a parameter file hides real legal differences.</li>
+          <li><b>Contracts drift during migrations and acquisitions</b>A core replacement or a new subsidiary changes many contracts at once. Versioning discipline and named owners are the work, and an unowned contract is a risk.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="h-cta">
+    <div class="eyebrow">For banking leaders</div>
+    <h2 id="h-cta">Planning 2027 at universal-bank scale? Let's map your first Data Sphere.</h2>
+    <p>Start with one business line and one sphere. Eight weeks is enough to see whether forged capsules cut the backlog in your estate, and whether a second line will install one instead of building its own. An illustrative first pilot:</p>
+    <ol class="pilot">
+      <li><div class="w">Weeks 1–2</div><b>One line, one sphere</b><span>Pick a business line in one country and one sphere, for example Customer for corporate banking. Write its contract with the owners.</span></li>
+      <li><div class="w">Weeks 3–6</div><b>10–20 capsules</b><span>Forge them from that line's real backlog, each with tests and a named owner.</span></li>
+      <li><div class="w">Week 7</div><b>One cross-line reuse</b><span>A second line or country installs one capsule with its own policy file.</span></li>
+      <li><div class="w">Week 8</div><b>Measure</b><span>Run-time cost, latency, backlog change and audit readiness, against today.</span></li>
+    </ol>
+    <div class="cta-row">
+      <a class="cta-btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn</a>
+      <small>A working session on your estate. No slides needed.</small>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-src" style="padding-top:48px">
+    <div class="eyebrow" id="h-src" style="margin-bottom:12px">Sources</div>
+    <ol class="sources">
+      <li id="src-1"><a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/implementation-of-the-basel-3-1-final-rules-policy-statement" target="_blank" rel="noopener">Bank of England, PRA: PS1/26 Implementation of Basel 3.1, final rules (Jan 2026)</a></li>
+      <li id="src-2"><a href="https://www.deloitte.com/global/en/services/consulting/perspectives/the-eu-aml-package.html" target="_blank" rel="noopener">Deloitte: The EU AML Package (AMLR application 10 July 2027; AMLA direct supervision from 2028)</a></li>
+      <li id="src-3"><a href="https://www.fca.org.uk/markets/about-t1-settlement" target="_blank" rel="noopener">FCA: About T+1 settlement (UK and EU, 11 October 2027)</a> · <a href="https://www.thetradenews.com/uk-confirms-october-2027-alignment-with-eu-and-switzerland-for-t1-transition" target="_blank" rel="noopener">The TRADE: UK confirms alignment with EU and Switzerland</a></li>
+      <li id="src-4"><a href="https://www.sec.gov/news/press-release/2024-62" target="_blank" rel="noopener">US SEC: press release 2024-62 on the T+1 conversion, 28 May 2024</a></li>
+      <li id="src-5"><a href="https://www.bis.org/bcbs/publ/d559.htm" target="_blank" rel="noopener">Basel Committee: Progress in adopting the Principles for effective risk data aggregation and risk reporting (Nov 2023)</a></li>
+      <li id="src-6"><a href="https://swift.com/swift-resource/252235/download" target="_blank" rel="noopener">SWIFT Institute working paper: The Future of Transaction Monitoring, M. Redhead (2021)</a></li>
+      <li id="src-7"><a href="https://bankingjournal.aba.com/2025/06/fincen-releases-figures-on-bsa-filings/" target="_blank" rel="noopener">ABA Banking Journal: FinCEN releases figures on BSA filings, FY2024 (June 2025)</a></li>
+      <li id="src-8"><a href="https://risk.lexisnexis.com/about-us/press-room/press-release/20230926-global-financial-crime-compliance-costs" target="_blank" rel="noopener">LexisNexis Risk Solutions: True Cost of Financial Crime Compliance, $206.1bn (Sept 2023)</a></li>
+      <li id="src-9"><a href="https://www.axios.com/2024/10/10/td-bank-money-laundering-charges-doj" target="_blank" rel="noopener">Axios: bank pleads guilty in DOJ money-laundering case (10 Oct 2024)</a></li>
+      <li id="src-10"><a href="https://fintech.global/2025/10/08/70-of-banks-lose-clients-due-to-slow-onboarding/" target="_blank" rel="noopener">FinTech Global: 70% of banks lose clients due to slow onboarding, Fenergo survey (Oct 2025)</a></li>
+      <li id="src-11"><a href="https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard" target="_blank" rel="noopener">Payment Systems Regulator: APP scams reimbursement dashboard (to 31 March 2026)</a></li>
+      <li id="src-12"><a href="https://www.mas.gov.sg/news/media-releases/2024/mas-and-imda-announce-implementation-of-shared-responsibility-framework-from-16-december-2024" target="_blank" rel="noopener">MAS and IMDA: Shared Responsibility Framework from 16 December 2024</a></li>
+      <li id="src-13"><a href="https://ministers.treasury.gov.au/ministers/stephen-jones-2022/media-releases/parliament-passes-world-leading-scams-prevention" target="_blank" rel="noopener">Australian Treasury ministers: Parliament passes Scams Prevention Framework (13 Feb 2025)</a></li>
+      <li id="src-14"><a href="https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html" target="_blank" rel="noopener">European Central Bank: Instant Payments Regulation, implementation dates</a></li>
+      <li id="src-15"><a href="https://www.cssf.lu/en/2025/01/entry-in-application-of-dora-regulation-on-17-january-2025/" target="_blank" rel="noopener">CSSF: Entry into application of DORA on 17 January 2025</a></li>
+      <li id="src-16"><a href="https://www.fma.gv.at/en/dora-ict-related-incidents/" target="_blank" rel="noopener">Austrian FMA: DORA, ICT-related incidents and reporting deadlines</a></li>
+      <li id="src-17"><a href="https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings" target="_blank" rel="noopener">FCA: bank fined £48.65m for operational resilience failings (Dec 2022)</a></li>
+      <li id="src-18"><a href="https://www.fca.org.uk/firms/consumer-duty/information-firms" target="_blank" rel="noopener">FCA: Consumer Duty information for firms</a></li>
+      <li id="src-19"><a href="https://www.tradefinanceglobal.com/letters-of-credit/presentation-of-documents/" target="_blank" rel="noopener">Trade Finance Global: Presentation of documents under letters of credit</a></li>
+      <li id="src-20"><a href="https://library.iccwbo.org//content//tfb//BRIEFINGS//20220627_TA_Briefing_No3_reducing_discrepancy_rates.pdf" target="_blank" rel="noopener">ICC Banking Commission: Technical Advisory Briefing No. 3, reducing discrepancy rates (June 2022)</a></li>
+      <li id="src-21"><a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss" target="_blank" rel="noopener">Bank of England, PRA: SS1/23 Model risk management principles for banks</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+    <div>Corvalle Bank Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <div>Figures marked illustrative are examples, not measurements.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+/* ---------------- data ---------------- */
+var ABBR={RET:'Retail',CRD:'Cards',SME:'SME',CTB:'Corporate & TB',WPB:'Wealth',MKT:'Markets ops',DIG:'Digital bank',GRP:'Group functions'};
+var COLS=['RET','CRD','SME','CTB','WPB','MKT','DIG'];
+var REG=[
+ {n:'Europe',c:[['United Kingdom','RET CRD SME CTB WPB MKT DIG'],['Ireland','RET CRD SME CTB DIG'],['Germany','SME CTB WPB MKT'],['France','CTB WPB'],['Netherlands','CTB DIG'],['Switzerland','CTB WPB MKT'],['Poland','RET CRD SME']]},
+ {n:'Asia-Pacific',c:[['Singapore','RET CRD SME CTB WPB MKT'],['Hong Kong','RET CTB WPB MKT'],['Australia','RET CRD SME CTB'],['Japan','CTB MKT'],['India','CTB HUB']]},
+ {n:'Middle East & Africa',c:[['United Arab Emirates','RET CRD CTB WPB'],['Saudi Arabia','CTB'],['Kenya','RET CRD SME'],['South Africa','RET SME CTB']]},
+ {n:'Americas',c:[['United States','CTB WPB MKT'],['Canada','CTB'],['Mexico','RET CRD SME CTB'],['Brazil','CTB MKT']]}
+];
+var LINES=[
+ {id:'markets',ab:'MKT',name:'Markets operations',short:'Markets ops',sph:['settlement'],bk:[220,70],inst:23,
+  legacy:'Securities settlement platform, payment hub',note:'Clearing, settlement and custody operations for the group\'s trading desks.'},
+ {id:'wealth',ab:'WPB',name:'Wealth & private banking',short:'Wealth',sph:['portfolios','suitability'],bk:[90,30],inst:19,
+  legacy:'Wealth platform, CRM, Core banking B',note:'Booking centres in Zurich, Dubai, Singapore, London and New York.'},
+ {id:'corporate',ab:'CTB',name:'Corporate & transaction banking',wname:'Corporate & transaction',short:'Corporate & TB',sph:['cash','trade'],bk:[260,80],inst:34,
+  legacy:'Core banking B, trade finance platform, payment hub',note:'Lending, cash management and trade finance for multinational clients.'},
+ {id:'sme',ab:'SME',name:'SME banking',short:'SME',sph:['smecredit'],bk:[120,36],inst:27,
+  legacy:'Core banking A and C, loan origination',note:'Business accounts and lending for small and mid-sized firms.'},
+ {id:'cards',ab:'CRD',name:'Cards',short:'Cards',sph:['cards'],bk:[140,44],inst:25,
+  legacy:'Two card processors',note:'Credit, debit and corporate cards.'},
+ {id:'retail',ab:'RET',name:'Retail banking',short:'Retail',sph:['deposits','complaints'],bk:[310,96],inst:38,
+  legacy:'Core banking A (mainframe), Core banking C, CRM',note:'Current accounts, savings and mortgages, in branches and apps.'}
+];
+LINES.forEach(function(l){var n=0;REG.forEach(function(r){r.c.forEach(function(c){if(c[1].split(' ').indexOf(l.ab)>=0)n++;});});l.n=n;});
+var DIGL={id:'digital',ab:'DIG',name:'Digital bank (acquired 2025)',short:'Digital bank',sph:['dbacc','dbkyc','dbpay'],inst:38,n:3,
+  legacy:'Cloud-native core, KYC vendor platform',note:'About 2.1 million customers in the UK, Ireland and the Netherlands (illustrative).'};
+var SPH={
+ customer:{n:'Customer',s:'Customer',c:'customer.v7',c2:'customer.v8',g:1,o:'Group Operations',src:'Core banking A, B and C, CRM, KYC platform',r:'One party record per legal entity; KYC status; consent; vulnerability flags'},
+ payments:{n:'Payments',s:'Payments',c:'payments.v12',c2:'payments.v13',g:1,o:'Group Payments Operations',src:'Payment hub (ISO 20022), cores, local rails',r:'Every payment with its rail, payer, payee and status'},
+ fincrime:{n:'Financial crime',s:'Fin. crime',c:'fincrime.v9',c2:'fincrime.v10',g:1,o:'Group MLRO office',src:'Monitoring platform, case manager',r:'Alerts, cases, typologies, mule clusters'},
+ sanctions:{n:'Sanctions',s:'Sanctions',c:'sanctions.v5',g:1,o:'Group Sanctions Compliance',src:'Screening engine, list feeds',r:'List versions, hits, dispositions'},
+ exposure:{n:'Risk & exposure',s:'Exposure',c:'exposure.v6',g:1,o:'Group Credit Risk',src:'Credit systems, Core banking B, limits',r:'Facilities, limits, drawn and committed amounts'},
+ ledger:{n:'Finance & ledger',s:'Ledger',c:'ledger.v11',g:1,o:'Group Finance',src:'General ledger, data warehouse',r:'Postings, reconciliations, reporting lines'},
+ ict:{n:'ICT & suppliers',s:'ICT',c:'ict.v3',g:1,o:'Group CIO and Procurement',src:'Service catalogue, vendor register, incident tool',r:'ICT services, third parties, incidents'},
+ people:{n:'People',s:'People',c:'people.v4',g:1,o:'Group HR',src:'HR system, identity and access management',r:'Roles, entitlements, certifications'},
+ settlement:{n:'Trades & settlement',s:'Settlement',c:'settlement.v7',line:'markets',o:'Head of Markets Operations',src:'Securities settlement platform, custodians',r:'Trades, affirmations, settlement status'},
+ portfolios:{n:'Portfolios',s:'Portfolios',c:'portfolios.v5',line:'wealth',o:'Head of Wealth Operations',src:'Wealth platform',r:'Holdings, mandates, valuations'},
+ suitability:{n:'Suitability',s:'Suitability',c:'suitability.v2',line:'wealth',o:'Head of Wealth Conduct',src:'Wealth platform, CRM',r:'Risk profiles, product classes, advice records'},
+ cash:{n:'Cash management',s:'Cash mgmt',c:'cash.v6',line:'corporate',o:'Head of Cash Management',src:'Core banking B, payment hub',r:'Account structures, pooling, intraday balances'},
+ trade:{n:'Trade documents',s:'Trade docs',c:'trade.v4',line:'corporate',o:'Head of Trade Operations',src:'Trade finance platform, document imaging',r:'Letters of credit, guarantees, presented documents'},
+ smecredit:{n:'SME credit',s:'SME credit',c:'sme-credit.v5',line:'sme',o:'Head of SME Credit',src:'Core banking A and C, loan origination',r:'Applications, facilities, covenants'},
+ cards:{n:'Card transactions',s:'Card txns',c:'cards.v10',line:'cards',o:'Head of Card Operations',src:'Card processors',r:'Authorisations, clearing, disputes'},
+ deposits:{n:'Retail accounts',s:'Accounts',c:'retail.v8',line:'retail',o:'Head of Retail Operations',src:'Core banking A (mainframe), Core banking C',r:'Current, savings and mortgage accounts'},
+ complaints:{n:'Complaints',s:'Complaints',c:'complaints.v3',line:'retail',o:'Head of Customer Outcomes',src:'Complaints system, CRM',r:'Complaints, clocks, outcomes'},
+ dbacc:{n:'Accounts',s:'Accounts',c:'db-accounts.v1',line:'digital',o:'Digital bank COO',src:'Cloud-native core',r:'Accounts and balances, mapped to the group schema'},
+ dbkyc:{n:'KYC',s:'KYC',c:'db-kyc.v1',line:'digital',o:'Digital bank MLRO',src:'KYC vendor platform',r:'Identity checks and documents'},
+ dbpay:{n:'Payments',s:'Payments',c:'db-payments.v1',line:'digital',o:'Digital bank COO',src:'Cloud-native core',r:'Payments, mapped to payments.v13'}
+};
+var GORDER=['customer','payments','fincrime','sanctions','exposure','ledger','ict','people'];
+var OSHORT={customer:'Group Operations',payments:'Payments Ops',fincrime:'MLRO office',sanctions:'Sanctions',exposure:'Credit Risk',ledger:'Group Finance',ict:'CIO · Procurement',people:'Group HR'};
+var XSHORT={'kyc-refresh-due':'KYC Refresh Due','sanctions-hit-closer':'Sanctions Closer','mule-link-check':'Mule-Link Check','scam-claim-scope':'Scam Claims','exposure-rollup':'Exposure Roll-up','incident-clock':'Incident Clock'};
+var CAPS=[
+ ['Financial crime',[
+  ['alert-evidence-triage','Alert Evidence Triage','match','fincrime','RET CRD SME CTB WPB DIG',64,'Closes only alerts a written rule can prove false; everything else goes to an analyst.'],
+  ['sanctions-hit-closer','Sanctions Name-Hit Closer','rules','sanctions','RET CRD SME CTB WPB MKT DIG',71,'Closes fuzzy hits where date of birth, country and registered ID all conflict; keeps the list version.'],
+  ['mule-link-check','Mule-Link Check','monitor','fincrime','RET CRD SME DIG',48,'Agreed graph rules on every payment: shared devices, fast in and out, payee clusters.'],
+  ['kyc-refresh-due','KYC Refresh Due','lookup','customer','RET CRD SME CTB WPB MKT DIG',52,'Forged for Corporate banking, Singapore. Review cycles per country live in policy files.'],
+  ['coverage-gaps','Monitoring Coverage Gaps','monitor','fincrime','GRP',29,'Nightly: every product and transaction type against the scenarios; names each gap and its owner.']]],
+ ['Customers & conduct',[
+  ['scam-claim-scope','Scam Claim Scope','rules','payments','RET CRD SME DIG',58,'Jurisdiction rules as parameter files; UK PSR live, others added as their rules settle.'],
+  ['reimbursement-split','Reimbursement & Recovery Split','calculation','ledger','RET CRD SME DIG',37,'Applies the cap and any excess, raises the 50% recovery claim against the receiving firm.'],
+  ['vulnerability-flag','Vulnerability Flag','lookup','customer','RET CRD WPB DIG',26,'The same definition of a vulnerable customer in every line.'],
+  ['complaint-clock','Complaint Clock','monitor','complaints','RET CRD SME',33,'Starts and watches every complaint and reimbursement clock.'],
+  ['payee-name-check','Payee Name Check','match','payments','RET SME CTB DIG',45,'Match, close match or no match before money moves. Declares a small local name-matching model.']]],
+ ['Risk & finance',[
+  ['entity-hierarchy','Legal-Entity Hierarchy','lookup','customer','SME CTB WPB MKT',40,'Resolves a client to every legal entity it controls, across lines and countries.'],
+  ['exposure-rollup','Client Exposure Roll-up','calculation','exposure','SME CTB WPB MKT GRP',61,'Committed and drawn credit across facilities, by entity.'],
+  ['open-lc-exposure','Open LC Exposure','calculation','trade','CTB',28,'Open letters of credit and guarantees per client entity.'],
+  ['lineage-stamp','Lineage Stamp','monitor','ledger','DIG GRP',22,'Stamps every reported figure with the contracts and versions it came from.'],
+  ['basel-input-check','Basel 3.1 Input Check','rules','exposure','GRP',54,'Validates new exposure fields at source before they reach capital calculations.'],
+  ['gl-break-finder','GL Break Finder','match','ledger','RET CRD SME CTB WPB MKT DIG GRP',39,'Finds reconciliation breaks between sub-ledgers and the general ledger.']]],
+ ['Operations & markets',[
+  ['t1-affirm-watch','T+1 Affirmation Watch','monitor','settlement','WPB MKT',35,'Flags trades not affirmed by cut-off.'],
+  ['unsettled-exposure','Unsettled Trade Exposure','calculation','settlement','CTB MKT',31,'FX and securities not yet settled, per client entity.'],
+  ['intraday-position','Intraday Liquidity Position','calculation','cash','CTB MKT',34,'Intraday balances and peak overdraft per client structure.'],
+  ['trade-doc-checker','Trade Document Checker','extraction','trade','CTB',66,'Field rules as code; a small local model reads scanned documents; doubtful fields go to a checker.']]],
+ ['Resilience & shared services',[
+  ['incident-clock','Incident Clock','monitor','ict','RET CRD SME CTB WPB MKT DIG GRP',30,'Every incident-reporting deadline, per legal entity and regulator.'],
+  ['ict-register-check','ICT Third-Party Register Check','rules','ict','GRP',30,'Keeps the register of ICT arrangements in line with live contracts.'],
+  ['access-recert','Access Recertification','rules','people','RET CRD SME CTB WPB MKT DIG GRP',27,'Flags entitlements that no longer match a person\'s role.'],
+  ['suitability-check','Suitability Check','rules','suitability','WPB',47,'Product class against the client\'s recorded risk profile.']]]
+];
+var CAP={};CAPS.forEach(function(g){g[1].forEach(function(c){CAP[c[0]]={id:c[0],n:c[1],k:c[2],s:c[3],u:c[4].split(' '),t:c[5],note:c[6],grp:g[0]};});});
+var BASE_W=[['Core A','retail mainframe'],['Core B','corporate'],['Core C','Asia-Pacific'],['Cards','2 processors'],['Payment hub','ISO 20022'],['Trade finance','platform'],['Securities','settlement'],['Warehouse','& general ledger']];
+var BASE_FULL=['Core banking A (retail, mainframe)','Core banking B (corporate)','Core banking C (Asia-Pacific)','Card processors','Payment hub','Trade finance platform','Securities settlement','Data warehouse & general ledger'];
+var BASE_T=[['Core A','retail'],['Core B','corporate'],['Core C','Asia-Pac'],['Cards','processors'],['Payment','hub'],['Trade','finance'],['Securities','settlement'],['Warehouse','& GL']];
+var BASE_INFO=['Retail core on a mainframe: UK, Ireland, Poland.','Corporate core: accounts, lending and cash management for corporate clients.','Asia-Pacific core: Singapore, Hong Kong, Australia.','Two card processors from two eras.','Payment hub on ISO 20022 plus local rails.','Trade finance platform: letters of credit, guarantees, collections.','Securities settlement and custody connections.','Data warehouse and general ledger.'];
+var INSTALL=[['corporate','SG'],['retail','UK'],['wealth','CH'],['sme','KE'],['cards','IE'],['markets','HK']];
+var SHELF=['kyc-refresh-due','sanctions-hit-closer','mule-link-check','scam-claim-scope','exposure-rollup','incident-clock'];
+var C1=[['line','retail','Claim taken in the Retail app','',0],['g','payments','Scam Claim Scope','payments.v12 · in scope: Faster Payment, 41 days ago, inside 13 months, UK PSR file'],['g','payments','Payee Name Check history','payments.v12 · a no-match warning was shown and overridden'],['g','fincrime','Mule-Link Check','fincrime.v9 · receiving account linked to three earlier claims'],['g','customer','Vulnerability Flag','customer.v7 · flagged vulnerable, excess waived'],['g','ledger','Reimbursement & Recovery Split','ledger.v11 · within the £85,000 cap; 50% recovery claim raised'],['l','complaints','Complaint Clock','complaints.v3 · five-business-day clock started'],['dp','retail','Decision point: claims handler','Decides whether the gross-negligence exception applies, with every step\'s evidence on one screen']];
+var C2=[['g','customer','Legal-Entity Hierarchy','customer.v7 · 9 legal entities in 6 countries, including one Wealth held under another ID'],['g','exposure','Client Exposure Roll-up','exposure.v6 · credit lines, committed and drawn: $186.0m'],['l','trade','Open LC Exposure','trade.v4 · letters of credit and guarantees: $31.2m'],['l','cash','Intraday Liquidity Position','cash.v6 · peak intraday overdraft: $4.4m'],['l','settlement','Unsettled Trade Exposure','settlement.v7 · FX and securities not yet settled: $9.8m'],['dp','corporate','Decision point: credit officer','One number, $231.4m, with its lineage. The officer decides the requested limit increase.']];
+var C3=[['an','dbacc','Weeks 1–2 · contracts written','db-accounts.v1, db-kyc.v1, db-payments.v1. Data stays in the digital bank\'s cloud core.'],['g','customer','Week 2 · group contracts change','customer.v8, payments.v13 and fincrime.v10 add the digital bank as a source. Every bound capsule is regenerated and retested.'],['g','sanctions','Week 3 · financial crime runs on its data','Sanctions Name-Hit Closer, KYC Refresh Due and Mule-Link Check, with old tests plus new golden cases'],['g','ledger','Week 5 · reporting','GL Break Finder and Lineage Stamp run on its ledger; its figures enter group reporting with lineage'],['an','dbpay','Week 6 · 38 capsules live on its data','Illustrative. Its own vendor screening keeps running in parallel until sign-off.'],['dp','fincrime','Decision point: Group MLRO','Signs off before the digital bank\'s separate screening is switched off']];
+
+var BEATS=[
+ {k:'Today',d:7600,t:'Same question, four answers',
+  p:'The Group CRO asks for one client\'s total exposure. Corporate banking adds credit lines and letters of credit, Markets counts unsettled trades, SME finds a different entity, Wealth cannot find the client at all. Each line keeps its own copy of customer data and its own checks, wired straight to its own core. Change requests queue line by line: 1,140 open tickets across the group. Figures illustrative.'},
+ {k:'Spheres',d:7000,t:'Sealed rooms with contracts on the doors',
+  p:'Eight group spheres sit in the service core, owned by shared functions and used by every line: Customer, Payments, Financial crime, Sanctions, Risk & exposure, Finance & ledger, ICT & suppliers and People. Each line also owns its spheres, such as Trade documents or Card transactions. Every room is reached only through a versioned contract like customer.v7: a connection reference to the source systems, a schema, rules, access and an owner. The cores stay in the basement and nothing is copied between rooms.'},
+ {k:'Forge',d:10500,t:'One department\'s request becomes a tested capsule',
+  p:'KYC Operations in Corporate banking, Singapore, asks in plain English. The Forge on the roof is the only place a model runs. It reads the Customer contract, drafts a program and 52 tests, runs them in a sandbox, checks that the code reads customer.v7 and nothing else, and waits for a named owner to approve. Out comes kyc-refresh-due v1.0.0, which makes no model calls at run time.'},
+ {k:'Reuse',d:8200,t:'Installed by five more lines, never rebuilt',
+  p:'Retail in the UK, Wealth in Switzerland, SME in Kenya, Cards in Ireland and Markets in Hong Kong install the same capsule from the Capsule Exchange. Each brings its own policy file with review cycles per risk tier and required documents, so the group runs one program with one set of tests. When the EU AML Regulation applies in July 2027, the EU policy files change and the tests run again. Illustrative.'},
+ {k:'APP claim',d:9000,t:'Constellation 1: an APP scam claim across four functions',steps:C1},
+ {k:'Exposure',d:8600,t:'Constellation 2: one client\'s exposure in under a second',steps:C2},
+ {k:'Acquisition',d:9800,t:'Constellation 3: the acquired digital bank joins in weeks',steps:C3},
+ {k:'Outcome',d:8000,t:'The group, twelve months on',kpi:1,
+  p:'The same building, fewer queues. Every line installs from one catalogue, every capsule names its owner and contract version, and routine work never calls a model.'}
+];
+var KPI=[['1,140 → 356','open change tickets across the group'],['214','capsules in the Exchange; 58% used by two or more lines'],['3 days → 0.4 s','to answer one client\'s total exposure'],['Week 3','acquired bank on group screening'],['0','model calls at run time']];
+
+/* ---------------- DOM sections ---------------- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+(function buildRegions(){
+  var h='';REG.forEach(function(r){
+    h+='<div class="region"><h3>'+r.n+'<span>'+r.c.length+' countries</span></h3><table class="pm"><thead><tr><th scope="col">Country</th>';
+    COLS.forEach(function(c){h+='<th scope="col" title="'+ABBR[c]+'">'+c+'</th>';});
+    h+='</tr></thead><tbody>';
+    r.c.forEach(function(c){var s=c[1].split(' ');h+='<tr><td>'+c[0]+(s.indexOf('HUB')>=0?' · ops hub':'')+'</td>';
+      COLS.forEach(function(k){var on=s.indexOf(k)>=0;h+='<td>'+(on?'<span class="dot'+(k==='DIG'?' dig':'')+'" aria-label="'+ABBR[k]+'"></span>':'')+'</td>';});h+='</tr>';});
+    h+='</tbody></table></div>';});
+  document.getElementById('regions').innerHTML=h;
+  var k='';COLS.forEach(function(c){k+='<span><b>'+c+'</b> '+ABBR[c]+'</span>';});
+  k+='<span>India hosts the group\'s operations hub. Footprint illustrative.</span>';
+  document.getElementById('pmKey').innerHTML=k;
+})();
+(function buildSpheres(){
+  var g='';GORDER.forEach(function(id){var s=SPH[id];g+='<div class="sph"><b>'+s.n+'</b><code>'+s.c+'</code><small>Owner: '+s.o+'</small></div>';});
+  document.getElementById('gList').innerHTML=g;
+  var l='';LINES.concat([DIGL]).forEach(function(ln){l+='<div class="lgroup"><div class="ln">'+esc(ln.name)+'</div><div class="row">';
+    ln.sph.forEach(function(id){var s=SPH[id];l+='<div class="sph l"><b>'+s.n+'</b><code>'+s.c+'</code><small>'+s.r+'</small></div>';});l+='</div></div>';});
+  document.getElementById('lList').innerHTML=l;
+  var U=COLS.concat(['GRP']);
+  var t='<div class="ct-head" role="row"><span role="columnheader">Capsule</span><span role="columnheader">Kind</span><span role="columnheader">Sphere · contract</span>';
+  U.forEach(function(u){t+='<span role="columnheader" title="'+ABBR[u]+'">'+u+'</span>';});t+='</div>';
+  var multi=0,total=0;
+  CAPS.forEach(function(gr){t+='<div class="ct-grp" role="row"><span role="cell">'+gr[0]+'</span></div>';
+    gr[1].forEach(function(c){var cp=CAP[c[0]];total++;if(cp.u.length>1)multi++;
+      t+='<div class="ct-row" role="row"><div class="nm" role="cell"><b>'+esc(cp.n)+'</b><small>'+esc(cp.note)+'</small></div><div class="kd" role="cell">'+cp.k+'</div><div class="sp" role="cell">'+SPH[cp.s].c+'</div><div class="users">';
+      U.forEach(function(u){var on=cp.u.indexOf(u)>=0;t+='<span class="u'+(on?'':' off')+'" role="cell">'+(on?'<i aria-label="'+ABBR[u]+'"></i><em>'+u+'</em>':'<i class="o" aria-hidden="true"></i>')+'</span>';});
+      t+='</div></div>';});});
+  document.getElementById('capTable').innerHTML=t;
+  document.getElementById('reuseNote').textContent=total+' capsules shown, '+multi+' of them installed by more than one line. Each has a manifest: owner, contract version, tests passed, and runtime model calls: none. GRP = group functions.';
+  function steps(id,arr){var h='';arr.forEach(function(s){h+='<li'+(s[0]==='dp'?' class="dp"':'')+'><b>'+esc(s[2])+'</b>'+(s[3]?'<code>'+esc(s[3])+'</code>':'')+'</li>';});document.getElementById(id).innerHTML=h;}
+  steps('c1',C1.slice(1));steps('c2',C2);steps('c3',C3);
+})();
+
+/* ---------------- theme ---------------- */
+var mq=window.matchMedia('(prefers-color-scheme: dark)');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+document.getElementById('themeBtn').addEventListener('click',function(){
+  var cur=root.getAttribute('data-theme')||(mq.matches?'dark':'light');
+  root.setAttribute('data-theme',cur==='dark'?'light':'dark');
+});
+var C={};var TOK=['bg','surface','surface-2','line','line-2','ink','ink-2','muted','faint','group','group-soft','group-ink','lsph','lsph-soft','cap','cap-soft','cap-ink','forge','forge-soft','alert','alert-soft','ok','ok-soft','steel','glass','glass-soft','stage','base','sky','sheet','code'];
+function readTokens(){var cs=getComputedStyle(root);TOK.forEach(function(t){C[t]=cs.getPropertyValue('--'+t).trim();});}
+readTokens();
+
+/* ---------------- canvas ---------------- */
+var cv=document.getElementById('stage'),ctx=cv.getContext('2d');
+var W=1200,H=730,mode='wide',S=1,L=null,hits=[],sel=null;
+var FD='Archivo,"Segoe UI",Arial,sans-serif',FS='"Source Sans 3","Segoe UI",sans-serif',FM='"JetBrains Mono",Consolas,monospace';
+function F(w,px,f){return w+' '+px+'px '+(f||FD);}
+function layout(){
+  var pe=cv.parentElement,avail=Math.max(280,pe.getBoundingClientRect().width-parseFloat(getComputedStyle(pe).paddingLeft)*2);
+  mode=avail<940?'tall':'wide';
+  var cssW=mode==='tall'?Math.min(avail,560):avail;
+  cv.style.width=cssW+'px';
+  if(mode==='wide'){W=1200;H=690;}else{W=360;H=930;}
+  S=cssW/W;var cssH=Math.round(H*S);
+  cv.style.height=cssH+'px';
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);
+  ctx.setTransform(dpr*S,0,0,dpr*S,0,0);
+  L=mode==='wide'?wideL():tallL();
+}
+function wideL(){
+  var g={w:true};
+  g.cap={x:60,y:8,w:1090,h:40};
+  g.forge={x:60,y:56,w:420,h:78};g.exch={x:496,y:56,w:384,h:78};
+  g.f0=144;g.fh=68;g.ground=g.f0+6*g.fh;
+  g.tx=60;g.tw=820;
+  g.lab={x:74,w:226};g.rooms={x:306,w:296};g.rw=143;g.rh=44;
+  g.riser={x:610,w:22};g.core={x:640,w:228};
+  g.ax=928;g.aw=222;g.ay=g.ground-3*g.fh;
+  g.base={y:g.ground+12,h:150};
+  return g;
+}
+function tallL(){
+  var g={w:false};
+  g.cap={x:8,y:6,w:344,h:46};
+  g.forge={x:8,y:58,w:168,h:100};g.exch={x:184,y:58,w:168,h:100};
+  g.f0=170;g.fh=82;g.ground=g.f0+6*g.fh;
+  g.tx=8;g.tw=344;
+  g.lab={x:14,w:118};g.rooms={x:134,w:100};g.rw=100;g.rh=31;
+  g.riser={x:237,w:9};g.core={x:248,w:102};
+  g.base={y:g.ground+10,h:124};
+  g.ax=8;g.aw=344;g.ay=g.base.y+g.base.h+18;
+  return g;
+}
+/* helpers */
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function ease(t){t=clamp(t,0,1);return 1-Math.pow(1-t,3);}
+function seg(p,a,b){return ease((p-a)/(b-a));}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function T(s,x,y,font,col,al,bl){ctx.font=font;ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline=bl||'alphabetic';ctx.fillText(s,x,y);}
+function tw(s,font){ctx.font=font;return ctx.measureText(s).width;}
+function wrap(s,font,max){ctx.font=font;var w=s.split(' '),out=[],cur='';for(var i=0;i<w.length;i++){var t=cur?cur+' '+w[i]:w[i];if(ctx.measureText(t).width>max&&cur){out.push(cur);cur=w[i];}else cur=t;}if(cur)out.push(cur);return out;}
+function fit(s,font,max){ctx.font=font;if(ctx.measureText(s).width<=max)return s;while(s.length>1&&ctx.measureText(s+'…').width>max)s=s.slice(0,-1);return s+'…';}
+function alpha(a){ctx.globalAlpha=a;}
+function hit(x,y,w,h,type,id){hits.push({x:x,y:y,w:w,h:h,type:type,id:id});}
+function isSel(type,id){return sel&&sel.type===type&&sel.id===id;}
+function ring(x,y,w,h){ctx.save();ctx.strokeStyle=C.ink;ctx.lineWidth=2.5;ctx.setLineDash([]);rr(x-4,y-4,w+8,h+8,6);ctx.stroke();ctx.restore();}
+
+/* geometry lookups */
+function floorY(i){return L.f0+i*L.fh;}
+function lineIndex(id){for(var i=0;i<LINES.length;i++)if(LINES[i].id===id)return i;return -1;}
+function roomRect(id){
+  var s=SPH[id];
+  if(s.g){var k=GORDER.indexOf(id),ch=6*L.fh/8;return {x:L.core.x+6,y:L.f0+k*ch+4,w:L.core.w-12,h:ch-8};}
+  if(s.line==='digital'){var j=DIGL.sph.indexOf(id);
+    if(L.w){return {x:L.ax+12,y:L.ay+j*L.fh+12,w:L.aw-24,h:L.fh-24};}
+    var aw=(L.aw-24-12)/3;return {x:L.ax+12+j*(aw+6),y:L.ay+30,w:aw,h:46};}
+  var i=lineIndex(s.line),ln=LINES[i],j2=ln.sph.indexOf(id),fy=floorY(i);
+  if(L.w){return {x:L.rooms.x+j2*(L.rw+10),y:fy+12,w:L.rw,h:L.rh};}
+  if(ln.sph.length===1)return {x:L.rooms.x,y:fy+(L.fh-L.rh)/2,w:L.rw,h:L.rh};
+  return {x:L.rooms.x,y:fy+8+j2*(L.rh+6),w:L.rw,h:L.rh};
+}
+function labelRect(i){return {x:L.lab.x-6,y:floorY(i)+4,w:L.lab.w,h:L.fh-8};}
+function nodeOf(st){
+  var kind=st[0],id=st[1],sp=SPH[id];
+  if(kind==='line'||(kind==='dp'&&!sp)){
+    var i=lineIndex(id),fy=floorY(i),y=fy+L.fh-(L.w?7:5),x=L.rooms.x-(L.w?8:5);
+    return {x:x,y:y,bx:x,by:y};}
+  var r=roomRect(id);
+  if(sp.g)return {x:r.x,y:r.y+r.h/2,bx:r.x-(L.w?3:1),by:r.y+r.h/2};
+  if(sp.line==='digital'){
+    if(L.w)return {x:r.x+r.w-14,y:r.y+r.h/2,bx:r.x+r.w-14,by:r.y+r.h/2,side:'a'};
+    return {x:r.x+r.w/2,y:r.y,bx:r.x+r.w-10,by:r.y+12,side:'a'};}
+  var li=lineIndex(sp.line),fy2=floorY(li);
+  if(L.w)return {x:r.x+r.w/2,y:r.y+r.h,cy:fy2+L.fh-7,bx:r.x+r.w-3,by:r.y+3};
+  return {x:r.x+r.w,y:r.y+r.h/2,bx:r.x+r.w-2,by:r.y+r.h/2};
+}
+function riserX(){return L.riser.x+L.riser.w/2;}
+function routeBetween(a,b){
+  var rx=riserX(),pts=[[a.x,a.y]];
+  if(a.cy!=null)pts.push([a.x,a.cy]);
+  pts.push([rx,a.cy!=null?a.cy:a.y]);
+  pts.push([rx,b.cy!=null?b.cy:b.y]);
+  if(b.cy!=null)pts.push([b.x,b.cy]);
+  pts.push([b.x,b.y]);
+  return pts;
+}
+function annexPath(a,c){
+  var bp=bridgePts(),rx=riserX();
+  if(L.w){
+    var by=bp[0][1],ax=L.ax+20;
+    var side=function(n){
+      if(n.side==='a')return [[n.x,n.y],[ax,n.y],[ax,by]];
+      var q=[[n.x,n.y]];if(n.cy!=null)q.push([n.x,n.cy]);q.push([rx,n.cy!=null?n.cy:n.y]);q.push([rx,by]);return q;};
+    return side(a).concat(side(c).reverse());
+  }
+  var bx=bp[0][0],ty=L.ay-6;
+  var sideT=function(n){return n.side==='a'?[[n.x,n.y],[n.x,ty],[bx,ty]]:[[n.x,n.y],[bx,n.y]];};
+  return sideT(a).concat(sideT(c).reverse());
+}
+function polyLen(p){var d=0;for(var i=1;i<p.length;i++)d+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return d;}
+function polyAt(p,f){var tot=polyLen(p),t=f*tot;for(var i=1;i<p.length;i++){var s=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(t<=s||i===p.length-1){var r=s?clamp(t/s,0,1):0;return [p[i-1][0]+(p[i][0]-p[i-1][0])*r,p[i-1][1]+(p[i][1]-p[i-1][1])*r];}t-=s;}return p[p.length-1];}
+function drawPoly(p,f,col,w){if(f<=0)return;var tot=polyLen(p),t=f*tot;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++){var s=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(t>=s){ctx.lineTo(p[i][0],p[i][1]);t-=s;}else{var r=s?t/s:0;ctx.lineTo(p[i-1][0]+(p[i][0]-p[i-1][0])*r,p[i-1][1]+(p[i][1]-p[i-1][1])*r);break;}}ctx.strokeStyle=col;ctx.lineWidth=w||3;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();}
+
+/* ---------------- state ---------------- */
+var beat=0,tms=BEATS[0].d,playing=false,last=0,visible=true,flow=0;
+function P(){return reduce.matches?1:clamp(tms/BEATS[beat].d,0,1);}
+
+/* ---------------- drawing ---------------- */
+function draw(){
+  hits=[];
+  var p=P(),b=beat;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle=C.stage;ctx.fillRect(0,0,W,H);
+  drawSky(b,p);
+  drawBasement(b,p);
+  drawTower(b,p);
+  drawAnnex(b,p);
+  drawRoof(b,p);
+  sideCard(b,p);
+  if(b===0)drawTangles(p);
+  if(b===2)drawForgeSheet(p);
+  if(b===3)drawInstalls(p);
+  if(b===4)drawRoute(C1,p,b);
+  if(b===5)drawRoute(C2,p,b);
+  if(b===6)drawAcq(p);
+  drawCaption(b,p);
+}
+function drawSky(b,p){
+  ctx.fillStyle=C.sky;ctx.fillRect(0,0,W,L.ground);
+}
+function drawCaption(b,p){
+  var c=L.cap,txt,sub=null,col=C.ink;
+  var caps=[
+   ['Group CRO: "What is our total exposure to client CX-4471?"','Four lines answer with four numbers. 1,140 change tickets wait, line by line. Illustrative.'],
+   ['8 group spheres shared by every line · 12 line spheres','Every room is reached only through a versioned contract. Sources stay in the basement.'],
+   ['The Forge: the only place a model runs, and only at build time','Request → contract → program and tests → sandbox → owner approval → Exchange'],
+   ['1 capsule · 6 installs across lines and countries · 0 copies of the code','Each install brings its own policy file. Illustrative.'],
+   ['APP scam claim · 6 capsules · 5 spheres · 1 decision by a person','Runs in minutes, inside the five-day clock · 0 model calls · illustrative'],
+   ['Client CX-4471: $231.4m across 9 entities in 6 countries','Answered in 0.4 s from 5 capsules · 0 model calls · illustrative'],
+   ['Acquired digital bank: contracts in weeks 1–2, group capsules on its data in week 3','38 capsules live by week 6 · illustrative'],
+   ['Backlog 1,140 → 356 · 214 capsules · 58% used by two or more lines','0 model calls at run time · twelve months on · illustrative']
+  ];
+  txt=caps[b][0];sub=caps[b][1];
+  var a=reduce.matches?1:seg(p,0,0.08);alpha(a);
+  if(L.w){
+    T(fit(txt,F(600,19),c.w),c.x,c.y+20,F(600,19),b===0?C.alert:col);
+    T(fit(sub,F(400,14,FS),c.w),c.x,c.y+39,F(400,14.5,FS),C.muted);
+  }else{
+    var ls=wrap(txt,F(600,13.5),c.w);ls=ls.slice(0,2);
+    ls.forEach(function(s,i){T(s,c.x,c.y+15+i*17,F(600,13.5),b===0?C.alert:col);});
+    if(ls.length<2)T(fit(sub,F(400,12,FS),c.w),c.x,c.y+32,F(400,12,FS),C.muted);
+  }
+  alpha(1);
+}
+function drawRoof(b,p){
+  var f=L.forge,e=L.exch,act=b===2;
+  // forge penthouse
+  ctx.fillStyle=act?C['forge-soft']:C.surface;rr(f.x,f.y,f.w,f.h,4);ctx.fill();
+  ctx.strokeStyle=C.forge;ctx.lineWidth=act?2.5:1.5;ctx.stroke();
+  if(act&&!reduce.matches){ctx.save();ctx.globalAlpha=0.25+0.25*Math.sin(flow*4);ctx.strokeStyle=C.forge;ctx.lineWidth=6;rr(f.x-3,f.y-3,f.w+6,f.h+6,6);ctx.stroke();ctx.restore();}
+  if(L.w){
+    T('THE FORGE',f.x+16,f.y+24,F(700,15),C.forge);
+    T('build time only · the one place a model runs',f.x+118,f.y+24,F(400,13.5,FS),C.muted);
+    T('Request → contract → code + tests → sandbox → owner',f.x+16,f.y+48,F(500,14,FS),C['ink-2']);
+    T(b>=2?'Last build: kyc-refresh-due v1.0.0 · 52/52 tests':'Waiting for a request',f.x+16,f.y+68,F(500,12.5,FM),b>=2?C.ok:C.faint);
+  }else{
+    T('THE FORGE',f.x+10,f.y+20,F(700,13.5),C.forge);
+    ['build time only','the one place','a model runs'].forEach(function(s,i){T(s,f.x+10,f.y+40+i*16,F(400,12.5,FS),C.muted);});
+    T(b>=2?'52/52 tests':'idle',f.x+10,f.y+f.h-10,F(500,11.5,FM),b>=2?C.ok:C.faint);
+  }
+  hit(f.x,f.y,f.w,f.h,'forge','forge');
+  if(isSel('forge','forge'))ring(f.x,f.y,f.w,f.h);
+  // exchange
+  ctx.fillStyle=C.surface;rr(e.x,e.y,e.w,e.h,4);ctx.fill();ctx.strokeStyle=C.cap;ctx.lineWidth=1.5;ctx.stroke();
+  T('CAPSULE EXCHANGE',e.x+12,e.y+(L.w?21:19),F(700,L.w?14:12.5),C.cap);
+  if(L.w)T('installs replace tickets',e.x+e.w-12,e.y+21,F(400,13,FS),C.muted,'right');
+  var n=b<2?0:(b===2?(p>0.93?1:0):SHELF.length);
+  var cols=L.w?3:2,rows=L.w?2:3,sw=(e.w-24-(cols-1)*6)/cols,sh=L.w?20:20,sy=e.y+(L.w?31:28);
+  for(var i=0;i<cols*rows;i++){
+    var cx=e.x+12+(i%cols)*(sw+6),cy=sy+Math.floor(i/cols)*(sh+4);
+    if(i<n){var id=SHELF[i],hl=(b===3&&i===0)||(b===2&&i===0);
+      ctx.fillStyle=hl?C.cap:C['cap-soft'];rr(cx,cy,sw,sh,3);ctx.fill();
+      var lab=XSHORT[id];
+      if(!L.w){var sh2={'kyc-refresh-due':'KYC due','sanctions-hit-closer':'Sanctions','mule-link-check':'Mule-link','scam-claim-scope':'Scam scope','exposure-rollup':'Exposure','incident-clock':'Incident'};lab=sh2[id];}
+      T(fit(lab,F(600,L.w?12.5:11.5),sw-10),cx+7,cy+14.5,F(600,L.w?12.5:11.5),hl?C['cap-ink']:C.ink);
+      hit(cx,cy,sw,sh,'cap',id);if(isSel('cap',id))ring(cx,cy,sw,sh);
+    }else{ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.setLineDash([3,3]);rr(cx+.5,cy+.5,sw-1,sh-1,3);ctx.stroke();ctx.setLineDash([]);}
+  }
+  if(b===2&&p>0.86&&p<1){ // capsule flying forge -> exchange
+    var q=seg(p,0.86,0.95),x0=f.x+f.w-30,y0=f.y+f.h/2,x1=e.x+12+sw/2,y1=sy+sh/2;
+    var x=x0+(x1-x0)*q,y=y0+(y1-y0)*q-Math.sin(q*Math.PI)*22;
+    if(q<1){ctx.fillStyle=C.cap;rr(x-24,y-8,48,16,8);ctx.fill();}
+  }
+}
+function drawTower(b,p){
+  var top=L.f0,bot=L.ground,x=L.tx,w=L.tw;
+  // structure
+  ctx.fillStyle=C.surface;ctx.fillRect(x,top,w,bot-top);
+  ctx.strokeStyle=C.steel;ctx.lineWidth=2;ctx.strokeRect(x,top,w,bot-top);
+  // floors
+  var sphA=b===0?0:(b===1?seg(p,0.12,0.55):1);
+  LINES.forEach(function(ln,i){
+    var fy=floorY(i);
+    if(i>0){ctx.strokeStyle=C.steel;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,fy);ctx.lineTo(x+w,fy);ctx.stroke();}
+    var lr=labelRect(i);
+    hit(lr.x,lr.y,lr.w,lr.h,'line',ln.id);
+    var nm=L.w?(ln.wname||ln.name):ln.short;
+    T(fit(nm,F(600,L.w?15.5:14),L.lab.w-8),L.lab.x,fy+(L.w?22:21),F(600,L.w?15.5:14),C.ink);
+    T(fit(L.w?((ln.id==='corporate'?'banking · ':'')+ln.n+' countries · '+ln.sph.length+' own sphere'+(ln.sph.length>1?'s':'')):(ln.n+' countries'),F(400,L.w?13:12,FS),L.lab.w-8),L.lab.x,fy+(L.w?40:38),F(400,L.w?13:12,FS),C.muted);
+    drawRow3(ln,i,b,p,fy);
+    if(isSel('line',ln.id))ring(lr.x,lr.y,lr.w,lr.h);
+    // rooms
+    ln.sph.forEach(function(id){drawRoom(id,b,p,sphA);});
+    if(b===0)drawAnswer(ln,i,p);
+  });
+  // riser
+  var r=L.riser;ctx.fillStyle=C['surface-2'];ctx.fillRect(r.x,top,r.w,bot-top);
+  ctx.strokeStyle=C['line-2'];ctx.lineWidth=1;ctx.strokeRect(r.x+.5,top,r.w-1,bot-top);
+  if(b>=2){ctx.save();ctx.strokeStyle=C.cap;ctx.globalAlpha=.55;ctx.lineWidth=2;ctx.setLineDash([6,8]);ctx.lineDashOffset=-flow*30;ctx.beginPath();ctx.moveTo(riserX(),top);ctx.lineTo(riserX(),bot);ctx.stroke();ctx.restore();}
+  if(L.w){ctx.save();ctx.translate(r.x+r.w/2+4,bot-10);ctx.rotate(-Math.PI/2);T('RISER · capsules travel here',0,0,F(600,11.5,FM),C.muted);ctx.restore();}
+  // core
+  var c=L.core;ctx.fillStyle=C['surface-2'];ctx.fillRect(c.x,top,c.w,bot-top);
+  ctx.strokeStyle=C.steel;ctx.lineWidth=1.5;ctx.strokeRect(c.x,top,c.w,bot-top);
+  GORDER.forEach(function(id,k){drawCoreRoom(id,k,b,p,sphA);});
+  // ground slab + contract plane
+  ctx.fillStyle=C.steel;ctx.fillRect(x-14,bot,w+28,4);
+}
+function drawRow3(ln,i,b,p,fy){
+  var y=fy+(L.w?50:52),x=L.lab.x,mw=L.lab.w-10;
+  if(b<=2){ // backlog bar
+    var v=ln.bk[0],bw=Math.min(mw-(L.w?92:56),v*(L.w?0.42:0.18));
+    T(L.w?'Backlog '+v:''+v,x,y+11,F(600,L.w?12.5:12,FM),C.alert);
+    ctx.fillStyle=C.alert;ctx.globalAlpha=.75;ctx.fillRect(x+(L.w?92:30),y+3,Math.max(4,bw),9);ctx.globalAlpha=1;
+  }else if(b>=3&&b<=6){
+    var ins=null;INSTALL.forEach(function(q,k){if(q[0]===ln.id)ins=[q[1],k];});
+    if(ins){var a=b===3?seg(p,0.15+ins[1]*0.11+0.06,0.15+ins[1]*0.11+0.12):1;
+      if(a>0){alpha(a);var lab=L.w?'kyc-refresh-due · '+ins[0]:'KYC due · '+ins[0];var pw=tw(lab,F(500,L.w?11.5:11,FM))+14;
+        ctx.fillStyle=C.cap;rr(x,y,pw,17,8.5);ctx.fill();T(lab,x+7,y+12.5,F(500,L.w?11.5:11,FM),C['cap-ink']);hit(x,y,pw,17,'cap','kyc-refresh-due');alpha(1);}}
+  }else{ // outcome
+    var q2=reduce.matches?1:seg(p,0.1,0.6),v2=Math.round(ln.bk[0]+(ln.bk[1]-ln.bk[0])*q2),bw2=v2*(L.w?0.42:0.18);
+    T(L.w?'Backlog '+v2:''+v2,x,y+11,F(600,L.w?12.5:12,FM),C.ok);
+    ctx.fillStyle=C.ok;ctx.globalAlpha=.8;ctx.fillRect(x+(L.w?92:30),y+3,Math.max(4,bw2),9);ctx.globalAlpha=1;
+    if(L.w)T(ln.inst+' capsules',x+mw,y+11,F(500,12,FM),C.cap,'right');
+  }
+}
+function drawRoom(id,b,p,a){
+  var r=roomRect(id),s=SPH[id];
+  if(a<=0){ // today: unbounded copies
+    return;}
+  alpha(a);
+  var hl=roomHL(id,b,p);
+  ctx.fillStyle=hl?C.cap:C['lsph-soft'];rr(r.x,r.y,r.w,r.h,3);ctx.fill();
+  ctx.strokeStyle=hl?C.cap:C.lsph;ctx.lineWidth=2;rr(r.x,r.y,r.w,r.h,3);ctx.stroke();
+  // door
+  ctx.fillStyle=C.surface;ctx.fillRect(r.x+r.w-(L.w?18:12),r.y+r.h-2.5,L.w?10:7,5);
+  var ink=hl?C['cap-ink']:C.ink,mut=hl?C['cap-ink']:C.lsph;
+  var nm=L.w?s.n:s.s;
+  if(L.w){T(fit(nm,F(600,13.5),r.w-14),r.x+8,r.y+18,F(600,13.5),ink);T(s.c,r.x+8,r.y+35,F(500,12,FM),mut);}
+  else{T(fit(nm,F(600,12),r.w-8),r.x+5,r.y+13,F(600,12),ink);T(fit(s.c,F(500,10.5,FM),r.w-8),r.x+5,r.y+26,F(500,10.5,FM),mut);}
+  alpha(1);
+  hit(r.x,r.y,r.w,r.h,'sph',id);if(isSel('sph',id))ring(r.x,r.y,r.w,r.h);
+}
+var DUPES=['Customer data: 7 copies','Payment checks: 5 versions','AML scenarios: 6 sets','Sanctions screening: 6 builds','Exposure: 4 spreadsheets','Reconciliations: 9 tools','ICT register: 3 lists','Access reviews: 5 processes'];
+var DUPES_T=['Customer ×7','Payments ×5','AML ×6','Sanctions ×6','Exposure ×4','Recons ×9','ICT lists ×3','Access ×5'];
+function drawCoreRoom(id,k,b,p,a){
+  var r=roomRect(id),s=SPH[id];
+  if(b===0||(b===1&&a<1)){
+    var da=b===0?1:1-a;alpha(da);
+    ctx.strokeStyle=C.alert;ctx.globalAlpha=da*.6;ctx.setLineDash([4,4]);ctx.lineWidth=1;rr(r.x+.5,r.y+.5,r.w-1,r.h-1,3);ctx.stroke();ctx.setLineDash([]);
+    ctx.globalAlpha=da;T(fit(L.w?DUPES[k]:DUPES_T[k],F(500,L.w?13:11.5,FS),r.w-12),r.x+8,r.y+r.h/2+5,F(500,L.w?13:11.5,FS),C.alert);
+    alpha(1);
+    if(k===0&&b===0&&L.w){}
+  }
+  if(a<=0){hit(r.x,r.y,r.w,r.h,'sph',id);return;}
+  alpha(a);
+  var hl=roomHL(id,b,p);
+  ctx.fillStyle=hl?C.cap:C['group-soft'];rr(r.x,r.y,r.w,r.h,3);ctx.fill();
+  ctx.strokeStyle=hl?C.cap:C.group;ctx.lineWidth=2;rr(r.x,r.y,r.w,r.h,3);ctx.stroke();
+  ctx.fillStyle=C['surface-2'];ctx.fillRect(r.x-2.5,r.y+r.h/2-6,5,12); // door on the riser side
+  var ink=hl?C['cap-ink']:C.ink,mut=hl?C['cap-ink']:C.group;
+  var con=(b>=6&&s.c2&&(b>6||P()>0.28))?s.c2:s.c;
+  if(L.w){
+    T(s.n,r.x+10,r.y+19,F(600,14),ink);
+    T(con,r.x+10,r.y+36,F(500,12,FM),mut);
+    T(fit(OSHORT[id],F(400,12,FS),r.w-110),r.x+r.w-8,r.y+36,F(400,12,FS),hl?C['cap-ink']:C.muted,'right');
+  }else{
+    T(fit(s.s,F(600,12.5),r.w-10),r.x+6,r.y+20,F(600,12.5),ink);
+    T(fit(con,F(500,10.5,FM),r.w-10),r.x+6,r.y+37,F(500,10.5,FM),mut);
+  }
+  if(con!==s.c&&b===6&&L.w){var tg=L.w?'+ digital bank':'+ DB';T(tg,r.x+r.w-8,r.y+19,F(600,11.5,FM),hl?C['cap-ink']:C.glass,'right');}
+  alpha(1);
+  hit(r.x,r.y,r.w,r.h,'sph',id);if(isSel('sph',id))ring(r.x,r.y,r.w,r.h);
+}
+function roomHL(id,b,p){
+  if(b===3)return id==='customer'&&p>0.05;
+  if(b===2)return id==='customer'&&p>0.15&&p<0.4;
+  var steps=b===4?C1:b===5?C2:b===6?C3:null;if(!steps)return false;
+  var n=steps.length,reached=Math.floor(clamp(p/0.82,0,0.999)*n)+ (p>=0.82?1:0);
+  for(var i=0;i<Math.min(reached,n);i++){if(steps[i][1]===id&&steps[i][0]!=='dp')return true;}
+  return false;
+}
+function drawAnswer(ln,i,p){
+  var ans={corporate:'$217.2m · credit + LCs',markets:'$9.8m · unsettled trades',sme:'$0 · different entity',wealth:'Client not found'};
+  var ansT={corporate:'$217.2m',markets:'$9.8m',sme:'$0',wealth:'not found'};
+  if(!ans[ln.id])return;
+  var a=reduce.matches?1:seg(p,0.05+i*0.03,0.14+i*0.03);alpha(a);
+  var s=L.w?ans[ln.id]:ansT[ln.id],fy=floorY(i),f=F(600,L.w?13.5:12.5,FM),w=tw(s,f)+18;
+  var x=L.w?L.rooms.x+L.rooms.w-w-4:L.rooms.x+L.rooms.w-w-2,y=fy+(L.w?L.fh-22:L.fh-26);
+  if(!L.w)y=fy+L.fh/2-10;
+  ctx.fillStyle=C.surface;rr(x,y,w,20,10);ctx.fill();ctx.strokeStyle=C.alert;ctx.lineWidth=1.5;ctx.stroke();
+  T(s,x+9,y+14.5,f,C.alert);alpha(1);
+}
+function drawTangles(p){
+  var bl=baseBlocks(),fl=[0,1,2,3,4,5];
+  ctx.save();ctx.lineWidth=1.6;ctx.strokeStyle=C.alert;
+  var pairs=[[0,5],[0,3],[0,1],[1,2],[1,1],[1,0],[2,5],[2,3],[3,4],[3,2],[4,5],[4,2],[4,0],[5,2],[6,0],[6,1],[7,1],[7,2],[7,0],[7,5]];
+  pairs.forEach(function(pr,k){
+    var a=reduce.matches?1:seg(p,0.12+k*0.012,0.3+k*0.012);if(a<=0)return;
+    var bk=bl[pr[0]],x0=bk.x+bk.w*(0.3+0.4*((k*37)%10)/10),y0=bk.y;
+    var lr=labelRect(pr[1]),x1=L.w?L.rooms.x+30+((k*53)%200):L.rooms.x+10+((k*23)%70),y1=lr.y+lr.h-6;
+    ctx.globalAlpha=0.32*a;ctx.beginPath();ctx.moveTo(x0,y0);ctx.bezierCurveTo(x0,y0-80,x1+((k%3)-1)*90,y1+90,x1,y1);ctx.stroke();
+  });
+  ctx.restore();
+}
+function baseBlocks(){
+  var out=[],y=L.base.y+(L.w?34:24);
+  if(L.w){var n=8,gap=10,bw=(L.tw-(n-1)*gap)/n;for(var i=0;i<n;i++)out.push({x:L.tx+i*(bw+gap),y:y,w:bw,h:58});}
+  else{var bw2=(L.tw-14-3*6)/4;for(var j=0;j<8;j++)out.push({x:L.tx+(j%4)*(bw2+6),y:y+Math.floor(j/4)*48,w:bw2,h:42});}
+  return out;
+}
+function drawBasement(b,p){
+  var y=L.ground+4,h=L.base.h+(L.w?0:6);
+  ctx.fillStyle=C.base;ctx.fillRect(0,y,W,h);
+  T(L.w&&b<1?'BASEMENT · LEGACY ESTATE · sources stay where they are':'BASEMENT · LEGACY ESTATE',L.tx,y+(L.w?22:16),F(600,L.w?12.5:11.5,FM),C.muted);
+  if(b>=1&&L.w){var a=b===1?seg(p,0.3,0.7):1;alpha(a);T('Reached only through sphere contracts: connection reference · schema · rules · access · owner',L.tx+L.tw,y+22,F(400,13,FS),C.group,'right');alpha(1);}
+  var bl=baseBlocks(),labs=L.w?BASE_W:BASE_T;
+  bl.forEach(function(k,i){
+    ctx.fillStyle=C.surface;rr(k.x,k.y,k.w,k.h,3);ctx.fill();ctx.strokeStyle=C.steel;ctx.lineWidth=1.5;ctx.stroke();
+    T(fit(labs[i][0],F(600,L.w?13:11.5),k.w-10),k.x+7,k.y+(L.w?24:17),F(600,L.w?13:11.5),C.ink);
+    T(fit(labs[i][1],F(400,L.w?12:11,FS),k.w-10),k.x+7,k.y+(L.w?42:33),F(400,L.w?12:11,FS),C.muted);
+    if(b>=1&&(L.w||i<4)){var a2=b===1?seg(p,0.3,0.7):1;alpha(a2);ctx.strokeStyle=C.group;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(k.x+k.w/2,k.y);ctx.lineTo(k.x+k.w/2,L.ground+4);ctx.stroke();
+      ctx.fillStyle=C.group;ctx.beginPath();ctx.arc(k.x+k.w/2,L.ground+5,3.5,0,Math.PI*2);ctx.fill();alpha(1);}
+    hit(k.x,k.y,k.w,k.h,'base',i);if(isSel('base',i))ring(k.x,k.y,k.w,k.h);
+  });
+  if(b>=1){var a3=b===1?seg(p,0.3,0.7):1;alpha(a3);ctx.fillStyle=C.group;ctx.fillRect(L.tx,L.ground+3,L.tw,2.5);alpha(1);}
+}
+function drawAnnex(b,p){
+  var on=b>=6?(b===6?seg(p,0.02,0.2):1):0;
+  var x=L.ax,w=L.aw,y,h;
+  if(L.w){y=L.ay;h=3*L.fh;}else{y=L.ay;h=86;}
+  // label
+  var lt=L.w?'DIGITAL BANK · acquired 2025':'DIGITAL BANK · acquired 2025';
+  T(lt,x,y-(L.w?12:8),F(700,L.w?13.5:12),C.glass);
+  if(L.w)T(on>0?'cloud core · now on group contracts':'cloud core · its own stack, no links',x,y-30,F(400,12.5,FS),C.muted);
+  ctx.fillStyle=on>0?C['glass-soft']:C.surface;ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle=C.glass;ctx.lineWidth=2;if(on<=0)ctx.setLineDash([6,5]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);
+  hit(x,y,w,h,'line','digital');
+  if(L.w){for(var i=1;i<3;i++){ctx.strokeStyle=C.glass;ctx.globalAlpha=.5;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y+i*L.fh);ctx.lineTo(x+w,y+i*L.fh);ctx.stroke();ctx.globalAlpha=1;}
+    // annex basement blocks
+    var by=L.base.y+34,bw=(w-10)/2;[['Cloud core','digital bank'],['KYC vendor','platform']].forEach(function(t,i){var bx=x+i*(bw+10);ctx.fillStyle=C.surface;rr(bx,by,bw,58,3);ctx.fill();ctx.strokeStyle=C.glass;ctx.lineWidth=1.5;ctx.stroke();T(t[0],bx+8,by+24,F(600,13),C.ink);T(t[1],bx+8,by+42,F(400,12,FS),C.muted);});
+  }
+  DIGL.sph.forEach(function(id){
+    var r=roomRect(id),s=SPH[id];
+    if(on<=0){T(s.n,r.x+(L.w?4:4),r.y+(L.w?26:26),F(500,L.w?13.5:12,FS),C.muted);
+      T(L.w?'no group contract yet':'no contract',r.x+(L.w?r.w-4:4),r.y+(L.w?26:42),F(400,L.w?12:11,FS),C.faint,L.w?'right':'left');return;}
+    alpha(on);var hl=b===6&&roomHL(id,b,p);
+    ctx.fillStyle=hl?C.cap:C.surface;rr(r.x,r.y,r.w,r.h,3);ctx.fill();ctx.strokeStyle=hl?C.cap:C.lsph;ctx.lineWidth=2;ctx.stroke();
+    var ink=hl?C['cap-ink']:C.ink;
+    T(s.n,r.x+8,r.y+(L.w?18:17),F(600,L.w?13.5:12),ink);
+    T(fit(s.c,F(500,L.w?12:10.5,FM),r.w-12),r.x+8,r.y+(L.w?35:34),F(500,L.w?12:10.5,FM),hl?C['cap-ink']:C.lsph);
+    alpha(1);hit(r.x,r.y,r.w,r.h,'sph',id);if(isSel('sph',id))ring(r.x,r.y,r.w,r.h);
+  });
+  if(isSel('line','digital'))ring(x,y,w,h);
+}
+function bridgePts(){
+  if(L.w){var ch=6*L.fh/8,tgt=L.ay+L.fh/2,k=Math.round((tgt-L.f0)/ch),y=L.f0+k*ch;if(y<L.ay+8)y+=ch;return [[L.ax,y],[L.core.x+L.core.w,y]];}
+  var x=L.tx+L.tw-4;return [[x,L.ay],[x,L.ground]];
+}
+function drawAcq(p){
+  var bp=bridgePts(),q=reduce.matches?1:seg(p,0.05,0.25);
+  ctx.save();ctx.globalAlpha=.3;drawPoly(bp,q,C.glass,L.w?14:8);ctx.restore();
+  drawPoly(bp,q,C.glass,2);
+  var labs=['sanctions-hit-closer','kyc-refresh-due','mule-link-check'];
+  labs.forEach(function(id,k){
+    var st=0.35+k*0.1,a=reduce.matches?1:seg(p,st,st+0.14);if(a<=0||a>=1)return;
+    var path,r=roomRect(DIGL.sph[k]);
+    if(L.w)path=[[L.core.x+L.core.w,bp[0][1]],[L.ax+20,bp[0][1]],[L.ax+20,r.y+r.h/2],[r.x+30,r.y+r.h/2]];
+    else path=[[bp[0][0],L.ground],[bp[0][0],L.ay-6],[r.x+r.w/2,L.ay-6],[r.x+r.w/2,r.y+10]];
+    var pt=polyAt(path,a);ctx.fillStyle=C.cap;rr(pt[0]-14,pt[1]-7,28,14,7);ctx.fill();
+  });
+  var weeks=L.w?['Wk 1–2 · contracts written','Wk 2 · group contracts change','Wk 3 · screening & KYC run','Wk 6 · 38 capsules live']:['Wk 1–2 contracts','Wk 3 KYC','Wk 6 · 38'];
+  var wx=L.ax;
+  weeks.forEach(function(s,k){
+    var f=F(600,L.w?12.5:11,FM),w2=tw(s,f)+16,x,y;
+    if(L.w){x=L.ax;y=L.f0+8+k*28;}else{x=wx;y=L.ay+96;wx+=w2+6;}
+    var a=reduce.matches?1:seg(p,0.1+k*0.2,0.2+k*0.2);if(a<=0)return;alpha(a);
+    ctx.fillStyle=C.surface;rr(x,y,w2,21,10.5);ctx.fill();ctx.strokeStyle=C.glass;ctx.lineWidth=1.5;ctx.stroke();T(s,x+8,y+15,f,C.ink);alpha(1);
+  });
+  drawRoute(C3,p,6);
+}
+function drawRoute(steps,p,b){
+  var n=steps.length,pts=steps.map(function(s){
+    if(s[0]==='an'){var r=roomRect(s[1]);if(L.w)return {x:r.x+r.w-14,y:r.y+r.h/2,bx:r.x+r.w-14,by:r.y+r.h/2,side:'a'};return {x:r.x+r.w/2,y:r.y,bx:r.x+r.w-10,by:r.y+12,side:'a'};}
+    return nodeOf(s);});
+  var prog=reduce.matches?1:clamp(p/0.82,0,1);
+  for(var i=0;i<n-1;i++){
+    var a=pts[i],c=pts[i+1],path=(a.side==='a'||c.side==='a')?annexPath(a,c):routeBetween(a,c);
+    var f=clamp(prog*(n-1)-i,0,1);
+    if(f>0){ctx.save();ctx.globalAlpha=.9;drawPoly(path,f,C.cap,3);ctx.restore();
+      if(f<1&&!reduce.matches){var pt=polyAt(path,f);ctx.fillStyle=C.cap;ctx.beginPath();ctx.arc(pt[0],pt[1],6,0,Math.PI*2);ctx.fill();}}
+  }
+  var R=L.w?11:9;
+  function same(u,v){return Math.abs(u.bx-v.bx)<2&&Math.abs(u.by-v.by)<2;}
+  for(var j=0;j<n;j++){
+    if(prog*(n-1)<j-0.001)continue;
+    var q=pts[j],dp=steps[j][0]==='dp',bx=q.bx,by=q.by,tot=0,idx=0;
+    for(var m=0;m<n;m++){if(same(pts[m],q)){if(m<j)idx++;tot++;}}
+    bx-=(tot-1-idx)*(R*2+3);
+    ctx.fillStyle=dp?C.ink:C.cap;ctx.beginPath();
+    if(dp)rr(bx-R,by-R,R*2,R*2,4);else ctx.arc(bx,by,R,0,Math.PI*2);
+    ctx.fill();ctx.strokeStyle=C.surface;ctx.lineWidth=2;ctx.stroke();
+    var lab=dp?'P':(b===4?(j===0?'•':String(j)):String(j+1));
+    T(lab,bx,by+(L.w?4.5:4),F(700,L.w?12.5:11,FM),dp?C.bg:C['cap-ink'],'center');
+  }
+}
+function sideCard(b,p){
+  if(!L.w||b===6||b===2)return;
+  var x=L.ax,y=L.f0,w=L.aw,h=L.ay-L.f0-48;
+  var a=reduce.matches?1:seg(p,0.05,0.2);
+  if(b===4||b===5){a=reduce.matches?1:seg(p,0.8,0.92);}
+  if(a<=0)return;alpha(a);
+  ctx.fillStyle=C.surface;rr(x,y,w,h,5);ctx.fill();
+  var edge=b===0?C.alert:(b===4||b===5||b===7)?C.ok:C['line-2'];
+  ctx.strokeStyle=edge;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=edge;ctx.fillRect(x,y+5,4,h-10);
+  var lx=x+16;
+  if(b===0){
+    T('TODAY',lx,y+24,F(600,12,FM),C.muted);
+    T('1,140',lx,y+72,F(700,46),C.alert);
+    wrap('open change tickets, queued line by line, each on its own core',F(400,14,FS),w-30).forEach(function(s,i){T(s,lx,y+98+i*19,F(400,14,FS),C['ink-2']);});
+    T('illustrative',lx,y+h-12,F(400,12,FS),C.faint);
+  }else if(b===4){
+    T('CLAIM OUTCOME',lx,y+24,F(600,12,FM),C.muted);
+    [['In scope','UK PSR file'],['Reimbursed','under £85k cap'],['Recovery','50% claim'],['Clock','5 business days']].forEach(function(r,i){T(r[0],lx,y+52+i*25,F(600,14),C.ink);T(r[1],x+w-14,y+52+i*25,F(400,13.5,FS),C.muted,'right');});
+    T('A person decides negligence',lx,y+h-14,F(600,13.5,FS),C.ok);
+  }else if(b===5){
+    T('ONE NUMBER',lx,y+24,F(600,12,FM),C.muted);
+    T('$231.4m',lx,y+64,F(700,36,FM),C.ok);
+    [['Credit lines','$186.0m'],['Open LCs','$31.2m'],['Intraday','$4.4m'],['Unsettled','$9.8m']].forEach(function(r,i){T(r[0],lx,y+90+i*17,F(400,13.5,FS),C['ink-2']);T(r[1],x+w-14,y+90+i*17,F(500,13,FM),C.ink,'right');});
+  }else if(b===7){
+    T('TWELVE MONTHS ON',lx,y+24,F(600,12,FM),C.muted);
+    [['214','capsules listed'],['58%','used by 2+ lines'],['0.4 s','exposure answer'],['0','run-time model calls']].forEach(function(r,i){T(r[0],lx,y+52+i*24,F(700,18),C.ok);T(r[1],lx+62,y+52+i*24,F(400,13.5,FS),C['ink-2']);});
+    T('illustrative',lx,y+h-9,F(400,12,FS),C.faint);
+  }else{
+    T('KEY',lx,y+24,F(600,12,FM),C.muted);
+    var items=[[C.group,'Group sphere · shared'],[C.lsph,'Line sphere · one line'],[C.cap,'Capsule · plain code'],[C.forge,'Forge · model, build time'],[C.glass,'Acquired digital bank']];
+    items.forEach(function(it,i){var yy=y+48+i*23;ctx.fillStyle=it[0];rr(lx,yy-11,16,14,3);ctx.fill();T(it[1],lx+26,yy,F(400,14,FS),C['ink-2']);});
+  }
+  alpha(1);
+}
+function drawInstalls(p){
+  var e=L.exch,cols=L.w?3:2,sw=(e.w-24-(cols-1)*6)/cols,sx=e.x+12+sw/2,sy=e.y+(L.w?31:28)+20;
+  INSTALL.forEach(function(q,k){
+    var st=0.15+k*0.11,a=reduce.matches?1:seg(p,st,st+0.12);if(a<=0||a>=1)return;
+    var i=lineIndex(q[0]),ty=floorY(i)+(L.w?58:60);
+    var path=[[sx,sy],[sx,L.f0-6],[riserX(),L.f0-6],[riserX(),ty],[L.lab.x+30,ty]];
+    var pt=polyAt(path,a);ctx.save();ctx.globalAlpha=.5;drawPoly(path,a,C.cap,2);ctx.restore();
+    ctx.fillStyle=C.cap;rr(pt[0]-22,pt[1]-8,44,16,8);ctx.fill();T(q[1],pt[0],pt[1]+4.5,F(600,11,FM),C['cap-ink'],'center');
+  });
+}
+function drawForgeSheet(p){
+  var x,y,w,h;
+  if(L.w){x=300;y=L.f0+6;w=850;h=6*L.fh-12;}else{x=8;y=L.f0+4;w=344;h=6*L.fh-8;}
+  var a=reduce.matches?1:seg(p,0,0.06);alpha(a);
+  ctx.save();ctx.shadowColor=C.bg;ctx.shadowBlur=24;ctx.fillStyle=C.sheet;rr(x,y,w,h,6);ctx.fill();ctx.restore();
+  alpha(a);ctx.strokeStyle=C.forge;ctx.lineWidth=2;rr(x,y,w,h,6);ctx.stroke();
+  var req='Every week, list each corporate client whose KYC review falls due in the next 60 days, by risk tier, and name the documents still missing.';
+  var code=['def refresh_due(c, policy, today):','  cycle = policy.cycle[c.risk_tier]','  due = add_months(c.last_review, cycle)','  if c.trigger_event: due = today','  missing = policy.missing_docs(c, today)','  if due <= today + days(60):','    return Due(c.id, due, missing)'];
+  var stepsT=[['Reads contract customer.v7',0.14],['Drafts the program',0.22],['Drafts 52 tests: golden, edge, permission',0.42],['Sandbox: 52 / 52 pass',0.62],['Data access: customer.v7 only',0.72],['Approved: Head of KYC Operations',0.84],['Published: kyc-refresh-due v1.0.0',0.93]];
+  var lx=x+(L.w?24:14),ly=y+(L.w?32:24),lw=L.w?380:w-28;
+  T(L.w?'REQUEST · KYC OPS · CORPORATE BANKING · SINGAPORE':'REQUEST · KYC OPS · CORPORATE · SG',lx,ly,F(600,L.w?12:11,FM),C.forge);
+  var typ=reduce.matches?1:seg(p,0.02,0.14),nch=Math.floor(req.length*typ),rq=req.slice(0,nch);
+  var lines=wrap(rq,F(500,L.w?18:14.5),lw);lines.forEach(function(s,i){T(s,lx,ly+(L.w?30:24)+i*(L.w?25:20),F(500,L.w?18:14.5),C.ink);});
+  // steps
+  var sy=L.w?ly+150:ly+104;
+  stepsT.forEach(function(st,i){
+    var on=reduce.matches||p>=st[1];var yy=sy+i*(L.w?27:21);
+    ctx.fillStyle=on?C.ok:C.line;ctx.beginPath();ctx.arc(lx+8,yy-5,L.w?8:7,0,Math.PI*2);ctx.fill();
+    if(on)T('✓',lx+8,yy-1,F(700,L.w?11:10,FS),C.bg,'center');
+    T(fit(st[0],F(on?600:400,L.w?15:12.5,FS),lw-24),lx+24,yy,F(on?600:400,L.w?15:12.5,FS),on?C.ink:C.faint);
+  });
+  // code
+  var cx,cy,cw,chh;
+  if(L.w){cx=x+430;cy=y+22;cw=w-454;chh=200;}else{cx=x+12;cy=sy+7*21-4;cw=w-24;chh=128;}
+  ctx.fillStyle=C.code;rr(cx,cy,cw,chh,4);ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.stroke();
+  T('capsule · kyc-refresh-due.py',cx+12,cy+(L.w?20:16),F(500,L.w?12:10.5,FM),C.muted);
+  var cl=reduce.matches?code.length:Math.floor(code.length*seg(p,0.18,0.4));
+  for(var i=0;i<cl;i++){T(code[i],cx+12,cy+(L.w?46:31)+i*(L.w?21:14.5),F(500,L.w?13.5:10.5,FM),i===0?C.group:C['ink-2']);}
+  // tests
+  var tx=cx,ty=L.w?cy+chh+30:cy+chh+20,twd=cw;
+  var tp=reduce.matches?1:seg(p,0.42,0.62),passed=Math.round(52*tp);
+  T('Tests',tx,ty,F(600,L.w?14:12.5),C.ink);
+  T(passed+' / 52 passed',tx+twd,ty,F(600,L.w?14:12.5,FM),passed===52?C.ok:C.muted,'right');
+  ctx.fillStyle=C['surface-2'];rr(tx,ty+8,twd,12,6);ctx.fill();
+  ctx.fillStyle=C.ok;if(tp>0){rr(tx,ty+8,Math.max(12,twd*tp),12,6);ctx.fill();}
+  T('golden 31 · edge 15 · permission 6',tx,ty+(L.w?40:33),F(400,L.w?13:11.5,FM),C.muted);
+  if(L.w||true){
+    var my=L.w?ty+66:ty+40;
+    if(reduce.matches||p>0.84){
+      var ms=L.w?'manifest: sphere customer.v7 · owner Head of KYC Operations · runtime llm_calls: none':'runtime llm_calls: none';
+      ctx.fillStyle=C['cap-soft'];rr(tx,my,twd,L.w?50:22,4);ctx.fill();ctx.strokeStyle=C.cap;ctx.lineWidth=1.5;ctx.stroke();
+      if(L.w){var ml=wrap(ms,F(500,13,FM),twd-20);ml.slice(0,2).forEach(function(s,i){T(s,tx+10,my+20+i*19,F(500,13,FM),C.ink);});}
+      else T(ms,tx+10,my+15.5,F(600,11.5,FM),C.ink);
+    }
+  }
+  alpha(1);
+}
+
+/* ---------------- narration + explore ---------------- */
+var narr=document.getElementById('narr'),beatsEl=document.getElementById('beats');
+BEATS.forEach(function(bt,i){var bb=document.createElement('button');bb.type='button';bb.className='beat';bb.textContent=(i+1)+' '+bt.k;bb.addEventListener('click',function(){go(i,true);});beatsEl.appendChild(bb);});
+function renderNarr(){
+  var bt=BEATS[beat],h='<div class="k">Beat '+(beat+1)+' of '+BEATS.length+' · '+bt.k+'</div><h3>'+esc(bt.t)+'</h3>';
+  if(bt.p)h+='<p>'+esc(bt.p)+'</p>';
+  if(bt.steps){h+='<ol>';var st=bt.steps,off=beat===4?1:0;st.slice(off).forEach(function(s){h+='<li'+(s[0]==='dp'?' class="dp"':'')+'><div><b>'+esc(s[2])+'</b><br><span class="tag">'+esc(s[3])+'</span></div></li>';});h+='</ol>';
+    if(beat===4)h+='<p class="illus">Badge • marks where the claim enters. Numbers in the drawing match the steps. Every run is plain code; 0 model calls.</p>';
+    else h+='<p class="illus">Numbers in the drawing match the steps. Every run is plain code; 0 model calls.</p>';}
+  if(bt.kpi){h+='<div class="kpis">';KPI.forEach(function(k){h+='<div><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>';});h+='</div><p class="illus">All outcome figures are illustrative.</p>';}
+  narr.innerHTML=h;
+  Array.prototype.forEach.call(beatsEl.children,function(c,i){if(i===beat)c.setAttribute('aria-current','step');else c.removeAttribute('aria-current');});
+}
+var xlist=document.getElementById('xlist'),detail=document.getElementById('detail');
+var XITEMS=[['line','retail','Retail'],['line','cards','Cards'],['line','sme','SME'],['line','corporate','Corporate & TB'],['line','wealth','Wealth'],['line','markets','Markets ops'],['line','digital','Digital bank']]
+  .concat(GORDER.map(function(id){return ['sph',id,SPH[id].n];}))
+  .concat([['cap','kyc-refresh-due','kyc-refresh-due'],['forge','forge','The Forge']]);
+XITEMS.forEach(function(it){var bb=document.createElement('button');bb.type='button';bb.className='xbtn'+(it[0]==='sph'?' g':'');bb.textContent=it[2];bb.setAttribute('aria-pressed','false');bb.dataset.t=it[0];bb.dataset.i=it[1];bb.addEventListener('click',function(){select(it[0],it[1]);});xlist.appendChild(bb);});
+function capsOn(sid){var o=[];for(var k in CAP)if(CAP[k].s===sid)o.push(CAP[k].n);return o;}
+function capsFor(ab){var o=0;for(var k in CAP)if(CAP[k].u.indexOf(ab)>=0)o++;return o;}
+function select(type,id){
+  sel={type:type,id:id};var h='';
+  if(type==='line'){var ln=id==='digital'?DIGL:LINES[lineIndex(id)];
+    h='<h4>'+esc(ln.name)+'</h4><div class="id">'+ln.n+' countries · '+ln.sph.length+' line sphere'+(ln.sph.length>1?'s':'')+'</div><p style="margin-top:6px">'+esc(ln.note)+'</p><dl>'+
+      '<dt>Spheres</dt><dd>'+ln.sph.map(function(s){return esc(SPH[s].n)+' <span class="mono">'+SPH[s].c+'</span>';}).join('<br>')+'</dd>'+
+      '<dt>Legacy</dt><dd>'+esc(ln.legacy)+'</dd>'+
+      (ln.bk?'<dt>Backlog</dt><dd>'+ln.bk[0]+' tickets today → '+ln.bk[1]+' after twelve months (illustrative)</dd>':'')+
+      '<dt>Capsules</dt><dd>'+capsFor(ln.ab)+' of the 24 shown are installed here; '+ln.inst+' in its catalogue at twelve months (illustrative)</dd></dl>';}
+  else if(type==='sph'){var s=SPH[id];
+    h='<h4>'+esc(s.n)+'</h4><div class="id">'+s.c+(s.c2?' → '+s.c2+' after the acquisition':'')+' · '+(s.g?'group sphere':'line sphere')+'</div><dl>'+
+      '<dt>Owner</dt><dd>'+esc(s.o)+'</dd><dt>Sources</dt><dd>'+esc(s.src)+' (connection references, read in place)</dd><dt>Holds</dt><dd>'+esc(s.r)+'</dd>'+
+      '<dt>Capsules</dt><dd>'+(capsOn(id).length?capsOn(id).map(esc).join(', '):'Capsules arrive as the line forges them')+'</dd></dl>';}
+  else if(type==='cap'){var c=CAP[id];
+    h='<h4>'+esc(c.n)+'</h4><div class="id">'+c.id+' · '+c.k+' · '+SPH[c.s].c+'</div><p style="margin-top:6px">'+esc(c.note)+'</p><dl>'+
+      '<dt>Used by</dt><dd>'+c.u.map(function(u){return ABBR[u];}).join(', ')+'</dd><dt>Tests</dt><dd>'+c.t+' / '+c.t+' passed before every deploy</dd><dt>Runtime</dt><dd>llm_calls: none</dd>'+
+      (id==='kyc-refresh-due'?'<dt>Policy files</dt><dd>SG, UK, CH, KE, IE, HK: review cycles per risk tier and required documents</dd>':'')+'</dl>';}
+  else if(type==='forge'){h='<h4>The Forge</h4><div class="id">build time only</div><p style="margin-top:6px">The only place a model runs. It takes a plain-English request against one sphere, reads the contract, drafts a program and its tests, runs them in a sandbox, checks data access against the contract, and hands the result to a named owner. It also regenerates capsules when a rule or a contract changes.</p>';}
+  else if(type==='base'){var lb=BASE_W[id];h='<h4>'+esc(BASE_FULL[id])+'</h4><div class="id">legacy estate · '+esc(lb[1])+'</div><p style="margin-top:6px">'+esc(BASE_INFO[id])+' It stays where it is. Spheres reach it through contracts; capsules never touch it directly.</p>';}
+  detail.innerHTML=h;
+  Array.prototype.forEach.call(xlist.children,function(bb){bb.setAttribute('aria-pressed',bb.dataset.t===type&&bb.dataset.i===String(id)?'true':'false');});
+  draw();
+}
+function canvasPt(ev){var r=cv.getBoundingClientRect();return {x:(ev.clientX-r.left)/S,y:(ev.clientY-r.top)/S};}
+function hitAt(pt){for(var i=hits.length-1;i>=0;i--){var hh=hits[i];if(pt.x>=hh.x&&pt.x<=hh.x+hh.w&&pt.y>=hh.y&&pt.y<=hh.y+hh.h)return hh;}return null;}
+cv.addEventListener('click',function(ev){var hh=hitAt(canvasPt(ev));if(hh)select(hh.type,hh.id);});
+cv.addEventListener('mousemove',function(ev){cv.style.cursor=hitAt(canvasPt(ev))?'pointer':'default';});
+
+/* ---------------- controls + loop ---------------- */
+var bPlay=document.getElementById('bPlay');
+function setPlaying(v){playing=v;bPlay.textContent=v?'Pause':'Play';bPlay.setAttribute('aria-pressed',v?'true':'false');if(v){last=performance.now();requestAnimationFrame(tick);}}
+function go(i,user){beat=(i+BEATS.length)%BEATS.length;tms=(user&&!playing)||reduce.matches?BEATS[beat].d:0;renderNarr();draw();}
+document.getElementById('bBack').addEventListener('click',function(){go(beat-1,true);});
+document.getElementById('bNext').addEventListener('click',function(){go(beat+1,true);});
+bPlay.addEventListener('click',function(){if(!playing&&tms>=BEATS[beat].d)tms=0;setPlaying(!playing);});
+cv.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(beat+1,true);e.preventDefault();}else if(e.key==='ArrowLeft'){go(beat-1,true);e.preventDefault();}else if(e.key===' '){bPlay.click();e.preventDefault();}});
+function tick(now){
+  if(!playing)return;
+  var dt=Math.min(64,now-last);last=now;
+  if(visible){tms+=dt;flow+=dt/1000;
+    if(tms>=BEATS[beat].d+900){beat=(beat+1)%BEATS.length;tms=0;renderNarr();}
+    draw();}
+  requestAnimationFrame(tick);
+}
+function retheme(){readTokens();draw();}
+if(mq.addEventListener)mq.addEventListener('change',retheme);else if(mq.addListener)mq.addListener(retheme);
+new MutationObserver(retheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+var rzT=null;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){layout();draw();},80);});
+layout();renderNarr();draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();draw();});
+var started=false;
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;
+  if(visible&&!started&&!reduce.matches){started=true;tms=BEATS[0].d*0.25;setPlaying(true);}}).observe(cv);}
+else if(!reduce.matches){started=true;setPlaying(true);}
+window.__stage={go:function(i,p){playing=false;bPlay.textContent='Play';beat=i;tms=BEATS[i].d*(p==null?1:p);renderNarr();draw();},select:select};
+})();
+</script>
+
+</body>
+</html>

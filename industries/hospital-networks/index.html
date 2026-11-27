@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Hospital Networks</title>
+<meta name="description" content="A whole hospital group on the Compile-Once Enterprise: 70 hospitals in five countries, pharmacy, diagnostics, home care and an acquisition, with one tested capsule reused everywhere. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/hospital-networks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Hospital Networks">
+<meta property="og:description" content="A whole hospital group on the Compile-Once Enterprise: 70 hospitals in five countries, pharmacy, diagnostics, home care and an acquisition, with one tested capsule reused everywhere. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/hospital-networks/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/hospital-networks/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+/* Visual world: a multi-scale zoom. Group across five countries -> one city -> one campus -> one ward, and back out.
+   Cobalt = run time (capsules, plain code). Amber = build time (the Forge, the only place a model runs).
+   Violet = group spheres, shared by every line. Teal-blue = business-line spheres. Rose = something broken or unmapped. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#E9EDF2; --line:#D6DCE4; --line-strong:#A8B3C1;
+  --ink:#121C2A; --muted:#4A5768; --faint:#768395;
+  --cap:#2152D9; --cap-soft:#E0E8FC; --cap-ink:#FFFFFF;
+  --forge:#A35605; --forge-soft:#FAEBD7;
+  --grp:#6A44BE; --grp-soft:#ECE6F8;
+  --lsp:#0E6F82; --lsp-soft:#DBEDF1;
+  --alert:#BB2F4E; --alert-soft:#FAE2E7;
+  --ok:#1D7552; --ok-soft:#DCF0E6;
+  --land:#E2E7EE; --grid:#D3DAE3; --canvas:#F8FAFC; --dot:#8592A4; --code-bg:#EEF2F7;
+  --shadow:rgba(18,28,42,.10);
+  --f-sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,"Cascadia Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1018; --surface:#101925; --surface-2:#162231; --line:#223146; --line-strong:#36495F;
+    --ink:#E5ECF4; --muted:#9DABBC; --faint:#6F7F93;
+    --cap:#7FA2FF; --cap-soft:#16254A; --cap-ink:#081226;
+    --forge:#F0AE55; --forge-soft:#33240F;
+    --grp:#B99BFF; --grp-soft:#231B40;
+    --lsp:#5DC4D6; --lsp-soft:#0E2C34;
+    --alert:#FF8AA0; --alert-soft:#3A1520;
+    --ok:#63D19F; --ok-soft:#0F2E22;
+    --land:#162232; --grid:#1D2A3B; --canvas:#0D1520; --dot:#5F6F84; --code-bg:#08101A;
+    --shadow:rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1018; --surface:#101925; --surface-2:#162231; --line:#223146; --line-strong:#36495F;
+  --ink:#E5ECF4; --muted:#9DABBC; --faint:#6F7F93;
+  --cap:#7FA2FF; --cap-soft:#16254A; --cap-ink:#081226;
+  --forge:#F0AE55; --forge-soft:#33240F;
+  --grp:#B99BFF; --grp-soft:#231B40;
+  --lsp:#5DC4D6; --lsp-soft:#0E2C34;
+  --alert:#FF8AA0; --alert-soft:#3A1520;
+  --ok:#63D19F; --ok-soft:#0F2E22;
+  --land:#162232; --grid:#1D2A3B; --canvas:#0D1520; --dot:#5F6F84; --code-bg:#08101A;
+  --shadow:rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-sans)}
+.page{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 8px;overflow-x:clip}
+.in{max-width:1240px;margin:0 auto}
+a{color:var(--cap)}
+:focus-visible{outline:3px solid var(--cap);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+code{font-family:var(--f-mono);font-size:.9em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
+.brand b{font:700 1rem var(--f-sans);letter-spacing:.01em}
+.brand span{color:var(--muted);font-size:.9rem}
+.tbtn{font:500 .88rem var(--f-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tbtn:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;padding-block:56px 48px;align-items:start}
+.kicker{font:600 .82rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--alert);margin-bottom:18px}
+.hero h1{font:600 clamp(2.1rem,4.6vw,3.6rem)/1.08 var(--f-serif);letter-spacing:-.015em}
+.hero h1 .gap{display:block;margin-top:.28em;color:var(--cap)}
+.hero .lead{font-size:1.18rem;color:var(--muted);margin-top:26px;max-width:40em}
+.hero .lead b{color:var(--ink);font-weight:600}
+.credit{margin-top:22px;font-size:.95rem;color:var(--ink)}
+.credit b{font-weight:600}
+.fict{margin-top:10px;font-size:.88rem;color:var(--faint)}
+.vitals{border-left:2px solid var(--ink);padding-left:24px;display:grid;gap:22px;margin-top:6px}
+.vital{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;align-items:baseline}
+.vital .n{font:600 1.7rem/1 var(--f-mono);color:var(--ink);letter-spacing:-.02em}
+.vital p{font-size:.95rem;color:var(--muted);line-height:1.45}
+.vital sup a,.pain sup a{text-decoration:none;font:500 .72rem var(--f-mono);color:var(--faint)}
+.vh{font:600 .78rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+
+/* sections */
+.sec{padding-block:56px;border-top:1px solid var(--line)}
+.eyebrow{font:600 .8rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.sec h2{font:600 clamp(1.6rem,3vw,2.3rem)/1.15 var(--f-serif);letter-spacing:-.01em;max-width:30em}
+.sec .lede{color:var(--muted);margin-top:14px;max-width:46em;font-size:1.05rem}
+
+/* group map */
+.gmap{margin-top:34px;display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:22px;align-items:stretch}
+.gcol{min-width:0}
+.ghead{font:600 .78rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.where{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.wrow{padding:10px 0;border-top:1px solid var(--line)}
+.wrow:first-of-type{border-top:0;padding-top:0}
+.wrow b{font-weight:600;font-size:1rem}
+.wrow .c{display:block;font-size:.85rem;color:var(--muted)}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}
+.dots i{width:9px;height:9px;border-radius:2px;background:var(--dot)}
+.dots i.aq{background:transparent;border:1.5px dashed var(--alert)}
+.wrow em{font-style:normal;font:500 .82rem var(--f-mono);color:var(--muted)}
+.gsum{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 .85rem/1.5 var(--f-mono);color:var(--muted)}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gl{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--lsp);border-radius:12px;padding:14px 14px 12px;min-width:0}
+.gl h4{font:600 1rem/1.25 var(--f-sans)}
+.gl p{font-size:.86rem;color:var(--muted);margin-top:5px;line-height:1.45}
+.sys{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.sys li{font:500 .74rem/1.3 var(--f-mono);background:var(--surface-2);color:var(--muted);border-radius:5px;padding:3px 6px}
+.rail{margin-top:12px;border:1px solid var(--grp);border-radius:12px;background:var(--grp-soft);padding:12px 14px}
+.rail .rh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.rail .rh b{font:600 .95rem var(--f-sans);color:var(--grp)}
+.rail .rh span{font-size:.84rem;color:var(--muted)}
+.rail ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.rail li{background:var(--surface);border-radius:8px;padding:8px 8px;font-size:.84rem;font-weight:500;line-height:1.3;text-align:center;min-width:0}
+.legacy{margin-top:10px;font-size:.86rem;color:var(--muted)}
+.legacy b{color:var(--ink);font-weight:600}
+.side{display:grid;gap:12px;align-content:start}
+.acq{border:1.5px dashed var(--alert);border-radius:14px;padding:16px;background:var(--surface)}
+.acq .t{font:600 .78rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--alert)}
+.acq h4{font:600 1.05rem/1.3 var(--f-sans);margin-top:6px}
+.acq p{font-size:.88rem;color:var(--muted);margin-top:6px;line-height:1.5}
+.partners{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.partners ul{margin:6px 0 0;padding-left:18px;font-size:.88rem;color:var(--muted);line-height:1.55}
+
+/* signature */
+.sig .stage{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) 320px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.cwrap{position:relative;min-width:0;background:var(--canvas)}
+#cv{display:block;width:100%;height:560px;cursor:default;touch-action:manipulation}
+.panel{border-left:1px solid var(--line);padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.bk{font:600 .78rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.panel h3{font:600 1.25rem/1.25 var(--f-serif)}
+.panel .bd{font-size:.95rem;color:var(--muted);line-height:1.55}
+.det{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;min-height:7.5em}
+.det .dk{font:600 .74rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cap)}
+.det h4{font:600 1rem/1.3 var(--f-sans);margin-top:4px}
+.det p{font-size:.9rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.det .hint{font-size:.88rem;color:var(--faint)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.cb{font:500 .9rem var(--f-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+.cb:hover{border-color:var(--ink)}
+.cb.pp{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:96px}
+.beats{display:flex;flex-wrap:wrap;gap:6px}
+.bt{font:500 .84rem var(--f-sans);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.bt b{font:600 .78rem var(--f-mono);margin-right:6px;color:var(--faint)}
+.bt[aria-current="step"]{color:var(--ink);border-color:var(--cap);background:var(--cap-soft)}
+.bt[aria-current="step"] b{color:var(--cap)}
+.explore{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.explore .el{font-size:.88rem;color:var(--muted);margin-right:4px}
+.lc{font:500 .84rem var(--f-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:36px}
+.lc[aria-pressed="true"]{border-color:var(--lsp);background:var(--lsp-soft)}
+.note{font-size:.84rem;color:var(--faint);margin-top:10px}
+
+/* pains */
+.pains{margin-top:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.pain{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.pain .fig{font:600 1.55rem/1.05 var(--f-mono);letter-spacing:-.02em;color:var(--alert);padding-top:2px;overflow-wrap:anywhere}
+.pain .fig small{display:block;font:500 .72rem/1.3 var(--f-mono);letter-spacing:0;color:var(--faint);margin-top:6px}
+.pain h3{font:600 1.06rem/1.3 var(--f-sans)}
+.pain p{font-size:.95rem;color:var(--muted);margin-top:6px;line-height:1.55}
+.pain .with{color:var(--ink);margin-top:10px;padding-left:12px;border-left:3px solid var(--cap)}
+.pain .with b{color:var(--cap);font-weight:600}
+.pain .with.stay{border-left-color:var(--forge)}
+.pain .with.stay b{color:var(--forge)}
+
+/* compile-once map */
+.tiers{margin-top:32px;display:grid;gap:14px}
+.tier{border-radius:14px;padding:16px;background:var(--surface);border:1px solid var(--line)}
+.tier .th{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.tier .th b{font:600 1rem var(--f-sans)}
+.tier .th span{font-size:.86rem;color:var(--muted)}
+.tier.g{border-color:var(--grp)}
+.tier.g .th b{color:var(--grp)}
+.tier.l .th b{color:var(--lsp)}
+.sphs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.tier.g .sphs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tier.l .sphs{grid-template-columns:repeat(7,minmax(0,1fr))}
+.sph{border-radius:10px;padding:10px 10px 9px;min-width:0}
+.tier.g .sph{background:var(--grp-soft)}
+.tier.l .sph{background:var(--lsp-soft)}
+.sph b{display:block;font-size:.92rem;font-weight:600;line-height:1.25}
+.sph code{display:block;font:500 .8rem var(--f-mono);margin-top:3px}
+.tier.g .sph code{color:var(--grp)}
+.tier.l .sph code{color:var(--lsp)}
+.sph span{display:block;font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.35}
+.capgrid{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.cgrp h3{font:600 .8rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-bottom:8px;border-bottom:1px solid var(--line-strong)}
+.crow{display:grid;grid-template-columns:minmax(0,1.5fr) 6.4em minmax(0,1fr) 112px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.crow code{font:500 .86rem var(--f-mono);color:var(--cap);overflow-wrap:anywhere}
+.crow .k{font:500 .74rem var(--f-mono);color:var(--muted);background:var(--surface-2);border-radius:5px;padding:2px 6px;justify-self:start}
+.crow .s{font:500 .8rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
+.use{display:flex;gap:3px;justify-self:end}
+.use i{width:11px;height:11px;border-radius:3px;border:1px solid var(--line-strong)}
+.use i.on{background:var(--cap);border-color:var(--cap)}
+.crow.re code::after{content:"reused";margin-left:8px;font:600 .66rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ok);vertical-align:2px}
+.ukey{margin-top:14px;font-size:.84rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.ukey .use{justify-self:auto}
+.consts{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cst{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.cst .n{font:600 .76rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cap)}
+.cst h3{font:600 1.08rem/1.3 var(--f-sans);margin-top:6px}
+.cst .x{font-size:.86rem;color:var(--muted);margin-top:4px}
+.cst ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+.cst li{counter-increment:s;position:relative;padding:0 0 12px 34px;font-size:.88rem;line-height:1.45}
+.cst li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:6px;background:var(--cap-soft);color:var(--cap);font:600 .76rem/22px var(--f-mono);text-align:center}
+.cst li:not(:last-child)::after{content:"";position:absolute;left:10.5px;top:24px;bottom:2px;border-left:1px solid var(--line-strong)}
+.cst li code{font:500 .84rem var(--f-mono);color:var(--cap)}
+.cst li span{color:var(--muted)}
+.cst li.dp{counter-increment:none}
+.cst li.dp::before{content:"P";background:var(--forge-soft);color:var(--forge)}
+.cst li.dp b{color:var(--forge);font-weight:600}
+.cst .res{margin-top:4px;padding-top:10px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+
+/* people + edges */
+.two{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{padding:18px 0;border-top:1px solid var(--line)}
+.item h3{font:600 1.04rem/1.3 var(--f-sans)}
+.item p{font-size:.95rem;color:var(--muted);margin-top:6px;line-height:1.55}
+.item .who{font:500 .8rem var(--f-mono);color:var(--lsp);margin-top:4px}
+
+/* CTA */
+.cta{padding-block:64px;border-top:1px solid var(--line)}
+.ctabox{background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px}
+.ctabox h2{font:600 clamp(1.7rem,3.2vw,2.5rem)/1.12 var(--f-serif)}
+.ctabox .lede{color:var(--muted);margin-top:16px;font-size:1.04rem}
+.btn-li{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--cap);color:var(--cap-ink);text-decoration:none;font:600 1rem var(--f-sans);padding:14px 22px;border-radius:12px}
+.btn-li:hover{filter:brightness(1.08)}
+.btn-li svg{width:18px;height:18px;fill:currentColor}
+.pilot{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pilot li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.pilot li:first-child{border-top:0;padding-top:0}
+.pilot .w{font:600 .86rem var(--f-mono);color:var(--cap);padding-top:2px}
+.pilot b{font-weight:600}
+.pilot p{font-size:.92rem;color:var(--muted);margin-top:3px;line-height:1.5}
+.il{font:500 .8rem var(--f-mono);color:var(--faint);margin-top:14px;display:block}
+
+/* sources + footer */
+.sources{padding-block:40px 30px;border-top:1px solid var(--line-strong)}
+.sources h2{font:600 1.2rem var(--f-sans)}
+.sources ol{margin:14px 0 0;padding-left:1.7em;columns:2;column-gap:44px;font-size:.86rem;color:var(--muted)}
+.sources li{break-inside:avoid;margin-bottom:8px;overflow-wrap:anywhere}
+.sources li a{color:var(--ink)}
+.foot{border-top:1px solid var(--line);padding-block:22px 34px;font-size:.88rem;color:var(--muted);display:grid;gap:6px}
+.foot a{color:var(--ink)}
+
+@media (max-width:1100px){
+  .gmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gmap .core{grid-column:1 / -1;order:-1}
+  .tier.g .sphs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tier.l .sphs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .consts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:40px 36px}
+  .sig .stage{grid-template-columns:minmax(0,1fr)}
+  .panel{border-left:0;border-top:1px solid var(--line)}
+  .det{min-height:0}
+  .pains,.two,.capgrid{grid-template-columns:minmax(0,1fr)}
+  .ctabox{grid-template-columns:minmax(0,1fr);padding:26px 20px;gap:30px}
+  .sources ol{columns:1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .top{padding-block:14px}
+  .brand span{display:none}
+  .gmap{grid-template-columns:minmax(0,1fr)}
+  .lines{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rail ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rail li{text-align:left}
+  .tier.g .sphs,.tier.l .sphs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pain{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pain .fig{font-size:1.4rem}
+  .pain .fig small{display:inline;margin:0 0 0 8px}
+  .crow{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .crow .s{grid-column:1}
+  .crow .use{grid-column:2;grid-row:2}
+  .vital{grid-template-columns:minmax(0,1fr);gap:4px}
+  .bt span{display:none}
+  .bt b{margin-right:0}
+  .sec{padding-block:44px}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="page">
+<div class="in">
+
+<header class="top">
+  <div class="brand"><b>The Compile-Once Enterprise</b><span>Hospital networks · enterprise-wide concept</span></div>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+</header>
+
+<section class="hero" aria-labelledby="h1">
+  <div style="min-width:0">
+    <p class="kicker">US hospitals · 2025 · expenses vs prices</p>
+    <h1 id="h1">Hospital costs rose 7.5% in 2025, more than twice as fast as prices.<span class="gap">A hospital group can't close that gap one hospital at a time.</span></h1>
+    <p class="lead">Every hospital, lab, clinic and pharmacy in a group rebuilds the same reports, checks and rules in its own systems, in its own country. <b>Compile-Once</b> builds each one once, as a small tested program, and runs it everywhere in the group. <b>The LLM builds. Code runs.</b></p>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <p class="fict">Ashwick Health Network is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <div class="vitals" aria-label="Industry figures">
+    <p class="vh">What leaders are carrying into 2027</p>
+    <div class="vital"><span class="n">+9.9%</span><p>US hospital supply expenses in 2025. Drug expenses rose 13.6%.<sup><a href="#s-1">1</a></sup></p></div>
+    <div class="vital"><span class="n">41%</span><p>of US providers say at least one claim in ten is denied, up from 30% in 2022.<sup><a href="#s-2">2</a></sup></p></div>
+    <div class="vital"><span class="n">1 in 4</span><p>admitted US emergency patients waited four hours or more for a bed, even outside winter peaks.<sup><a href="#s-3">3</a></sup></p></div>
+    <div class="vital"><span class="n">11M</span><p>health workers short worldwide by 2030, on the WHO's projection.<sup><a href="#s-4">4</a></sup></p></div>
+  </div>
+</section>
+
+<section class="sec" id="group" aria-labelledby="group-h">
+  <p class="eyebrow">Meet the group</p>
+  <h2 id="group-h">Ashwick Health Network: 70 hospitals, eight business lines, one shared spine</h2>
+  <p class="lede">A fictional group the size of the largest real ones. Five countries, four different EHRs inherited from earlier deals, and a six-hospital chain that joined this year. Every figure about Ashwick is illustrative.</p>
+
+  <div class="gmap">
+    <div class="gcol where" aria-label="Countries">
+      <p class="ghead">Where</p>
+      <div class="wrow"><b>United States</b><span class="c">Chicago · Houston · Phoenix · Midwest</span><div class="dots" data-n="22" data-a="6"></div><em>22 hospitals + 6 acquired</em></div>
+      <div class="wrow"><b>United Kingdom</b><span class="c">Manchester · Leeds · Bristol</span><div class="dots" data-n="12"></div><em>12 hospitals</em></div>
+      <div class="wrow"><b>Netherlands</b><span class="c">Rotterdam · Utrecht · Eindhoven</span><div class="dots" data-n="9"></div><em>9 hospitals</em></div>
+      <div class="wrow"><b>United Arab Emirates</b><span class="c">Dubai · Abu Dhabi · Sharjah</span><div class="dots" data-n="12"></div><em>12 hospitals</em></div>
+      <div class="wrow"><b>Singapore</b><span class="c">Central · East · West</span><div class="dots" data-n="9"></div><em>9 hospitals</em></div>
+      <p class="gsum">310 clinics · 46 labs · 420 pharmacies<br>~68,000 staff · 2 college campuses</p>
+    </div>
+
+    <div class="gcol core">
+      <p class="ghead">Business lines and the legacy each one runs</p>
+      <div class="lines">
+        <article class="gl"><h4>Hospitals</h4><p>Acute and specialty care, 41 emergency departments, 9,800 beds.</p><ul class="sys"><li>EHR ×4</li><li>ADT · bed board</li><li>theatre system</li></ul></article>
+        <article class="gl"><h4>Outpatient clinics</h4><p>310 clinics and day-surgery centres, the front door for referrals.</p><ul class="sys"><li>practice mgmt</li><li>scheduling</li></ul></article>
+        <article class="gl"><h4>Diagnostics and labs</h4><p>46 labs, 380 collection points, imaging centres that also serve outside doctors.</p><ul class="sys"><li>LIS</li><li>RIS · PACS</li></ul></article>
+        <article class="gl"><h4>Retail pharmacy</h4><p>420 pharmacies in the US, UK and UAE, plus hospital dispensaries.</p><ul class="sys"><li>dispensing</li><li>POS · stock</li></ul></article>
+        <article class="gl"><h4>Telehealth</h4><p>Video consults and e-prescribing in all five countries.</p><ul class="sys"><li>video platform</li><li>e-Rx</li></ul></article>
+        <article class="gl"><h4>Home care</h4><p>Nursing and rehab at home in four countries, the step after discharge.</p><ul class="sys"><li>visit scheduling</li><li>mobile notes</li></ul></article>
+        <article class="gl"><h4>College of Nursing and Medicine</h4><p>Two campuses, Rotterdam and Dubai. Students train on the group's wards.</p><ul class="sys"><li>student records</li><li>LMS</li></ul></article>
+        <article class="gl"><h4>Insurance and TPA desk</h4><p>Runs health plans and third-party administration in the UAE and US.</p><ul class="sys"><li>adjudication</li><li>pre-auth</li></ul></article>
+      </div>
+      <div class="rail">
+        <div class="rh"><b>Shared functions, used by every line</b><span>one group, many ledgers</span></div>
+        <ul><li>Revenue cycle</li><li>Procurement and supply chain</li><li>HR and rostering</li><li>Finance</li><li>Quality and accreditation</li><li>Legal and compliance</li><li>IT and cyber</li></ul>
+      </div>
+      <p class="legacy"><b>Group legacy:</b> three ERP instances, six rostering tools, two data warehouses, one ticket queue with 1,860 open change requests (illustrative).</p>
+    </div>
+
+    <div class="gcol side">
+      <div class="acq">
+        <p class="t">Acquired in 2026</p>
+        <h4>A six-hospital regional chain in the US Midwest</h4>
+        <p>Its own EHR, its own ERP, its own rostering and quality reports. The board wants it reporting as part of the group within one quarter.</p>
+      </div>
+      <div class="partners">
+        <p class="ghead">Partners at the edges</p>
+        <ul>
+          <li>About 200 payers and insurers, each with its own rules</li>
+          <li>National health-record programmes and claims exchanges</li>
+          <li>Group purchasing organisations, distributors, device makers</li>
+          <li>Universities and placement partners for the college</li>
+          <li>Accreditation bodies and regulators in five countries</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sig" id="zoom" aria-labelledby="zoom-h">
+  <p class="eyebrow">The signature animation · eight beats</p>
+  <h2 id="zoom-h">From the group to one ward, and back out to seventy hospitals</h2>
+  <p class="lede">Zoom from five countries to one city, one campus and one ward. A ward manager's request becomes a tested capsule there. Then zoom back out and watch the same capsule installed across the group, before three constellations cross business lines.</p>
+
+  <div class="stage">
+    <div class="cwrap"><canvas id="cv" role="img" aria-label="Animated zoom across the Ashwick Health Network: group map, data spheres, the Forge building a capsule on one ward, reuse across countries, three constellations and the outcome."></canvas></div>
+    <aside class="panel" aria-live="polite">
+      <p class="bk" id="bk">Beat 1 of 8</p>
+      <h3 id="bh">Same question, five answers</h3>
+      <p class="bd" id="bd"></p>
+      <div class="det" id="det"><p class="hint">Click a country, a sphere or a capsule in the picture, or pick a business line below, to see details.</p></div>
+    </aside>
+  </div>
+  <div class="ctrl">
+    <button class="cb pp" id="pp" type="button" aria-pressed="false">Pause</button>
+    <button class="cb" id="prev" type="button" aria-label="Previous beat">&larr; Prev</button>
+    <button class="cb" id="next" type="button" aria-label="Next beat">Next &rarr;</button>
+    <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+  </div>
+  <div class="explore" id="explore" role="group" aria-label="Explore a business line"><span class="el">Explore a business line:</span></div>
+  <p class="note">All Ashwick figures in the animation are illustrative.</p>
+</section>
+
+<section class="sec" id="pain" aria-labelledby="pain-h">
+  <p class="eyebrow">Industry context · 2025–2026</p>
+  <h2 id="pain-h">What's hurting hospital networks right now</h2>
+  <p class="lede">Ten pressures that land on a group's executive committee at once. Each one crosses business lines, which is why fixing it hospital by hospital doesn't stick.</p>
+  <div class="pains">
+    <article class="pain"><div class="fig">41%<small>providers, 2025</small></div><div><h3>Claim denials and the revenue cycle</h3><p>41% of US providers say at least one claim in ten is denied, up from 38% in 2024 and 30% in 2022; 54% say claim errors are increasing.<sup><a href="#s-2">2</a></sup></p><p class="with"><b>With Compile-Once:</b> <code>denial-precheck</code> and <code>claim-pack-check</code> run on <code>claim.v9</code> before anything leaves the building. Writing an appeal letter stays with a model and a person.</p></div></article>
+    <article class="pain"><div class="fig">4h+<small>1 in 4 admitted</small></div><div><h3>ED boarding and bed capacity</h3><p>In a 1,500-hospital US study, more than a quarter of admitted emergency patients waited four hours or more for a bed even in quiet months; about 35% in winter peaks.<sup><a href="#s-3">3</a></sup></p><p class="with"><b>With Compile-Once:</b> the bed-to-discharge constellation frees beds earlier; <code>ed-boarding-watch</code> shows the same measure in every country.</p></div></article>
+    <article class="pain"><div class="fig">11M<small>by 2030</small></div><div><h3>Workforce shortage and agency spend</h3><p>The WHO projects a shortfall of 11 million health workers by 2030.<sup><a href="#s-4">4</a></sup> In England, trusts spent nearly £1bn less on agency staff in 2024-25 than the year before, from about £3bn.<sup><a href="#s-5">5</a></sup></p><p class="with"><b>With Compile-Once:</b> <code>roster-gap</code> and <code>agency-rate-check</code> on <code>people.v4</code>. Who works which shift stays a manager's call.</p></div></article>
+    <article class="pain"><div class="fig">+9.9%<small>supplies, 2025</small></div><div><h3>Supply costs and price variance</h3><p>US hospital supply expenses rose 9.9% in 2025 and drug expenses 13.6%.<sup><a href="#s-1">1</a></sup> Inside a group, the same item is often bought at different prices through different ERPs, and nobody sees it because the item records don't match.</p><p class="with"><b>With Compile-Once:</b> constellation 2, from <code>item-normaliser</code> to <code>po-price-guard</code> in every ERP.</p></div></article>
+    <article class="pain"><div class="fig">227<small>US, Q2 2026</small></div><div><h3>Drug shortages and formulary control</h3><p>Active US drug shortages rose for a third straight quarter to 227 in Q2 2026, against a peak of 323 in early 2024.<sup><a href="#s-6">6</a></sup> The EU reached a provisional deal on a Critical Medicines Act in May 2026.<sup><a href="#s-7">7</a></sup></p><p class="with"><b>With Compile-Once:</b> <code>shortage-substitute</code> lists approved alternatives by site from <code>dispense.v5</code>. The pharmacy and therapeutics committee approves each rule.</p></div></article>
+    <article class="pain"><div class="fig">2027<small>EU · US dates</small></div><div><h3>Interoperability and national record programmes</h3><p>The EU's European Health Data Space Regulation entered into force in March 2025 and applies from March 2027.<sup><a href="#s-8">8</a></sup> US payers must run FHIR APIs, prior authorization included, by 1 January 2027.<sup><a href="#s-9">9</a></sup> Saudi Arabia's NPHIES exchange carries claims on HL7 FHIR.<sup><a href="#s-10">10</a>,<a href="#s-11">11</a></sup></p><p class="with"><b>With Compile-Once:</b> each EHR is mapped once to <code>encounter.v6</code> and <code>patient.v3</code>; FHIR exports become capsules with tests, one per national profile.</p></div></article>
+    <article class="pain"><div class="fig">5.8h<small>per 8h of care</small></div><div><h3>Clinical documentation burden</h3><p>US ambulatory physicians spend about 5.8 hours in the EHR for every 8 hours of scheduled patient time, across more than 200,000 physicians studied.<sup><a href="#s-12">12</a></sup></p><p class="with stay"><b>Where a model stays:</b> drafting a note from a conversation is open-ended language work. Route it to a model on purpose. Capsules take the structured parts: coding completeness, discharge summary checks.</p></div></article>
+    <article class="pain"><div class="fig">8th ed.<small>JCI, 2025</small></div><div><h3>Quality and accreditation reporting</h3><p>Joint Commission International's 8th edition hospital standards took effect on 1 January 2025.<sup><a href="#s-13">13</a></sup> Each country adds its own regulator, registry and measure set, and a group reports to all of them.</p><p class="with"><b>With Compile-Once:</b> <code>quality-measure</code> on <code>quality.v3</code>, with country measure sets as parameters, and <code>accreditation-evidence</code> to assemble the pack.</p></div></article>
+    <article class="pain"><div class="fig">192.7M<small>people, 2024 attack</small></div><div><h3>Ransomware and downtime</h3><p>The 2024 Change Healthcare attack affected about 192.7 million people, the largest health data breach reported to US regulators.<sup><a href="#s-14">14</a></sup> The proposed HIPAA Security Rule overhaul of January 2025 is now projected for July 2027.<sup><a href="#s-15">15</a></sup></p><p class="with"><b>With Compile-Once:</b> capsules run on premises and offline, so <code>downtime-census</code> still prints ward lists when the EHR is down. It doesn't stop an attack; fewer live model endpoints means less to defend.</p></div></article>
+    <article class="pain"><div class="fig">46<small>US deals, 2025</small></div><div><h3>M&amp;A and integration</h3><p>46 US hospital and health-system deals were announced in 2025, the fewest since 2011, and 43.5% involved a financially distressed party.<sup><a href="#s-16">16</a></sup> Each deal brings another EHR, ERP and rostering tool.</p><p class="with"><b>With Compile-Once:</b> constellation 3. The acquired systems get contracts, and the capsules the group already trusts run on their data within weeks.</p></div></article>
+  </div>
+</section>
+
+<section class="sec" id="map" aria-labelledby="map-h">
+  <p class="eyebrow">The group on Compile-Once</p>
+  <h2 id="map-h">Six group spheres, seven line spheres, 24 capsules, three constellations</h2>
+  <p class="lede">Group spheres are shared by every business line and country. Line spheres belong to one line. Every sphere is reached only through its versioned contract, and capsules read one sphere each. Patient exists once per country under the same contract, so records never leave the country they belong to.</p>
+
+  <div class="tiers">
+    <div class="tier g">
+      <div class="th"><b>Group spheres</b><span>owned centrally, contracts shared by all eight lines</span></div>
+      <ul class="sphs">
+        <li class="sph"><b>Patient</b><code>patient.v3</code><span>one per country, data stays in-country</span></li>
+        <li class="sph"><b>People and rosters</b><code>people.v4</code><span>Group HR, country payroll</span></li>
+        <li class="sph"><b>Supplier and item</b><code>item.v5</code><span>Group procurement</span></li>
+        <li class="sph"><b>Finance</b><code>finance.v8</code><span>Group CFO office</span></li>
+        <li class="sph"><b>Payer and contract</b><code>payer.v7</code><span>Revenue cycle</span></li>
+        <li class="sph"><b>Quality and safety</b><code>quality.v3</code><span>Group chief quality officer</span></li>
+      </ul>
+    </div>
+    <div class="tier l">
+      <div class="th"><b>Business-line spheres</b><span>owned by the line, readable by others only through the contract</span></div>
+      <ul class="sphs">
+        <li class="sph"><b>Encounter and bed</b><code>encounter.v6</code><span>Hospitals, clinics</span></li>
+        <li class="sph"><b>Orders and results</b><code>results.v4</code><span>Diagnostics</span></li>
+        <li class="sph"><b>Dispensing and stock</b><code>dispense.v5</code><span>Pharmacy</span></li>
+        <li class="sph"><b>Home visit</b><code>visit.v2</code><span>Home care</span></li>
+        <li class="sph"><b>Consult</b><code>consult.v2</code><span>Telehealth</span></li>
+        <li class="sph"><b>Learner and placement</b><code>learner.v1</code><span>College</span></li>
+        <li class="sph"><b>Claim and authorisation</b><code>claim.v9</code><span>TPA desk, revenue cycle</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="capgrid" id="capgrid"></div>
+  <p class="ukey"><span>Squares show which business lines run each capsule:</span><span class="use" id="ukey"></span><span>Hospitals · Clinics · Diagnostics · Pharmacy · Telehealth · Home care · College · TPA desk</span></p>
+
+  <div class="consts">
+    <article class="cst">
+      <p class="n">Constellation 1</p>
+      <h3>Bed to discharge</h3>
+      <p class="x">Hospital · pharmacy · home care · revenue cycle</p>
+      <ol>
+        <li><code>fit-but-waiting</code> <span>· encounter.v6 · who is fit and still in a bed</span></li>
+        <li><code>tto-ready</code> <span>· dispense.v5 · medicines to take home packed?</span></li>
+        <li><code>home-care-slot</code> <span>· visit.v2 · first home visit booked?</span></li>
+        <li><code>auth-status</code> <span>· payer.v7 · payer or insurer approval in place?</span></li>
+        <li class="dp"><b>Decision point:</b> <span>the discharging doctor confirms</span></li>
+        <li><code>claim-pack-check</code> <span>· claim.v9 · codes and documents complete</span></li>
+        <li><code>bed-release</code> <span>· encounter.v6 · bed to cleaning, next patient from the ED</span></li>
+      </ol>
+      <p class="res">Runs every 15 minutes on every ward that installs it. No model calls.</p>
+    </article>
+    <article class="cst">
+      <p class="n">Constellation 2</p>
+      <h3>One item, many prices</h3>
+      <p class="x">Procurement · finance · every hospital's ERP</p>
+      <ol>
+        <li><code>item-normaliser</code> <span>· item.v5 · matches the same product across three ERPs</span></li>
+        <li><code>price-variance</code> <span>· item.v5 · spread by item, hospital and country</span></li>
+        <li><code>contract-coverage</code> <span>· item.v5 · bought on contract or off it?</span></li>
+        <li><code>spend-impact</code> <span>· finance.v8 · what closing the gap is worth</span></li>
+        <li class="dp"><b>Decision point:</b> <span>the category manager sets the group price</span></li>
+        <li><code>po-price-guard</code> <span>· item.v5 · checks every new purchase order</span></li>
+      </ol>
+      <p class="res"><code>item-normaliser</code> declares a small local text-matching model for free-text item names, tested like everything else.</p>
+    </article>
+    <article class="cst">
+      <p class="n">Constellation 3</p>
+      <h3>Onboarding the acquired chain</h3>
+      <p class="x">IT · quality · revenue cycle · procurement · HR</p>
+      <ol>
+        <li><span>Forge drafts contract mappings for its EHR and ERP:</span> <code>encounter.v6</code>, <code>claim.v9</code>, <code>item.v5</code>, <code>quality.v3</code></li>
+        <li><span>Every bound capsule's tests rerun on the chain's data</span></li>
+        <li><code>denial-precheck</code>, <code>quality-measure</code> <span>and 40 more go live in week 3</span></li>
+        <li><code>price-variance</code> <span>adds six hospitals to the group view</span></li>
+        <li class="dp"><b>Decision point:</b> <span>group CMIO and CFO sign off each go-live</span></li>
+        <li><code>people.v4</code> <span>mapped in week 5; rostering capsules follow</span></li>
+      </ol>
+      <p class="res">Week 6: the group quality report covers all 70 hospitals (illustrative).</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="people" aria-labelledby="people-h">
+  <p class="eyebrow">The people side</p>
+  <h2 id="people-h">Who owns what when the software is compiled once</h2>
+  <div class="two">
+    <div class="item"><h3>Contract owners for every sphere</h3><p class="who">e.g. Director of Patient Flow for encounter.v6</p><p>A named person signs each contract version. Country data stewards own the mapping from their local systems, because only they know what a field really means in that hospital.</p></div>
+    <div class="item"><h3>A Forge governance board</h3><p class="who">CMIO · CNIO · CISO · data protection · finance</p><p>Decides which requests the Forge may build, which capsules touch care and need a clinical safety review, and when a model must stay in the loop.</p></div>
+    <div class="item"><h3>Exchange curators</h3><p class="who">one per shared function, one per line</p><p>Merge near-duplicates, retire capsules nobody runs, and turn local rules into parameters so the UK and the UAE install the same capsule.</p></div>
+    <div class="item"><h3>Forward deployed engineers</h3><p class="who">a title that is still settling</p><p>Engineers who sit with a ward, a pharmacy or a procurement team for weeks, turning what people actually say into Forge requests and tests. Some groups will call this a clinical informatics engineer.</p></div>
+    <div class="item"><h3>The software team's work shifts</h3><p class="who">from tickets to contracts</p><p>Less time writing the 24th version of a report; more time owning contracts, reviewing generated code and tests, and keeping four EHR mappings honest.</p></div>
+    <div class="item"><h3>Clinicians keep the decisions</h3><p class="who">doctors · nurses · pharmacists</p><p>Every constellation marks its decision point. The capsule says who is fit and waiting; the doctor decides who goes home.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="edges" aria-labelledby="edge-h">
+  <p class="eyebrow">Edges, honestly</p>
+  <h2 id="edge-h">Where code stops and people or models stay</h2>
+  <div class="two">
+    <div class="item"><h3>Clinical judgement stays human</h3><p>A capsule can list who is medically fit and waiting. It can't decide that someone is fit. Capsules that could influence care need a clinical safety review, and in some countries they may fall under medical-device software rules.</p></div>
+    <div class="item"><h3>Patient data stays in its country</h3><p>Capsules travel across the group; patient records don't. The same <code>patient.v3</code> contract is instantiated in each country, and group views use counts and tokens, never copied records.</p></div>
+    <div class="item"><h3>Language and images still need models</h3><p>Notes, referral letters, scans and complaints are messy. Some capsules wrap a small local model, declared and tested; open questions go to a larger model on purpose, with a person accountable.</p></div>
+    <div class="item"><h3>Four EHRs drift</h3><p>Every EHR upgrade can move a field. Contract tests catch the break before a capsule gives a wrong answer, but someone must fix the mapping that week, in every country.</p></div>
+    <div class="item"><h3>Payer rules change faster than code</h3><p>About 200 payers rewrite their rules every quarter. Capsules regenerate and retest when a rule changes, but reading a new payer bulletin and turning it into a rule is still a person's job.</p></div>
+  </div>
+</section>
+
+<section class="cta" id="cta" aria-labelledby="cta-h">
+  <div class="ctabox">
+    <div style="min-width:0">
+      <p class="eyebrow">For hospital group leaders</p>
+      <h2 id="cta-h">Planning 2027 at hospital-network scale? Let's map your first Data Sphere.</h2>
+      <p class="lede">Start with one business line in one country, one sphere and one contract. Prove that a capsule built once can be installed by a second line, then decide how far to take it.</p>
+      <a class="btn-li" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.6 4.77 6v5.56h-4v-4.93c0-1.18-.02-2.7-1.64-2.7-1.65 0-1.9 1.28-1.9 2.6v5.03h-4z"/></svg>Talk to Muthukumar on LinkedIn</a>
+    </div>
+    <div style="min-width:0">
+      <ol class="pilot" aria-label="Illustrative first eight weeks">
+        <li><span class="w">Weeks 1–2</span><div><b>One line, one sphere, one contract</b><p>Hospitals in one country. Write <code>encounter.v6</code> against your EHR: schema, rules, access, owners.</p></div></li>
+        <li><span class="w">Weeks 3–6</span><div><b>Forge 10–20 capsules</b><p>Patient-flow and denial checks, each with golden, edge and permission tests and a named owner.</p></div></li>
+        <li><span class="w">Week 7</span><div><b>One cross-line reuse</b><p>Home care or the pharmacy line installs a capsule from the Exchange, with its own parameters.</p></div></li>
+        <li><span class="w">Week 8</span><div><b>Measure</b><p>Runtime cost, latency, change backlog and audit readiness, against the same work done the old way.</p></div></li>
+      </ol>
+      <span class="il">An illustrative pilot shape. Results depend on your systems and data.</span>
+    </div>
+  </div>
+</section>
+
+<section class="sources" aria-labelledby="src-h">
+  <h2 id="src-h">Sources</h2>
+  <ol>
+    <li id="s-1">American Hospital Association, <a href="https://www.aha.org/press-releases/2026-03-11-new-aha-report-hospitals-face-increased-challenges-and-financial-pressures-they-care-patients" target="_blank" rel="noopener noreferrer">New AHA report: hospitals face increased challenges and financial pressures</a> (Costs of Caring 2026), 11 Mar 2026.</li>
+    <li id="s-2">Experian Health, <a href="https://www.experian.com/blogs/healthcare/state-of-claims-2025/" target="_blank" rel="noopener noreferrer">State of Claims 2025: the denial problem</a>, 23 Sep 2025.</li>
+    <li id="s-3">University of Michigan IHPI, <a href="https://ihpi.umich.edu/news-events/news/wait-times-emergency-hospitalization-keep-getting-higher" target="_blank" rel="noopener noreferrer">Wait times for emergency hospitalization keep getting higher</a>, on Janke et al., Health Affairs, 2025.</li>
+    <li id="s-4">World Health Organization, <a href="https://www.who.int/health-topics/health-workforce" target="_blank" rel="noopener noreferrer">Health workforce</a> (projected shortfall of 11 million health workers by 2030).</li>
+    <li id="s-5">GOV.UK, Department of Health and Social Care, <a href="https://www.gov.uk/government/news/nearly-1-billion-for-nhs-frontline-after-agency-spend-crackdown" target="_blank" rel="noopener noreferrer">Nearly £1 billion for NHS frontline after agency spend crackdown</a>, 2025.</li>
+    <li id="s-6">AJMC, <a href="https://www.ajmc.com/view/active-us-drug-shortages-rise-for-third-straight-quarter" target="_blank" rel="noopener noreferrer">Active US drug shortages rise for third straight quarter</a> (ASHP and University of Utah data), 20 Jul 2026.</li>
+    <li id="s-7">Council of the European Union, <a href="https://www.consilium.europa.eu/en/policies/critical-medicines-act/" target="_blank" rel="noopener noreferrer">Critical Medicines Act</a> (policy page, provisional agreement May 2026).</li>
+    <li id="s-8">European Commission, <a href="https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en" target="_blank" rel="noopener noreferrer">European Health Data Space Regulation (EHDS)</a>, Regulation (EU) 2025/327.</li>
+    <li id="s-9">CMS, <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f" target="_blank" rel="noopener noreferrer">CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F), fact sheet</a>, 17 Jan 2024.</li>
+    <li id="s-10">Healthcare IT News, <a href="https://www.healthcareitnews.com/news/emea/understanding-nphies-ksas-health-information-exchange" target="_blank" rel="noopener noreferrer">Understanding NPHIES, KSA's health information exchange</a>.</li>
+    <li id="s-11">HL7 International, <a href="https://hl7.org/fhir/" target="_blank" rel="noopener noreferrer">FHIR specification</a>.</li>
+    <li id="s-12">American Medical Association, <a href="https://www.ama-assn.org/practice-management/digital-health/five-physician-specialties-spend-most-time-ehr" target="_blank" rel="noopener noreferrer">Five physician specialties that spend the most time in the EHR</a>, on Sinsky et al., Journal of General Internal Medicine, 2024.</li>
+    <li id="s-13">Joint Commission International, <a href="https://jointcommissioninternational.org/resources/news/2024/07/jci-publishes-8th-edition-of-international-accreditation-standards" target="_blank" rel="noopener noreferrer">JCI publishes 8th edition of international accreditation standards</a>, Jul 2024 (effective 1 Jan 2025).</li>
+    <li id="s-14">TechTarget, <a href="https://www.techtarget.com/healthtechsecurity/news/366628716/Change-Healthcare-data-breach-victim-count-rises-to-193-million" target="_blank" rel="noopener noreferrer">Change Healthcare data breach victim count rises to 193 million</a>, 2025.</li>
+    <li id="s-15">Fierce Healthcare, <a href="https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027" target="_blank" rel="noopener noreferrer">Feds push back HIPAA security rule overhaul to July 2027</a>, 2026.</li>
+    <li id="s-16">Kaufman Hall, <a href="https://kaufmanhall.com/insights/research-report/hospital-and-health-system-2025-ma-review-uncertainty-transitions-continue" target="_blank" rel="noopener noreferrer">Hospital and health system 2025 M&amp;A review</a>, Jan 2026.</li>
+    <li id="s-17">CMS, <a href="https://www.cms.gov/newsroom/fact-sheets/cy-2026-opps-ambulatory-surgical-center-final-rule-hospital-price-transparency-policy-changes" target="_blank" rel="noopener noreferrer">CY 2026 OPPS and ASC final rule: hospital price transparency policy changes</a>, 21 Nov 2025 (basis of the US-only <code>mrf-builder</code> capsule).</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <span><b>The Compile-Once Enterprise</b> · concept and architecture by <b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener noreferrer">linkedin.com/in/muthu4all</a></span>
+  <span>Figures marked illustrative are examples, not measurements. Ashwick Health Network is a fictional composite. Industry facts are sourced; company figures are illustrative.</span>
+</footer>
+
+</div>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const root=document.documentElement;
+
+/* ---------- theme toggle ---------- */
+const themeBtn=document.getElementById('themeBtn');
+const sysDark=matchMedia('(prefers-color-scheme: dark)');
+function curDark(){const t=root.getAttribute('data-theme');return t?t==='dark':sysDark.matches;}
+function labelTheme(){themeBtn.textContent=curDark()?'Light theme':'Dark theme';}
+themeBtn.addEventListener('click',()=>{root.setAttribute('data-theme',curDark()?'light':'dark');labelTheme();});
+labelTheme();
+
+/* ---------- static generated bits ---------- */
+document.querySelectorAll('.dots').forEach(d=>{const n=+d.dataset.n,a=+(d.dataset.a||0);let h='';for(let i=0;i<n;i++)h+='<i></i>';for(let i=0;i<a;i++)h+='<i class="aq"></i>';d.innerHTML=h;});
+const LINES=[['hosp','Hospitals'],['clin','Clinics'],['diag','Diagnostics'],['phar','Pharmacy'],['tele','Telehealth'],['home','Home care'],['coll','College'],['tpa','TPA desk']];
+const CAPS=[
+ ['Patient flow',[['fit-but-waiting','query','encounter.v6','11000100'],['bed-release','rules','encounter.v6','10000000'],['ed-boarding-watch','monitor','encounter.v6','10000000'],['downtime-census','lookup','encounter.v6','11000100']]],
+ ['Revenue cycle',[['denial-precheck','rules','claim.v9','11110001'],['claim-pack-check','rules','claim.v9','11100001'],['auth-status','lookup','payer.v7','11111101'],['mrf-builder','calculation','payer.v7','11100000']]],
+ ['Pharmacy',[['tto-ready','lookup','dispense.v5','10010100'],['shortage-substitute','rules','dispense.v5','10010000'],['formulary-variance','match','dispense.v5','10010000']]],
+ ['Procurement',[['item-normaliser','match','item.v5','11110000'],['price-variance','calculation','item.v5','11110000'],['contract-coverage','lookup','item.v5','11110000'],['po-price-guard','rules','item.v5','11110000']]],
+ ['People',[['roster-gap','calculation','people.v4','11100100'],['agency-rate-check','rules','people.v4','11100100'],['credential-expiry','monitor','people.v4','11111110']]],
+ ['Quality, diagnostics, home care',[['quality-measure','calculation','quality.v3','11100100'],['accreditation-evidence','query','quality.v3','11100010'],['critical-result-alert','monitor','results.v4','11100000'],['tat-monitor','monitor','results.v4','00100000'],['home-care-slot','lookup','visit.v2','10000100'],['placement-match','match','learner.v1','10000010']]]
+];
+const cg=document.getElementById('capgrid');let ch='';
+for(const [g,rows] of CAPS){ch+=`<div class="cgrp"><h3>${g}</h3>`;for(const [n,k,s,u] of rows){const cnt=[...u].filter(x=>x==='1').length;const dots=[...u].map((x,i)=>`<i class="${x==='1'?'on':''}" title="${LINES[i][1]}"></i>`).join('');ch+=`<div class="crow${cnt>1?' re':''}"><code>${n}</code><span class="k">${k}</span><span class="s">${s}</span><span class="use" aria-label="Used by ${[...u].map((x,i)=>x==='1'?LINES[i][1]:null).filter(Boolean).join(', ')}">${dots}</span></div>`;}ch+='</div>';}
+cg.innerHTML=ch;
+document.getElementById('ukey').innerHTML=LINES.map(()=>'<i class="on"></i>').join('');
+
+/* ---------- canvas engine ---------- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),wrap=cv.parentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const TOK=['bg','surface','surface-2','line','line-strong','ink','muted','faint','cap','cap-soft','cap-ink','forge','forge-soft','grp','grp-soft','lsp','lsp-soft','alert','alert-soft','ok','ok-soft','land','grid','canvas','dot','code-bg'];
+const K={};
+function tok(){const cs=getComputedStyle(root);for(const k of TOK)K[k]=cs.getPropertyValue('--'+k).trim()||'#888888';}
+const SANS='"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif',MONO='"IBM Plex Mono",ui-monospace,Consolas,monospace',SERIF='"IBM Plex Serif",Georgia,serif';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const sm=(a,b,t)=>{t=clamp((t-a)/(b-a),0,1);return t*t*(3-2*t);};
+function hex(c){if(c.startsWith('rgb'))return c.match(/[\d.]+/g).slice(0,3).map(Number);c=c.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function mix(a,b,t){const A=hex(a),B=hex(b);return`rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')})`;}
+function F(sz,w=500,fam=SANS){ctx.font=`${w} ${sz}px ${fam}`;}
+function tw(s,sz,w=500,fam=SANS){F(sz,w,fam);return ctx.measureText(s).width;}
+function T(s,x,y,o={}){F(o.sz||FS,o.w||500,o.f||SANS);ctx.fillStyle=o.c||K.ink;ctx.textAlign=o.al||'left';ctx.textBaseline=o.bl||'alphabetic';ctx.fillText(s,x,y);}
+function wrapL(s,maxW,sz,w=400,fam=SANS){F(sz,w,fam);const ws=s.split(' '),out=[];let cur='';for(const x of ws){const t=cur?cur+' '+x:x;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=x;}else cur=t;}if(cur)out.push(cur);return out;}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function circ(x,y,r){ctx.beginPath();ctx.arc(x,y,Math.max(0,r),0,Math.PI*2);}
+function pill(s,x,y,o={}){const sz=o.sz||FS*.9,pad=o.pad||8,h=o.h||sz*1.75;const w=tw(s,sz,o.w||500,o.f||SANS)+pad*2;let X=x;if(o.al==='right')X=x-w;else if(o.al==='center')X=x-w/2;rr(X,y-h/2,w,h,o.r!=null?o.r:h/2);ctx.fillStyle=o.bg||K.surface;ctx.fill();if(o.bd){ctx.strokeStyle=o.bd;ctx.lineWidth=1;ctx.stroke();}T(s,X+pad,y+.5,{sz,w:o.w||500,f:o.f||SANS,c:o.c||K.ink,bl:'middle'});return w;}
+function capGlyph(x,y,s,a=1){ctx.save();ctx.globalAlpha*=a;rr(x-s,y-s*.62,s*2,s*1.24,s*.5);ctx.fillStyle=K.cap;ctx.fill();ctx.strokeStyle=K['cap-ink'];ctx.lineWidth=Math.max(1,s*.16);ctx.beginPath();ctx.moveTo(x-s*.42,y);ctx.lineTo(x-s*.1,y+s*.3);ctx.lineTo(x+s*.45,y-s*.3);ctx.stroke();ctx.restore();}
+function rnd(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647,(s-1)/2147483646);}
+
+let W=900,H=560,DPR=1,P=false,FS=14,HITS=[],HITON=true;
+function hit(x,y,r,id){if(!HITON)return;const m=ctx.getTransform();HITS.push({x:(m.a*x+m.c*y+m.e)/DPR,y:(m.b*x+m.d*y+m.f)/DPR,r:Math.max(14,r*m.a/DPR),id});}
+
+/* ---------- data ---------- */
+const CO=[
+ {id:'us',name:'United States',sn:'US',n:22,L:[.14,.45],Pp:[.27,.15],ans:'412 · from one EHR report',par:'payer_auth: on'},
+ {id:'uk',name:'United Kingdom',sn:'UK',n:12,L:[.40,.25],Pp:[.75,.12],ans:'no group figure',par:'pathway: D2A'},
+ {id:'nl',name:'Netherlands',sn:'NL',n:9,L:[.555,.33],Pp:[.78,.42],ans:'37 · ward whiteboards',par:'origin · v1.0'},
+ {id:'ae',name:'United Arab Emirates',sn:'UAE',n:12,L:[.71,.66],Pp:[.45,.68],ans:'weekly spreadsheet',par:'insurer_preapproval: on'},
+ {id:'sg',name:'Singapore',sn:'SG',n:9,L:[.875,.70],Pp:[.80,.75],ans:'counted by hand',par:'threshold_h: 3'}
+];
+const ACQ={n:6,L:[.30,.80],Pp:[.15,.50]};
+const HUB={L:[.47,.62],Pp:[.52,.36]};
+const LINEPRES={hosp:'us uk nl ae sg',clin:'us uk nl ae sg',diag:'us uk nl ae sg',phar:'us uk ae',tele:'us uk nl ae sg',home:'us uk nl sg',coll:'nl ae',tpa:'us ae'};
+const GSPH=[['patient','Patient','patient.v3'],['people','People and rosters','people.v4'],['item','Supplier and item','item.v5'],['finance','Finance','finance.v8'],['payer','Payer and contract','payer.v7'],['quality','Quality and safety','quality.v3']];
+const LSPH=[['encounter','Encounter and bed','encounter.v6'],['results','Orders and results','results.v4'],['dispense','Dispensing and stock','dispense.v5'],['visit','Home visit','visit.v2'],['consult','Consult','consult.v2'],['learner','Learner','learner.v1'],['claim','Claim and auth','claim.v9']];
+const SHORT={patient:'Patient ×5',people:'People',item:'Supplier & item',finance:'Finance',payer:'Payer',quality:'Quality',encounter:'Encounter & bed',results:'Orders & results',dispense:'Dispensing',visit:'Home visit',consult:'Consult',learner:'Learner',claim:'Claim & auth'};
+
+const DET={
+ 'c:us':['Country','United States','22 hospitals plus the 6 acquired this year, 96 clinics, 140 pharmacies, the TPA desk and home care. Its EHR is one of four in the group. Price-transparency files are a US-only capsule variant.'],
+ 'c:uk':['Country','United Kingdom','12 hospitals, 70 clinics, 160 pharmacies and home care. Installs capsules with the discharge-to-assess pathway as a parameter.'],
+ 'c:nl':['Country','Netherlands','9 hospitals around Rotterdam, Utrecht and Eindhoven, the Rotterdam college campus and home care. Ward 7B at Rotterdam West asked for the first capsule in this story.'],
+ 'c:ae':['Country','United Arab Emirates','12 hospitals, 120 pharmacies, the Dubai college campus and the group TPA desk. Insurer pre-approval is a parameter on discharge capsules.'],
+ 'c:sg':['Country','Singapore','9 hospitals, 24 clinics and home care. Runs the discharge capsule with a three-hour threshold.'],
+ 'acq':['Acquisition','Six-hospital chain, US Midwest','Joined in 2026 with its own EHR, ERP and rostering. Constellation 3 shows its systems getting contracts and existing capsules running on its data within weeks.'],
+ 'hub':['Shared functions','Group shared services','Revenue cycle, procurement and supply chain, HR and rostering, finance, quality and accreditation, legal and compliance, IT and cyber. They own most of the group spheres.'],
+ 'cap':['Capsule · query','fit-but-waiting v1.3','Bound to encounter.v6. Lists patients marked medically fit over N hours ago who are still in a bed, with what each is waiting for. 38 of 38 tests pass. Owner: Director of Patient Flow. Zero model calls at run time; about 40 ms per ward.'],
+ 'forge':['Build time','The Forge','The only place a model runs. It read encounter.v6, wrote the program and 38 tests (golden, edge, permission), ran them in a sandbox and checked data access before the owner approved.'],
+ 'ward':['Department','Ward 7B, Rotterdam West','A 28-bed medical ward. Six patients medically fit and still in a bed at 07:00 (illustrative). The ward manager made the request in plain English.'],
+ 'node:rw':['Hospital','Rotterdam West','The campus where the first capsule was built. 640 beds, an emergency department, the ward tower.'],
+ 'node:ph':['Business line','Retail pharmacy','Medicines to take home are checked through dispense.v5 by the tto-ready capsule.'],
+ 'node:hc':['Business line','Home care','The first home visit is checked through visit.v2 by the home-care-slot capsule.'],
+ 'node:rc':['Shared function','Group revenue cycle','Payer approvals through payer.v7 and claim completeness through claim.v9.'],
+ 'node:col':['Business line','College of Nursing and Medicine','Students on placement in the group. learner.v1 is the college sphere.'],
+ 'node:lab':['Business line','Diagnostics hub','Lab and imaging for the city. results.v4 is its sphere.']
+};
+for(const [k,n,id] of GSPH)DET['s:'+k]=['Group sphere',n+' · '+id,k==='patient'?'One sphere per country under the same contract, so records never leave their country. Capsules travel; data does not.':'Shared by all eight business lines and every country. Reached only through its versioned contract.'];
+for(const [k,n,id] of LSPH)DET['s:'+k]=['Business-line sphere',n+' · '+id,'Owned by one line. Other lines read it only through the contract, never by copying it.'];
+const LDET={hosp:'64 hospitals plus 6 acquired, 41 emergency departments, four EHRs. Spheres: encounter.v6, with claim.v9 shared with the revenue cycle.',clin:'310 clinics and day-surgery centres. Reads encounter.v6 for referrals and schedules.',diag:'46 labs, 380 collection points, imaging. Owns results.v4; runs critical-result-alert and tat-monitor.',phar:'420 pharmacies in the US, UK and UAE. Owns dispense.v5; runs tto-ready and shortage-substitute.',tele:'Video consults and e-prescribing in all five countries. Owns consult.v2.',home:'Home nursing and rehab in four countries. Owns visit.v2; installed fit-but-waiting to pre-book first visits.',coll:'Campuses in Rotterdam and Dubai. Owns learner.v1; placement-match pairs students with wards.',tpa:'Health plans and third-party administration in the UAE and US. Shares claim.v9 with the revenue cycle.'};
+
+const BEATS=[
+ {k:'today',n:'Today',d:7,h:'Same question, five answers',b:'Ask the group how many patients are medically fit but still in a bed. Each country answers from a different system, with a different definition. Behind that sit 1,860 open change requests and 23 versions of one discharge checklist (illustrative).'},
+ {k:'sph',n:'Spheres',d:8,h:'Group spheres and line spheres',b:'Six spheres are shared by every line and country. Each business line also owns its own. Every sphere is reached only through a versioned contract, and Patient exists once per country under patient.v3, so records never leave home.'},
+ {k:'forge',n:'Forge',d:13,h:'One ward asks. The Forge builds.',b:'Zoom from the group to Rotterdam, to one campus, to Ward 7B. The ward manager asks in plain English. The Forge reads encounter.v6, writes the program and 38 tests, runs them, and the Director of Patient Flow approves.'},
+ {k:'reuse',n:'Reuse',d:10,h:'Installed across the group',b:'Zoom back out: the same capsule at every level. Through the Capsule Exchange, hospitals in four more countries and the home-care line install it. Local rules arrive as parameters, so the group keeps one tested program.'},
+ {k:'c1',n:'Discharge',d:9,h:'Constellation 1: bed to discharge',b:'Back into Rotterdam. Seven steps across the hospital, retail pharmacy, home care and the group revenue cycle. The discharging doctor makes the one decision; plain code does the rest and logs each step.'},
+ {k:'c2',n:'Prices',d:9,h:'Constellation 2: one item, many prices',b:'Once item records are normalised across three ERPs, one drug-eluting stent turns out to be bought at 64 different prices. The variance is flagged, the category manager sets one group price, and a guard checks every new purchase order.'},
+ {k:'c3',n:'Acquisition',d:10,h:'Constellation 3: the acquired chain',b:'Six hospitals joined with their own EHR and ERP. The Forge maps them to existing contracts and reruns every bound capsule’s tests on their data. By week 3, 42 capsules the group already trusts run on it.'},
+ {k:'out',n:'Outcome',d:8,h:'What changes across the group',b:'Illustrative numbers for a fictional group. The pattern matters more than the figures: build once, test once, install many times, and keep people at the decision points.'}
+];
+
+/* ---------- layout ---------- */
+let G={};
+function layout(){
+  const r=wrap.getBoundingClientRect();
+  W=Math.max(300,Math.round(r.width));P=W<640;
+  H=P?Math.round(clamp(W*1.95,640,800)):Math.round(clamp(W*.62,470,680));
+  cv.style.height=H+'px';DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  FS=P?13:clamp(W/66,13,16);
+  G.top=P?40:38;G.zy=P?H*.60:H*.70;
+  const mh=G.zy-G.top-(P?10:4),u=P?W*.088:Math.min(W,H)*.082;
+  const pos=a=>({x:a[0]*W,y:G.top+a[1]*mh});
+  G.co=CO.map(c=>{const p=pos(P?c.Pp:c.L);return Object.assign({},c,p,{r:u*Math.sqrt(c.n/12)});});
+  const ap=pos(P?ACQ.Pp:ACQ.L);G.acq={x:ap.x,y:ap.y,r:u*Math.sqrt(ACQ.n/12)};
+  const hp=pos(P?HUB.Pp:HUB.L);G.hub=hp;
+  G.nl=G.co[2];
+  G.R0={cx:G.nl.x,cy:G.nl.y,w:G.nl.r*(P?1.6:2.2)};
+  /* L1 Rotterdam cluster */
+  const L1=P?{rw:[.24,.34],rn:[.70,.10],dd:[.84,.78],lab:[.50,.90],ph:[.46,.64],hc:[.12,.90],col:[.80,.34],rc:[.72,.56]}
+             :{rw:[.24,.42],rn:[.50,.13],dd:[.86,.74],lab:[.38,.88],ph:[.44,.64],hc:[.12,.82],col:[.87,.12],rc:[.66,.40]};
+  const m1=G.zy-G.top-(P?10:6);
+  G.n1={};for(const k in L1)G.n1[k]={x:L1[k][0]*W,y:G.top+L1[k][1]*m1};
+  G.R1={cx:G.n1.rw.x,cy:G.n1.rw.y,w:W*(P?.2:.14)};
+  /* L2 campus */
+  const cw=P?W*.86:W*.62,chh=P?H*.70:H*.72;G.camp={x:(W-cw)/2,y:(H-chh)/2+(P?6:10),w:cw,h:chh};
+  const c=G.camp;
+  G.tower={x:c.x+c.w*(P?.52:.54),y:c.y+c.h*(P?.14:.10),w:c.w*(P?.30:.20),h:c.h*(P?.50:.62)};
+  const fl=G.tower.h/8;G.floor7={x:G.tower.x,y:G.tower.y+fl*1,w:G.tower.w,h:fl};
+  G.R2={cx:G.floor7.x+G.floor7.w/2,cy:G.floor7.y+G.floor7.h/2,w:G.tower.w*.95};
+  /* L3 ward + forge */
+  if(P){G.board={x:14,y:G.top+8,w:W-28,h:H*.30};G.fp={x:14,y:G.top+H*.30+20,w:W-28,h:H-(G.top+H*.30+20)-14};}
+  else{G.board={x:18,y:G.top+8,w:W*.50,h:H-G.top-26};G.fp={x:W*.50+34,y:G.top+8,w:W*.50-52,h:H-G.top-26};}
+}
+
+/* ---------- zoom ---------- */
+function childRect(k){const R=k===0?G.R0:k===1?G.R1:G.R2;const w=R.w,h=w*H/W;return{x:R.cx-w/2,y:R.cy-h/2,w,h,S:W/w,cx:R.cx,cy:R.cy};}
+function zoomT(k,f){const R=childRect(k);const S=R.S,s=Math.pow(S,f);const Px=(W/2-S*R.cx)/(1-S),Py=(H/2-S*R.cy)/(1-S);ctx.translate(Px,Py);ctx.scale(s,s);ctx.translate(-Px,-Py);return R;}
+
+/* ---------- state ---------- */
+let bi=0,bt=0,playing=!RM.matches,visible=true,sel=null,hlLine=null;
+if(!RM.matches)bt=2.4;else bt=BEATS[0].d*.999;
+function p(){return clamp(bt/BEATS[bi].d,0,1);}
+function zNow(){const q=p(),k=BEATS[bi].k;
+  if(k==='forge')return 3*ease(sm(.03,.36,q));
+  if(k==='reuse')return 3*(1-ease(sm(0,.34,q)));
+  if(k==='c1')return ease(sm(0,.22,q));
+  if(k==='c2')return 1-ease(sm(0,.16,q));
+  return 0;}
+
+/* ---------- level 0: the group ---------- */
+function priceOf(i){const r=rnd(1000+i*7);r();return 1140+r()*550;}
+function drawL0(){
+  const k=BEATS[bi].k,q=p();
+  ctx.fillStyle=K.canvas;ctx.fillRect(-W,-H,W*3,H*3);
+  /* dot field */
+  ctx.fillStyle=K.grid;const st=P?16:18;
+  for(let y=G.top;y<G.zy-4;y+=st)for(let x=st/2;x<W;x+=st){ctx.fillRect(x-.8,y-.8,1.6,1.6);}
+  /* hub links */
+  const hub=G.hub;
+  ctx.setLineDash([3,5]);ctx.lineWidth=1.2;ctx.strokeStyle=K['line-strong'];
+  for(const c of [...G.co,G.acq]){ctx.beginPath();ctx.moveTo(hub.x,hub.y);ctx.quadraticCurveTo((hub.x+c.x)/2,Math.min(hub.y,c.y)-20,c.x,c.y);ctx.stroke();}
+  ctx.setLineDash([]);
+  const sphA=k==='sph'?sm(.05,.3,q):0;
+  /* hub */
+  circ(hub.x,hub.y,FS*1.15+sphA*FS*1.2);ctx.fillStyle=sphA?mix(K.surface,K['grp-soft'],sphA):K.surface;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=K.grp;ctx.stroke();
+  circ(hub.x,hub.y,FS*.42);ctx.fillStyle=K.grp;ctx.fill();
+  T(P?'Group shared':'Group shared functions',hub.x,hub.y+FS*2.1+sphA*FS*1.2,{sz:FS*.92,w:600,al:'center',c:K.grp});
+  if(!P)T('finance · HR · procurement · quality · IT',hub.x,hub.y+FS*3.35+sphA*FS*1.2,{sz:FS*.86,al:'center',c:K.muted});
+  hit(hub.x,hub.y,FS*1.6,'hub');
+  /* price state for c2 */
+  let hi=0;
+  const priceA=k==='c2'?sm(.22,.42,q):0, priceFix=k==='c2'?sm(.68,.9,q):0;
+  /* countries */
+  const installed=id=>{if(k==='reuse'){const ord={uk:.42,us:.52,ae:.62,sg:.72,nl:.36};return sm(ord[id],ord[id]+.08,q);}return(k==='c1'||k==='c2'||k==='c3'||k==='out')?1:0;};
+  for(const c of G.co){
+    const dimmed=(k==='forge'&&c.id!=='nl')?.45:1;
+    ctx.save();ctx.globalAlpha*=dimmed;
+    circ(c.x,c.y,c.r+6);ctx.fillStyle=K.land;ctx.fill();
+    if(hlLine){const on=LINEPRES[hlLine].includes(c.id);circ(c.x,c.y,c.r+11);ctx.strokeStyle=on?K.lsp:K.line;ctx.lineWidth=on?3:1;ctx.setLineDash(on?[]:[2,4]);ctx.stroke();ctx.setLineDash([]);}
+    if(k==='sph'){circ(c.x,c.y,c.r+12);ctx.setLineDash([5,4]);ctx.strokeStyle=K.lsp;ctx.lineWidth=1.6;ctx.globalAlpha*=sphA;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=dimmed;}
+    if(c.id==='nl'&&(k==='forge'||k==='reuse'||k==='c1')){circ(c.x,c.y,c.r+10);ctx.strokeStyle=K.cap;ctx.lineWidth=2.5;ctx.stroke();}
+    const ins=installed(c.id);
+    for(let i=0;i<c.n;i++){
+      const a=i*2.39996+c.n,rad=c.r*.80*Math.sqrt((i+.5)/c.n);const x=c.x+Math.cos(a)*rad,y=c.y+Math.sin(a)*rad;const dr=clamp(c.r*.13,2.6,5.5);
+      let col=K.dot;
+      if(k==='today')col=i%3===0?K.alert:K.dot;
+      if(ins>0)col=mix(K.dot,K.cap,ins);
+      if(k==='c2'){const pr=priceOf(hi);const t=clamp((pr-1140)/550,0,1);col=mix(mix(K.dot,K.cap,1),mix(K.cap,K.alert,t),priceA);if(priceFix)col=mix(col,K.cap,priceFix);}
+      if(k==='out')col=K.cap;
+      circ(x,y,dr);ctx.fillStyle=col;ctx.fill();hi++;
+    }
+    /* labels */
+    const above=!P;
+    const ly=above?c.y-c.r-FS*2.35:c.y+c.r+FS*1.25;
+    T(P?c.name.replace('United Arab Emirates','UAE').replace('United Kingdom','UK').replace('United States','US'):c.name,c.x,ly,{sz:FS*1.0,w:600,al:'center'});
+    T(c.n+' hospitals',c.x,ly+FS*1.2,{sz:FS*.86,al:'center',c:K.muted});
+    ctx.restore();
+    hit(c.x,c.y,c.r+8,'c:'+c.id);
+  }
+  /* acquired */
+  const A=G.acq;const map3=k==='c3'?sm(.2,.5,q):(k==='out'?1:0);const live3=k==='c3'?sm(.48,.78,q):(k==='out'?1:0);
+  circ(A.x,A.y,A.r+6);ctx.fillStyle=K.land;ctx.fill();
+  circ(A.x,A.y,A.r+10);ctx.lineWidth=2;ctx.setLineDash(map3>.99?[]:[4,4]);ctx.strokeStyle=mix(K.alert,K.cap,map3);ctx.stroke();ctx.setLineDash([]);
+  for(let i=0;i<6;i++){const a=i*2.39996,rad=A.r*.72*Math.sqrt((i+.5)/6);circ(A.x+Math.cos(a)*rad,A.y+Math.sin(a)*rad,clamp(A.r*.17,2.6,5));ctx.fillStyle=live3>0?mix(K.alert,K.cap,live3):(k==='today'?K.alert:K.dot);ctx.fill();}
+  {const ly=P?A.y+A.r+FS*1.3:A.y+A.r+FS*1.5;T(P?'Acquired':'Acquired 2026',A.x,ly,{sz:FS*.95,w:600,al:'center',c:map3>.99?K.ink:K.alert});T('6 hospitals',A.x,ly+FS*1.2,{sz:FS*.86,al:'center',c:K.muted});}
+  hit(A.x,A.y,A.r+10,'acq');
+  if(hlLine){/* nothing extra */}
+  /* beat decorations on map */
+  if(k==='today'&&!P){const a=sm(.02,.25,q);ctx.save();ctx.globalAlpha*=a;
+    for(const c of G.co){const side=c.id==='uk'?'l':((c.id==='sg'||c.id==='ae')?'b':'r');const s=c.ans;
+      if(side==='r')pill(s,c.x+c.r+14,c.y,{bg:K['alert-soft'],c:K.alert,sz:FS*.88,w:500});
+      else if(side==='l')pill(s,c.x-c.r-14,c.y,{bg:K['alert-soft'],c:K.alert,sz:FS*.88,al:'right'});
+      else pill(s,c.x,c.y+c.r+FS*1.6,{bg:K['alert-soft'],c:K.alert,sz:FS*.88,al:'center'});}
+    pill('different EHR, unknown',A.x-A.r-14,A.y,{bg:K['alert-soft'],c:K.alert,sz:FS*.88,al:'right'});
+    ctx.restore();}
+  if(k==='reuse'){
+    const nl=G.nl;
+    for(const c of G.co){if(c.id==='nl')continue;const ord={uk:.42,us:.52,ae:.62,sg:.72}[c.id];const f=sm(ord-.08,ord,q);if(f<=0)continue;
+      const mx=(nl.x+c.x)/2,my=Math.min(nl.y,c.y)-H*.12;ctx.strokeStyle=K.cap;ctx.lineWidth=1.6;ctx.globalAlpha=.55;ctx.beginPath();
+      const N=24;for(let i=0;i<=N*f;i++){const t=i/N,x=(1-t)*(1-t)*nl.x+2*(1-t)*t*mx+t*t*c.x,y=(1-t)*(1-t)*nl.y+2*(1-t)*t*my+t*t*c.y;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.globalAlpha=1;
+      const t=f,x=(1-t)*(1-t)*nl.x+2*(1-t)*t*mx+t*t*c.x,y=(1-t)*(1-t)*nl.y+2*(1-t)*t*my+t*t*c.y;if(f<1)capGlyph(x,y,FS*.7);
+      if(f>=1&&!P){const a=sm(ord,ord+.06,q);ctx.save();ctx.globalAlpha=a;const side=c.id==='uk'?'l':((c.id==='sg'||c.id==='ae')?'b':'r');
+        if(side==='r')pill(c.par,c.x+c.r+14,c.y,{bg:K['cap-soft'],c:K.cap,sz:FS*.84,f:MONO});
+        else if(side==='l')pill(c.par,c.x-c.r-14,c.y,{bg:K['cap-soft'],c:K.cap,sz:FS*.84,f:MONO,al:'right'});
+        else pill(c.par,c.x,c.y+c.r+FS*1.6,{bg:K['cap-soft'],c:K.cap,sz:FS*.84,f:MONO,al:'center'});ctx.restore();}
+    }}
+  if(k==='c3'){
+    const flow=sm(.45,.8,q);
+    if(flow>0&&flow<1){for(let j=0;j<5;j++){const t=((flow*3+j/5)%1);const x=lerp(hub.x,A.x,t),y=lerp(hub.y,A.y,t)-Math.sin(t*Math.PI)*30;capGlyph(x,y,FS*.55,.9);}}
+    if(!P){const chips=[['encounter.v6',.24],['claim.v9',.30],['item.v5',.36],['quality.v3',.42]];let yy=A.y-FS*2.9;
+      for(const [s,t0] of chips){const a=sm(t0,t0+.05,q);if(a<=0)continue;ctx.save();ctx.globalAlpha=a;pill('✓ '+s,A.x-A.r-16,yy+chips.findIndex(c=>c[0]===s)*FS*1.95,{bg:K['cap-soft'],c:K.cap,sz:FS*.84,f:MONO,al:'right'});ctx.restore();}}
+  }
+  /* the capsule on L0 */
+  if((k==='forge'&&q>.95)||k==='reuse'||k==='c1'){capGlyph(G.nl.x,G.nl.y,FS*.85);hit(G.nl.x,G.nl.y,FS,'cap');}
+}
+
+/* ---------- level 1: Rotterdam cluster ---------- */
+function drawL1(){
+  const n=G.n1,k=BEATS[bi].k,q=p();
+  ctx.fillStyle=K.canvas;ctx.fillRect(0,0,W,H);
+  /* river */
+  ctx.strokeStyle=K['lsp-soft'];ctx.lineWidth=P?26:34;ctx.lineCap='round';ctx.beginPath();
+  if(P){ctx.moveTo(-20,G.zy*.62);ctx.bezierCurveTo(W*.3,G.zy*.50,W*.55,G.zy*.80,W+20,G.zy*.62);}else{ctx.moveTo(-20,G.zy*.66);ctx.bezierCurveTo(W*.3,G.zy*.52,W*.6,G.zy*.86,W+20,G.zy*.60);}
+  ctx.stroke();ctx.lineCap='butt';
+  T('Nieuwe Maas',P?W*.06:W*.04,P?G.zy*.59:G.zy*.62,{sz:FS*.82,c:K.lsp,w:500});
+  /* scatter: clinics + pharmacies */
+  const r=rnd(77);
+  for(let i=0;i<36;i++){const x=W*(.05+r()*.9),y=G.top+20+r()*(G.zy-G.top-50);const ph=i%3!==0;
+    if(ph){circ(x,y,3);ctx.fillStyle=K.dot;ctx.fill();}else{ctx.fillStyle=K['line-strong'];ctx.fillRect(x-3,y-3,6,6);}}
+  /* roads */
+  ctx.strokeStyle=K.line;ctx.lineWidth=2;
+  const E=[['rw','rn'],['rw','ph'],['ph','lab'],['ph','hc'],['rn','col'],['rc','dd'],['lab','dd'],['rn','rc'],['ph','rc']];
+  for(const [a,b] of E){ctx.beginPath();ctx.moveTo(n[a].x,n[a].y);ctx.lineTo(n[b].x,n[b].y);ctx.stroke();}
+  const node=(id,label,sub,big,col,hid)=>{const N=n[id];const rr0=big?FS*1.25:FS*.85;circ(N.x,N.y,rr0+4);ctx.fillStyle=K.canvas;ctx.fill();circ(N.x,N.y,rr0);ctx.fillStyle=K.surface;ctx.fill();ctx.lineWidth=big?3:2;ctx.strokeStyle=col;ctx.stroke();circ(N.x,N.y,rr0*.38);ctx.fillStyle=col;ctx.fill();
+    const below=N.y<G.top+60||(id==='rw'&&!P)||id==='col';const ly=below?N.y+rr0+FS*1.25:N.y-rr0-FS*(sub?2.5:1.45);
+    const lw=tw(label,FS*(big?1.0:.92),600)/2+6,lx=clamp(N.x,lw,W-lw);T(label,lx,ly,{sz:FS*(big?1.0:.92),w:600,al:'center'});if(sub)T(sub,lx,ly+FS*1.15,{sz:FS*.82,al:'center',c:K.muted});if(hid)hit(N.x,N.y,rr0+6,hid);};
+  node('rn','Rotterdam Noord','hospital',true,K.dot);
+  node('dd','Dordrecht','hospital',true,K.dot);
+  node('lab','Diagnostics hub',P?'':'lab · imaging',false,K.lsp,'node:lab');
+  node('ph','Retail pharmacy',P?'':'22 in the city',false,K.lsp,'node:ph');
+  node('hc','Home-care base',P?'':'nursing at home',false,K.lsp,'node:hc');
+  node('col','College campus',P?'':'nursing and medicine',false,K.lsp,'node:col');
+  node('rc','Group revenue cycle',P?'':'shared function',false,K.grp,'node:rc');
+  node('rw','Rotterdam West','640-bed hospital',true,K.cap,'node:rw');
+  T(P?'Rotterdam · 3 hospitals':'Rotterdam cluster · 3 hospitals · 14 clinics · 22 pharmacies',16,G.top+FS*.6,{sz:FS*.92,w:600,c:K.muted});
+  /* capsule at this level */
+  if(k==='reuse'||k==='c1'||(k==='forge'&&q>.95)){capGlyph(n.rw.x+FS*1.9,n.rw.y-FS*1.2,FS*.75);}
+  /* constellation 1: spokes from the ward out to each line and back */
+  if(k==='c1'){
+    const TG=['rw','ph','hc','rc','rw','rc','rw'];const cur=clamp((q-.24)/.66,0,1)*6.999;const ci=Math.floor(cur),cf=cur-ci;
+    const R0=n.rw;const curve=(b,t)=>{const mx=(R0.x+b.x)/2+(b.y-R0.y)*.18,my=(R0.y+b.y)/2-(b.x-R0.x)*.18;return[(1-t)*(1-t)*R0.x+2*(1-t)*t*mx+t*t*b.x,(1-t)*(1-t)*R0.y+2*(1-t)*t*my+t*t*b.y];};
+    const drawn={};
+    for(let i=0;i<=ci;i++){const id=TG[i];if(id==='rw'||drawn[id])continue;drawn[id]=1;const b=n[id];const upto=i<ci?1:Math.min(1,cf*2);
+      ctx.strokeStyle=K.cap;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();for(let j=0;j<=24*upto;j++){const [x,y]=curve(b,j/24);j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.lineCap='butt';
+      if(upto>=1){circ(b.x,b.y,FS*1.25);ctx.strokeStyle=K.cap;ctx.lineWidth=2.5;ctx.stroke();}}
+    const id=TG[ci];
+    if(id!=='rw'){const t=cf<.5?cf*2:2-cf*2;const [x,y]=curve(n[id],t);capGlyph(x,y,FS*.62);}
+    else{const pr=(cf*1.6)%1;circ(R0.x,R0.y,FS*1.3+pr*FS*1.6);ctx.strokeStyle=ci===4?K.forge:K.cap;ctx.globalAlpha*=1-pr;ctx.lineWidth=2.5;ctx.stroke();ctx.globalAlpha=1;}
+    if(ci===4)pill('Doctor decides',R0.x,R0.y-FS*2.9,{bg:K['forge-soft'],c:K.forge,sz:FS*.88,w:600,al:'center'});
+  }
+}
+
+/* ---------- level 2: campus ---------- */
+function drawL2(){
+  const c=G.camp,tw0=G.tower;
+  ctx.fillStyle=K.canvas;ctx.fillRect(0,0,W,H);
+  rr(c.x,c.y,c.w,c.h,18);ctx.fillStyle=K.land;ctx.fill();
+  ctx.strokeStyle=K.line;ctx.lineWidth=2;ctx.stroke();
+  T('Rotterdam West campus',c.x+16,c.y+FS*1.6,{sz:FS*1.0,w:600});
+  const bl=(x,y,w,h,label,col)=>{rr(x,y,w,h,8);ctx.fillStyle=K.surface;ctx.fill();ctx.strokeStyle=col||K['line-strong'];ctx.lineWidth=1.5;ctx.stroke();const L=wrapL(label,w-14,FS*.86,500);L.forEach((s,i)=>T(s,x+w/2,y+h/2+(i-(L.length-1)/2)*FS*1.05,{sz:FS*.86,al:'center',bl:'middle',c:K.muted}));};
+  const X=f=>c.x+c.w*f,Y=f=>c.y+c.h*f;
+  if(P){bl(X(.06),Y(.14),c.w*.40,c.h*.14,'Emergency');bl(X(.06),Y(.32),c.w*.40,c.h*.12,'Imaging');bl(X(.06),Y(.48),c.w*.40,c.h*.12,'Theatres');bl(X(.06),Y(.66),c.w*.40,c.h*.12,'Lab');bl(X(.52),Y(.70),c.w*.40,c.h*.12,'Pharmacy');bl(X(.06),Y(.83),c.w*.86,c.h*.11,'Admin · revenue cycle');}
+  else{bl(X(.05),Y(.14),c.w*.22,c.h*.22,'Emergency');bl(X(.05),Y(.42),c.w*.22,c.h*.18,'Imaging');bl(X(.30),Y(.14),c.w*.20,c.h*.24,'Theatres');bl(X(.30),Y(.44),c.w*.20,c.h*.16,'Lab');bl(X(.05),Y(.68),c.w*.45,c.h*.22,'Outpatients · admin · revenue cycle');bl(X(.79),Y(.14),c.w*.17,c.h*.30,'Pharmacy');bl(X(.79),Y(.52),c.w*.17,c.h*.38,'Parking · ambulance bay');}
+  /* tower */
+  rr(tw0.x,tw0.y,tw0.w,tw0.h,6);ctx.fillStyle=K.surface;ctx.fill();ctx.strokeStyle=K['line-strong'];ctx.lineWidth=1.5;ctx.stroke();
+  const fl=tw0.h/8;for(let i=1;i<8;i++){ctx.beginPath();ctx.moveTo(tw0.x,tw0.y+fl*i);ctx.lineTo(tw0.x+tw0.w,tw0.y+fl*i);ctx.strokeStyle=K.line;ctx.lineWidth=1;ctx.stroke();}
+  for(let i=0;i<8;i++){T('L'+(8-i),tw0.x+8,tw0.y+fl*i+fl/2,{sz:FS*.78,f:MONO,bl:'middle',c:K.faint});}
+  const f7=G.floor7;rr(f7.x+2,f7.y+2,f7.w-4,f7.h-4,4);ctx.fillStyle=K['cap-soft'];ctx.fill();ctx.strokeStyle=K.cap;ctx.lineWidth=2;ctx.stroke();
+  T('Ward 7B',f7.x+f7.w/2,f7.y+f7.h/2,{sz:FS*.86,w:600,al:'center',bl:'middle',c:K.cap});
+  T('Ward tower',tw0.x+tw0.w/2,tw0.y+tw0.h+FS*1.3,{sz:FS*.86,al:'center',c:K.muted});
+  const k=BEATS[bi].k;if(k==='reuse'||(k==='forge'&&p()>.95)){capGlyph(f7.x+f7.w-FS*.2,f7.y-FS*.2,FS*.6);}
+}
+
+/* ---------- level 3: ward + forge ---------- */
+const WAIT=[[3,'medicines to take home','5 h'],[7,'home-care slot','9 h'],[12,'transport','4 h'],[15,'nursing-home place','6 h'],[21,'medicines to take home','4 h'],[26,'family pick-up','7 h']];
+const REQ='Every morning at 7, show me patients on my ward who were marked medically fit more than four hours ago and are still in a bed, and what each one is waiting for.';
+const CODE=['def fit_but_waiting(ward, now):','  rows = []','  for p in encounter.inpatients(ward):','    if p.fit_at and now - p.fit_at >= H4:','      rows.append(row(p, now))','  return sorted(rows, key=bed)'];
+function drawL3(){
+  const k=BEATS[bi].k,q=p();
+  const fq=k==='forge'?clamp((q-.38)/.62,0,1):(k==='reuse'?1:0);
+  ctx.fillStyle=K.canvas;ctx.fillRect(0,0,W,H);
+  const B=G.board;
+  rr(B.x,B.y,B.w,B.h,12);ctx.fillStyle=K.surface;ctx.fill();ctx.strokeStyle=K.line;ctx.lineWidth=1;ctx.stroke();
+  T('Ward 7B · Rotterdam West',B.x+14,B.y+FS*1.6,{sz:FS*1.02,w:600});
+  T('28 beds · 07:00',B.x+B.w-14,B.y+FS*1.6,{sz:FS*.86,f:MONO,al:'right',c:K.muted});
+  hit(B.x+B.w/2,B.y+FS*1.2,FS*2,'ward');
+  const show=sm(.86,.94,fq);
+  const cols=7,rows=4,gx=B.x+14,gy=B.y+FS*2.6,gw=B.w-28,gh=P?B.h-FS*3.4:Math.min(B.h*.42,gw*.5);
+  const cw=gw/cols,chh=gh/rows;
+  for(let i=0;i<28;i++){const cx=gx+(i%cols)*cw,cy=gy+Math.floor(i/cols)*chh;const bed=i+1;const w8=WAIT.find(w=>w[0]===bed);
+    rr(cx+3,cy+3,cw-6,chh-6,6);ctx.fillStyle=w8&&show?mix(K['surface-2'],K['alert-soft'],show):K['surface-2'];ctx.fill();
+    if(w8&&show){ctx.strokeStyle=K.alert;ctx.lineWidth=1.6;ctx.globalAlpha=show;ctx.stroke();ctx.globalAlpha=1;}
+    T(String(bed),cx+cw/2,cy+chh/2,{sz:FS*.86,f:MONO,al:'center',bl:'middle',c:w8&&show?K.alert:K.muted});}
+  /* list (landscape below grid; portrait replaces forge panel at the end) */
+  const listIn=(L,top)=>{T('6 patients fit but waiting',L.x+14,top,{sz:FS*.95,w:600,c:K.alert});
+    WAIT.forEach((w,i)=>{const y=top+FS*1.9+i*FS*(P?1.85:2.15);T('Bed '+w[0],L.x+14,y,{sz:FS*.9,f:MONO,w:600});T(w[1],L.x+14+FS*4.6,y,{sz:FS*.9,c:K.muted});T(w[2],L.x+L.w-14,y,{sz:FS*.9,f:MONO,al:'right',c:K.alert});});};
+  if(!P&&show>0){ctx.save();ctx.globalAlpha=show;listIn(B,gy+gh+FS*2.2);ctx.restore();}
+  if(!P&&show<=0){T('Who is fit to go home but still here?',B.x+14,gy+gh+FS*2.4,{sz:FS*.95,c:K.faint});T('Today: a nurse checks 28 records by hand.',B.x+14,gy+gh+FS*3.9,{sz:FS*.9,c:K.faint});}
+  if(show>0&&!P){const cy=gy+gh+FS*1.9;capGlyph(B.x+B.w-FS*1.5,cy,FS*.62,show);T('found by fit-but-waiting',B.x+B.w-FS*2.8,cy+FS*.3,{sz:FS*.8,f:MONO,al:'right',c:K.cap});hit(B.x+B.w-FS*1.5,cy,FS,'cap');}
+  /* forge panel */
+  const Fp=G.fp;
+  const pa=P?1-sm(.9,.97,fq):1;
+  if(pa>0){ctx.save();ctx.globalAlpha=pa;
+  rr(Fp.x,Fp.y,Fp.w,Fp.h,12);ctx.fillStyle=K.surface;ctx.fill();ctx.strokeStyle=K.forge;ctx.lineWidth=1.6;ctx.stroke();
+  hit(Fp.x+Fp.w/2,Fp.y+FS*1.4,FS*2,'forge');
+  let y=Fp.y+FS*1.7;const x=Fp.x+14,iw=Fp.w-28;
+  T('THE FORGE',x,y,{sz:FS*.86,w:700,f:MONO,c:K.forge});T(P?'build time only':'build time · the only place a model runs',x+tw('THE FORGE',FS*.86,700,MONO)+10,y,{sz:FS*.84,c:K.muted});
+  y+=FS*1.6;
+  const s1=sm(0,.18,fq);
+  T('Request · ward manager, Ward 7B',x,y,{sz:FS*.82,w:600,c:K.faint});y+=FS*.6;
+  const RL=wrapL(REQ,iw-20,FS*.9,400);const shown=Math.floor(REQ.length*s1);let used=0;
+  const rh=RL.length*FS*1.3+14;rr(x,y,iw,rh,8);ctx.fillStyle=K['surface-2'];ctx.fill();
+  RL.forEach((ln,i)=>{const rem=clamp(shown-used,0,ln.length);used+=ln.length+1;if(rem>0)T(ln.slice(0,rem),x+10,y+FS*1.25+i*FS*1.3,{sz:FS*.9,c:K.ink});});
+  y+=rh+FS*1.0;
+  const s2=sm(.18,.26,fq);
+  if(s2>0){ctx.globalAlpha=pa*s2;T('Reads contract',x,y+FS*.3,{sz:FS*.84,c:K.muted});pill('encounter.v6',x+tw('Reads contract',FS*.84,500)+10,y,{bg:K['lsp-soft'],c:K.lsp,sz:FS*.82,f:MONO});ctx.globalAlpha=pa;}
+  y+=FS*1.5;
+  const s3=sm(.26,.48,fq);
+  const lh=FS*1.22,chh2=CODE.length*lh+14;
+  rr(x,y,iw,chh2,8);ctx.fillStyle=K['code-bg'];ctx.fill();
+  const nshow=Math.ceil(CODE.length*s3);
+  CODE.forEach((ln,i)=>{if(i<nshow)T(ln,x+10,y+FS*1.15+i*lh,{sz:Math.min(FS*.8,(iw-20)/(38*.6)),f:MONO,c:i===0?K.cap:K.ink});});
+  y+=chh2+FS*1.1;
+  const s4=sm(.50,.68,fq);
+  T('Tests',x,y+FS*.3,{sz:FS*.84,c:K.muted});
+  const bx=x+FS*3.2,bw=iw-FS*3.2-FS*8.8;rr(bx,y-FS*.3,bw,FS*.8,FS*.4);ctx.fillStyle=K['surface-2'];ctx.fill();
+  if(s4>0){rr(bx,y-FS*.3,Math.max(FS*.8,bw*s4),FS*.8,FS*.4);ctx.fillStyle=K.ok;ctx.fill();}
+  T(Math.round(38*s4)+' / 38 passed',x+iw,y+FS*.3,{sz:FS*.84,f:MONO,w:600,al:'right',c:s4>=1?K.ok:K.muted});
+  y+=FS*1.3;if(!P||Fp.h>FS*20){T('golden 18 · edge 12 · permission 8',bx,y+FS*.3,{sz:FS*.8,f:MONO,c:K.faint});y+=FS*1.4;}
+  const s5=sm(.70,.80,fq);
+  if(s5>0){ctx.globalAlpha=pa*s5;rr(x,y,iw,FS*2.1,8);ctx.fillStyle=K['ok-soft'];ctx.fill();T('✓ Approved',x+10,y+FS*1.35,{sz:FS*.9,w:700,c:K.ok});T(P?'Director of Patient Flow':'Director of Patient Flow, Rotterdam West',x+10+tw('✓ Approved',FS*.9,700)+10,y+FS*1.35,{sz:FS*.86,c:K.ink});ctx.globalAlpha=pa;}
+  y+=FS*2.8;
+  const s6=sm(.80,.90,fq);
+  if(s6>0&&y+FS*2<Fp.y+Fp.h){ctx.globalAlpha=pa*s6;capGlyph(x+FS*.9,y+FS*.3,FS*.75);T('fit-but-waiting v1.0',x+FS*2.3,y+FS*.1,{sz:FS*.9,f:MONO,w:600,c:K.cap});T('runs in ~40 ms · 0 model calls',x+FS*2.3,y+FS*1.35,{sz:FS*.84,c:K.muted});hit(x+FS,y,FS*1.4,'cap');ctx.globalAlpha=pa;}
+  if(!P){const fy=Fp.y+Fp.h-FS*1.0;ctx.strokeStyle=K.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,fy-FS*1.5);ctx.lineTo(x+iw,fy-FS*1.5);ctx.stroke();
+    T('Build once, here.',x,fy,{sz:FS*.86,w:600,c:K.forge});T('Then plain code runs it every morning.',x+tw('Build once, here.',FS*.86,600)+10,fy,{sz:FS*.86,c:K.muted});}
+  ctx.restore();}
+  if(P&&fq>.9){const a=sm(.92,.99,fq);ctx.save();ctx.globalAlpha=a;rr(Fp.x,Fp.y,Fp.w,Fp.h,12);ctx.fillStyle=K.surface;ctx.fill();ctx.strokeStyle=K.line;ctx.lineWidth=1;ctx.stroke();listIn(Fp,Fp.y+FS*1.8);
+    const yy=Fp.y+FS*1.8+FS*1.9+6*FS*1.85+FS*.6;capGlyph(Fp.x+14+FS*.8,yy,FS*.7);T('fit-but-waiting v1.0',Fp.x+14+FS*2.2,yy-FS*.2,{sz:FS*.9,f:MONO,w:600,c:K.cap});T('0 model calls · ~40 ms',Fp.x+14+FS*2.2,yy+FS*1.1,{sz:FS*.84,c:K.muted});
+    rr(Fp.x+14,yy+FS*2.4,Fp.w-28,FS*2.1,8);ctx.fillStyle=K['ok-soft'];ctx.fill();T('✓ Approved · Director of Patient Flow',Fp.x+24,yy+FS*3.75,{sz:FS*.86,w:600,c:K.ok});
+    T('Built once in the Forge. Runs as plain code',Fp.x+14,yy+FS*5.9,{sz:FS*.86,c:K.muted});T('every morning on every ward that installs it.',Fp.x+14,yy+FS*7.2,{sz:FS*.86,c:K.muted});ctx.restore();}
+}
+
+const LV=[drawL0,drawL1,drawL2,drawL3];
+
+/* ---------- screen-space overlays ---------- */
+function crumbs(z){const L=P?['Group','Rotterdam','Campus','Ward 7B']:['Group · 5 countries','Rotterdam','Rotterdam West campus','Ward 7B'];const cur=Math.round(z);let x=16;const y=P?22:22;
+  L.forEach((s,i)=>{const on=i===cur;const w=tw(s,FS*.88,on?600:500);T(s,x,y,{sz:FS*.88,w:on?600:500,c:on?K.cap:K.faint,bl:'middle'});x+=w;if(i<3){T('›',x+7,y,{sz:FS,c:K.faint,bl:'middle'});x+=20;}});}
+function zoneBox(a){if(a<=0)return null;const z={x:14,y:G.zy+(P?6:8),w:W-28,h:H-G.zy-(P?18:20)};ctx.save();ctx.globalAlpha=a;rr(z.x,z.y,z.w,z.h,12);ctx.fillStyle=K.surface;ctx.fill();ctx.strokeStyle=K.line;ctx.lineWidth=1;ctx.stroke();ctx.restore();return z;}
+function illus(z){if(P){T('illustrative',z.x+z.w-12,z.y+z.h-10,{sz:FS*.78,f:MONO,al:'right',c:K.faint});return;}T('illustrative',z.x+z.w-12,z.y+FS*1.3,{sz:FS*.78,f:MONO,al:'right',c:K.faint});}
+function overlays(z){
+  const k=BEATS[bi].k,q=p();
+  crumbs(z);
+  let a=0;
+  if(k==='today'||k==='sph'||k==='out')a=1;
+  if(k==='reuse')a=sm(.36,.44,q);
+  if(k==='c1')a=sm(.2,.28,q);
+  if(k==='c2')a=sm(.14,.22,q);
+  if(k==='c3')a=1;
+  const Z=zoneBox(a);if(!Z)return;
+  ctx.save();ctx.globalAlpha=a;
+  const x=Z.x+14,y=Z.y,w=Z.w-28;
+  if(k==='today'){
+    if(!P){T('“How many patients are medically fit but still in a bed?”',x,y+FS*1.9,{sz:FS*1.18,f:SERIF,w:600});
+      T('One question from the group COO. Five countries, five systems, five definitions of "fit".',x,y+FS*3.4,{sz:FS*.92,c:K.muted});
+      illus(Z);
+      const S=[['1,860','change requests in the queue'],['23','versions of one discharge checklist'],['$1,140–$1,690','paid for the same stent']];const cw=w/3;
+      S.forEach((s,i)=>{const X=x+i*cw;T(s[0],X,y+FS*6.1,{sz:FS*1.55,f:MONO,w:600,c:K.alert});T(s[1],X,y+FS*7.6,{sz:FS*.9,c:K.muted});});
+    }else{
+      const QL=wrapL('“How many patients are medically fit but still in a bed?”',w,FS*1.05,600,SERIF);QL.forEach((l,i)=>T(l,x,y+FS*1.7+i*FS*1.3,{sz:FS*1.05,f:SERIF,w:600}));
+      let yy=y+FS*1.7+QL.length*FS*1.3+FS*.5;
+      for(const c of CO){T(c.sn,x,yy,{sz:FS*.88,f:MONO,w:600});T(c.ans,x+FS*3,yy,{sz:FS*.9,c:K.alert});yy+=FS*1.45;}
+      T('Acq.',x,yy,{sz:FS*.88,f:MONO,w:600});T('different EHR, unknown',x+FS*3,yy,{sz:FS*.9,c:K.alert});yy+=FS*1.9;
+      const S=[['1,860','open changes'],['23','checklists'],['$1,140+','same stent']];const cw=w/3;
+      S.forEach((s,i)=>{const X=x+i*cw;T(s[0],X,yy,{sz:FS*1.15,f:MONO,w:600,c:K.alert});T(s[1],X,yy+FS*1.25,{sz:FS*.86,c:K.muted});});
+      T('illustrative',Z.x+Z.w-12,Z.y+Z.h-10,{sz:FS*.78,f:MONO,al:'right',c:K.faint});
+    }
+  }
+  if(k==='sph'){
+    const a1=sm(.1,.35,q),a2=sm(.35,.6,q);
+    const row=(arr,col,soft,yy,label,aa,cols)=>{ctx.globalAlpha=a*aa;T(label,x,yy,{sz:FS*.84,w:600,f:MONO,c:col});
+      const cw=w/cols,step=P?FS*2.2:FS*2.75;arr.forEach((s,i)=>{const cx=x+(i%cols)*cw,cy=yy+FS*(P?.75:1.1)+Math.floor(i/cols)*step;circ(cx+FS*.55,cy+FS*.75,FS*.5);ctx.fillStyle=col;ctx.fill();
+        const nm=(P||cols>6)?SHORT[s[0]]:s[1];T(nm,cx+FS*1.5,cy+FS*.95,{sz:FS*.9,w:600});T(s[2],cx+FS*1.5,cy+FS*2.0,{sz:FS*.82,f:MONO,c:col});hit(cx+cw/2-10,cy+FS*1.3,FS*1.6,'s:'+s[0]);});};
+    if(!P){row(GSPH,K.grp,K['grp-soft'],y+FS*1.6,'GROUP SPHERES · shared by every line and country',a1,6);row(LSPH,K.lsp,K['lsp-soft'],y+FS*6.2,'BUSINESS-LINE SPHERES · owned by one line',a2,7);}
+    else{row(GSPH,K.grp,K['grp-soft'],y+FS*1.4,'GROUP SPHERES · shared',a1,2);row(LSPH,K.lsp,K['lsp-soft'],y+FS*1.4+FS*.75+3*FS*2.2+FS*1.0,'BUSINESS-LINE SPHERES',a2,2);}
+    ctx.globalAlpha=a;
+  }
+  if(k==='reuse'){
+    const cnt=Math.round(lerp(1,58,sm(.40,.80,q)));
+    if(!P){T('CAPSULE EXCHANGE',x,y+FS*1.7,{sz:FS*.84,w:600,f:MONO,c:K.faint});illus(Z);
+      capGlyph(x+FS*.8,y+FS*3.55,FS*.75);T('fit-but-waiting v1.3',x+FS*2.2,y+FS*3.5,{sz:FS*1.05,f:MONO,w:600,c:K.cap});
+      T('encounter.v6 · 38/38 tests · owner: Director of Patient Flow · 0 model calls',x+FS*2.2,y+FS*4.9,{sz:FS*.86,c:K.muted});
+      T('Local rules arrive as parameters:',x,y+FS*7.0,{sz:FS*.88,c:K.muted});
+      const ps=['UK pathway: discharge-to-assess','US payer_auth','UAE insurer_preapproval','SG threshold_h=3','Home care pre_book_visit'];let px=x;
+      ps.forEach((s,i)=>{const aa=sm(.42+i*.08,.48+i*.08,q);if(aa<=0)return;ctx.globalAlpha=a*aa;const ww=pill(s,px,y+FS*8.6,{bg:K['cap-soft'],c:K.cap,sz:FS*.8,f:MONO});px+=ww+8;});ctx.globalAlpha=a;
+      const rx=Z.x+Z.w-14;T(String(cnt),rx,y+FS*4.6,{sz:FS*2.6,f:MONO,w:600,al:'right',c:K.cap});T('hospitals running it',rx,y+FS*5.9,{sz:FS*.86,al:'right',c:K.muted});
+    }else{
+      T('CAPSULE EXCHANGE',x,y+FS*1.6,{sz:FS*.82,w:600,f:MONO,c:K.faint});
+      capGlyph(x+FS*.8,y+FS*3.2,FS*.7);T('fit-but-waiting v1.3',x+FS*2.1,y+FS*3.15,{sz:FS*.95,f:MONO,w:600,c:K.cap});
+      T('38/38 tests · 0 model calls',x+FS*2.1,y+FS*4.4,{sz:FS*.84,c:K.muted});
+      T(String(cnt),Z.x+Z.w-14,y+FS*3.6,{sz:FS*2.2,f:MONO,w:600,al:'right',c:K.cap});T('hospitals',Z.x+Z.w-14,y+FS*4.7,{sz:FS*.82,al:'right',c:K.muted});
+      const ps=[['UK','pathway: discharge-to-assess'],['US','payer_auth: on'],['UAE','insurer_preapproval: on'],['SG','threshold_h: 3'],['Home','pre_book_visit: on']];
+      ps.forEach((s,i)=>{const aa=sm(.42+i*.08,.48+i*.08,q);if(aa<=0)return;ctx.globalAlpha=a*aa;const yy=y+FS*6.4+i*FS*1.55;T(s[0],x,yy,{sz:FS*.86,f:MONO,w:600});T(s[1],x+FS*3.4,yy,{sz:FS*.86,f:MONO,c:K.cap});});ctx.globalAlpha=a;
+      T('illustrative',Z.x+Z.w-12,Z.y+Z.h-10,{sz:FS*.78,f:MONO,al:'right',c:K.faint});
+    }
+  }
+  if(k==='c1'){
+    const ST=[['fit-but-waiting','encounter.v6'],['tto-ready','dispense.v5'],['home-care-slot','visit.v2'],['auth-status','payer.v7'],['Doctor decides','person'],['claim-pack-check','claim.v9'],['bed-release','encounter.v6']];
+    const cur=Math.floor(clamp((q-.24)/.66,0,1)*6.999);
+    T('CONSTELLATION 1 · BED TO DISCHARGE',x,y+FS*1.6,{sz:FS*.84,w:600,f:MONO,c:K.faint});
+    if(!P){const cw=w/7;ST.forEach((s,i)=>{const cx=x+i*cw+cw/2,cy=y+FS*4.0;const on=cur>=i-.05;const dp=i===4;
+        if(i<6){ctx.strokeStyle=cur>i+.5?K.cap:K.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+FS,cy);ctx.lineTo(cx+cw-FS,cy);ctx.stroke();}
+        if(dp){rr(cx-FS*.85,cy-FS*.85,FS*1.7,FS*1.7,4);ctx.fillStyle=on?K['forge-soft']:K['surface-2'];ctx.fill();ctx.strokeStyle=on?K.forge:K.line;ctx.lineWidth=2;ctx.stroke();T('P',cx,cy+1,{sz:FS*.86,w:700,f:MONO,al:'center',bl:'middle',c:on?K.forge:K.faint});}
+        else{circ(cx,cy,FS*.85);ctx.fillStyle=on?K.cap:K['surface-2'];ctx.fill();T(String(i<4?i+1:i),cx,cy+1,{sz:FS*.82,w:700,f:MONO,al:'center',bl:'middle',c:on?K['cap-ink']:K.faint});}
+        T(s[0],cx,cy+FS*2.3,{sz:FS*.82,f:dp?SANS:MONO,w:600,al:'center',c:on?(dp?K.forge:K.ink):K.faint});T(s[1],cx,cy+FS*3.5,{sz:FS*.78,f:MONO,al:'center',c:K.faint});});
+      T('Runs every 15 minutes on every ward that installs it · each step logged · 0 model calls',x,y+FS*9.1,{sz:FS*.86,c:K.muted});
+    }else{ST.forEach((s,i)=>{const yy=y+FS*3.1+i*FS*1.78;const on=cur>=i-.05;const dp=i===4;
+        if(dp){rr(x,yy-FS*.6,FS*1.2,FS*1.2,3);ctx.fillStyle=on?K.forge:K['surface-2'];ctx.fill();}else{circ(x+FS*.6,yy,FS*.6);ctx.fillStyle=on?K.cap:K['surface-2'];ctx.fill();}
+        T(s[0],x+FS*1.8,yy,{sz:FS*.88,f:dp?SANS:MONO,w:600,bl:'middle',c:on?(dp?K.forge:K.ink):K.faint});T(s[1],x+w,yy,{sz:FS*.8,f:MONO,al:'right',bl:'middle',c:K.faint});});}
+  }
+  if(k==='c2'){
+    T(P?'CONSTELLATION 2 · ONE ITEM':'CONSTELLATION 2 · ONE ITEM, MANY PRICES',x,y+FS*1.6,{sz:FS*.84,w:600,f:MONO,c:K.faint});illus(Z);
+    const sx=x,sw=w,sy=y+(P?FS*6.2:FS*6.0);
+    T(P?'Drug-eluting stent, one SKU':'Drug-eluting stent · one SKU after item-normaliser · price per unit, USD',x,y+FS*3.0,{sz:FS*.9,c:K.ink,w:500});
+    ctx.strokeStyle=K['line-strong'];ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+sw,sy);ctx.stroke();
+    const px=v=>sx+(v-1080)/(1720-1080)*sw;
+    [1100,1300,1500,1700].forEach(v=>{T('$'+v.toLocaleString('en-US'),px(v),sy+FS*1.5,{sz:FS*.78,f:MONO,al:'center',c:K.faint});});
+    const fix=sm(.68,.9,q),pa=sm(.22,.42,q);
+    for(let i=0;i<64;i++){const pr=priceOf(i);const r2=rnd(500+i);const tgt=1110+r2()*20;const v=lerp(pr,tgt,fix);const t=clamp((pr-1140)/550,0,1);
+      const jy=((i*37)%9-4)*(P?2.2:2.6);circ(px(v),sy-FS*1.1+jy,P?2.6:3.2);ctx.fillStyle=mix(K.cap,mix(K.cap,K.alert,t),pa*(1-fix));ctx.fill();}
+    const steps=['item-normaliser','price-variance','contract-coverage','spend-impact','Category manager decides','po-price-guard'];
+    const cur=clamp((q-.2)/.7,0,1)*5.99;
+    if(!P){let xx=x;const yy=y+FS*9.3;steps.forEach((s,i)=>{const on=cur>=i;const dp=i===4;const ww=pill(s,xx,yy,{bg:on?(dp?K['forge-soft']:K['cap-soft']):K['surface-2'],c:on?(dp?K.forge:K.cap):K.faint,sz:FS*.8,f:dp?SANS:MONO,w:dp?600:500});xx+=ww+(i<5?18:0);if(i<5)T('→',xx-12,yy,{sz:FS*.9,c:K.faint,bl:'middle',al:'center'});});
+      if(fix>.5){ctx.globalAlpha=a*sm(.8,.9,q);T('Group price $1,120 · 41 hospitals re-priced · guard on every new PO',x+w,y+FS*3.0,{sz:FS*.9,w:600,al:'right',c:K.cap});ctx.globalAlpha=a;}}
+    else{const yy=y+FS*9.4;const s=steps[Math.floor(cur)];const dp=Math.floor(cur)===4;T('Step '+(Math.floor(cur)+1)+' of 6',x,yy,{sz:FS*.84,f:MONO,c:K.faint});pill(s,x+FS*6,yy-FS*.3,{bg:dp?K['forge-soft']:K['cap-soft'],c:dp?K.forge:K.cap,sz:FS*.84,f:dp?SANS:MONO,w:600});
+      if(fix>.5){ctx.globalAlpha=a*sm(.8,.9,q);T('Group price $1,120',x,yy+FS*2.0,{sz:FS*.95,w:600,c:K.cap});T('41 hospitals re-priced',x,yy+FS*3.3,{sz:FS*.88,c:K.muted});ctx.globalAlpha=a;}}
+  }
+  if(k==='c3'){
+    T(P?'CONSTELLATION 3 · THE ACQUIRED CHAIN':'CONSTELLATION 3 · ONBOARDING THE ACQUIRED CHAIN',x,y+FS*1.6,{sz:FS*.84,w:600,f:MONO,c:K.faint});if(!P)illus(Z);
+    const WK=[['Wk 1','contracts drafted','4 contracts mapped'],['Wk 2','tests rerun','1,240 tests run'],['Wk 3','42 capsules live','denials, quality'],['Wk 5','people.v4 mapped','rostering next'],['Wk 6','group report','all 70 hospitals']];
+    const prog=clamp((q-.15)/.75,0,1)*5;
+    const live=Math.round(q<.45?0:lerp(0,42,sm(.45,.62,q))+lerp(0,15,sm(.72,.9,q)));
+    if(!P){const cw=(w-FS*9)/5;WK.forEach((s,i)=>{const X=x+i*cw,yy=y+FS*3.6;const on=prog>i;ctx.strokeStyle=on?K.cap:K.line;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X,yy);ctx.lineTo(X+cw-10,yy);ctx.stroke();
+        T(s[0],X,yy+FS*1.6,{sz:FS*.84,f:MONO,w:600,c:on?K.cap:K.faint});T(s[1],X,yy+FS*2.9,{sz:FS*.9,w:600,c:on?K.ink:K.faint});
+        T(s[2],X,yy+FS*4.2,{sz:FS*.8,f:MONO,c:K.muted});});
+      const rx=Z.x+Z.w-14;T(String(live),rx,y+FS*5.3,{sz:FS*2.6,f:MONO,w:600,al:'right',c:K.cap});T('capsules on its data',rx,y+FS*6.6,{sz:FS*.84,al:'right',c:K.muted});
+      T('Decision point: group CMIO and CFO sign off each go-live',x,y+FS*9.5,{sz:FS*.86,c:K.forge,w:600});
+    }else{WK.forEach((s,i)=>{const yy=y+FS*3.2+i*FS*2.55;const on=prog>i;T(s[0],x,yy,{sz:FS*.84,f:MONO,w:600,c:on?K.cap:K.faint});T(s[1],x+FS*3.6,yy,{sz:FS*.9,w:600,c:on?K.ink:K.faint});
+        const L=wrapL(s[2],w-FS*3.6,FS*.78,400,MONO);T(L[0],x+FS*3.6,yy+FS*1.15,{sz:FS*.78,f:MONO,c:K.muted});});
+      T(String(live),Z.x+Z.w-14,Z.y+Z.h-FS*2.0,{sz:FS*1.8,f:MONO,w:600,al:'right',c:K.cap});T('capsules live on its data',Z.x+Z.w-14,Z.y+Z.h-FS*.8,{sz:FS*.8,al:'right',c:K.muted});
+      T('CMIO and CFO sign off',x,Z.y+Z.h-FS*.9,{sz:FS*.84,w:600,c:K.forge});}
+  }
+  if(k==='out'){
+    const O=[['9.5 h → 5.2 h','medically fit to discharged','median, 58 hospitals'],['31% → 7%','price spread, top 200 items','across 3 ERPs'],['1,860 → 640','open change requests','group IT queue'],['0','model calls in routine run-time work','the Forge builds; code runs']];
+    T('WHAT CHANGES ACROSS THE GROUP',x,y+FS*1.6,{sz:FS*.84,w:600,f:MONO,c:K.faint});illus(Z);
+    const cols=P?2:4,cw=w/cols,rh=P?(Z.h-FS*2.6)/2:Z.h-FS*2.6;
+    O.forEach((o,i)=>{const X=x+(i%cols)*cw,Y=y+FS*2.6+Math.floor(i/cols)*rh;const a2=sm(.05+i*.12,.25+i*.12,q);ctx.globalAlpha=a*a2;
+      T(o[0],X,Y+FS*1.9,{sz:P?FS*1.2:FS*1.6,f:MONO,w:600,c:i===3?K.ok:K.cap});
+      const L=wrapL(o[1],cw-16,FS*.9,500);L.forEach((l,j)=>T(l,X,Y+FS*3.4+j*FS*1.2,{sz:FS*.9,w:500,c:K.ink}));
+      T(o[2],X,Y+FS*3.5+L.length*FS*1.2,{sz:FS*.8,c:K.muted});});
+    ctx.globalAlpha=a;
+  }
+  ctx.restore();
+}
+
+/* ---------- render ---------- */
+function render(){
+  HITS=[];
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle=K.canvas;ctx.fillRect(0,0,W,H);
+  const z=zNow();const k=Math.min(Math.floor(z),3),f=z-k;
+  if(k>=3||f<1e-4){HITON=true;ctx.save();LV[Math.min(k,3)]();ctx.restore();}
+  else{
+    const pa=1-sm(.3,.75,f),ca=sm(.1,.45,f);
+    HITON=f<.4;ctx.save();ctx.globalAlpha=pa;zoomT(k,f);LV[k]();ctx.restore();
+    if(ca>0){HITON=f>=.4;ctx.save();const R=zoomT(k,f);ctx.translate(R.x,R.y);ctx.scale(R.w/W,R.w/W);
+      rr(0,0,W,H,40);ctx.save();ctx.globalAlpha=ca;ctx.clip();LV[k+1]();ctx.restore();
+      ctx.globalAlpha=ca*(1-sm(.75,1,f));rr(0,0,W,H,40);ctx.strokeStyle=K.cap;ctx.lineWidth=6;ctx.stroke();ctx.restore();}
+  }
+  HITON=true;
+  overlays(z);
+}
+
+/* ---------- panel + controls ---------- */
+const bk=document.getElementById('bk'),bh=document.getElementById('bh'),bd=document.getElementById('bd'),det=document.getElementById('det'),pp=document.getElementById('pp');
+const beatsEl=document.getElementById('beats');
+BEATS.forEach((b,i)=>{const e=document.createElement('button');e.type='button';e.className='bt';e.innerHTML=`<b>${i+1}</b><span>${b.n}</span>`;e.setAttribute('aria-label',`Beat ${i+1}: ${b.n}`);e.addEventListener('click',()=>go(i));beatsEl.appendChild(e);});
+const exEl=document.getElementById('explore');
+LINES.forEach(([id,n])=>{const e=document.createElement('button');e.type='button';e.className='lc';e.textContent=n;e.setAttribute('aria-pressed','false');e.addEventListener('click',()=>{hlLine=hlLine===id?null:id;[...exEl.querySelectorAll('.lc')].forEach(b=>b.setAttribute('aria-pressed',String(b===e&&hlLine===id)));
+  if(hlLine){showDet(['Business line',n+(n==='College'?' of Nursing and Medicine':n==='TPA desk'?' (insurance)':''),LDET[id]+' Countries: '+LINEPRES[id].split(' ').map(c=>CO.find(x=>x.id===c).sn).join(', ')+'.']);if(zNow()>.01)go(0);}else clearDet();
+  draw();});exEl.appendChild(e);});
+function showDet(d){det.innerHTML=`<p class="dk">${d[0]}</p><h4>${d[1]}</h4><p>${d[2]}</p>`;}
+function clearDet(){det.innerHTML='<p class="hint">Click a country, a sphere or a capsule in the picture, or pick a business line below, to see details.</p>';}
+function syncPanel(){const b=BEATS[bi];bk.textContent=`Beat ${bi+1} of ${BEATS.length} · ${b.n}`;bh.textContent=b.h;bd.textContent=b.b;[...beatsEl.children].forEach((e,i)=>{if(i===bi)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');});}
+function setPlay(v){playing=v;pp.textContent=v?'Pause':'Play';pp.setAttribute('aria-pressed',String(!v));}
+function go(i,keep){bi=(i+BEATS.length)%BEATS.length;bt=playing?0:BEATS[bi].d*.999;if(!keep){}syncPanel();draw();}
+pp.addEventListener('click',()=>{setPlay(!playing);if(playing&&bt>=BEATS[bi].d*.99)bt=0;});
+document.getElementById('prev').addEventListener('click',()=>go(bi-1));
+document.getElementById('next').addEventListener('click',()=>go(bi+1));
+function pick(e){const r=cv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd2=1e9;for(const h of HITS){const d=Math.hypot(h.x-x,h.y-y);if(d<=h.r&&d<bd2){bd2=d;best=h;}}return best;}
+cv.addEventListener('click',e=>{const h=pick(e);if(h&&DET[h.id]){sel=h.id;showDet(DET[h.id]);}});
+cv.addEventListener('mousemove',e=>{cv.style.cursor=pick(e)?'pointer':'default';});
+
+let raf=0,last=0;
+function draw(){render();}
+function loop(ts){const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
+  if(playing&&visible){bt+=dt;if(bt>=BEATS[bi].d){bi=(bi+1)%BEATS.length;bt=0;syncPanel();}render();}
+  raf=requestAnimationFrame(loop);}
+const io=new IntersectionObserver(es=>{for(const en of es)visible=en.isIntersecting;},{threshold:.05});io.observe(cv);
+function retheme(){tok();render();}
+sysDark.addEventListener('change',()=>{labelTheme();retheme();});
+new MutationObserver(retheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+RM.addEventListener('change',()=>{if(RM.matches)setPlay(false);});
+let rt=0;window.addEventListener('resize',()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{layout();render();});});
+/* test hook: window.__coe(beat, progress) renders a given moment */
+window.__coe=(i,q)=>{setPlay(false);bi=i;bt=BEATS[i].d*q;syncPanel();render();};
+tok();layout();setPlay(playing);syncPanel();render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();render();});
+raf=requestAnimationFrame(loop);
+})();
+</script>
+
+</body>
+</html>
