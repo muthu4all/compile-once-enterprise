@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Public Services</title>
+<meta name="description" content="A national public-services agency on the Compile-Once Enterprise: benefits, pensions, tax support, licences and life events, drawn along a resident&#x27;s life line, with people deciding wherever judgement is needed. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/public-services/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Public Services">
+<meta property="og:description" content="A national public-services agency on the Compile-Once Enterprise: benefits, pensions, tax support, licences and life events, drawn along a resident&#x27;s life line, with people deciding wherever judgement is needed. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/public-services/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/public-services/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --f-sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"Atkinson Hyperlegible Mono",ui-monospace,"Cascadia Mono","Consolas","Menlo",monospace;
+  color-scheme:light;
+  --bg:#EDF1EE; --surface:#FFFFFF; --surface-2:#F5F8F6; --ink:#0F1D18; --ink-2:#26352F; --muted:#44544D; --faint:#5F6F68;
+  --line:#C3CEC8; --line-2:#DCE3DF;
+  --life:#C98A12; --life-ink:#7E4F00; --life-soft:#F7EACD; --badge-ink:#0F1D18;
+  --reg:#6C3D93; --ben:#1C54AE; --pen:#0B6F65; --tax:#566A0E; --lic:#A02D58; --mun:#55606B; --fam:#A24C12;
+  --err:#B3261E; --err-soft:#FBE4E1; --ok:#1B7A3B; --ok-soft:#DDF1E3;
+  --decide:#0F1D18; --decide-fill:#FFFFFF;
+  --focus:#1C54AE; --code-bg:#13221D; --code-ink:#E4EEE9; --code-dim:#9FB3AA; --code-key:#F3C467;
+  --tint:6%; --shadow:0 1px 2px rgba(15,29,24,.05),0 10px 30px rgba(15,29,24,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0C1311; --surface:#131D1A; --surface-2:#17231F; --ink:#E8F0EC; --ink-2:#CCD8D2; --muted:#A8B7B0; --faint:#8D9C95;
+  --line:#2D3B36; --line-2:#22302B;
+  --life:#F0B43C; --life-ink:#F3C467; --life-soft:#3A2E14; --badge-ink:#0F1D18;
+  --reg:#C29BE8; --ben:#8AB1F7; --pen:#52C9B8; --tax:#B6CD5E; --lic:#F28DB2; --mun:#AAB5C0; --fam:#F2A36E;
+  --err:#FF8B7E; --err-soft:#3A1916; --ok:#63D290; --ok-soft:#132E1E;
+  --decide:#E8F0EC; --decide-fill:#131D1A;
+  --focus:#8AB1F7; --code-bg:#09100D; --code-ink:#E4EEE9; --code-dim:#8FA39A; --code-key:#F3C467;
+  --tint:9%; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0C1311; --surface:#131D1A; --surface-2:#17231F; --ink:#E8F0EC; --ink-2:#CCD8D2; --muted:#A8B7B0; --faint:#8D9C95;
+  --line:#2D3B36; --line-2:#22302B;
+  --life:#F0B43C; --life-ink:#F3C467; --life-soft:#3A2E14; --badge-ink:#0F1D18;
+  --reg:#C29BE8; --ben:#8AB1F7; --pen:#52C9B8; --tax:#B6CD5E; --lic:#F28DB2; --mun:#AAB5C0; --fam:#F2A36E;
+  --err:#FF8B7E; --err-soft:#3A1916; --ok:#63D290; --ok-soft:#132E1E;
+  --decide:#E8F0EC; --decide-fill:#131D1A;
+  --focus:#8AB1F7; --code-bg:#09100D; --code-ink:#E4EEE9; --code-dim:#8FA39A; --code-key:#F3C467;
+  --tint:9%; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:18px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+a{color:var(--ben)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:var(--f-mono)}
+sup{font-size:.68em;line-height:0;margin-left:1px}
+sup a{text-decoration:none;color:var(--muted);font-weight:700}
+sup a:hover{color:var(--ink)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--surface);color:var(--ink);padding:8px 12px;border:2px solid var(--focus);z-index:10}
+.skip:focus{left:16px}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.top .brand{font-weight:800;font-size:1rem;letter-spacing:-.005em}
+.top .brand span{font-weight:400;color:var(--muted)}
+.btn-theme{white-space:nowrap;font:600 .9rem var(--f-sans);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
+.btn-theme:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 24px}
+.kicker{font:700 .8rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.hero h1{font-weight:800;font-size:clamp(2.3rem,6.2vw,5.1rem);line-height:1.02;letter-spacing:-.025em;margin:0;max-width:14.5em}
+.hero h1 .n{color:var(--err)}
+.nw{white-space:nowrap}
+.hero h1 .m{color:var(--ben)}
+.hero .after{display:block;font-weight:500;color:var(--life-ink);font-size:.62em;line-height:1.15;margin-top:.35em;letter-spacing:-.015em}
+.hero .lede{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink-2);max-width:46em;margin:26px 0 0}
+.credit{margin:18px 0 0;color:var(--muted);font-size:1rem}
+.credit b{color:var(--ink)}
+.fict{margin:10px 0 0;font-size:.92rem;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;max-width:46em}
+
+/* hero milestones on a life line */
+.miles{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.miles::before{content:"";position:absolute;left:0;right:0;top:9px;height:5px;border-radius:3px;background:var(--life)}
+.miles li{position:relative;padding:34px 22px 0 0;min-width:0}
+.miles li::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--surface);border:4px solid var(--life)}
+.miles .fig{display:block;font:700 clamp(1.7rem,3vw,2.5rem)/1.05 var(--f-mono);letter-spacing:-.02em}
+.miles .fig.err{color:var(--err)} .miles .fig.ben{color:var(--ben)} .miles .fig.pen{color:var(--pen)} .miles .fig.reg{color:var(--reg)}
+.miles .cap{display:block;margin-top:8px;color:var(--ink-2);font-size:.98rem;line-height:1.45}
+
+.answer{margin-top:44px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--life);border-radius:10px;padding:20px 24px;box-shadow:var(--shadow)}
+.answer .lab{font:700 .78rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--life-ink)}
+.answer p{margin:0;font-size:1.02rem}
+.answer .line{font-weight:800;font-size:1.3rem;white-space:nowrap}
+.answer .line i{font-style:normal;color:var(--pen)}
+
+.decide-band{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:20px 24px;border:2px solid var(--decide);border-radius:10px;background:var(--surface-2)}
+.decide-band svg{width:54px;height:54px}
+.decide-band p{margin:0;font-size:1.06rem}
+.decide-band b{font-weight:800}
+
+/* sections */
+section.blk{padding:clamp(56px,7vw,96px) 0 0}
+.sh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:28px}
+.sh h2{font-weight:800;font-size:clamp(1.75rem,3.4vw,2.8rem);line-height:1.08;letter-spacing:-.02em;margin:0}
+.sh p{margin:0;color:var(--ink-2)}
+.ill{font:500 .82rem var(--f-mono);color:var(--muted)}
+
+/* agency map */
+.agency{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.figbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.figbox svg{display:block;width:100%;height:auto}
+.figbox figcaption{margin:10px 6px 2px;font-size:.92rem;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-width:0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact .k{font:700 .74rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact .v{font:700 1.5rem/1.15 var(--f-mono);margin-top:4px}
+.fact p{margin:4px 0 0;font-size:.95rem;color:var(--ink-2)}
+.fact.merge{border:2px dashed var(--fam)}
+.fact.merge .v{color:var(--fam)}
+
+/* pillars svg */
+.pl-lintel{fill:var(--ink)}
+.pl-lintel-t{fill:var(--bg);font:800 28px var(--f-sans)}
+.pl-lintel-s{fill:var(--bg);font:500 17px var(--f-sans);opacity:.9}
+.pl-col{stroke:none}
+.pl-cap{opacity:.9}
+.pl-name{fill:var(--ink);font:800 18px var(--f-sans)}
+.pl-num{fill:var(--muted);font:600 15px var(--f-mono)}
+.pl-ins{fill:var(--surface);font:700 14.5px var(--f-sans)}
+.pl-ins-m{fill:var(--surface);font:500 14px var(--f-mono);opacity:.94}
+.pl-plinth{fill:var(--surface-2);stroke:var(--line);stroke-width:1.5}
+.pl-plinth-t{fill:var(--ink-2);font:600 16.5px var(--f-sans)}
+.pl-plinth-h{fill:var(--muted);font:700 13px var(--f-mono);letter-spacing:.08em}
+.pl-side-h{fill:var(--muted);font:700 13px var(--f-mono);letter-spacing:.08em}
+.pl-side{fill:var(--ink-2);font:600 16px var(--f-sans)}
+.pl-link{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 4;fill:none}
+.pl-merge{fill:none;stroke:var(--fam);stroke-width:2.5;stroke-dasharray:8 6}
+.pl-merge-fill{fill:var(--fam);opacity:.10}
+.pl-merge-t{fill:var(--fam);font:800 16px var(--f-sans)}
+.pl-arrow{stroke:var(--fam);stroke-width:2.5;fill:none}
+.pl-chan{fill:none;stroke:var(--life);stroke-width:3;opacity:.9}
+.pl-chan-t{fill:var(--life-ink);font:700 13.5px var(--f-sans)}
+
+/* signature stage */
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.ctrl button{font:700 .92rem var(--f-sans);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;min-height:42px;padding:6px 14px;cursor:pointer}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl .play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:96px}
+.beats{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.beats button{min-width:42px;padding:6px 10px;font-weight:600;font-size:.86rem}
+.beats button[aria-current="step"]{background:var(--life-soft);border-color:var(--life);color:var(--ink)}
+.beats button .bn{font-family:var(--f-mono);font-weight:700;margin-right:6px}
+.prog{height:4px;background:var(--line-2)}
+.prog i{display:block;height:100%;width:0;background:var(--life)}
+.mapbox{padding:8px 12px 4px;position:relative}
+.mapbox svg{display:block;width:100%;height:auto;overflow:visible}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.95fr);gap:0;border-top:1px solid var(--line)}
+.panel > div{padding:20px 22px;min-width:0}
+.panel > div + div{border-left:1px solid var(--line)}
+.beat-k{font:700 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--life-ink);margin:0}
+.beat-t{font-weight:800;font-size:1.45rem;line-height:1.15;letter-spacing:-.01em;margin:6px 0 10px}
+.beat-b{margin:0;color:var(--ink-2);font-size:1rem}
+.art{font-size:.96rem}
+.art h4{margin:0 0 10px;font:700 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rows li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:baseline;line-height:1.4}
+.rows li .sw{width:12px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+.rows li b{font-weight:700}
+.rows li .bad{color:var(--err);font-weight:700}
+.rows li .good{color:var(--ok);font-weight:700}
+.foot-ill{margin:12px 0 0;font:500 .84rem var(--f-mono);color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;line-height:1.4}
+.steps li .no{width:24px;height:24px;border-radius:50%;background:var(--life);color:var(--badge-ink);font:700 .8rem/24px var(--f-mono);text-align:center}
+.steps li.dp .no{background:var(--decide-fill);color:var(--decide);border:2.5px solid var(--decide);line-height:19px}
+.steps li code{font-family:var(--f-mono);font-size:.9em;font-weight:700}
+.steps li .sph{font-family:var(--f-mono);font-size:.84em;color:var(--muted)}
+.steps li.dp b{font-weight:800}
+.req{margin:0 0 10px;padding:12px 14px;border-left:4px solid var(--ben);background:var(--surface-2);border-radius:0 8px 8px 0;font-size:.96rem}
+.req .who{display:block;font:700 .76rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ben);margin-bottom:4px}
+pre.code{margin:0 0 10px;background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:12px 14px;font:500 .8rem/1.55 var(--f-mono);overflow-x:auto;white-space:pre}
+pre.code .c{color:var(--code-dim)} pre.code .k{color:var(--code-key)}
+.tests{display:grid;gap:6px;margin:0 0 10px}
+.tests div{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.9rem}
+.tests .bar{height:8px;background:var(--line-2);border-radius:4px;overflow:hidden}
+.tests .bar i{display:block;height:100%;background:var(--ok);transform-origin:left}
+.tests b{font-family:var(--f-mono);color:var(--ok)}
+.approve{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:8px;font-size:.92rem}
+.approve .tick{flex:0 0 22px;height:22px;border-radius:50%;background:var(--ok);color:var(--surface);font-weight:800;text-align:center;line-height:22px;font-size:.85rem}
+.listing{border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.listing .hd{padding:10px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.listing .hd code{font:700 1rem var(--f-mono)}
+.listing .hd .meta{display:block;font:500 .82rem var(--f-mono);color:var(--muted);margin-top:2px}
+.listing ul{list-style:none;margin:0;padding:8px 12px;display:grid;gap:6px}
+.listing li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:baseline;font-size:.92rem;line-height:1.4}
+.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.outs div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-2)}
+.outs b{display:block;font:700 1.25rem/1.15 var(--f-mono)}
+.outs span{display:block;font-size:.86rem;color:var(--ink-2);margin-top:4px;line-height:1.35}
+.lesson{border-left:4px solid var(--err);padding:4px 0 4px 12px;margin:0 0 10px;font-size:.92rem;line-height:1.45}
+.lesson b{display:block}
+.insp h4{margin:0 0 8px;font:700 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.insp .it{font-weight:800;font-size:1.1rem;line-height:1.2;margin:0 0 4px}
+.insp .im{font:600 .86rem var(--f-mono);color:var(--muted);margin:0 0 8px;word-break:break-word}
+.insp p{margin:0 0 8px;font-size:.93rem;line-height:1.45;color:var(--ink-2)}
+.insp dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:.88rem}
+.insp dt{color:var(--muted);font-weight:600}
+.insp dd{margin:0;min-width:0;word-break:break-word}
+.insp .hint{font-size:.9rem;color:var(--muted)}
+.tagdec{display:inline-block;border:2px solid var(--decide);border-radius:999px;padding:0 8px;font-size:.8rem;font-weight:700}
+
+/* svg map classes */
+.m-life{stroke:var(--life);stroke-width:6;stroke-linecap:round;fill:none}
+.m-ev-dot{fill:var(--surface);stroke:var(--life);stroke-width:4}
+.m-ev-dot.on{fill:var(--life)}
+.m-ev{fill:var(--ink);font:800 16px var(--f-sans)}
+.m-age{fill:var(--muted);font:600 13px var(--f-mono)}
+.m-guide{stroke:var(--line);stroke-width:1.2;stroke-dasharray:2 5}
+.m-lane{stroke:none}
+.m-lane-h{fill:var(--ink);font:800 15px var(--f-sans)}
+.m-lane-c{fill:var(--muted);font:600 13px var(--f-mono)}
+.m-notch{rx:2}
+.m-ghost{fill:none;stroke:var(--fam);stroke-width:1.8;stroke-dasharray:6 6;opacity:.8}
+.m-ghost-t{fill:var(--fam);font:700 13.5px var(--f-sans)}
+.m-tab{fill:var(--surface-2);stroke:var(--line);stroke-width:1.5}
+.m-tab-n{fill:var(--ink);font:800 15px var(--f-sans)}
+.m-tab-c{fill:var(--muted);font:600 13px var(--f-mono)}
+.m-tab-cap{fill:var(--life-ink);font:700 11.5px var(--f-mono)}
+.tabg.on .m-tab{fill:var(--life-soft);stroke:var(--life);stroke-width:2.2}
+.tabg.on .m-tab-c{fill:var(--life-ink)}
+.m-band-h{fill:var(--muted);font:700 12px var(--f-mono);letter-spacing:.08em;paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
+.m-dia{stroke:var(--surface);stroke-width:2.5}
+.m-dia.ghost{fill:var(--surface);stroke:var(--fam);stroke-width:2;stroke-dasharray:4 3}
+.m-dia.dim{opacity:.32}
+.m-lbl{fill:var(--ink);font:700 13.5px var(--f-mono)}
+.m-lbl-s{fill:var(--ink-2);font:600 13.5px var(--f-sans)}
+.m-lbl-bad{fill:var(--err);font:700 14px var(--f-sans)}
+.m-lbl-good{fill:var(--ok);font:700 14px var(--f-sans)}
+.m-lbl-fam{fill:var(--fam);font:700 13.5px var(--f-sans)}
+.m-lbl-c{fill:var(--life-ink);font:700 13.5px var(--f-sans)}
+.m-chip{fill:var(--err-soft);stroke:var(--err);stroke-width:1.2}
+.m-chip-t{fill:var(--err);font:700 12px var(--f-sans)}
+.m-bad{fill:var(--err)} .m-good{fill:var(--ok)}
+.m-x{stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.m-beam{stroke:var(--life);stroke-width:4;fill:none;stroke-linecap:round;opacity:.85}
+.m-beam-soft{stroke:var(--life);stroke-width:14;opacity:.16;fill:none;stroke-linecap:round}
+.m-conn{stroke:var(--life-ink);stroke-width:2;fill:none;stroke-dasharray:none;opacity:.8}
+.m-arc{stroke:var(--ben);stroke-width:2.4;fill:none}
+.m-ring{fill:none;stroke:var(--decide);stroke-width:3.2}
+.m-ring2{fill:none;stroke:var(--decide);stroke-width:1.3}
+.m-ringfill{fill:var(--decide-fill);opacity:.0}
+.m-badge{fill:var(--life);stroke:var(--surface);stroke-width:2}
+.m-badge-t{fill:var(--badge-ink);font:700 12px var(--f-mono)}
+.m-dbadge{fill:var(--decide)}
+.m-dbadge-t{fill:var(--decide-fill);font:700 12px var(--f-mono)}
+.m-prog{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round}
+.m-pulse{fill:var(--life);stroke:var(--surface);stroke-width:2}
+.m-note{fill:var(--muted);font:600 13.5px var(--f-sans)}
+.hit{cursor:pointer;outline:none}
+.hit .fr{fill:transparent;stroke:transparent;stroke-width:3}
+.hit:hover .fr{stroke:var(--line)}
+.hit:focus-visible .fr,.hit.sel .fr{stroke:var(--focus)}
+
+/* animation */
+.a-fade{animation:aFade .55s ease both;animation-delay:var(--d,0s)}
+.a-pop{transform-box:fill-box;transform-origin:center;animation:aPop .55s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:var(--d,0s)}
+.a-draw{animation:aDraw 1.1s ease-in-out both;animation-delay:var(--d,0s)}
+.a-grow{transform-origin:left;animation:aGrow .9s ease-out both;animation-delay:var(--d,0s)}
+.travel{animation:aTravel 2.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes aFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes aPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes aDraw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+@keyframes aGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aTravel{0%{transform:translate(0,0);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translate(var(--dx,0px),var(--dy,0px));opacity:0}}
+.still .a-fade,.still .a-pop,.still .a-draw,.still .a-grow{animation:none}
+.paused .a-fade,.paused .a-pop,.paused .a-draw,.paused .a-grow,.paused .travel{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){
+  .a-fade,.a-pop,.a-draw,.a-grow{animation:none!important}
+  .travel{display:none}
+}
+
+/* pains */
+.pains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;counter-reset:p}
+.pains li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:22px 0;border-top:1px solid var(--line);min-width:0}
+.pains .pn{font:700 1.6rem/1 var(--f-mono);color:var(--faint);padding-top:4px}
+.pains .area{display:inline-block;font:700 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-bottom:6px;color:var(--ink);background:var(--line-2)}
+.pains h3{margin:0 0 6px;font-weight:800;font-size:1.18rem;line-height:1.25}
+.pains p{margin:0 0 8px;font-size:.98rem;color:var(--ink-2)}
+.pains .co{margin:0;font-size:.98rem;padding-left:12px;border-left:3px solid var(--life)}
+.pains .co b{color:var(--life-ink)}
+.pains li.key .pn{color:var(--err)}
+.pains li.key{background:linear-gradient(90deg,var(--err-soft),transparent 70%);padding-left:12px;margin-left:-12px;padding-right:8px}
+
+/* compile-once structure */
+.shelf-h{font:700 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.regs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.regs div{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--life);border-radius:6px 6px 8px 8px;padding:10px 10px 12px;min-width:0}
+.regs b{display:block;font-weight:800;font-size:1rem}
+.regs code{display:block;font:600 .84rem var(--f-mono);color:var(--life-ink);word-break:break-word}
+.regs span{display:block;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.3}
+.psph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:34px}
+.psph div{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:10px 12px;min-width:0}
+.psph div.dash{border:2px dashed var(--fam);border-left:6px solid var(--fam)}
+.psph b{font-weight:800;font-size:.98rem}
+.psph code{display:block;font:600 .86rem var(--f-mono);color:var(--muted)}
+.psph span{display:block;font-size:.82rem;color:var(--ink-2);line-height:1.35;margin-top:2px}
+.capgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin-bottom:40px}
+.capgrid .grp{min-width:0}
+.capgrid .grp.wide{grid-column:1/-1}
+.capgrid .gh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:3px solid var(--c);padding-bottom:6px;margin-bottom:4px}
+.capgrid .gh b{font-weight:800;font-size:1.02rem}
+.capgrid .gh span{font:600 .8rem var(--f-mono);color:var(--muted)}
+.caps{list-style:none;margin:0;padding:0}
+.capgrid .grp.wide .caps{columns:3;column-gap:28px}
+.caps li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 0;border-bottom:1px solid var(--line-2);break-inside:avoid}
+.caps code{font:700 .9rem var(--f-mono);word-break:break-word}
+.caps .kd{font:600 .78rem var(--f-mono);color:var(--muted)}
+.caps .ds{grid-column:1/-1;font-size:.86rem;color:var(--ink-2);line-height:1.38}
+.caps .use{grid-column:1/-1;display:flex;gap:3px;align-items:center;font:600 .74rem var(--f-mono);color:var(--muted)}
+.caps .use i{width:11px;height:11px;border-radius:2px;border:1.5px solid var(--c);display:inline-block}
+.caps .use i.y{background:var(--c)}
+.caps .use em{font-style:normal;margin-left:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--ink-2);margin:-8px 0 22px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:2px;background:var(--c);display:inline-block}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.con{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;min-width:0}
+.con .ck{font:700 .76rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--life-ink)}
+.con h3{margin:4px 0 6px;font-weight:800;font-size:1.2rem;line-height:1.2}
+.con .trig{font-size:.92rem;color:var(--ink-2);margin:0 0 12px}
+.con .steps{font-size:.95rem}
+.con .run{margin:12px 0 0;font:500 .82rem var(--f-mono);color:var(--muted)}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.role{padding:18px 0;border-top:2px solid var(--ink);min-width:0}
+.role h3{margin:0 0 6px;font-weight:800;font-size:1.1rem}
+.role p{margin:0;font-size:.96rem;color:var(--ink-2)}
+.role.dp{border-top-color:var(--decide)}
+.role.dp h3::before{content:"";display:inline-block;width:14px;height:14px;border:3px solid var(--decide);border-radius:50%;margin-right:8px;transform:translateY(2px)}
+.agebar{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.agebar b{font:700 2rem/1 var(--f-mono);color:var(--reg)}
+.agebar p{margin:0;font-size:.98rem}
+
+/* edges */
+.edges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.edges li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.edges h3{margin:0 0 6px;font-weight:800;font-size:1.02rem;line-height:1.25}
+.edges p{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.5}
+
+/* cta */
+.cta{margin-top:clamp(56px,7vw,96px);background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px}
+.cta h2{margin:0;font-weight:800;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.08;letter-spacing:-.02em;color:var(--bg)}
+.cta p{color:var(--bg);opacity:.88;margin:14px 0 0}
+.cta .go{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--life);color:#0F1D18;font-weight:800;font-size:1.05rem;text-decoration:none;padding:14px 22px;border-radius:10px;min-height:48px}
+.cta .go:hover{filter:brightness(1.06)}
+.cta .go:focus-visible{outline-color:var(--life);outline-offset:4px}
+.pilot{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pilot li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:12px}
+.pilot .wk{font:700 .9rem var(--f-mono);color:var(--life)}
+.pilot p{margin:0;font-size:.98rem;opacity:.92}
+.cta .ph{font:700 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bg);opacity:.7;margin:0 0 4px}
+
+/* sources + footer */
+.src{columns:2;column-gap:36px;margin:0;padding-left:1.6em;font-size:.88rem;color:var(--ink-2)}
+.src li{break-inside:avoid;margin-bottom:8px;line-height:1.45}
+.src a{word-break:break-word}
+footer{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line);padding-top:20px;font-size:.88rem;color:var(--muted);display:grid;gap:6px}
+footer b{color:var(--ink)}
+
+@media (max-width:1100px){
+  .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .panel > div.insp{grid-column:1/-1;border-left:none;border-top:1px solid var(--line)}
+  .regs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .capgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .capgrid .grp.wide .caps{columns:2}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  body{font-size:17px}
+  .sh{grid-template-columns:minmax(0,1fr);gap:12px}
+  .agency{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .miles{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0}
+  .miles::before{display:none}
+  .miles li{border-top:5px solid var(--life);padding-top:26px}
+  .miles li::before{top:-11px}
+  .answer{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .psph{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cons{grid-template-columns:minmax(0,1fr)}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .src{columns:1}
+  .beats{margin-left:0;width:100%}
+  .beats button .bl{display:none}
+  .beats button .bn{margin-right:0}
+}
+@media (max-width:480px){
+  .beats{gap:4px}
+  .beats button{min-width:0;flex:1 1 0;padding:6px 0}
+  .top .brand span{display:block}
+}
+@media (max-width:600px){
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .panel > div + div{border-left:none;border-top:1px solid var(--line)}
+  .panel > div{padding:16px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .miles{grid-template-columns:minmax(0,1fr);gap:0;padding-left:8px}
+  .miles li{border-top:none;border-left:5px solid var(--life);padding:0 0 22px 24px}
+  .miles li::before{left:-12px;top:2px}
+  .miles li:last-child{padding-bottom:4px}
+  .regs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .psph{grid-template-columns:minmax(0,1fr)}
+  .capgrid{grid-template-columns:minmax(0,1fr)}
+  .capgrid .grp.wide .caps{columns:1}
+  .people{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .pilot li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .decide-band{grid-template-columns:minmax(0,1fr);gap:10px}
+  .answer .line{white-space:normal}
+  .outs{grid-template-columns:minmax(0,1fr)}
+  .mapbox{padding:6px 4px 2px}
+  .ctrl{padding:12px}
+  .tests div{grid-template-columns:78px minmax(0,1fr) auto}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<a class="skip" href="#sig">Skip to the signature view</a>
+<div class="wrap">
+<header class="top">
+  <div class="brand">The Compile-Once Enterprise <span>· Public services</span></div>
+  <button class="btn-theme" id="themeBtn" type="button" aria-label="Switch colour theme">Dark theme</button>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <p class="kicker">Architecture concept · a whole public-services agency · planning for 2027</p>
+  <h1 id="h1"><span class="n nw">$186 billion</span> paid wrongly. <span class="m nw">£24 billion</span> left unclaimed.<span class="after">And one move is still told to six offices.</span></h1>
+  <p class="lede">In fiscal 2025, US federal agencies estimated $186 billion in improper payments.<sup><a href="#s1">1</a></sup> In Great Britain, an estimated £24.1 billion of income-related support will go unclaimed in 2025/26.<sup><a href="#s2">2</a></sup> The pattern repeats from Canberra to The Hague: every programme keeps its own copy of the person, codes the same rule again, and hears about a birth, a move or a death on its own day.</p>
+  <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <p class="fict">Velmora Public Services is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+
+  <ol class="miles" aria-label="Four readings for 2025 to 2027">
+    <li><b class="fig err">$186bn</b><span class="cap">US improper payments estimated for fiscal 2025, about $153bn of them overpayments<sup><a href="#s1">1</a></sup></span></li>
+    <li><b class="fig ben">£24.1bn</b><span class="cap">income-related support expected to go unclaimed in Great Britain, 2025/26<sup><a href="#s2">2</a></sup></span></li>
+    <li><b class="fig reg">27%</b><span class="cap">of central-government staff across the OECD were 55 or older in 2023<sup><a href="#s3">3</a></sup></span></li>
+    <li><b class="fig pen">2 Dec 2027</b><span class="cap">EU AI Act high-risk rules apply to AI that decides eligibility for public benefits<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup></span></li>
+  </ol>
+
+  <div class="answer">
+    <span class="lab">The answer</span>
+    <p><b>The Compile-Once Enterprise</b> uses a large language model to build each rule once, as a small tested program that a named owner approves. Every programme, region and merged office installs it from one catalogue. At run time it is plain code with zero model calls.</p>
+    <span class="line">The LLM builds. <i>Code runs.</i></span>
+  </div>
+  <div class="decide-band">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="19" fill="none" stroke="var(--decide)" stroke-width="4"/><circle cx="27" cy="27" r="25" fill="none" stroke="var(--decide)" stroke-width="1.6"/><circle cx="27" cy="27" r="6" fill="var(--decide)"/></svg>
+    <p><b>People decide.</b> A rule written as code is still a rule someone chose. Compile-Once makes each rule testable and readable. Wherever the law leaves room for judgement, discretion or doubt, a named person decides, and the record shows who. This ring marks those points throughout the page.</p>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="g-h">
+  <div class="sh">
+    <div><p class="kicker">Meet the agency</p><h2 id="g-h">Velmora Public Services: five programmes on one shared plinth, and a merger on 1&nbsp;January</h2></div>
+    <p>Velmora is a fictional country of 20.4 million people. Its national agency pays benefits and pensions, supports tax collection, issues licences and permits, and handles the life events that touch all of them. Each programme grew its own system over four decades. In September 2026 the government announced that the Family &amp; Housing Support Office joins the agency on 1 January 2027.</p>
+  </div>
+  <div class="agency">
+    <figure class="figbox" style="margin:0">
+      <svg id="pillars" role="img" aria-labelledby="pl-t pl-d"><title id="pl-t">Velmora Public Services as five programme columns on a shared plinth</title><desc id="pl-d">Benefits and allowances, Pensions, Tax collection support, Licences and permits, and Life-event services stand on shared functions: identity, payments, case management, finance, HR, procurement, legal, security, contact centres and the document archive. Regions and municipalities sit on one side, external partners on the other. A dashed sixth column, the Family and Housing Support Office, joins on 1 January 2027.</desc></svg>
+      <figcaption>Column height grows with people served each year. The base of each column names its main system. Every figure is illustrative.</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><div class="k">Scale</div><div class="v">$41bn</div><p>paid each year, 11,800 staff, 140 offices, 4 contact centres taking 31 million calls (illustrative)</p></div>
+      <div class="fact"><div class="k">Partners</div><div class="v">9 + 212</div><p>regional governments and municipalities, plus banks, employers, health services, courts and the national tax office</p></div>
+      <div class="fact"><div class="k">Legacy</div><div class="v">1987</div><p>the pension master file, still COBOL on a mainframe, beside three benefit case systems and 38 million scanned pages (illustrative)</p></div>
+      <div class="fact merge"><div class="k">Merging in</div><div class="v">1.1M</div><p>households served by the Family &amp; Housing Support Office, with two case systems of its own, from 1 January 2027 (illustrative)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="sig" aria-labelledby="w-h">
+  <div class="sh">
+    <div><p class="kicker">The signature view · a life, handled once</p><h2 id="w-h">One life runs across every programme. Each event should be handled once.</h2></div>
+    <p>Read it left to right as one resident's life. Each band is a programme; the tabs underneath are the registers every programme shares. Where an event crosses a programme, a rule fires. Press play, step through nine beats, or select a programme, life event, register or capsule to inspect it.</p>
+  </div>
+  <div class="stage still" id="stage">
+    <div class="ctrl" role="group" aria-label="Animation controls">
+      <button class="play" id="playBtn" type="button" aria-pressed="false">Play</button>
+      <button id="prevBtn" type="button" aria-label="Previous beat">Prev</button>
+      <button id="nextBtn" type="button" aria-label="Next beat">Next</button>
+      <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="mapbox"><svg id="map" role="group" aria-label="Life-event map: life events along the top, programmes as bands, shared registers along the bottom"></svg></div>
+    <div class="panel">
+      <div aria-live="polite" id="narr"></div>
+      <div class="art" id="art"></div>
+      <div class="insp" id="insp"></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="p-h">
+  <div class="sh">
+    <div><p class="kicker">What's hurting public services right now</p><h2 id="p-h">Ten pressures, across the whole agency</h2></div>
+    <p>Payments, people, law, identity, access, fraud and old code. Each one in the terms practitioners use, with where Compile-Once helps and where a person must stay.</p>
+  </div>
+  <ol class="pains">
+    <li><span class="pn">01</span><div><span class="area">Payments</span><h3>Improper payments and overpayments</h3><p>US federal agencies estimated $186 billion in improper payments for fiscal 2025, about $153 billion of it overpayments.<sup><a href="#s1">1</a></sup> Britain's DWP overpaid an estimated £9.5 billion, 3.3% of benefit spending, in 2024-25.<sup><a href="#s6">6</a></sup></p><p class="co"><b>With Compile-Once:</b> <code>income-change-check</code> and <code>housing-rate-on-move</code> apply a change from the day it happens, so fewer overpayments are created. <code>overpayment-explain</code> shows the working. Recovery stays an officer's decision.</p></div></li>
+    <li><span class="pn">02</span><div><span class="area">Residents</span><h3>Unclaimed entitlement</h3><p>An estimated £24.1 billion of income-related support goes unclaimed in Great Britain in 2025/26, across more than 7 million households.<sup><a href="#s2">2</a></sup> Money that never reaches people is a failure too.</p><p class="co"><b>With Compile-Once:</b> <code>pension-credit-offer</code> and <code>survivor-entitlement-check</code> run when a life event happens and offer support. The resident chooses whether to claim.</p></div></li>
+    <li><span class="pn">03</span><div><span class="area">Service</span><h3>Backlogs and waiting times</h3><p>US Social Security's pending initial disability claims passed 1.26 million in June 2024 and stood at about 865,000 in November 2025.<sup><a href="#s7">7</a></sup></p><p class="co"><b>With Compile-Once:</b> <code>evidence-completeness</code> tells a claimant on day one what is missing, so a file reaches a decision-maker complete. Medical and disability assessment stays with clinicians and officers.</p></div></li>
+    <li><span class="pn">04</span><div><span class="area">Legacy</span><h3>Legacy systems and COBOL</h3><p>GAO's July 2025 review named 11 federal legacy systems most in need of modernisation; eight use outdated languages, and only three of the ten flagged in 2019 were done by February 2025.<sup><a href="#s8">8</a></sup> The UK's 2025 review found 47% of central government services lack a digital pathway.<sup><a href="#s9">9</a></sup></p><p class="co"><b>With Compile-Once:</b> a contract goes around the old system and capsules read through it. The pension master file keeps running while its rules move, one tested capsule at a time, into readable code.</p></div></li>
+    <li class="key"><span class="pn">05</span><div><span class="area">Accountability</span><h3>Automated decisions that harmed people</h3><p>Australia's Robodebt scheme raised welfare debts from averaged tax-office income; its Royal Commission reported in July 2023 and called it a <q>costly failure of public administration</q>.<sup><a href="#s10">10</a></sup> In the Netherlands, the tax administration used dual nationality as a risk indicator for childcare benefit and was fined €2.75 million; the government resigned in January 2021.<sup><a href="#s11">11</a>,<a href="#s12">12</a></sup></p><p class="co"><b>With Compile-Once:</b> no capsule raises a debt, flags fraud or exercises discretion. Those are decision points with a named officer, and every automated outcome carries its rule reference and an appeal route.</p></div></li>
+    <li><span class="pn">06</span><div><span class="area">Residents</span><h3>Once-only and life-event services</h3><p>Under the EU's Single Digital Gateway Regulation, the Once-Only Technical System went live on 12 December 2023 for cross-border evidence.<sup><a href="#s13">13</a></sup> Singapore's LifeSG registers a birth and applies for the Baby Bonus in the same application.<sup><a href="#s14">14</a></sup> Most residents elsewhere still give the same facts to several offices.</p><p class="co"><b>With Compile-Once:</b> <code>address-change-propagate</code> and <code>birth-registration-bundle</code> make "tell us once" the default path, with consent recorded.</p></div></li>
+    <li><span class="pn">07</span><div><span class="area">Identity</span><h3>Digital identity and wallets</h3><p>EU member states must offer a European Digital Identity Wallet by the end of 2026 under Regulation (EU) 2024/1183.<sup><a href="#s15">15</a></sup> Brazil's gov.br passed 175 million users in March 2026.<sup><a href="#s16">16</a></sup></p><p class="co"><b>With Compile-Once:</b> <code>identity-assurance-level</code> accepts a wallet credential as one more source behind <code>identity.v2</code>. The capsules downstream don't change.</p></div></li>
+    <li><span class="pn">08</span><div><span class="area">Law</span><h3>AI rules for public services</h3><p>AI that public authorities use to evaluate eligibility for essential public assistance benefits is high-risk under Annex III of the EU AI Act;<sup><a href="#s4">4</a></sup> after the 2026 omnibus, those duties apply from 2 December 2027.<sup><a href="#s5">5</a></sup></p><p class="co"><b>With Compile-Once:</b> run-time capsules are deterministic code with manifests, tests and owners. Whether a generated program falls inside the Act's definition of AI is a question for counsel, and the Exchange gives them the full inventory to answer it.</p></div></li>
+    <li><span class="pn">09</span><div><span class="area">Access</span><h3>Accessibility deadlines</h3><p>The European Accessibility Act has applied since 28 June 2025, beside the Web Accessibility Directive for public bodies.<sup><a href="#s17">17</a>,<a href="#s18">18</a></sup> US state and local governments of 50,000 or more must meet WCAG 2.1 AA by 26 April 2027, after a one-year extension.<sup><a href="#s19">19</a></sup></p><p class="co"><b>With Compile-Once:</b> <code>plain-language-notice</code> writes every letter from the rule outcome in tested, accessible templates. One fix reaches every programme.</p></div></li>
+    <li><span class="pn">10</span><div><span class="area">Fraud</span><h3>Fraud in emergency programmes</h3><p>GAO estimates US pandemic unemployment insurance fraud at $100 billion to $135 billion, 11% to 15% of benefits paid.<sup><a href="#s20">20</a></sup> Emergency schemes launch fast, with controls added later.</p><p class="co"><b>With Compile-Once:</b> <code>identity-assurance-level</code>, <code>person-match</code> and <code>income-change-check</code> are on the shelf before the next emergency, and new rules are forged with tests in weeks. Investigators decide on suspected fraud.</p></div></li>
+  </ol>
+</section>
+
+<section class="blk" aria-labelledby="c-h">
+  <div class="sh">
+    <div><p class="kicker">The agency on Compile-Once</p><h2 id="c-h">Seventeen spheres, twenty-four capsules, three constellations</h2></div>
+    <p>Nine group registers serve every programme. Each programme and partner keeps its own sphere, and the merger brings two more. Every capsule reads one sphere through its contract and runs with zero model calls.</p>
+  </div>
+  <p class="shelf-h">Group registers · shared by every programme</p>
+  <div class="regs" id="regList"></div>
+  <p class="shelf-h">Programme spheres · owned by one programme or partner</p>
+  <div class="psph" id="sphList"></div>
+  <p class="shelf-h">Capsules · grouped by who owns them · squares show which programmes use each one</p>
+  <div class="legend" id="legend"></div>
+  <div class="capgrid" id="capGrid"></div>
+  <p class="shelf-h">Constellations · step by step · the ring marks where a person decides</p>
+  <div class="cons" id="consList"></div>
+</section>
+
+<section class="blk" aria-labelledby="pe-h">
+  <div class="sh">
+    <div><p class="kicker">The people side</p><h2 id="pe-h">Who does what, once the model only builds</h2></div>
+    <p>The work moves from rekeying and rebuilding toward owning registers, reading tests and making the decisions that need a person. Job titles here are still settling.</p>
+  </div>
+  <div class="people">
+    <div class="role"><h3>Register owners</h3><p>One named owner per sphere, such as the Registrar General for <code>lifeevents.v2</code>. They approve every contract change, and a change triggers regeneration and retesting of every capsule bound to it.</p></div>
+    <div class="role"><h3>Rule pairs: policy and legal</h3><p>Every rule capsule is approved by its policy owner and a lawyer who signs the legal reference it encodes. When a tribunal reads the law differently, they open the change.</p></div>
+    <div class="role dp"><h3>Decision-point officers</h3><p>Case officers, investigators, clinicians and bereavement officers. Their decisions are recorded at named points, and their time moves from chasing paperwork to judging the cases that need judgement.</p></div>
+    <div class="role"><h3>Forge governance board</h3><p>The CIO, chief counsel, the data protection officer, a frontline officer and an independent member who speaks for residents. They decide what may be forged and review samples of approvals.</p></div>
+    <div class="role"><h3>Exchange curators</h3><p>They merge near-duplicates, retire capsules nobody owns, and show each region what already exists before anyone asks for a new build.</p></div>
+    <div class="role"><h3>Forward deployed engineers</h3><p>A forward deployed engineer (FDE) sits inside a programme team for weeks, turns its backlog into Forge requests and contracts, and leaves the team able to do it alone. Plain-language and accessibility reviewers work beside them.</p></div>
+  </div>
+  <div class="agebar"><b>27.1%</b><p>of central administration staff across the OECD were 55 or older in 2023, and over 40% in Greece, Italy, Spain and Portugal.<sup><a href="#s3">3</a></sup> A capsule with readable rules and tests keeps what a retiring expert knows inside the agency.</p></div>
+</section>
+
+<section class="blk" aria-labelledby="e-h">
+  <div class="sh">
+    <div><p class="kicker">Edges, honestly</p><h2 id="e-h">Where this stops in public services</h2></div>
+    <p>Five limits that matter more here than in most industries, because the people affected can't choose another provider.</p>
+  </div>
+  <ul class="edges">
+    <li><h3>Law leaves room for judgement</h3><p>Statutes carry discretion, and their meaning is argued in tribunals. A capsule encodes one signed reading, and it must change when a tribunal reads the law differently.</p></li>
+    <li><h3>Scale repeats a wrong rule</h3><p>A mistake in a capsule runs a million times in an hour. Roll out to a sample first, publish the rule, keep an appeal route open and watch outcomes by group.</p></li>
+    <li><h3>Old registers carry old errors</h3><p>Duplicate people, stale addresses and missing dates surface as soon as contracts go in. Contracts make errors visible. Fixing them is still work.</p></li>
+    <li><h3>Some steps need a model or a person</h3><p>A handwritten form needs a small local model inside a declared capsule. A complaint or a hardship request needs a person, perhaps helped by a model. Route both on purpose.</p></li>
+    <li><h3>Procurement and sovereignty</h3><p>The Forge's model is bought from someone. Procurement law, such as the UK's Procurement Act 2023 in force since 24 February 2025,<sup><a href="#s21">21</a></sup> and data residency shape where it runs. The capsules stay as plain code the agency owns.</p></li>
+  </ul>
+</section>
+
+<section class="cta" aria-labelledby="cta-h">
+  <div>
+    <h2 id="cta-h">Planning 2027 at public-services scale? Let's map your first Data Sphere.</h2>
+    <p>Start with one programme, one register and the change that keeps reaching your backlog. Eight weeks is enough to see whether the rules, the tests and the decision points hold up in your agency.</p>
+    <a class="go" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">→</span></a>
+  </div>
+  <div>
+    <p class="ph">An illustrative first eight weeks</p>
+    <ol class="pilot">
+      <li><span class="wk">Weeks 1–2</span><p>Pick one programme, such as Benefits, and one register, such as Address. Write its contract with the owner: sources, schema, rules, access.</p></li>
+      <li><span class="wk">Weeks 3–6</span><p>Forge 10 to 20 capsules with tests and named owners. Mark every decision point where an officer decides, before anything runs.</p></li>
+      <li><span class="wk">Week 7</span><p>One reuse across programmes or partners, for example one municipality installing <code>local-tax-notify</code> with its own parameters.</p></li>
+      <li><span class="wk">Week 8</span><p>Measure runtime cost, latency, backlog and audit readiness, and how many outcomes reached a person who could change them.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="s-h">
+  <div class="sh" style="margin-bottom:16px"><div><p class="kicker">Sources</p><h2 id="s-h" style="font-size:1.6rem">Every figure, rule and date</h2></div><p class="ill">Company figures for Velmora are illustrative and unsourced by design.</p></div>
+  <ol class="src">
+    <li id="s1">GAO, Payment Integrity: improper payments increased to $186 billion in fiscal year 2025 (GAO-26-108694), April 2026. <a href="https://www.gao.gov/products/GAO-26-108694" target="_blank" rel="noopener">gao.gov/products/GAO-26-108694</a></li>
+    <li id="s2">Policy in Practice, Missing Out 2025: unclaimed benefits and social tariffs, £24.1 billion in 2025/26. <a href="https://policyinpractice.co.uk/publication/missing-out-2025" target="_blank" rel="noopener">policyinpractice.co.uk/publication/missing-out-2025</a></li>
+    <li id="s3">OECD, Government at a Glance 2025: age profile of the central administration workforce. <a href="https://www.oecd.org/en/publications/2025/06/government-at-a-glance-2025_70e14c6c/full-report/age-profile-of-the-central-administration-workforce_5bdb0dbb.html" target="_blank" rel="noopener">oecd.org, Government at a Glance 2025</a></li>
+    <li id="s4">EU AI Act, Annex III point 5(a): eligibility for essential public assistance benefits and services. <a href="https://artificialintelligenceact.eu/annex/3/" target="_blank" rel="noopener">artificialintelligenceact.eu/annex/3</a></li>
+    <li id="s5">Orrick, EU AI Act update: Digital Omnibus finalises compliance changes (Annex III high-risk duties from 2 December 2027), July 2026. <a href="https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes" target="_blank" rel="noopener">orrick.com</a></li>
+    <li id="s6">DWP, Fraud and error in the benefit system, financial year ending 2025. <a href="https://www.gov.uk/government/statistics/fraud-and-error-in-the-benefit-system-financial-year-2024-to-2025-estimates/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2025" target="_blank" rel="noopener">gov.uk, fraud and error FYE 2025</a></li>
+    <li id="s7">US Social Security Administration, press release on the disability claims backlog, 21 November 2025. <a href="https://www.ssa.gov/news/en/press/releases/2025-11-21.html" target="_blank" rel="noopener">ssa.gov/news/en/press/releases/2025-11-21</a></li>
+    <li id="s8">GAO, Information Technology: agencies need to plan for modernizing critical legacy systems (GAO-25-107795), July 2025. <a href="https://www.gao.gov/products/gao-25-107795" target="_blank" rel="noopener">gao.gov/products/gao-25-107795</a></li>
+    <li id="s9">UK Department for Science, Innovation and Technology, State of digital government review, January 2025. <a href="https://www.gov.uk/government/publications/state-of-digital-government-review/state-of-digital-government-review" target="_blank" rel="noopener">gov.uk, State of digital government review</a></li>
+    <li id="s10">Royal Commission into the Robodebt Scheme, final report, 7 July 2023. <a href="https://robodebt.royalcommission.gov.au/" target="_blank" rel="noopener">robodebt.royalcommission.gov.au</a></li>
+    <li id="s11">Al Jazeera, Dutch PM Rutte and his government quit over child welfare scandal, 15 January 2021. <a href="https://www.aljazeera.com/news/2021/1/15/dutch-pm-rutte-and-his-government-quit-over-child-welfare-scandal" target="_blank" rel="noopener">aljazeera.com</a></li>
+    <li id="s12">IAPP, Dutch DPA fines tax authority €2.75M (dual nationality as a risk indicator), December 2021. <a href="https://iapp.org/news/a/dutch-dpa-fines-tax-authority-2-75m-euros" target="_blank" rel="noopener">iapp.org</a></li>
+    <li id="s13">European Commission, online cross-border procedures simplified thanks to the Once-Only Technical System, 12 December 2023. <a href="https://single-market-economy.ec.europa.eu/news/online-cross-border-procedures-be-drastically-simplified-thanks-once-only-technical-system-2023-12-12_en" target="_blank" rel="noopener">single-market-economy.ec.europa.eu</a></li>
+    <li id="s14">LifeSG (Government of Singapore), birth registration and Baby Bonus in one application. <a href="https://life.gov.sg/about-us/birth-registration" target="_blank" rel="noopener">life.gov.sg/about-us/birth-registration</a></li>
+    <li id="s15">European Commission, European Digital Identity: wallets for every citizen, resident and business by the end of 2026. <a href="https://commission.europa.eu/topics/digital-economy-and-society/european-digital-identity_en" target="_blank" rel="noopener">commission.europa.eu</a></li>
+    <li id="s16">Agência Gov (Brazil), gov.br reaches 175 million users, March 2026. <a href="https://agenciagov.ebc.com.br/noticias/202603/gov-br-alcanca-a-marca-de-175-milhoes-de-usuarios" target="_blank" rel="noopener">agenciagov.ebc.com.br</a></li>
+    <li id="s17">Council of the EU, accessibility of goods and services (European Accessibility Act, applicable from 28 June 2025). <a href="https://www.consilium.europa.eu/en/policies/accessibility-goods-services/" target="_blank" rel="noopener">consilium.europa.eu</a></li>
+    <li id="s18">W3C Web Accessibility Initiative, EU policies including the Web Accessibility Directive (EU) 2016/2102. <a href="https://www.w3.org/WAI/policies/european-union" target="_blank" rel="noopener">w3.org/WAI/policies/european-union</a></li>
+    <li id="s19">Federal Register, extension of compliance dates for the ADA Title II web and mobile accessibility rule, 20 April 2026. <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web" target="_blank" rel="noopener">federalregister.gov</a></li>
+    <li id="s20">GAO, Unemployment Insurance: estimated amount of fraud during the pandemic likely between $100 billion and $135 billion (GAO-23-106696), September 2023. <a href="https://www.gao.gov/products/gao-23-106696" target="_blank" rel="noopener">gao.gov/products/gao-23-106696</a></li>
+    <li id="s21">UK FCDO, Procurement Act 2023 (in force from 24 February 2025). <a href="https://www.gov.uk/government/publications/procurement-at-fcdo-procurement-act-2023/procurement-at-fcdo-procurement-act-2023" target="_blank" rel="noopener">gov.uk, Procurement Act 2023</a></li>
+    <li id="s22">Information Age (ACS), "Crude and cruel": Robodebt findings, including that removing human intervention was a key factor in the harm, July 2023. <a href="https://ia.acs.org.au/article/2023/crude-and-cruel-shameful-robodebt-findings-laid-bare.html" target="_blank" rel="noopener">ia.acs.org.au</a></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Velmora Public Services and the Republic of Velmora are fictional composites. Industry facts are sourced; company figures are illustrative. Figures marked illustrative are examples, not measurements.</div>
+</footer>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+function S(p,tag,a,txt){const e=document.createElementNS(NS,tag);if(a)for(const k in a){if(a[k]!=null)e.setAttribute(k,a[k]);}if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e;}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- theme ---------- */
+const sysDark=matchMedia("(prefers-color-scheme: dark)");
+const root=document.documentElement;
+const isDark=()=>{const t=root.getAttribute("data-theme");return t?t==="dark":sysDark.matches;};
+const themeBtn=$("themeBtn");
+function syncThemeBtn(){themeBtn.textContent=isDark()?"Light theme":"Dark theme";}
+themeBtn.addEventListener("click",()=>{root.setAttribute("data-theme",isDark()?"light":"dark");syncThemeBtn();});
+sysDark.addEventListener("change",syncThemeBtn);
+syncThemeBtn();
+
+/* ---------- data ---------- */
+const LANES=[
+ {id:"reg",name:"Life events & registry",short:"Life events",c:"--reg",sphere:"lifeevents.v2",sph:"Civil events",sys:"Civil register, linked to 212 municipal registries",owner:"Registrar General",people:"2.3 million life events a year"},
+ {id:"ben",name:"Benefits & allowances",short:"Benefits",c:"--ben",sphere:"entitlement.v4",sph:"Benefit awards",sys:"Three case systems, built 1998 to 2011",owner:"Head of Benefit Policy",people:"3.9 million people a year"},
+ {id:"pen",name:"Pensions",short:"Pensions",c:"--pen",sphere:"contributions.v9",sph:"Pension contributions",sys:"Pension master file, mainframe COBOL, 1987",owner:"Director of Pensions",people:"4.6 million pensioners"},
+ {id:"tax",name:"Tax collection support",short:"Tax support",c:"--tax",sphere:"taxaccount.v2",sph:"Tax accounts",sys:"Tax-support CRM, 2009, shared with the national tax office",owner:"Head of Tax Services",people:"9.8 million accounts"},
+ {id:"lic",name:"Licences & permits",short:"Licences",c:"--lic",sphere:"licence.v3",sph:"Licences",sys:"Licence register, 2004",owner:"Head of Licensing",people:"6.2 million licences"},
+ {id:"mun",name:"Regions & municipalities",short:"Regions",c:"--mun",sphere:"catchment.v1",sph:"Local services, partner-owned",sys:"9 regional and 212 municipal systems",owner:"Each region, under a data-sharing agreement",people:"9 regions, 212 municipalities",partner:true},
+ {id:"fam",name:"Family & Housing Office",short:"Merged office",c:"--fam",sphere:"family.v1 · housing.v1",sph:"Family allowances, housing support",sys:"Two case systems, 2003 and 2015",owner:"Director, Family & Housing (from 1 Jan 2027)",people:"1.1 million households",merged:true}
+];
+const LI={};LANES.forEach((l,i)=>LI[l.id]=i);
+const EVENTS=[
+ {id:"born",name:"Born",short:"Born",age:0,txt:"Touches the registry, benefits, tax support and the merged office. Today the family fills in four forms. birth-registration-bundle registers the birth and offers every entitlement it triggers in one application, much as Singapore's LifeSG does for birth registration and the Baby Bonus."},
+ {id:"school",name:"Starts school",short:"School",age:5,txt:"Regions and municipalities run school places. school-catchment-lookup gives the family their catchment school from the address register, with each municipality's rules as parameters."},
+ {id:"job",name:"First job",short:"Job",age:19,txt:"Tax support sets the tax code with new-job-tax-code. Benefits change as pay starts: income-change-check compares reported pay with awards and asks an officer when they differ. It never raises a debt."},
+ {id:"move",name:"Moves town",short:"Moves",age:34,txt:"Today the resident tells six offices on six different days. The constellation 'Moving house, told once' verifies the change once and carries it to every programme she has a relationship with."},
+ {id:"ill",name:"Falls ill",short:"Ill",age:47,txt:"sickness-benefit-eligibility checks contribution and residence conditions, and evidence-completeness says what is missing on day one. A clinician assesses; a regional hardship officer exercises discretion."},
+ {id:"retire",name:"Retires",short:"Retires",age:67,txt:"state-pension-calc computes the pension from contributions.v9. pension-credit-offer finds a likely top-up and offers it, so entitlement isn't left unclaimed."},
+ {id:"death",name:"Dies",short:"Dies",age:81,txt:"The constellation 'A death, notified once' stops payments on the right date, checks the survivor's entitlement, and puts a bereavement officer in touch before any letter goes out."}
+];
+const EI={};EVENTS.forEach((e,i)=>EI[e.id]=i);
+const REGS=[
+ {id:"person",name:"Person",c:"person.v3",owner:"Registrar General",src:"Civil register and programme records",rule:"One person, one identifier; unclear matches go to a person"},
+ {id:"address",name:"Address",c:"address.v5",owner:"Head of Address Services",src:"National address file, municipal registries",rule:"One current address, full history; the municipal source wins on conflict"},
+ {id:"income",name:"Income",c:"income.v7",owner:"Head of Income Data",src:"Employer pay reports via the national tax office",rule:"Actual reported pay only; averaged income is never evidence"},
+ {id:"payments",name:"Payments",c:"payments.v6",owner:"Chief Financial Officer",src:"Payments engine, bank account file",rule:"Every payment traceable to an award and a rule version"},
+ {id:"identity",name:"Identity",c:"identity.v2",owner:"Head of Identity Services",src:"National ID, digital ID, wallet credentials",rule:"Assurance level recorded with every action"},
+ {id:"cases",name:"Cases",c:"case.v4",owner:"Head of Case Management",src:"Programme case systems, document archive",rule:"Every decision point records who decided and why"},
+ {id:"ledger",name:"Ledger",c:"ledger.v3",owner:"Chief Financial Officer",src:"Finance ERP",rule:"Liabilities by programme, month and rule version"},
+ {id:"workforce",name:"Workforce",c:"workforce.v2",owner:"Chief People Officer",src:"HR and payroll",rule:"Skills and decision authority per officer"},
+ {id:"suppliers",name:"Suppliers",c:"supplier.v1",owner:"Head of Procurement",src:"Procurement and contract system",rule:"Contract, data residency and exit terms per supplier"}
+];
+const RI={};REGS.forEach((r,i)=>RI[r.id]=i);
+const ALL=["reg","ben","pen","tax","lic","mun","fam"];
+/* capsules: grp = lane id or "group"; reg = register for group capsules */
+const CAPS=[
+ {id:"identity-assurance-level",k:"rules check",sp:"identity.v2",grp:"group",reg:"identity",own:"Identity Services",uses:ALL,t:"34/34",d:"Checks how strongly a person has proved who they are, and accepts a wallet credential as one more source."},
+ {id:"person-match",k:"match",sp:"person.v3",grp:"group",reg:"person",own:"Registrar General",uses:ALL,t:"52/52",d:"Finds the same person across programme records. Unclear matches go to a person."},
+ {id:"address-change-propagate",k:"monitor",sp:"address.v5",grp:"group",reg:"address",own:"Address Services",uses:ALL,t:"41/41",d:"Carries a verified change of address to every programme the person has a relationship with, with consent recorded."},
+ {id:"income-change-check",k:"match",sp:"income.v7",grp:"group",reg:"income",own:"Income Data",uses:["ben","pen","tax","fam"],t:"47/47",d:"Compares reported pay with an award and asks an officer when they differ. It never raises a debt."},
+ {id:"payment-stop-on-date",k:"rules check",sp:"payments.v6",grp:"group",reg:"payments",own:"Finance",uses:["ben","pen","fam"],t:"29/29",d:"Stops payments from the date of a verified death or end of entitlement, before the next payment run."},
+ {id:"plain-language-notice",k:"template",sp:"case.v4",grp:"group",reg:"cases",own:"Case Management",uses:ALL,t:"63/63",d:"Writes the letter from the rule outcome: the reason, the rule, the amount and the appeal route, in accessible plain language."},
+ {id:"evidence-completeness",k:"rules check",sp:"case.v4",grp:"group",reg:"cases",own:"Case Management",uses:["ben","pen","lic","fam"],t:"38/38",d:"Tells a claimant on day one what evidence is missing."},
+ {id:"archive-form-reader",k:"extraction",sp:"case.v4",grp:"group",reg:"cases",own:"Case Management",uses:["reg","ben","pen","fam"],t:"58/58",d:"Reads scanned paper forms with a small local model declared in its manifest. Low-confidence fields go to a person."},
+ {id:"benefit-liability-accrual",k:"calculation",sp:"ledger.v3",grp:"group",reg:"ledger",own:"Finance",uses:["ben","pen","fam"],t:"26/26",d:"Computes the month-end liability for awards in payment, for the agency's accounts."},
+ {id:"birth-registration-bundle",k:"rules check",sp:"lifeevents.v2",grp:"reg",own:"Registrar General",uses:["reg","ben","tax","fam"],t:"31/31",d:"Registers a birth and offers the family every entitlement it triggers in one application."},
+ {id:"death-record-verify",k:"match",sp:"lifeevents.v2",grp:"reg",own:"Registrar General",uses:["reg","ben","pen","tax","lic","fam"],t:"36/36",d:"Verifies a death notification against the civil register before anything else happens."},
+ {id:"child-benefit-eligibility",k:"rules check",sp:"entitlement.v4",grp:"ben",own:"Benefit Policy",uses:["ben","fam"],t:"40/40",d:"Checks child benefit conditions for a new child and the household."},
+ {id:"housing-rate-on-move",k:"calculation",sp:"entitlement.v4",grp:"ben",own:"Benefit Policy",uses:["ben","mun","fam","tax"],t:"46/46",d:"Recalculates the housing amount from the new rent zone, from the day of the move. A fall gets 28 days' notice and an officer's confirmation."},
+ {id:"sickness-benefit-eligibility",k:"rules check",sp:"entitlement.v4",grp:"ben",own:"Benefit Policy",uses:["ben"],t:"44/44",d:"Checks contribution and residence conditions. The medical assessment stays with a clinician."},
+ {id:"pension-credit-offer",k:"rules check",sp:"entitlement.v4",grp:"ben",own:"Benefit Policy",uses:["ben","pen"],t:"33/33",d:"Finds new pensioners likely to be entitled to a top-up and offers it."},
+ {id:"overpayment-explain",k:"calculation",sp:"entitlement.v4",grp:"ben",own:"Benefit Policy",uses:["ben","pen","fam"],t:"39/39",d:"Shows how any overpayment arose, line by line. Whether to recover it is an officer's decision."},
+ {id:"state-pension-calc",k:"calculation",sp:"contributions.v9",grp:"pen",own:"Pensions",uses:["pen"],t:"71/71",d:"Computes the state pension from the contribution record held on the 1987 master file."},
+ {id:"survivor-entitlement-check",k:"rules check",sp:"contributions.v9",grp:"pen",own:"Pensions",uses:["pen","ben"],t:"35/35",d:"Checks what a surviving partner may be entitled to, so it can be offered."},
+ {id:"new-job-tax-code",k:"lookup",sp:"taxaccount.v2",grp:"tax",own:"Tax Services",uses:["tax"],t:"24/24",d:"Sets the starting tax code when an employer reports a new job."},
+ {id:"local-tax-notify",k:"rules check",sp:"taxaccount.v2",grp:"tax",own:"Tax Services",uses:["tax","mun"],t:"30/30",d:"Tells the old and new municipality about a move, with the date, so local tax follows the resident."},
+ {id:"licence-address-update",k:"lookup",sp:"licence.v3",grp:"lic",own:"Licensing",uses:["lic"],t:"21/21",d:"Updates the address on every licence and permit the person holds."},
+ {id:"licence-cancel-on-death",k:"rules check",sp:"licence.v3",grp:"lic",own:"Licensing",uses:["lic"],t:"23/23",d:"Closes licences and permits after a verified death, and stops renewal reminders to the family."},
+ {id:"school-catchment-lookup",k:"lookup",sp:"catchment.v1",grp:"mun",own:"Regions (partner-owned)",uses:["mun","reg"],t:"28/28",d:"Gives a family its catchment school from the address, with each municipality's rules as parameters."},
+ {id:"family-allowance-eligibility",k:"rules check",sp:"family.v1",grp:"fam",own:"Family & Housing Office",uses:["fam"],t:"54/54",d:"The merged office's own allowance rules, forged from its rulebook in weeks 8 and 9."}
+];
+const CI={};CAPS.forEach(c=>CI[c.id]=c);
+/* placements on the map: [capsule, event, lane, dx] */
+const PLACE=[
+ ["birth-registration-bundle","born","reg",0],["child-benefit-eligibility","born","ben",0],["family-allowance-eligibility","born","fam",0],
+ ["school-catchment-lookup","school","mun",0],["new-job-tax-code","job","tax",0],
+ ["housing-rate-on-move","move","ben",0],["local-tax-notify","move","tax",0],["licence-address-update","move","lic",0],
+ ["school-catchment-lookup","move","mun",16],["housing-rate-on-move","move","mun",-16],["housing-rate-on-move","move","fam",0],
+ ["sickness-benefit-eligibility","ill","ben",0],["state-pension-calc","retire","pen",0],["pension-credit-offer","retire","ben",0],
+ ["death-record-verify","death","reg",0],["overpayment-explain","death","ben",0],["survivor-entitlement-check","death","pen",0],["licence-cancel-on-death","death","lic",0]
+];
+const DECIDE=[
+ {ev:"job",ln:"ben",who:"Case officer",txt:"Reported pay and award differ: an officer asks the resident. No debt is ever raised from averaged income."},
+ {ev:"move",ln:"ben",who:"Case officer",txt:"The housing amount falls: an officer confirms, and the resident gets 28 days' notice."},
+ {ev:"ill",ln:"ben",who:"Clinician",txt:"Medical and disability assessment is done by a clinician, never by a capsule."},
+ {ev:"ill",ln:"mun",who:"Regional hardship officer",txt:"Hardship funds are discretionary. An officer decides, with the reasons recorded."},
+ {ev:"death",ln:"ben",who:"Case officer",txt:"Any overpayment: an officer decides whether to recover, waive or write off. No demand goes to a grieving family automatically."},
+ {ev:"death",ln:"pen",who:"Bereavement officer",txt:"A bereavement officer contacts the surviving partner and offers what they may be entitled to."}
+];
+const LANE_TODAY={
+ reg:["good","updated on day one"],
+ ben:["bad","housing amount unchanged for 9 weeks · $1,140 overpaid"],
+ pen:["bad","letters still go to the 2019 address"],
+ tax:["bad","local tax billed by the old town for 2 months"],
+ lic:["bad","renewal reminder returned to sender"],
+ mun:["bad","school place: 3 forms, 2 visits"]
+};
+
+/* ---------- layout ---------- */
+let MODE="wide",G=null;
+function geo(mode){
+  if(mode==="wide"){
+    const g={W:1200,H:684,lifeY:76,lx0:256,lx1:1172,laneTop:122,laneH:62,bandX:246,bandX1:1184,regTop:608,regH:66,beamY:118};
+    g.ex=EVENTS.map((e,i)=>304+i*136);
+    g.laneY=i=>g.laneTop+i*g.laneH;g.laneC=i=>g.laneTop+i*g.laneH+31;
+    g.tab=i=>({x:16+i*130,y:g.regTop,w:122,h:g.regH});
+    g.lanesEnd=g.laneTop+LANES.length*g.laneH;
+    return g;
+  }
+  const g={W:380,H:758,lifeY:64,lx0:18,lx1:366,laneTop:84,laneH:66,bandX:6,bandX1:374,regTop:580,regH:54,beamY:74};
+  g.ex=EVENTS.map((e,i)=>40+i*50);
+  g.laneY=i=>g.laneTop+i*g.laneH;g.laneC=i=>g.laneTop+i*g.laneH+43;
+  g.tab=i=>({x:6+(i%3)*124,y:g.regTop+Math.floor(i/3)*60,w:118,h:g.regH});
+  g.lanesEnd=g.laneTop+LANES.length*g.laneH;
+  return g;
+}
+const cell=(ev,ln,dx)=>({x:G.ex[EI[ev]]+(dx||0)*(MODE==="wide"?1:.6),y:G.laneC(LI[ln])});
+const tabC=r=>{const t=G.tab(RI[r]);return {x:t.x+t.w/2,y:t.y,t};};
+const col=c=>`var(${c})`;
+
+/* ---------- map ---------- */
+const map=$("map");
+let L={};
+function hitGroup(p,label,onAct,key){
+  const g=S(p,"g",{class:"hit",tabindex:"0",role:"button","aria-label":label,"data-key":key});
+  g.addEventListener("click",()=>{onAct();select(g);});
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onAct();select(g);}});
+  return g;
+}
+function diamondPath(x,y,r){return `M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}Z`;}
+function buildBase(){
+  map.innerHTML="";
+  map.setAttribute("viewBox",`0 0 ${G.W} ${G.H}`);
+  const wide=MODE==="wide";
+  L.base=S(map,"g");
+  // lanes
+  L.lanes=[];
+  LANES.forEach((l,i)=>{
+    const y=G.laneY(i);
+    const g=S(L.base,"g",{"data-lane":l.id});
+    let band;
+    if(wide){band=S(g,"rect",{x:G.bandX,y:y+5,width:G.bandX1-G.bandX,height:G.laneH-10,rx:8,class:"m-lane",style:`fill:color-mix(in srgb,var(${l.c}) var(--tint),transparent)`});}
+    else{band=S(g,"rect",{x:G.bandX,y:y+24,width:G.bandX1-G.bandX,height:G.laneH-28,rx:7,class:"m-lane",style:`fill:color-mix(in srgb,var(${l.c}) var(--tint),transparent)`});}
+    const ghost=S(g,"rect",{x:wide?G.bandX:G.bandX,y:wide?y+5:y+24,width:G.bandX1-G.bandX,height:wide?G.laneH-10:G.laneH-28,rx:8,class:"m-ghost",style:"display:none"});
+    const gt=S(g,"text",{x:wide?G.ex[1]-30:G.bandX1-8,y:wide?y+36:y+48,class:"m-ghost-t","text-anchor":wide?"start":"end",style:"display:none"},wide?"Joins on 1 January 2027 · today it runs its own two systems":"joins 1 Jan 2027");
+    // header (clickable)
+    const h=hitGroup(g,`${l.name}. Sphere ${l.sphere}. Inspect programme`,()=>inspLane(l),"lane-"+l.id);
+    if(wide){
+      S(h,"rect",{x:6,y:y+6,width:232,height:G.laneH-12,rx:6,class:"fr"});
+      S(h,"rect",{x:12,y:y+13,width:6,height:G.laneH-26,rx:2,style:`fill:var(${l.c})`});
+      S(h,"text",{x:28,y:y+28,class:"m-lane-h"},l.name);
+      const ct=S(h,"text",{x:28,y:y+48,class:"m-lane-c"},l.sphere);
+      L.lanes.push({g,band,ghost,gt,ct,h});
+      S(g,"rect",{x:G.bandX-3,y:y+14,width:6,height:G.laneH-28,rx:2,style:`fill:var(${l.c})`,class:"m-notch"});
+    }else{
+      S(h,"rect",{x:2,y:y+2,width:G.W-4,height:22,rx:4,class:"fr"});
+      S(h,"rect",{x:8,y:y+7,width:5,height:13,rx:1.5,style:`fill:var(${l.c})`});
+      const tx=S(h,"text",{x:19,y:y+18.5,class:"m-lane-h",style:"font-size:14px"});
+      S(tx,"tspan",{},l.short);
+      const ct=S(tx,"tspan",{class:"m-lane-c",dx:"8",style:"font-size:12px"},l.sphere);
+      L.lanes.push({g,band,ghost,gt,ct,h});
+    }
+  });
+  // event guides + life line
+  EVENTS.forEach((e,i)=>S(L.base,"line",{x1:G.ex[i],x2:G.ex[i],y1:G.lifeY+12,y2:G.lanesEnd,class:"m-guide"}));
+  S(L.base,"path",{d:`M${G.lx0},${G.lifeY}H${G.lx1}`,class:"m-life"});
+  L.evDots=[];
+  EVENTS.forEach((e,i)=>{
+    const x=G.ex[i];
+    const h=hitGroup(L.base,`Life event: ${e.name}, age ${e.age}. Inspect`,()=>inspEvent(e),"ev-"+e.id);
+    if(wide){
+      S(h,"rect",{x:x-60,y:G.lifeY-50,width:120,height:84,rx:6,class:"fr"});
+      S(h,"text",{x,y:G.lifeY-20,class:"m-ev","text-anchor":"middle"},e.name);
+      S(h,"text",{x,y:G.lifeY+30,class:"m-age","text-anchor":"middle"},"age "+e.age);
+    }else{
+      const ty=i%2===0?20:40;
+      S(h,"rect",{x:x-27,y:ty-15,width:54,height:G.lifeY-ty+24,rx:5,class:"fr"});
+      S(h,"text",{x,y:ty,class:"m-ev","text-anchor":"middle",style:"font-size:13.5px"},e.short);
+    }
+    L.evDots.push(S(h,"circle",{cx:x,cy:G.lifeY,r:wide?8:6.5,class:"m-ev-dot"}));
+  });
+  // registers
+  const bandLabelY=G.regTop-(wide?11:9);
+  L.bandLbl=S(L.base,"text",{x:wide?16:6,y:bandLabelY,class:"m-band-h"},wide?"GROUP REGISTERS · SHARED BY EVERY PROGRAMME · EACH BEHIND A CONTRACT":"GROUP REGISTERS · SHARED");
+  L.tabs=[];
+  REGS.forEach((r,i)=>{
+    const t=G.tab(i);
+    const h=hitGroup(L.base,`Register ${r.name}, contract ${r.c}. Inspect`,()=>inspReg(r),"reg-"+r.id);
+    h.classList.add("tabg");
+    S(h,"rect",{x:t.x-3,y:t.y-3,width:t.w+6,height:t.h+6,rx:9,class:"fr"});
+    S(h,"rect",{x:t.x,y:t.y,width:t.w,height:t.h,rx:7,class:"m-tab"});
+    S(h,"text",{x:t.x+10,y:t.y+(wide?26:22),class:"m-tab-n",style:wide?null:"font-size:14px"},r.name);
+    S(h,"text",{x:t.x+10,y:t.y+(wide?47:41),class:"m-tab-c",style:wide?null:"font-size:12px"},r.c);
+    L.tabs.push(h);
+  });
+  L.under=S(map,"g",{"aria-hidden":"true"});
+  L.diaG=S(map,"g");L.diaG.appendChild(L.bandLbl);
+  // capsule diamonds (hidden by default)
+  L.dias=[];
+  PLACE.forEach(([cid,ev,ln,dx],k)=>{
+    const c=CI[cid],p=cell(ev,ln,dx),lane=LANES[LI[ln]];
+    const h=hitGroup(L.diaG,`Capsule ${cid}, ${c.k}, bound to ${c.sp}. Inspect`,()=>inspCap(c),"cap-"+k);
+    S(h,"rect",{x:p.x-17,y:p.y-17,width:34,height:34,rx:6,class:"fr"});
+    const d=S(h,"path",{d:diamondPath(p.x,p.y,MODE==="wide"?13:11),class:"m-dia",style:`fill:var(${lane.c})`});
+    h.style.display="none";
+    L.dias.push({h,d,cid,ev,ln,p});
+  });
+  L.ov=S(map,"g",{"aria-hidden":"true"});
+}
+function setDias(fn){L.dias.forEach(o=>{const r=fn(o);o.h.style.display=r?"":"none";o.d.classList.toggle("dim",r==="dim");o.d.classList.toggle("ghost",r==="ghost");});}
+function setTabs(ids){L.tabs.forEach((t,i)=>t.classList.toggle("on",ids.includes(REGS[i].id)));}
+function setFam(state){ // "ghost" | "solid"
+  const o=L.lanes[LI.fam];
+  o.band.style.display=state==="solid"?"":"none";
+  o.ghost.style.display=state==="ghost"?"":"none";
+  o.gt.style.display=state==="ghost"?"":"none";
+}
+function evOn(ids){L.evDots.forEach((d,i)=>d.classList.toggle("on",ids.includes(EVENTS[i].id)));}
+
+/* overlay helpers */
+let D=0;const step=s=>{D+=s;return D.toFixed(2)+"s";};
+let UNDER=false;
+function ovU(...a){UNDER=true;try{return ov(...a);}finally{UNDER=false;}}
+function ov(tag,a,txt,cls,delay){const e=S(UNDER?L.under:L.ov,tag,a,txt);if(cls)e.setAttribute("class",(a&&a.class?a.class+" ":"")+cls);if(delay!=null)e.style.setProperty("--d",delay);return e;}
+function mark(ev,ln,kind,delay){
+  const p=cell(ev,ln);const g=ov("g",{},null,"a-pop",delay);
+  S(g,"circle",{cx:p.x,cy:p.y,r:12,class:kind==="good"?"m-good":"m-bad"});
+  if(kind==="good")S(g,"path",{d:`M${p.x-5},${p.y}l3.5,4l6.5,-8`,class:"m-x",fill:"none"});
+  else{S(g,"path",{d:`M${p.x-4.5},${p.y-4.5}l9,9M${p.x+4.5},${p.y-4.5}l-9,9`,class:"m-x"});}
+  return p;
+}
+function badge(x,y,n,delay,dec){const g=ov("g",{},null,"a-pop",delay);S(g,"circle",{cx:x,cy:y,r:10.5,class:dec?"m-dbadge":"m-badge"});S(g,"text",{x,y:y+4.2,"text-anchor":"middle",class:dec?"m-dbadge-t":"m-badge-t"},String(n));}
+function ring(ev,ln,delay,n){
+  const p=cell(ev,ln);const g=ov("g",{},null,"a-pop",delay);
+  const r=MODE==="wide"?21:17;
+  S(g,"circle",{cx:p.x,cy:p.y,r,class:"m-ring"});S(g,"circle",{cx:p.x,cy:p.y,r:r+5,class:"m-ring2"});
+  if(n!=null)badge(p.x+r+2,p.y-r+2,n,delay,true);
+}
+function label(x,y,txt,cls,anchor,delay){if(MODE!=="wide")return;ov("text",{x,y,"text-anchor":anchor||"start",class:cls},txt,"a-fade",delay);}
+function beam(ev,fromLane,toLane,delay){
+  const x=G.ex[EI[ev]];
+  const y0=G.beamY,y1=G.laneC(LI[toLane])+16;
+  let dd=`M${x},${y0}V${y1}`;
+  if(MODE!=="wide"){dd=`M${x},${y0}V${G.laneTop+1}`;for(let i=0;i<=LI[toLane];i++){const ly=G.laneY(i);dd+=`M${x},${ly+23}V${i===LI[toLane]?y1:ly+G.laneH+1}`;}}
+  ovU("path",{d:dd,class:"m-beam-soft"},null,"a-fade",delay);
+  ovU("path",{d:dd,class:"m-beam",pathLength:"1"},null,"a-draw",delay);
+  const pl=ov("circle",{cx:x,cy:y0,r:7,class:"m-pulse"},null,"travel",delay);
+  pl.style.setProperty("--dx","0px");pl.style.setProperty("--dy",(y1-y0)+"px");
+}
+function conn(fromX,fromY,reg,delay,n){
+  const t=tabC(reg);const yMid=G.regTop-(MODE==="wide"?36:26)+((RI[reg]%3)*4);
+  const tx=t.x+(MODE==="wide"?((n||0)%2?-14:14):0);
+  if(MODE==="wide")ovU("path",{d:`M${fromX},${fromY}V${yMid}H${tx}V${t.y}`,class:"m-conn",pathLength:"1"},null,"a-draw",delay);
+  if(n!=null)badge(t.t.x+t.t.w-12,t.t.y+12,n,delay);
+}
+function capLabel(cid,ev,ln,side,delay,extra,cls,off){
+  if(MODE!=="wide")return;const p=cell(ev,ln);off=off||24;
+  const x=side==="left"?p.x-off:p.x+off;
+  label(x,p.y+(extra?-2:5),cid,cls||"m-lbl",side==="left"?"end":"start",delay);
+  if(extra)label(x,p.y+16,extra,"m-lbl-s",side==="left"?"end":"start",delay);
+}
+function showCap(cid,ev,ln){L.dias.forEach(o=>{if(o.cid===cid&&o.ev===ev&&o.ln===ln){o.h.style.display="";o.d.classList.remove("dim","ghost");}});}
+function popCap(cid,ev,ln,delay){L.dias.forEach(o=>{if(o.cid===cid&&o.ev===ev&&o.ln===ln){o.h.style.display="";o.h.classList.add("a-pop");o.h.style.setProperty("--d",delay);}});}
+
+/* ---------- beats ---------- */
+const BEATS=[
+ {k:"Beat 1 · Today",t:"One move, told six times",short:"Today",dur:10,
+  b:"At 34 the resident moves to another town. She tells the registry on day one. Every other programme keeps its own copy of her address and hears on its own day, if at all.",
+  art:()=>`<h4>One change of address, six outcomes</h4><ul class="rows">${LANES.slice(0,6).map(l=>`<li><span class="sw" style="background:var(${l.c})"></span><span><b>${esc(l.name)}:</b> <span class="${LANE_TODAY[l.id][0]}">${esc(LANE_TODAY[l.id][1])}</span></span></li>`).join("")}</ul><p class="foot-ill">Change backlog: 1,412 tickets. The address rule is coded six times. All illustrative.</p>`,
+  draw(){setFam("ghost");setDias(()=>false);setTabs([]);evOn(["move"]);
+    LANES.slice(0,6).forEach((l,i)=>{const[k,txt]=LANE_TODAY[l.id];const d=step(i?.32:.15);const p=mark("move",l.id,k,d);label(p.x+22,p.y+5,txt,k==="good"?"m-lbl-good":"m-lbl-bad","start",d);
+      if(MODE==="wide"&&i>0){const y=G.laneC(i);const g=ov("g",{},null,"a-fade",d);S(g,"rect",{x:G.bandX+12,y:y-12,width:138,height:24,rx:12,class:"m-chip"});S(g,"text",{x:G.bandX+81,y:y+4.5,"text-anchor":"middle",class:"m-chip-t"},"own address copy");}});
+  }},
+ {k:"Beat 2 · Registers and contracts",t:"Shared registers, each behind a contract",short:"Registers",dur:10,
+  b:"Nine group registers serve every programme. Each programme keeps its own sphere too. A contract at every boundary names the source system, the schema, the rules, the access and the owner. Source systems stay where they are, and nothing is copied across spheres.",
+  art:()=>`<h4>Group registers and their owners</h4><ul class="rows">${REGS.map(r=>`<li><span class="sw" style="background:var(--life)"></span><span><b>${esc(r.name)}</b> <code class="mono">${r.c}</code> · ${esc(r.owner)}</span></li>`).join("")}</ul>`,
+  draw(){setFam("ghost");setDias(()=>false);evOn([]);setTabs([]);
+    L.tabs.forEach((t,i)=>{t.classList.add("on","a-pop");t.style.setProperty("--d",step(.14));});
+    LANES.slice(0,6).forEach((l,i)=>{const y=G.laneC(i);if(MODE==="wide"){ovU("path",{d:`M${G.bandX+4},${y}H${G.ex[0]-26}`,class:"m-conn",pathLength:"1"},null,"a-draw",step(.12));}});
+    if(MODE==="wide"){label(G.bandX+18,G.regTop-36,"Nothing copied: each programme reads the registers through their contracts","m-lbl-c","start",step(.2));}
+  }},
+ {k:"Beat 3 · The Forge",t:"A request from Benefits becomes a tested capsule",short:"Forge",dur:13,
+  b:"The Forge is the only place a model runs. It reads the entitlement.v4 contract, drafts the program and its tests, runs them in a sandbox and checks the data it touches. The Head of Benefit Policy approves, and a lawyer signs the rule reference.",
+  art:()=>`<p class="req a-fade" style="--d:.1s"><span class="who">Benefit Operations · Northern region</span>"When someone on housing support moves, work out the new housing amount from the rent zone of the new address, from the day they moved. Show the officer the old amount, the new amount and the rule used. If the amount falls, give 28 days' notice and let an officer confirm."</p>
+<pre class="code a-fade" style="--d:.9s" aria-label="Generated code, abridged"><span class="c"># reads entitlement.v4 only</span>
+<span class="k">def</span> housing_rate_on_move(award, move):
+    cap = RENT_CAP[move.region][move.zone]
+    new = min(move.rent, cap) * award.share
+    <span class="k">if</span> new &lt; award.housing_amount:
+        <span class="k">return</span> Change(award.housing_amount, new,
+            effective=move.date + days(28),
+            rule=<span class="k">"Housing Support Rules 7.2(c)"</span>,
+            decide=<span class="k">"officer_confirms"</span>)
+    <span class="k">return</span> Change(award.housing_amount, new,
+        effective=move.date, rule=<span class="k">"7.2(c)"</span>)</pre>
+<div class="tests"><div><span>Golden</span><span class="bar"><i class="a-grow" style="--d:1.8s"></i></span><b>22/22</b></div><div><span>Edge</span><span class="bar"><i class="a-grow" style="--d:2.3s"></i></span><b>17/17</b></div><div><span>Permission</span><span class="bar"><i class="a-grow" style="--d:2.8s"></i></span><b>7/7</b></div></div>
+<div class="approve a-fade" style="--d:3.6s"><span class="tick" aria-hidden="true">✓</span><span><b>Approved</b> by the Head of Benefit Policy, rule reference signed by Legal Services · v1.0 · run-time model calls: none</span></div>`,
+  draw(){setFam("ghost");setDias(()=>false);setTabs([]);evOn(["move"]);
+    const p=cell("move","ben");const r=MODE==="wide"?24:19;
+    ov("circle",{cx:p.x,cy:p.y,r,class:"m-prog",pathLength:"1",transform:`rotate(-90 ${p.x} ${p.y})`},null,"a-draw",step(.4));
+    popCap("housing-rate-on-move","move","ben",step(1.6));
+    capLabel("housing-rate-on-move v1.0","move","ben","right",step(.3),"forged · 46 of 46 tests pass · approved",null,36);
+  }},
+ {k:"Beat 4 · Reuse across the agency",t:"Installed from the Exchange, with parameters",short:"Reuse",dur:11,
+  b:"housing-rate-on-move is listed on the Capsule Exchange. The nine regions install it with their own rent-zone tables as parameters: one program with nine settings. The merging office installs it on its first day, and tax support reads its output for local relief.",
+  art:()=>`<div class="listing"><div class="hd"><code>housing-rate-on-move</code> <span class="meta">v1.0 · calculation · entitlement.v4 · owner Benefit Policy · 46/46 tests · run-time model calls: none</span></div><ul>
+<li class="a-fade" style="--d:.3s"><span class="sw" style="background:var(--ben);width:12px;height:12px;border-radius:3px"></span><span><b>Benefits</b>, all regions: the original install</span></li>
+<li class="a-fade" style="--d:.9s"><span class="sw" style="background:var(--mun);width:12px;height:12px;border-radius:3px"></span><span><b>Regions:</b> 9 rent-zone tables as parameters, no copies</span></li>
+<li class="a-fade" style="--d:1.5s"><span class="sw" style="background:var(--tax);width:12px;height:12px;border-radius:3px"></span><span><b>Tax support:</b> reads the outcome to apply local relief</span></li>
+<li class="a-fade" style="--d:2.1s"><span class="sw" style="background:var(--fam);width:12px;height:12px;border-radius:3px"></span><span><b>Merged office:</b> installed on 1 January, day one</span></li></ul></div>`,
+  draw(){setFam("ghost");L.lanes[LI.fam].gt.style.display="none";setDias(o=>o.cid==="housing-rate-on-move"&&o.ln==="ben");setTabs([]);evOn(["move"]);
+    const a=cell("move","ben");
+    [["mun","9 regional rent-zone tables, as parameters","m-lbl-s",-16],["tax","reads its outcome: local relief","m-lbl-s",0],["fam","installed on day one of the merger","m-lbl-fam",0]].forEach(([ln,txt,cls,dx])=>{
+      const b=cell("move",ln,dx);const d=step(.55);
+      const sx=a.x+16,mx=a.x+70;
+      ovU("path",{d:`M${sx},${a.y}C${mx},${a.y} ${mx},${b.y} ${b.x+14},${b.y}`,class:"m-arc",pathLength:"1"},null,"a-draw",d);
+      if(ln==="tax")popCap("local-tax-notify","move","tax",d);
+      else if(ln==="mun")popCap("housing-rate-on-move","move","mun",d);
+      else{L.dias.forEach(o=>{if(o.cid==="housing-rate-on-move"&&o.ln==="fam"){o.h.style.display="";o.d.classList.add("ghost");o.h.classList.add("a-pop");o.h.style.setProperty("--d",d);}});}
+      label(b.x+(MODE==="wide"?80:0),b.y+5,txt,cls,"start",d);
+    });
+    capLabel("housing-rate-on-move","move","ben","left",step(.1));
+  }},
+ {k:"Beat 5 · Constellation 1",t:"Moving house, told once",short:"Move once",dur:12,
+  b:"One change of address, verified once, reaches every programme the resident has a relationship with. Each step is a capsule. The Forge wrote and tested the composition once, and every run is plain code that records each step.",
+  art:()=>stepsHTML(CONS[0].steps),
+  draw(){setFam("ghost");setTabs([]);evOn(["move"]);setDias(()=>false);
+    beam("move","reg","mun",step(.1));
+    const x=G.ex[EI.move];
+    conn(x,G.beamY,"identity",step(.4),1);
+    conn(x,G.beamY,"address",step(.4),2);
+    [["housing-rate-on-move","ben",3],["local-tax-notify","tax",5],["school-catchment-lookup","mun",6],["licence-address-update","lic",7]].forEach(([cid,ln,n])=>{
+      const d=step(.5);const dx=ln==="mun"?16:0;popCap(cid,"move",ln,d);const p=cell("move",ln,dx);
+      if(n===3)badge(p.x-(MODE==="wide"?33:28),p.y-(MODE==="wide"?16:12),n,d);else badge(p.x+(MODE==="wide"?16:13),p.y-(MODE==="wide"?14:12),n,d);
+      capLabel(cid,"move",ln,"right",d,null,null,n===3?36:(ln==="mun"?40:26));
+      if(n===3){ring("move","ben",step(.4),4);label(p.x+36,p.y+22,"if it falls, an officer confirms","m-lbl-s","start",D);}
+    });
+    conn(x+(MODE==="wide"?0:0),G.laneC(LI.mun)+16,"cases",step(.5),8);
+    L.tabs[RI.identity].classList.add("on");L.tabs[RI.address].classList.add("on");L.tabs[RI.cases].classList.add("on");
+  }},
+ {k:"Beat 6 · Constellation 2",t:"A death, notified once",short:"Death once",dur:12,
+  b:"The registry verifies a death. Payments stop on the right date, so no family receives a demand for money paid after a death. The survivor's entitlement is checked, and a bereavement officer contacts the partner before any letter goes out.",
+  art:()=>stepsHTML(CONS[1].steps),
+  draw(){setFam("ghost");setTabs([]);evOn(["death"]);setDias(()=>false);
+    beam("death","reg","lic",step(.1));
+    const x=G.ex[EI.death];
+    const d1=step(.4);popCap("death-record-verify","death","reg",d1);let p=cell("death","reg");badge(p.x-(MODE==="wide"?16:13),p.y-(MODE==="wide"?14:12),1,d1);capLabel("death-record-verify","death","reg","left",d1);
+    conn(x,G.laneC(LI.lic)+16,"payments",step(.5),2);
+    const d3=step(.5);popCap("overpayment-explain","death","ben",d3);p=cell("death","ben");badge(p.x-(MODE==="wide"?33:28),p.y-(MODE==="wide"?16:12),3,d3);capLabel("overpayment-explain","death","ben","left",d3,"$0 overpaid: stopped in time",null,50);
+    ring("death","ben",step(.3),4);
+    const d5=step(.5);popCap("survivor-entitlement-check","death","pen",d5);p=cell("death","pen");badge(p.x-(MODE==="wide"?33:28),p.y-(MODE==="wide"?16:12),5,d5);capLabel("survivor-entitlement-check","death","pen","left",d5,null,null,50);
+    ring("death","pen",step(.3),6);
+    const d7=step(.5);popCap("licence-cancel-on-death","death","lic",d7);p=cell("death","lic");badge(p.x-(MODE==="wide"?16:13),p.y-(MODE==="wide"?14:12),7,d7);capLabel("licence-cancel-on-death","death","lic","left",d7);
+    conn(x,G.laneC(LI.lic)+16,"cases",step(.5),8);
+    L.tabs[RI.payments].classList.add("on");L.tabs[RI.cases].classList.add("on");
+  }},
+ {k:"Beat 7 · Constellation 3",t:"The merged office, on shared capsules by week 9",short:"Merger",dur:12,
+  b:"The Family & Housing Support Office arrives with two case systems and 1.1 million households. Its systems get contracts, person-match finds who is already known, and existing capsules run on its data within weeks. Its own allowance rules are forged from its rulebook, with tests.",
+  art:()=>stepsHTML(CONS[2].steps),
+  draw(){setFam("solid");setTabs([]);evOn([]);setDias(()=>false);
+    const o=L.lanes[LI.fam];o.h.classList.add("a-fade");o.h.style.setProperty("--d",step(.1));
+    const y=G.laneC(LI.fam);
+    conn(G.ex[0]-(MODE==="wide"?34:24),y+(MODE==="wide"?14:12),"person",step(.5),"3");
+    L.tabs[RI.person].classList.add("on");
+    [["address","5"],["income","5"],["payments","5"],["cases","5"]].forEach(([r,n])=>{const d=step(.3);L.tabs[RI[r]].classList.add("on");const t=tabC(r).t;badge(t.x+t.w-12,t.y+12,n,d);});
+    const dA=step(.6);popCap("housing-rate-on-move","move","fam",dA);{const q=cell("move","fam");badge(q.x+(MODE==="wide"?16:13),q.y-(MODE==="wide"?14:12),6,dA);label(q.x+26,y+5,"week 7 · installed","m-lbl-fam","start",dA);}
+    const dB=step(.6);popCap("family-allowance-eligibility","born","fam",dB);{const q=cell("born","fam");badge(q.x+(MODE==="wide"?16:13),q.y-(MODE==="wide"?14:12),7,dB);label(q.x+26,y+5,"weeks 8–9 · forged, 54 tests","m-lbl-fam","start",dB);}
+    if(MODE==="wide"){label(G.bandX1-12,y+5,"week 9: 19 capsules on its data","m-lbl-fam","end",step(.5));}
+  }},
+ {k:"Beat 8 · People decide",t:"Where a person decides, and why",short:"People decide",dur:13,
+  b:"Robodebt raised debts from averaged income, and its Royal Commission found that removing human intervention was a key factor in the harm. The Dutch tax administration used dual nationality as a risk indicator. Compile-Once makes rules testable and explainable. The judgement stays with people, at six marked points on this map.",
+  art:()=>`<div class="lesson"><b>Australia, Robodebt (Royal Commission, July 2023)</b>Debts raised from income averaged across fortnights, with no person checking.<sup><a href="#s10">10</a>,<a href="#s22">22</a></sup></div><div class="lesson"><b>Netherlands, childcare benefits (2021)</b>Dual nationality used as a risk indicator in an automated system.<sup><a href="#s12">12</a></sup></div><h4 style="margin-top:12px">Decision points on the map</h4><ol class="steps">${DECIDE.map((d,i)=>`<li class="dp"><span class="no">${i+1}</span><span><b>${esc(d.who)}.</b> ${esc(d.txt)}</span></li>`).join("")}</ol><p class="foot-ill">Permanent tests: no rule may use averaged income as evidence; protected attributes are blocked by contract from every risk rule.</p>`,
+  draw(){setFam("solid");setTabs([]);evOn([]);setDias(()=>"dim");
+    DECIDE.forEach((d,i)=>ring(d.ev,d.ln,step(.45),i+1));
+    if(MODE==="wide"){label(G.bandX+14,G.regTop-36,"Rings mark where a named person decides. No capsule raises a debt, flags fraud or exercises discretion.","m-lbl-c","start",step(.4));}
+  }},
+ {k:"Beat 9 · Outcome",t:"The same agency, a year in",short:"Outcome",dur:12,
+  b:"Every capsule on the map is owned, versioned and tested, and runs as plain code. Constellations handle a life event once. People decide at the marked points, with the reasons recorded. All figures are illustrative.",
+  art:()=>`<h4>Illustrative outcomes after one year</h4><div class="outs">
+<div class="a-fade" style="--d:.1s"><b>6 → 1</b><span>times a resident reports a move</span></div>
+<div class="a-fade" style="--d:.4s"><b>1,412 → 390</b><span>change-backlog tickets</span></div>
+<div class="a-fade" style="--d:.7s"><b>9 wks → same day</b><span>housing amount after a move, with notice when it falls</span></div>
+<div class="a-fade" style="--d:1s"><b>14 → 3 wks</b><span>to put the rules of a new emergency payment into service</span></div>
+<div class="a-fade" style="--d:1.3s"><b>Week 9</b><span>merged office running on shared capsules</span></div>
+<div class="a-fade" style="--d:1.6s"><b>0</b><span>model calls at run time · every outcome has a rule reference and an appeal route</span></div></div>`,
+  draw(){setFam("solid");setTabs(REGS.map(r=>r.id));evOn(EVENTS.map(e=>e.id));setDias(()=>true);
+    ["move","death"].forEach(ev=>{const x=G.ex[EI[ev]];ovU("path",{d:`M${x},${G.beamY}V${G.lanesEnd-4}`,class:"m-beam-soft"},null,"a-fade",step(.2));});
+    DECIDE.forEach((d,i)=>ring(d.ev,d.ln,step(.12)));
+  }}
+];
+const CONS=[
+ {k:"Constellation 1",t:"Moving house, told once",trig:"Trigger: a resident reports a new address once, in any channel.",steps:[
+  ["c","identity-assurance-level","identity.v2","confirms who is reporting the move"],
+  ["c","address-change-propagate","address.v5","records the change once and finds every relationship"],
+  ["c","housing-rate-on-move","entitlement.v4","new housing amount from the day of the move"],
+  ["d","Case officer","","if the amount falls: confirms it, with 28 days' notice"],
+  ["c","local-tax-notify","taxaccount.v2","old and new municipality told, with the date"],
+  ["c","school-catchment-lookup","catchment.v1","the new catchment school, if there are children"],
+  ["c","licence-address-update","licence.v3","every licence and permit updated"],
+  ["c","plain-language-notice","case.v4","one accessible letter listing every change and the appeal route"]]},
+ {k:"Constellation 2",t:"A death, notified once",trig:"Trigger: a registrar, hospital or funeral director notifies a death.",steps:[
+  ["c","death-record-verify","lifeevents.v2","verified against the civil register first"],
+  ["c","payment-stop-on-date","payments.v6","payments stop before the next payment run"],
+  ["c","overpayment-explain","entitlement.v4","shows any money paid after the date, line by line"],
+  ["d","Case officer","","decides whether to recover, waive or write off; no automatic demand"],
+  ["c","survivor-entitlement-check","contributions.v9","what the surviving partner may be entitled to"],
+  ["d","Bereavement officer","","contacts the partner and offers support"],
+  ["c","licence-cancel-on-death","licence.v3","licences closed, reminders stopped"],
+  ["c","plain-language-notice","case.v4","one letter to the family, with a named contact"]]},
+ {k:"Constellation 3",t:"Onboarding the merged office",trig:"Trigger: the machinery-of-government change takes effect on 1 January 2027.",steps:[
+  ["w","Weeks 1–2","family.v1 · housing.v1","contracts written over its two case systems; owners named"],
+  ["c","archive-form-reader","case.v4","its scanned files read by a declared local model"],
+  ["c","person-match","person.v3","61,400 people already known; 2,300 unclear matches"],
+  ["d","Records team","","resolves the unclear matches by hand"],
+  ["w","Weeks 5–6","shared capsules","address, income, payment and notice capsules run on its data"],
+  ["c","housing-rate-on-move","entitlement.v4","installed in week 7 with its own parameters"],
+  ["c","family-allowance-eligibility","family.v1","forged from its rulebook in weeks 8–9, 54 tests"],
+  ["w","Week 9","19 capsules","its households get 'move once' and 'death once' (illustrative)"]]}
+];
+function stepsHTML(steps){
+  let n=0;return `<ol class="steps">${steps.map((s,i)=>{n++;const dl=`style="--d:${(.15+i*.35).toFixed(2)}s"`;
+    if(s[0]==="d")return `<li class="dp a-fade" ${dl}><span class="no">${n}</span><span><b>${esc(s[1])} decides.</b> ${esc(s[3])}</span></li>`;
+    if(s[0]==="w")return `<li class="a-fade" ${dl}><span class="no">${n}</span><span><b>${esc(s[1])}</b> <span class="sph">${esc(s[2])}</span> · ${esc(s[3])}</span></li>`;
+    return `<li class="a-fade" ${dl}><span class="no">${n}</span><span><code>${esc(s[1])}</code> <span class="sph">${esc(s[2])}</span> · ${esc(s[3])}</span></li>`;}).join("")}</ol>`;
+}
+
+/* ---------- inspector ---------- */
+const insp=$("insp");
+function defaultInsp(){insp.innerHTML=`<h4>Explore</h4><p class="it">Select anything on the map</p><p class="hint">A programme band, a life event, a register tab or a capsule diamond. On a keyboard, use Tab and Enter. The ring <span class="tagdec">decides</span> marks where a person makes the call.</p>`;}
+function capsAtLane(id){return [...new Set(PLACE.filter(p=>p[2]===id).map(p=>p[0]))];}
+function inspLane(l){
+  const caps=capsAtLane(l.id),dec=DECIDE.filter(d=>d.ln===l.id);
+  insp.innerHTML=`<h4>Programme</h4><p class="it" style="color:var(${l.c})">${esc(l.name)}</p><p class="im">${esc(l.sphere)} · ${esc(l.sph)}</p><dl><dt>Serves</dt><dd>${esc(l.people)} (illustrative)</dd><dt>System</dt><dd>${esc(l.sys)}</dd><dt>Owner</dt><dd>${esc(l.owner)}</dd><dt>Capsules</dt><dd class="mono" style="font-size:.84rem">${caps.map(esc).join(", ")||"none on this map"}</dd><dt>Decides</dt><dd>${dec.map(d=>esc(d.who)).join(", ")||"no marked points on this map"}</dd></dl>`;
+}
+function inspEvent(e){insp.innerHTML=`<h4>Life event</h4><p class="it" style="color:var(--life-ink)">${esc(e.name)} · age ${e.age}</p><p>${esc(e.txt)}</p>`;}
+function inspReg(r){const caps=CAPS.filter(c=>c.reg===r.id).map(c=>c.id);
+  insp.innerHTML=`<h4>Group register</h4><p class="it">${esc(r.name)}</p><p class="im">contract ${r.c}</p><dl><dt>Owner</dt><dd>${esc(r.owner)}</dd><dt>Sources</dt><dd>${esc(r.src)}</dd><dt>Rule</dt><dd>${esc(r.rule)}</dd><dt>Access</dt><dd>Only capsules bound to ${r.c}, through the contract</dd><dt>Capsules</dt><dd class="mono" style="font-size:.84rem">${caps.map(esc).join(", ")||"read inside constellations"}</dd></dl>`;}
+function inspCap(c){const own=c.grp==="group"?"Shared by the group":LANES[LI[c.grp]].name;
+  insp.innerHTML=`<h4>Capsule manifest</h4><p class="it mono" style="font-size:1rem;word-break:break-word">${esc(c.id)}</p><p class="im">${esc(c.k)} · ${c.sp} · v1.0</p><p>${esc(c.d)}</p><dl><dt>Owner</dt><dd>${esc(c.own)}</dd><dt>Line</dt><dd>${esc(own)}</dd><dt>Tests</dt><dd>${c.t} pass</dd><dt>Used by</dt><dd>${c.uses.map(u=>esc(LANES[LI[u]].short)).join(", ")}</dd><dt>Run time</dt><dd>${c.k==="extraction"?"declared small local model; no LLM calls":"plain code; model calls: none"}</dd></dl>`;}
+let selEl=null;
+function select(g){if(selEl)selEl.classList.remove("sel");selEl=g;g.classList.add("sel");if(playing)setPlaying(false);}
+
+/* ---------- player ---------- */
+const stage=$("stage"),narr=$("narr"),art=$("art"),beatsBox=$("beats"),playBtn=$("playBtn"),progBar=$("progBar");
+let cur=0,playing=false,t0=0,elapsed=0;
+BEATS.forEach((b,i)=>{const btn=document.createElement("button");btn.type="button";btn.innerHTML=`<span class="bn">${i+1}</span><span class="bl">${esc(b.short)}</span>`;btn.setAttribute("aria-label",`Beat ${i+1}: ${b.t}`);btn.addEventListener("click",()=>{go(i,true);});beatsBox.appendChild(btn);});
+function render(){
+  const b=BEATS[cur];
+  // reset dynamic state
+  L.ov.innerHTML="";L.under.innerHTML="";D=0;
+  L.tabs.forEach(t=>{t.classList.remove("on","a-pop");t.style.removeProperty("--d");});
+  L.dias.forEach(o=>{o.h.classList.remove("a-pop");o.h.style.removeProperty("--d");});
+  L.lanes.forEach(o=>{o.h.classList.remove("a-fade");});
+  b.draw();
+  narr.innerHTML=`<p class="beat-k">${esc(b.k)}</p><h3 class="beat-t">${esc(b.t)}</h3><p class="beat-b">${esc(b.b)}</p>`;
+  art.innerHTML=b.art();
+  [...beatsBox.children].forEach((c,i)=>{if(i===cur)c.setAttribute("aria-current","step");else c.removeAttribute("aria-current");});
+  if(selEl&&!selEl.isConnected)selEl=null;
+}
+function go(i,user){
+  cur=(i+BEATS.length)%BEATS.length;
+  stage.classList.remove("still","paused");
+  // restart CSS animations
+  render();
+  elapsed=0;t0=performance.now();progBar.style.width="0%";
+}
+function setPlaying(p){
+  playing=p;playBtn.textContent=p?"Pause":"Play";playBtn.setAttribute("aria-pressed",String(p));
+  if(!p&&!stage.classList.contains("still"))stage.classList.add("paused");
+  if(p){t0=performance.now()-elapsed;}
+}
+playBtn.addEventListener("click",()=>{if(!playing&&cur===BEATS.length-1&&elapsed>=BEATS[cur].dur*1000-50){go(0);}setPlaying(!playing);if(playing)stage.classList.remove("paused");});
+$("prevBtn").addEventListener("click",()=>go(cur-1,true));
+$("nextBtn").addEventListener("click",()=>go(cur+1,true));
+function tick(now){
+  if(playing){elapsed=now-t0;const dur=BEATS[cur].dur*1000;progBar.style.width=Math.min(100,elapsed/dur*100)+"%";
+    if(elapsed>=dur){go(cur+1);if(playing)stage.classList.remove("paused");}}
+  requestAnimationFrame(tick);
+}
+
+/* ---------- layout switching ---------- */
+const mapbox=map.parentNode;
+function layout(force){
+  const w=mapbox.clientWidth;const m=w<720?"tall":"wide";
+  if(m!==MODE||force){MODE=m;G=geo(MODE);buildBase();render();drawPillars();}
+}
+let rz;let lastPw=0;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{layout(false);const pw=$("pillars").parentNode.clientWidth>=640;if(pw!==lastPw){lastPw=pw;drawPillars();}},120);}).observe(document.body);
+
+/* ---------- pillars ---------- */
+const PIL=[
+ {n:["Benefits &","allowances"],v:3.9,u:"3.9M people",c:"--ben",s:["3 case systems","1998–2011"]},
+ {n:["Pensions"],v:4.6,u:"4.6M pensioners",c:"--pen",s:["Master file","COBOL · 1987"]},
+ {n:["Tax collection","support"],v:9.8,u:"9.8M accounts",c:"--tax",s:["Tax-support CRM","2009"]},
+ {n:["Licences &","permits"],v:6.2,u:"6.2M licences",c:"--lic",s:["Licence register","2004"]},
+ {n:["Life-event","services"],v:2.3,u:"2.3M events",c:"--reg",s:["Civil register","+212 local"]}
+];
+const SHARED=["Identity","Payments","Case management","Finance","HR","Procurement","Legal","Security","Contact centres","Document archive"];
+function drawPillars(){
+  const sv=$("pillars");[...sv.querySelectorAll(":scope > :not(title):not(desc)")].forEach(n=>n.remove());
+  const wide=sv.parentNode.clientWidth>=640;
+  if(wide){
+    const W=1200,H=590;sv.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    S(sv,"rect",{x:150,y:14,width:900,height:84,rx:6,class:"pl-lintel"});
+    S(sv,"text",{x:600,y:52,"text-anchor":"middle",class:"pl-lintel-t"},"Velmora Public Services");
+    S(sv,"text",{x:600,y:80,"text-anchor":"middle",class:"pl-lintel-s"},"national agency · 20.4 million residents · 140 offices · 4 contact centres · digital service");
+    const base=436,x0=196,w=128,gap=20;
+    PIL.forEach((p,i)=>{
+      const h=90+164*Math.sqrt(p.v/9.8),x=x0+i*(w+gap),y=base-h;
+      S(sv,"rect",{x:x-6,y:y-10,width:w+12,height:12,rx:2,style:`fill:var(${p.c})`,class:"pl-cap"});
+      S(sv,"rect",{x,y,width:w,height:h,rx:2,style:`fill:var(${p.c})`,class:"pl-col"});
+      p.n.forEach((t,k)=>S(sv,"text",{x:x+w/2,y:y-62+k*21+(p.n.length===1?21:0),"text-anchor":"middle",class:"pl-name"},t));
+      S(sv,"text",{x:x+w/2,y:y-20,"text-anchor":"middle",class:"pl-num"},p.u);
+      S(sv,"text",{x:x+w/2,y:base-34,"text-anchor":"middle",class:"pl-ins"},p.s[0]);
+      S(sv,"text",{x:x+w/2,y:base-14,"text-anchor":"middle",class:"pl-ins-m"},p.s[1]);
+    });
+    const mx=x0+5*(w+gap),mh=90+164*Math.sqrt(1.1/9.8),my=base-mh;
+    S(sv,"rect",{x:mx,y:my,width:w,height:mh,rx:2,class:"pl-merge-fill"});
+    S(sv,"rect",{x:mx,y:my,width:w,height:mh,rx:2,class:"pl-merge"});
+    ["Family &","Housing Office"].forEach((t,k)=>S(sv,"text",{x:mx+w/2,y:my-62+k*21,"text-anchor":"middle",class:"pl-merge-t"},t));
+    S(sv,"text",{x:mx+w/2,y:my-20,"text-anchor":"middle",class:"pl-num"},"1.1M households");
+    S(sv,"text",{x:mx+w/2,y:base-34,"text-anchor":"middle",class:"pl-merge-t",style:"font-size:15px"},"joins");
+    S(sv,"text",{x:mx+w/2,y:base-14,"text-anchor":"middle",class:"pl-merge-t",style:"font-size:15px"},"1 Jan 2027");
+    S(sv,"path",{d:`M${mx+w+34},${my+24} H${mx+w+10}`,class:"pl-arrow"});
+    S(sv,"path",{d:`M${mx+w+19},${my+15} L${mx+w+10},${my+24} L${mx+w+19},${my+33}`,class:"pl-arrow"});
+    S(sv,"rect",{x:136,y:base,width:950,height:140,rx:6,class:"pl-plinth"});
+    S(sv,"text",{x:160,y:base+28,class:"pl-plinth-h"},"SHARED BY EVERY PROGRAMME");
+    SHARED.forEach((t,i)=>{const r=Math.floor(i/5),c=i%5;S(sv,"text",{x:160+c*186,y:base+60+r*28,class:"pl-plinth-t"},t);});
+    S(sv,"text",{x:160,y:base+122,class:"pl-side",style:"font-size:15px;fill:var(--muted)"},"External partners: banks · employers · health services · courts · the national tax office");
+    S(sv,"text",{x:12,y:226,class:"pl-side-h"},"REGIONAL");
+    S(sv,"text",{x:12,y:244,class:"pl-side-h"},"& LOCAL");
+    ["9 regional","governments","212","municipalities","school places,","local tax,","hardship funds"].forEach((t,i)=>S(sv,"text",{x:12,y:272+i*21,class:"pl-side"},t));
+  }else{
+    const W=380,rowH=56,top=108;const H=top+6*rowH+260;sv.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    S(sv,"rect",{x:0,y:0,width:W,height:78,rx:6,class:"pl-lintel"});
+    S(sv,"text",{x:16,y:34,class:"pl-lintel-t",style:"font-size:21px"},"Velmora Public Services");
+    S(sv,"text",{x:16,y:59,class:"pl-lintel-s",style:"font-size:13.5px"},"20.4M residents · 140 offices · digital");
+    const all=PIL.concat([{n:["Family & Housing Office"],v:1.1,u:"1.1M households · joins 1 Jan 2027",c:"--fam",s:[],m:true}]);
+    all.forEach((p,i)=>{
+      const y=top+i*rowH,len=40+250*Math.sqrt(p.v/9.8);
+      S(sv,"text",{x:0,y:y-4,class:p.m?"pl-merge-t":"pl-name",style:"font-size:15px"},p.n.join(" "));
+      if(p.m){S(sv,"rect",{x:0,y:y+4,width:len,height:22,rx:2,class:"pl-merge-fill"});S(sv,"rect",{x:0,y:y+4,width:len,height:22,rx:2,class:"pl-merge"});}
+      else{S(sv,"rect",{x:0,y:y+4,width:len,height:22,rx:2,style:`fill:var(${p.c})`});}
+      S(sv,"text",{x:len+8,y:y+20,class:"pl-num",style:"font-size:13px"},p.v+"M");
+      if(p.s.length)S(sv,"text",{x:8,y:y+20,class:"pl-ins",style:"font-size:12.5px"},p.s.join(" · ").length*7<len?p.s.join(" · "):"");
+    });
+    const py=top+6*rowH-6;
+    S(sv,"rect",{x:0,y:py,width:W,height:150,rx:6,class:"pl-plinth"});
+    S(sv,"text",{x:14,y:py+24,class:"pl-plinth-h"},"SHARED BY EVERY PROGRAMME");
+    SHARED.forEach((t,i)=>{const r=Math.floor(i/2),c=i%2;S(sv,"text",{x:14+c*180,y:py+50+r*22,class:"pl-plinth-t",style:"font-size:14px"},t);});
+    S(sv,"text",{x:0,y:py+178,class:"pl-side-h"},"PARTNERS");
+    S(sv,"text",{x:0,y:py+200,class:"pl-side",style:"font-size:14px"},"9 regions · 212 municipalities");
+    S(sv,"text",{x:0,y:py+222,class:"pl-side",style:"font-size:14px"},"banks, employers, health, courts, tax office");
+  }
+}
+
+/* ---------- static sections ---------- */
+$("regList").innerHTML=REGS.map(r=>`<div><b>${esc(r.name)}</b><code>${r.c}</code><span>${esc(r.owner)}</span></div>`).join("");
+$("sphList").innerHTML=LANES.filter(l=>!l.merged).map(l=>`<div style="--c:var(${l.c})"><b>${esc(l.sph)}</b><code>${l.sphere}</code><span>${esc(l.name)} · ${esc(l.owner)}</span></div>`).join("")+
+ `<div class="dash"><b>Family allowances</b><code>family.v1</code><span>Arrives with the merger, week 1</span></div><div class="dash"><b>Housing support</b><code>housing.v1</code><span>Arrives with the merger, week 1</span></div>`;
+$("legend").innerHTML=LANES.map(l=>`<span style="--c:var(${l.c})"><i></i>${esc(l.short)}</span>`).join("");
+const GRPS=[["group","Shared by every programme","--life",true],["ben","Benefits","--ben"],["reg","Life events","--reg"],["pen","Pensions","--pen"],["tax","Tax support","--tax"],["lic","Licences","--lic"],["mun","Regions (partner-owned)","--mun"],["fam","Merged office","--fam"]];
+$("capGrid").innerHTML=GRPS.map(([g,name,c,wide])=>{const cs=CAPS.filter(x=>x.grp===g);
+  return `<div class="grp${wide?" wide":""}" style="--c:var(${c})"><div class="gh"><b>${esc(name)}</b><span>${cs.length} capsule${cs.length>1?"s":""}</span></div><ul class="caps">${cs.map(x=>`<li><code>${esc(x.id)}</code><span class="kd">${esc(x.k)} · ${x.sp}</span><span class="ds">${esc(x.d)}</span><span class="use" aria-label="Used by ${x.uses.map(u=>LANES[LI[u]].short).join(", ")}">${LANES.map(l=>`<i style="--c:var(${l.c})" class="${x.uses.includes(l.id)?"y":""}"></i>`).join("")}<em>used by ${x.uses.length}</em></span></li>`).join("")}</ul></div>`;}).join("");
+$("consList").innerHTML=CONS.map(c=>`<div class="con"><div class="ck">${esc(c.k)}</div><h3>${esc(c.t)}</h3><p class="trig">${esc(c.trig)}</p>${stepsHTML(c.steps).replace(/ a-fade/g,"")}<p class="run">Forged and tested once · each run is plain code · every step recorded</p></div>`).join("");
+
+/* ---------- init ---------- */
+defaultInsp();
+G=geo(MODE=(mapbox.clientWidth<720?"tall":"wide"));
+buildBase();render();drawPillars();
+requestAnimationFrame(tick);
+if(!RM.matches){setPlaying(true);t0=performance.now();}
+})();
+</script>
+
+</body>
+</html>

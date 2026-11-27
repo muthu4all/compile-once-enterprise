@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Industrial Group</title>
+<meta name="description" content="A whole industrial equipment group on the Compile-Once Enterprise: projects, products, automation and IoT, aftermarket and field service in 12 plant countries, drawn as one P&amp;ID process flow sheet. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/industrial/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Industrial Group">
+<meta property="og:description" content="A whole industrial equipment group on the Compile-Once Enterprise: projects, products, automation and IoT, aftermarket and field service in 12 plant countries, drawn as one P&amp;ID process flow sheet. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/industrial/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/industrial/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Overpass+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* Visual world: a P&ID / process flow sheet. The group is one process plant.
+   Group spheres are drums on the main header, each business line is a process unit with its own vessels,
+   capsules are ISA-style instrument bubbles with tags, the Forge is the only reactor (the only place a model runs),
+   the Capsule Exchange is a distribution header, and a constellation is a line marked with yellow highlighter,
+   the way engineers mark a line they have walked. Redline clouds mark today's problems. */
+:root{
+  --bg:#F1F3F2; --sheet:#FFFFFF; --sheet2:#F7F8F8;
+  --ink:#13202A; --ink2:#384753; --ink3:#5C6974;
+  --line:#D4DADD; --line2:#A9B4BA; --pipe:#1B2A35; --sig:#6C7A85;
+  --hl:rgba(255,210,0,.55); --hlS:#E2B100; --hlInk:#594500; --hlBg:#FFF2A8;
+  --red:#BF3328; --redS:rgba(191,51,40,.08);
+  --blue:#13619F; --blueS:rgba(19,97,159,.09); --blueF:#EAF2F9;
+  --green:#18774A; --greenS:rgba(24,119,74,.10);
+  --heat:#B4510C; --heatS:rgba(180,81,12,.10); --heatF:#FBEDE3;
+  --chip:#E8ECED; --cta:#13202A; --ctaInk:#F3F5F5; --ctaMut:#B9C4CA;
+  --fs:"Overpass","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fm:"Overpass Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1114; --sheet:#11191D; --sheet2:#152025;
+    --ink:#E6ECEE; --ink2:#B4C0C6; --ink3:#86949C;
+    --line:#24323A; --line2:#3B4C55; --pipe:#CDD9DE; --sig:#8597A1;
+    --hl:rgba(255,214,10,.30); --hlS:#FFD43B; --hlInk:#FFE47D; --hlBg:rgba(255,214,10,.13);
+    --red:#FF7064; --redS:rgba(255,112,100,.11);
+    --blue:#72B6EE; --blueS:rgba(114,182,238,.11); --blueF:#14263A;
+    --green:#4FCB8C; --greenS:rgba(79,203,140,.12);
+    --heat:#FF9B52; --heatS:rgba(255,155,82,.13); --heatF:#2A1D13;
+    --chip:#19252B; --cta:#16232A; --ctaInk:#EEF3F4; --ctaMut:#AEBBC2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1114; --sheet:#11191D; --sheet2:#152025;
+  --ink:#E6ECEE; --ink2:#B4C0C6; --ink3:#86949C;
+  --line:#24323A; --line2:#3B4C55; --pipe:#CDD9DE; --sig:#8597A1;
+  --hl:rgba(255,214,10,.30); --hlS:#FFD43B; --hlInk:#FFE47D; --hlBg:rgba(255,214,10,.13);
+  --red:#FF7064; --redS:rgba(255,112,100,.11);
+  --blue:#72B6EE; --blueS:rgba(114,182,238,.11); --blueF:#14263A;
+  --green:#4FCB8C; --greenS:rgba(79,203,140,.12);
+  --heat:#FF9B52; --heatS:rgba(255,155,82,.13); --heatF:#2A1D13;
+  --chip:#19252B; --cta:#16232A; --ctaInk:#EEF3F4; --ctaMut:#AEBBC2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fs);font-size:17.5px;line-height:1.6;-webkit-text-size-adjust:100%}
+.pg{max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.mono{font-family:var(--fm)}
+.md{margin-right:.18em}
+code{font-family:var(--fm);font-size:.88em}
+h1,h2,h3,h4{font-family:var(--fs);margin:0;letter-spacing:-.012em}
+p{margin:0}
+sup{font-size:.66em;line-height:0;font-family:var(--fm);font-weight:600}
+sup a{text-decoration:none;color:var(--blue)}
+.ill{font-style:italic;color:var(--ink3);font-weight:400}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--pipe);padding-bottom:12px}
+.top .brand{font-family:var(--fm);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.top .brand b{color:var(--ink)}
+.top .note{font-size:.86rem;color:var(--ink3);flex:1 1 360px;min-width:0}
+.tbtn{font:600 .8rem var(--fm);background:var(--sheet);color:var(--ink);border:1.5px solid var(--line2);border-radius:4px;padding:7px 12px;cursor:pointer}
+.tbtn:hover{border-color:var(--pipe)}
+
+/* hook */
+.hook{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;padding:52px 0 40px;align-items:start}
+.eyebrow{font:600 .8rem var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eyebrow span{color:var(--ink3)}
+h1{font-weight:800;font-size:clamp(2.15rem,4.4vw,3.95rem);line-height:1.05;letter-spacing:-.025em}
+mark{background:linear-gradient(to bottom,transparent 10%,var(--hl) 10%,var(--hl) 90%,transparent 90%);color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+.lead{font-size:1.14rem;color:var(--ink2);margin-top:26px;max-width:62ch}
+.concept{margin-top:24px;border-left:4px solid var(--heat);padding:4px 0 4px 18px;max-width:62ch}
+.concept p{font-size:1.06rem}
+.concept .line{font:700 1.02rem var(--fm);color:var(--heat);margin-top:12px}
+.credit{margin-top:22px;font-size:.95rem;color:var(--ink3)}
+.credit b{color:var(--ink)}
+.fict{margin-top:6px;font-size:.86rem;color:var(--ink3)}
+
+/* deadline strip */
+.dl{background:var(--sheet);border:1.5px solid var(--line2);border-radius:6px;padding:20px 22px 16px}
+.dl h2{font:700 .8rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.dl ol{list-style:none;margin:0;padding:0;position:relative}
+.dl ol::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line2)}
+.dl li{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 14px;padding:8px 0 8px 26px}
+.dl li::before{content:"";position:absolute;left:1px;top:15px;width:10px;height:10px;transform:rotate(45deg);background:var(--sheet);border:2px solid var(--pipe)}
+.dl li.past::before{background:var(--pipe)}
+.dl .d{font:700 .92rem var(--fm);color:var(--ink);white-space:nowrap}
+.dl .w{font-size:.93rem;color:var(--ink2);line-height:1.45}
+.dl li.now{padding:6px 0 6px 26px}
+.dl li.now::before{border-color:var(--red);background:var(--red);width:12px;height:12px;left:0}
+.dl li.now .d{color:var(--red)}
+.dl li.now .w{font:700 .78rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--red);align-self:center}
+.dl .src{margin-top:10px;font:.74rem var(--fm);color:var(--ink3)}
+
+/* section scaffolding */
+.sec{padding:64px 0 8px}
+.sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px 56px;align-items:end;margin-bottom:28px}
+.sheet{font:600 .8rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.sheet b{color:var(--blue)}
+h2{font-weight:800;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.1;letter-spacing:-.02em}
+.sh .intro{color:var(--ink2);font-size:1.02rem}
+
+/* plot plan */
+.plot{background:var(--sheet);border:1.5px solid var(--line2);border-radius:6px;padding:26px}
+.plot-head{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between}
+.plot-head .k{font:600 .76rem var(--fm);letter-spacing:.1em;color:var(--ink3)}
+.plot-head h3{font-size:1.65rem;font-weight:800}
+.plot-head .facts{font-size:.95rem;color:var(--ink2);max-width:72ch}
+.rack{margin:22px 0 18px;padding:14px 16px 12px;border-radius:4px;background:
+ linear-gradient(var(--line2),var(--line2)) 0 9px/100% 2px no-repeat,
+ linear-gradient(var(--line2),var(--line2)) 0 calc(100% - 9px)/100% 2px no-repeat, var(--sheet2)}
+.rack .k{font:700 .74rem var(--fm);letter-spacing:.12em;color:var(--ink3);margin:2px 0 10px}
+.rack ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rack li{background:var(--sheet);border:1.5px solid var(--pipe);border-radius:999px;padding:4px 12px;font-size:.88rem;color:var(--ink2)}
+.rack li b{color:var(--ink);font-weight:700}
+.units{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.pu{border:1.5px dashed var(--line2);border-radius:4px;padding:16px 16px 14px;min-width:0;display:flex;flex-direction:column;gap:8px;background:var(--sheet)}
+.pu .no{font:700 .76rem var(--fm);letter-spacing:.08em;color:var(--blue)}
+.pu h4{font-size:1.2rem;font-weight:800;line-height:1.15}
+.pu .ty{font:600 .8rem var(--fm);color:var(--ink3);margin-top:-4px}
+.pu p.d{font-size:.92rem;color:var(--ink2);line-height:1.5}
+.pu .cc{display:flex;flex-wrap:wrap;gap:5px}
+.pu .cc span{font:600 .74rem var(--fm);border:1px solid var(--line2);border-radius:3px;padding:1px 6px;color:var(--ink2)}
+.pu .lg{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line2);font:.78rem/1.55 var(--fm);color:var(--ink3)}
+.pu.acq{border:2px dashed var(--heat);background:var(--heatS)}
+.pu.acq .no{color:var(--heat)}
+.plot-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 36px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.plot-foot p{font-size:.95rem;color:var(--ink2)}
+.plot-foot b{color:var(--ink)}
+.plants{grid-column:1/-1;font:.8rem var(--fm);color:var(--ink3)}
+
+/* flow sheet stage */
+.stage{background:var(--sheet);border:1.5px solid var(--pipe);border-radius:6px;overflow:hidden}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:1.5px solid var(--line2);background:var(--sheet2)}
+.ctl button{font:600 .84rem var(--fm);color:var(--ink);background:var(--sheet);border:1.5px solid var(--line2);border-radius:4px;padding:8px 11px;cursor:pointer;min-height:40px}
+.ctl button:hover{border-color:var(--pipe)}
+.ctl .play{background:var(--pipe);color:var(--sheet);border-color:var(--pipe);min-width:92px}
+.ctl .beats{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.ctl .beats button[aria-pressed="true"]{background:var(--hlBg);border-color:var(--hlS);color:var(--ink)}
+.ctl .beats button b{color:var(--ink3);font-weight:700;margin-right:4px}
+.nar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 36px;padding:22px 26px;border-bottom:1px solid var(--line);min-height:262px}
+.nar .bl{font:700 .76rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.nar h3{font-size:1.5rem;font-weight:800;line-height:1.18;margin-bottom:10px}
+.nar p{color:var(--ink2);font-size:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-content:start}
+.stat{border:1.5px solid var(--line2);border-radius:4px;padding:12px 14px;background:var(--sheet)}
+.stat b{display:block;font:700 1.55rem/1.1 var(--fm);color:var(--ink);letter-spacing:-.02em}
+.stat span{display:block;font-size:.86rem;color:var(--ink2);margin-top:4px;line-height:1.35}
+.stat.r b{color:var(--red)} .stat.g b{color:var(--green)} .stat.h b{color:var(--heat)}
+.stats .fn{grid-column:1/-1;font:.74rem var(--fm);color:var(--ink3)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;font-size:.92rem;color:var(--ink2);line-height:1.4}
+.steps li::before{counter-increment:s;content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--hlS);color:#1d1600;font:700 .78rem/24px var(--fm);text-align:center}
+.steps li code{font:700 .8rem var(--fm);color:var(--blue)}
+.steps li.dp::before{content:"HS";border-radius:3px;transform:rotate(0);background:var(--pipe);color:var(--sheet);font-size:.66rem}
+.steps li.dp{color:var(--ink);font-weight:600}
+.drawing{position:relative;padding:8px 10px 4px}
+#fs{display:block;width:100%;height:auto;font-family:var(--fm);user-select:none;-webkit-user-select:none}
+.insp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 36px;padding:18px 26px 22px;border-top:1px solid var(--line);background:var(--sheet2)}
+.insp .k{font:700 .74rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.insp h4{font-size:1.2rem;font-weight:800}
+.insp h4 code{font:700 .95rem var(--fm);color:var(--blue);margin-right:8px}
+.insp p{font-size:.95rem;color:var(--ink2);margin-top:4px}
+.insp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:10px 0 0;font-size:.9rem}
+.insp dt{font:600 .78rem var(--fm);color:var(--ink3);padding-top:2px}
+.insp dd{margin:0;color:var(--ink2)}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:.86rem;color:var(--ink2);align-content:start}
+.legend div{display:flex;gap:10px;align-items:center;min-width:0}
+.legend svg{flex:none}
+.kinds{grid-column:1/-1;font:.78rem var(--fm);color:var(--ink3);margin-top:4px}
+
+/* svg drawing */
+#fs text{font-family:var(--fm)}
+#fs .sans{font-family:var(--fs)}
+#fs .halo{paint-order:stroke;stroke:var(--sheet);stroke-width:5px;stroke-linejoin:round}
+#fs .tI{fill:var(--ink)} #fs .tI2{fill:var(--ink2)} #fs .tI3{fill:var(--ink3)}
+#fs .tB{fill:var(--blue)} #fs .tR{fill:var(--red)} #fs .tG{fill:var(--green)} #fs .tH{fill:var(--heat)}
+#fs .pipe{stroke:var(--pipe);fill:none;stroke-width:2}
+#fs .pipeH{stroke:var(--pipe);fill:none;stroke-width:4}
+#fs .sig{stroke:var(--sig);fill:none;stroke-width:1.4;stroke-dasharray:5 4}
+#fs .ves{fill:var(--sheet);stroke:var(--pipe);stroke-width:2}
+#fs .vesG{fill:var(--blueF);stroke:var(--pipe);stroke-width:2.2}
+#fs .ub{fill:none;stroke:var(--line2);stroke-width:1.6;stroke-dasharray:16 5 3 5}
+#fs .ubA{fill:var(--heatS);stroke:var(--heat);stroke-width:2;stroke-dasharray:9 6}
+#fs .nz{fill:var(--sheet);stroke:var(--pipe);stroke-width:1.6}
+#fs .bub{fill:var(--sheet);stroke:var(--blue);stroke-width:2}
+#fs .bl{stroke:var(--blue);stroke-width:1.4}
+#fs .rsq{fill:none;stroke:var(--blue);stroke-width:1.6}
+#fs .valve{fill:var(--sheet);stroke:var(--pipe);stroke-width:1.6}
+#fs .cloud{fill:var(--redS);stroke:var(--red);stroke-width:2}
+#fs .byp{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:7 6;opacity:.85}
+#fs .hlp{fill:none;stroke:var(--hl);stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+#fs .hli{fill:none;stroke:var(--pipe);stroke-width:2.2;stroke-linejoin:round}
+#fs .mk circle{fill:var(--hlS)} #fs .mk text{fill:#1d1600;font-weight:700}
+#fs .hs rect{fill:var(--pipe)} #fs .hs text.in{fill:var(--sheet);font-weight:700}
+#fs .card{fill:var(--sheet);stroke:var(--heat);stroke-width:2}
+#fs .bar0{fill:var(--chip)} #fs .bar1{fill:var(--green)}
+#fs .stamp rect{fill:var(--greenS);stroke:var(--green);stroke-width:3}
+#fs .fg-body{fill:var(--sheet);stroke:var(--heat);stroke-width:2.6}
+#fs .fg-jk{fill:none;stroke:var(--heat);stroke-width:1.4;stroke-dasharray:4 4}
+#fs .fg-motor{fill:var(--sheet);stroke:var(--heat);stroke-width:2}
+#fs .fg-shaft{stroke:var(--heat);stroke-width:2}
+#fs .hot .fg-body{fill:var(--heatF)}
+#fs .src{fill:var(--sheet);stroke:var(--heat);stroke-width:1.6;stroke-dasharray:6 4}
+#fs .srcOk{stroke:var(--green);stroke-dasharray:none;fill:none}
+#fs [data-show]{transition:opacity .45s,visibility 0s}
+#fs .off{opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+#fs .dim{opacity:.22;transition:opacity .45s}
+#fs .faint{opacity:.5}
+#fs .faint .hli{display:none}
+#fs [data-id]{cursor:pointer}
+#fs [data-id]:focus{outline:none}
+#fs [data-id]:focus-visible .bub,#fs [data-id]:focus-visible .ves,#fs [data-id]:focus-visible .vesG,#fs [data-id]:focus-visible .ub,#fs [data-id]:focus-visible .ubA,#fs [data-id]:focus-visible .fg-body{stroke:var(--blue);stroke-width:4}
+#fs .sel .bub,#fs .sel .ves,#fs .sel .vesG,#fs .sel .fg-body{stroke-width:4.5}
+#fs .sel .ub,#fs .sel .ubA{stroke:var(--blue);stroke-width:3;stroke-dasharray:none}
+#fs .on .bub{fill:var(--blueF);stroke-width:3}
+#fs .lit .bub{fill:var(--blueF)}
+
+/* hazop worksheet */
+.hz{background:var(--sheet);border:1.5px solid var(--line2);border-radius:6px;overflow:hidden}
+.hz-h,.hz-r{display:grid;grid-template-columns:58px 168px minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.hz-h{background:var(--pipe);color:var(--sheet);font:700 .74rem var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.hz-h div{padding:11px 14px}
+.hz-r{border-top:1px solid var(--line)}
+.hz-r>div{padding:16px 14px;min-width:0}
+.hz-r .n{font:700 .95rem var(--fm);color:var(--ink3)}
+.hz-r .nd{font:600 .82rem/1.4 var(--fm);color:var(--blue);border-left:1px solid var(--line)}
+.hz-r .dv{border-left:1px solid var(--line)}
+.hz-r .dv h3{font-size:1.1rem;font-weight:800;line-height:1.25;margin-bottom:6px}
+.hz-r .dv p{font-size:.95rem;color:var(--ink2)}
+.hz-r .sg{border-left:1px solid var(--line);background:var(--blueS)}
+.hz-r .sg p{font-size:.93rem;color:var(--ink2)}
+.hz-r .sg p::before{content:"With Compile-Once: ";font-weight:700;color:var(--ink)}
+.hz-r .sg code{font:700 .82rem var(--fm);color:var(--blue)}
+.hz-note{font:.78rem var(--fm);color:var(--ink3);padding:12px 14px;border-top:1px solid var(--line)}
+
+/* equipment list / instrument index */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.blk{background:var(--sheet);border:1.5px solid var(--line2);border-radius:6px;padding:20px 22px;min-width:0}
+.blk h3{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+.blk .k{font:700 .74rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.eq{list-style:none;margin:8px 0 0;padding:0}
+.eq li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.eq .c{font:700 .86rem var(--fm);color:var(--blue)}
+.eq .c small{display:block;font-weight:600;color:var(--ink3);font-size:.74rem;margin-top:2px}
+.eq .x b{font-weight:800}
+.eq .x span{display:block;font-size:.88rem;color:var(--ink2);line-height:1.45}
+.eq .x em{font-style:normal;font:.76rem var(--fm);color:var(--ink3)}
+.idx{margin-top:20px}
+.grp{font:700 .8rem var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:18px 0 8px;display:flex;gap:10px;align-items:center}
+.grp::after{content:"";flex:1;height:1px;background:var(--line2)}
+table.ii{width:100%;border-collapse:collapse;font-size:.9rem}
+.ii th{font:700 .7rem var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--pipe)}
+.ii td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+.ii td.tg{font:700 .84rem var(--fm);color:var(--blue);white-space:nowrap}
+.ii td.nm{color:var(--ink);font-weight:700}
+.ii td.nm small{display:block;font-weight:400;color:var(--ink2);font-size:.85rem;line-height:1.4;margin-top:2px}
+.ii td.ct{font:.8rem var(--fm);white-space:nowrap}
+.ii .meta{display:none}
+.ii .us{display:flex;gap:4px}
+.ii .us span{font:700 .68rem/20px var(--fm);width:30px;text-align:center;border-radius:3px;border:1px solid var(--line2);color:var(--ink3)}
+.ii .us span.on{background:var(--blue);border-color:var(--blue);color:var(--sheet)}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.con{background:var(--sheet);border:1.5px solid var(--line2);border-radius:6px;padding:18px 20px;min-width:0}
+.con .k{font:700 .74rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--hlInk);background:var(--hlBg);display:inline-block;padding:2px 8px;border-radius:3px}
+.con h3{font-size:1.1rem;font-weight:800;margin:10px 0 6px;line-height:1.25}
+.con p.l{font-size:.9rem;color:var(--ink2);margin-bottom:12px}
+
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.role{background:var(--sheet);border:1.5px solid var(--line2);border-top:5px solid var(--pipe);border-radius:4px;padding:18px 20px;min-width:0}
+.role .k{font:700 .74rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.role h3{font-size:1.12rem;font-weight:800;margin:6px 0 8px;line-height:1.25}
+.role p{font-size:.94rem;color:var(--ink2)}
+
+/* edges */
+.edges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:e}
+.edges li{background:var(--sheet);border:1.5px solid var(--line2);border-radius:4px;padding:18px;min-width:0;position:relative}
+.edges li::before{counter-increment:e;content:"E" counter(e);font:700 .78rem var(--fm);color:var(--red);display:block;margin-bottom:8px}
+.edges h3{font-size:1.04rem;font-weight:800;line-height:1.25;margin-bottom:8px}
+.edges p{font-size:.92rem;color:var(--ink2)}
+
+/* cta */
+.cta{background:var(--cta);color:var(--ctaInk);border-radius:8px;padding:44px 44px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 56px;margin-top:72px}
+.cta .sheet{color:var(--ctaMut)} .cta .sheet b{color:var(--hlS)}
+.cta h2{color:var(--ctaInk)}
+.cta p{color:var(--ctaMut);margin-top:16px;font-size:1.02rem}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--hlS);color:#1a1400;text-decoration:none;font:800 1.02rem var(--fs);padding:14px 22px;border-radius:5px;border:2px solid var(--hlS)}
+.btn:hover{background:transparent;color:var(--ctaInk)}
+.btn:focus-visible{outline-color:var(--ctaInk)}
+.pilot{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pilot li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
+.pilot .w{font:700 .86rem var(--fm);color:var(--hlS)}
+.pilot b{color:var(--ctaInk);display:block}
+.pilot span{color:var(--ctaMut);font-size:.94rem}
+.pilot-k{font:700 .76rem var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--ctaMut);margin-bottom:10px}
+
+/* sources + footer */
+.srcs{columns:2;column-gap:36px;margin:0;padding-left:28px;font-size:.88rem;color:var(--ink2)}
+.srcs li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.srcs li::marker{font-family:var(--fm);color:var(--ink3);font-weight:600}
+.srcs a{word-break:break-word}
+footer{margin-top:56px;padding-top:16px;border-top:1.5px solid var(--pipe);display:grid;gap:6px;font-size:.86rem;color:var(--ink3)}
+footer b{color:var(--ink)}
+
+@media (max-width:1180px){
+  .units{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .hook,.sh,.nar,.insp,.cta,.two,.plot-foot{grid-template-columns:minmax(0,1fr)}
+  .hook{gap:32px;padding-top:36px}
+  .cons,.ppl{grid-template-columns:minmax(0,1fr)}
+  .ctl .beats{margin-left:0}
+  .hz-h{display:none}
+  .hz-r{grid-template-columns:minmax(0,1fr)}
+  .hz-r>div{border-left:none!important;padding:10px 16px}
+  .hz-r .n{display:none}
+  .hz-r .nd{padding-top:16px}
+  .hz-r .nd::before{content:"Node · ";color:var(--ink3)}
+  .hz-r .sg{padding-bottom:16px}
+  .srcs{columns:1}
+}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .units{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .plot{padding:18px 16px}
+  .dl li{grid-template-columns:minmax(0,1fr);gap:0}
+  .nar{padding:18px 16px;min-height:0}
+  .insp{padding:16px}
+  .legend{display:none}
+  .drawing{padding:6px 4px 2px}
+  .ctl{padding:10px}
+  .ctl .beats button{padding:7px 9px}
+  .ctl .beats button span{display:none}
+  .cta{padding:30px 20px}
+  .pilot li{grid-template-columns:minmax(0,1fr);gap:2px}
+  table.ii thead{display:none}
+  table.ii,table.ii tbody,table.ii tr,table.ii td{display:block;width:100%}
+  table.ii tr{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 8px}
+  table.ii td{border:none;padding:0;width:auto}
+  table.ii td.dk{display:none}
+  table.ii td:last-child{grid-column:2}
+  .ii td.nm small{display:none}
+  .ii .meta{display:block;font:500 .78rem/1.45 var(--fm);color:var(--ink3);margin-top:3px}
+  .eq li{grid-template-columns:minmax(0,1fr)}
+  .blk{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  #fs *,#fs [data-show],#fs .off{transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="pg">
+
+<header class="top">
+  <p class="brand"><b>The Compile-Once Enterprise</b> <span class="md">·</span> Industry Atlas <span class="md">·</span> Industrial manufacturing</p>
+  <p class="note">Strathlund Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  <button class="tbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+</header>
+
+<section class="hook" aria-labelledby="h1">
+  <div>
+    <p class="eyebrow">Industrial manufacturing <span>· group-wide <span class="md">·</span> planning for 2027</span></p>
+    <h1 id="h1">On 20 January 2027, Europe's new machinery rules apply. <mark>Twelve plants will still write twelve technical files, each their own way.</mark></h1>
+    <p class="lead">The Machinery Regulation is one deadline in a crowded stretch. CBAM started charging for the carbon in imported steel in 2026, the Cyber Resilience Act's 24-hour reporting began in September, and US metal tariffs were rewritten twice this year. Each rule lands on every business line and every country at once. Each line answers it in its own system, with its own code and its own change backlog.</p>
+    <div class="concept">
+      <p><b>The Compile-Once Enterprise</b> uses a language model to build each of those answers once, as a small tested program with a named owner. Every business line and plant installs it from one catalogue, with local rules as parameters. At run time it is plain code with zero model calls.</p>
+      <p class="line">The LLM builds. Code runs.</p>
+    </div>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> <span class="md">·</span> Agentic AI Architect</p>
+    <p class="fict">Strathlund Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <aside class="dl" aria-labelledby="h-dl">
+    <h2 id="h-dl">The next fourteen months, on one line</h2>
+    <ol>
+      <li class="past"><span class="d">1 Jan 2026</span><span class="w">EU CBAM definitive period starts for imported steel and aluminium<sup><a href="#s5">5</a></sup></span></li>
+      <li class="past"><span class="d">8 Jun 2026</span><span class="w">US Section 232 metal tariffs rewritten again; fixed industrial machinery at 15%<sup><a href="#s8">8</a></sup></span></li>
+      <li class="past"><span class="d">11 Sep 2026</span><span class="w">Cyber Resilience Act: exploited vulnerabilities reported, early warning within 24 hours<sup><a href="#s3">3</a></sup></span></li>
+      <li class="past"><span class="d">12 Sep 2026</span><span class="w">EU Data Act: new connected products must give users access to their data by design<sup><a href="#s17">17</a></sup></span></li>
+      <li class="now"><span class="d">27 Nov 2026</span><span class="w">Today</span></li>
+      <li><span class="d">10 Jan 2027</span><span class="w">US BIS Affiliates rule suspension ends, unless extended again<sup><a href="#s12">12</a></sup></span></li>
+      <li><span class="d">20 Jan 2027</span><span class="w">EU Machinery Regulation applies in full<sup><a href="#s1">1</a></sup></span></li>
+      <li><span class="d">30 Sep 2027</span><span class="w">First annual CBAM declaration, for 2026 imports<sup><a href="#s5">5</a></sup></span></li>
+      <li><span class="d">11 Dec 2027</span><span class="w">Cyber Resilience Act main obligations apply<sup><a href="#s4">4</a></sup></span></li>
+    </ol>
+    <p class="src">Numbered sources at the foot of the page.</p>
+  </aside>
+</section>
+
+<section class="sec" id="group" aria-labelledby="h-group">
+  <div class="sh">
+    <div><p class="sheet"><b>Sheet 01</b> / 08 <span class="md">·</span> Meet the group</p><h2 id="h-group">Strathlund Group: four business lines, plants in twelve countries, one service company still on its own systems</h2></div>
+    <p class="intro">A group that grew the way industrial groups do: plants built for local markets, a software unit that started inside automation, an aftermarket that now earns a large share of the profit, and acquisitions. Each line runs its own systems. The shared functions sit across all of them and feel every inconsistency first. Drawn here as a plot plan: shared functions on the pipe rack, business lines as process units.</p>
+  </div>
+  <div class="plot">
+    <div class="plot-head">
+      <div><p class="k">PLOT PLAN <span class="md">·</span> GROUP</p><h3>Strathlund Group</h3></div>
+      <p class="facts">Engineered pumps, compressors and automation systems <span class="md">·</span> plants in 12 countries <span class="md">·</span> sales in about 80 <span class="md">·</span> 34,000 people <span class="md">·</span> $9.6B revenue <span class="ill">(illustrative)</span></p>
+    </div>
+    <div class="rack">
+      <p class="k">PIPE RACK <span class="md">·</span> SHARED FUNCTIONS</p>
+      <ul>
+        <li><b>Engineering</b> <span class="md">·</span> PLM, standards, design reuse</li>
+        <li><b>Supply chain</b> <span class="md">·</span> purchasing in 9 ERPs</li>
+        <li><b>Quality</b> <span class="md">·</span> test records, CE files</li>
+        <li><b>Finance</b> <span class="md">·</span> project accounting, group ledger</li>
+        <li><b>HR</b> <span class="md">·</span> 34,000 people, skills records</li>
+        <li><b>Legal and export control</b> <span class="md">·</span> classification, screening, customs</li>
+        <li><b>Cyber</b> <span class="md">·</span> IT and plant OT</li>
+      </ul>
+    </div>
+    <div class="units">
+      <article class="pu"><p class="no">UNIT 100</p><h4>Projects</h4><p class="ty">engineer-to-order</p><p class="d">Engineered pump and compressor packages for desalination, water transfer, mining and process plants, sold to EPC contractors. About 140 live projects.</p><p class="cc"><span>DE</span><span>US</span><span>ZA</span><span>KR</span><span>IN</span></p><p class="lg">project ERP <span class="md">·</span> PLM <span class="md">·</span> project controls <span class="md">·</span> tender tool</p></article>
+      <article class="pu"><p class="no">UNIT 200</p><h4>Products</h4><p class="ty">configure-to-order</p><p class="d">Standard pumps and compressors configured from a catalogue of options, sold through about 600 distributors and an online configurator.</p><p class="cc"><span>IT</span><span>CZ</span><span>MX</span><span>BR</span><span>CN</span></p><p class="lg">CPQ <span class="md">·</span> ERP ×5 <span class="md">·</span> MES ×5</p></article>
+      <article class="pu"><p class="no">UNIT 300</p><h4>Automation &amp; IoT</h4><p class="ty">the software unit</p><p class="d">Drives, controllers and the connected-equipment platform that streams data from about 410,000 installed units.</p><p class="cc"><span>SE</span><span>UK</span><span>DE</span></p><p class="lg">IoT platform <span class="md">·</span> device registry <span class="md">·</span> firmware build system</p></article>
+      <article class="pu"><p class="no">UNIT 400</p><h4>Aftermarket &amp; field service</h4><p class="ty">parts, repairs, contracts</p><p class="d">Spare parts, repairs and service contracts, with about 2,900 field technicians working from 34 service centres in 60 countries.</p><p class="cc"><span>US</span><span>DE</span><span>BR</span><span>ZA</span><span>AE</span><span>AU</span><span>SG</span></p><p class="lg">field-service management ×2 <span class="md">·</span> depot warehouse system <span class="md">·</span> contract system</p></article>
+      <article class="pu acq"><p class="no">UNIT 500 <span class="md">·</span> TIE-IN <span class="md">·</span> ACQUIRED 2026</p><h4>Tolvara Services</h4><p class="ty">regional service company</p><p class="d">Service for mines and water utilities in four countries, with about 420 technicians, many of them working on other makers' pumps.</p><p class="cc"><span>CL</span><span>PE</span><span>BR</span><span>MX</span></p><p class="lg">own job system <span class="md">·</span> parts in spreadsheets <span class="md">·</span> own customer list</p></article>
+    </div>
+    <div class="plot-foot">
+      <p><b>Partners.</b> Distributors in about 50 countries, EPC contractors who buy the engineered packages, foundries and motor suppliers, customs brokers, and freight partners such as Kestova Group for the heavy packages.</p>
+      <p><b>Why Tolvara.</b> Service demand in Latin America grew faster than Strathlund could hire. Tolvara brought technicians and long relationships at mines and utilities. It also brought its own job system, parts kept in spreadsheets and a customer list that overlaps the group's own.</p>
+      <p class="plants">Plants: Germany <span class="md">·</span> Sweden <span class="md">·</span> United Kingdom <span class="md">·</span> Italy <span class="md">·</span> Czechia <span class="md">·</span> United States <span class="md">·</span> Mexico <span class="md">·</span> Brazil <span class="md">·</span> South Africa <span class="md">·</span> India <span class="md">·</span> China <span class="md">·</span> South Korea. All Strathlund and Tolvara figures are illustrative.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="flowsheet" aria-labelledby="h-fs">
+  <div class="sh">
+    <div><p class="sheet"><b>Sheet 02</b> / 08 <span class="md">·</span> The flow sheet</p><h2 id="h-fs">The whole group on one P&amp;ID: spheres as vessels, capsules as instruments</h2></div>
+    <p class="intro">Process engineers read a plant from its piping and instrumentation diagram. Here the same conventions carry Strathlund's data. Group spheres are drums on the main header, each line's spheres are vessels inside its unit, and every capsule is an instrument bubble with a tag. The Forge is the only reactor, the one place a model runs. Yellow highlighter marks a constellation, the way engineers mark a line they have walked. Press play, step through, or select any unit, vessel or instrument.</p>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="ctl" role="toolbar" aria-label="Flow sheet controls">
+      <button type="button" class="play" id="play" aria-label="Pause the animation">Pause</button>
+      <button type="button" id="prev" aria-label="Previous beat">◀</button>
+      <button type="button" id="next" aria-label="Next beat">▶</button>
+      <div class="beats" id="beats"></div>
+    </div>
+    <div class="nar" id="nar" aria-live="polite"></div>
+    <div class="drawing"><svg id="fs" role="img" aria-labelledby="fs-t" viewBox="0 0 1320 876"><title id="fs-t">Strathlund Group drawn as a process flow sheet</title></svg></div>
+    <div class="insp">
+      <div id="insp" aria-live="polite"></div>
+      <div class="legend" aria-label="Legend">
+        <div><svg width="44" height="26" viewBox="0 0 44 26" aria-hidden="true"><rect x="2" y="4" width="40" height="18" rx="9" ry="9" fill="var(--blueF)" stroke="var(--pipe)" stroke-width="1.8"/></svg>Group sphere (drum)</div>
+        <div><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="14" y="2" width="16" height="26" rx="8" ry="5" fill="var(--sheet)" stroke="var(--pipe)" stroke-width="1.8"/></svg>Business-line sphere (vessel)</div>
+        <div><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><circle cx="22" cy="15" r="12" fill="var(--sheet)" stroke="var(--blue)" stroke-width="1.8"/><line x1="10" x2="34" y1="15" y2="15" stroke="var(--blue)"/></svg>Capsule, tagged by kind</div>
+        <div><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="7" y="0" width="30" height="30" fill="none" stroke="var(--blue)" stroke-width="1.6"/><circle cx="22" cy="15" r="12" fill="var(--sheet)" stroke="var(--blue)" stroke-width="1.8"/></svg>Installed from the Exchange</div>
+        <div><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="12" y="5" width="20" height="20" transform="rotate(45 22 15)" fill="var(--pipe)"/></svg>Decision point: a person decides</div>
+        <div><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><line x1="4" x2="40" y1="15" y2="15" stroke="var(--hl)" stroke-width="12" stroke-linecap="round"/><line x1="4" x2="40" y1="15" y2="15" stroke="var(--pipe)" stroke-width="2"/></svg>Constellation path</div>
+        <div><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="13" y="2" width="18" height="26" rx="9" ry="6" fill="var(--heatF)" stroke="var(--heat)" stroke-width="2"/></svg>The Forge: model runs here only</div>
+        <div><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M6 15 a6 6 0 0 1 8 -7 a6 6 0 0 1 10 -2 a6 6 0 0 1 10 3 a6 6 0 0 1 4 9 a6 6 0 0 1 -7 7 a6 6 0 0 1 -10 1 a6 6 0 0 1 -10 -2 a6 6 0 0 1 -5 -9z" fill="var(--redS)" stroke="var(--red)" stroke-width="1.6"/></svg>Redline: today's problem</div>
+        <p class="kinds">Kinds: LU lookup <span class="md">·</span> RC rules check <span class="md">·</span> CA calculation <span class="md">·</span> MA match <span class="md">·</span> MO monitor <span class="md">·</span> EX extraction</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pains" aria-labelledby="h-pains">
+  <div class="sh">
+    <div><p class="sheet"><b>Sheet 03</b> / 08 <span class="md">·</span> Field report</p><h2 id="h-pains">What's hurting industrial manufacturing right now</h2></div>
+    <p class="intro">Laid out the way a process team runs a HAZOP: the node, the deviation and its evidence, then the safeguard. Here the safeguard is a capsule or a constellation, or an honest note where a model or a person has to stay in the loop.</p>
+  </div>
+  <div class="hz" role="table" aria-label="Pain points as a HAZOP worksheet">
+    <div class="hz-h" role="row"><div role="columnheader">No.</div><div role="columnheader">Node</div><div role="columnheader">Deviation and evidence</div><div role="columnheader">Safeguard</div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">01</div><div class="nd" role="cell">Projects <span class="md">·</span> engineer-to-order</div><div class="dv" role="cell"><h3>Change orders eat project margin</h3><p>McKinsey's research finds large capital projects typically take 20% longer to finish and cost up to 80% more than expected.<sup><a href="#s21">21</a></sup> For the equipment supplier inside them, every customer change touches engineering, the BOM, supplier dates and price, each in a different system. The claim often gets priced after the work has started.</p></div><div class="sg" role="cell"><p>Constellation 1 runs the change through six capsules, from <code>EX-101</code> change-order-intake to <code>CA-102</code> margin-at-completion. What to charge and what to concede stays with the project director.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">02</div><div class="nd" role="cell">Tendering <span class="md">·</span> sales engineering</div><div class="dv" role="cell"><h3>Engineer-to-order quotes wait on a few engineers</h3><p>A quote for an engineered package needs scope checks, reuse of earlier designs and current supplier prices. In most groups those answers live with a handful of senior engineers, so quote time follows their calendar. We found no reliable industry-wide figure for quote lead time, so we quote none.</p></div><div class="sg" role="cell"><p><code>RC-103</code> tender-scope-check and <code>LU-301</code> bom-where-used surface modules already engineered elsewhere in the group. New engineering stays with engineers. A model can help draft the proposal text, routed there on purpose, with a person signing.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">03</div><div class="nd" role="cell">Supply chain <span class="md">·</span> procurement</div><div class="dv" role="cell"><h3>Metal tariffs change the cost of the same BOM</h3><p>The US raised Section 232 tariffs on steel and aluminium to 50% in June 2025 and added 407 derivative product codes that August.<sup><a href="#s7">7</a></sup> The regime was restructured again in April and June 2026, with a 15% rate for fixed industrial machinery and power equipment.<sup><a href="#s8">8</a></sup></p></div><div class="sg" role="cell"><p>Rates sit as versioned rules in the Trade sphere. <code>CA-302</code> bom-delta and <code>LU-401</code> supplier-lead-time recompute at once, and when a proclamation changes a rule the Forge regenerates and retests. Customs specialists still own how each proclamation is read.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">04</div><div class="nd" role="cell">Legal and export control</div><div class="dv" role="cell"><h3>Export controls move under every line</h3><p>The EU replaced its whole dual-use control list in 2025 and adopted a further update in September 2026.<sup><a href="#s9">9</a>,<a href="#s10">10</a></sup> In the US, the BIS Affiliates rule extends Entity List restrictions to companies 50% or more owned by listed parties. It is suspended only until 10 January 2027.<sup><a href="#s11">11</a>,<a href="#s12">12</a></sup></p></div><div class="sg" role="cell"><p><code>RC-701</code> licence-check and <code>RC-702</code> restricted-party-screen, one version installed by every line and country. Classifying an item stays with a trade-compliance officer. The capsule applies the recorded classification and holds anything unclassified.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">05</div><div class="nd" role="cell">Sustainability and customs</div><div class="dv" role="cell"><h3>CBAM puts a carbon price on imported steel</h3><p>The definitive period began on 1 January 2026. Importers above a 50-tonne annual threshold file their first declaration, for 2026 imports, by 30 September 2027.<sup><a href="#s5">5</a>,<a href="#s6">6</a></sup> Steel and aluminium inputs bought from outside the EU are in scope, and supplier emissions data is often missing.</p></div><div class="sg" role="cell"><p><code>CA-402</code> cbam-embedded-emissions computes from supplier declarations in <code>supplier.v5</code>. Where a supplier sends nothing, a person chooses the default value and signs for it.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">06</div><div class="nd" role="cell">Engineering and quality</div><div class="dv" role="cell"><h3>New EU machinery rules on 20 January 2027</h3><p>Regulation (EU) 2023/1230 replaces the Machinery Directive and applies from 20 January 2027.<sup><a href="#s1">1</a></sup> It allows digital instructions, with paper on request.<sup><a href="#s2">2</a></sup> Every plant shipping into the EU has to re-check its technical files, and twelve plants means twelve habits.</p></div><div class="sg" role="cell"><p><code>RC-801</code> ce-file-completeness checks every technical file against the same rule set, whichever plant wrote it. Risk assessment and conformity decisions stay with engineers and, where required, notified bodies.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">07</div><div class="nd" role="cell">Automation and IoT <span class="md">·</span> product security</div><div class="dv" role="cell"><h3>24 hours to warn about an exploited vulnerability</h3><p>Since 11 September 2026 the Cyber Resilience Act has required manufacturers to report actively exploited vulnerabilities and severe incidents, starting with an early warning within 24 hours.<sup><a href="#s3">3</a></sup> Its main obligations apply from 11 December 2027.<sup><a href="#s4">4</a></sup></p></div><div class="sg" role="cell"><p><code>LU-313</code> firmware-exposure lists every installed controller running an affected firmware version, in seconds. Judging severity and writing the notice stay with Product Security.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">08</div><div class="nd" role="cell">Plants <span class="md">·</span> operational technology</div><div class="dv" role="cell"><h3>Ransomware reaches the plant floor</h3><p>Dragos counted 3,300 industrial organisations hit by ransomware in 2025, and manufacturing made up more than two-thirds of the victims.<sup><a href="#s13">13</a></sup> NIS2 covers machinery manufacturing as a sector,<sup><a href="#s14">14</a></sup> and the IEC 62443 series is the reference for securing control systems.<sup><a href="#s15">15</a></sup></p></div><div class="sg" role="cell"><p>Capsules are small, read one sphere through a contract and make no model calls, so they can run inside a plant network with a narrow footprint. They don't replace segmentation, patching or IEC 62443 work.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">09</div><div class="nd" role="cell">Aftermarket <span class="md">·</span> installed base</div><div class="dv" role="cell"><h3>The margin is in service, and the installed base is hard to see</h3><p>BCG finds that industrial firms which prioritise services earn a third or more of their income from them, at gross margins about twice the 15–25% typical of equipment.<sup><a href="#s18">18</a></sup> From 12 September 2026, connected products placed on the EU market must be designed so users can reach their own data.<sup><a href="#s16">16</a>,<a href="#s17">17</a></sup></p></div><div class="sg" role="cell"><p>Constellation 3 turns an IoT signal into a dispatch. <code>LU-411</code> installed-unit-lookup and <code>RC-312</code> data-access-request answer the same way for every unit, own-brand or acquired.</p></div></div>
+    <div class="hz-r" role="row"><div class="n" role="cell">10</div><div class="nd" role="cell">Field service and HR</div><div class="dv" role="cell"><h3>Technicians retire faster than you can hire</h3><p>Deloitte and The Manufacturing Institute estimate US manufacturing may need 3.8 million workers between 2024 and 2033, with 1.9 million roles at risk of going unfilled.<sup><a href="#s19">19</a></sup> In ServiceTrade's 2025 survey of commercial service firms, 26% of technicians were nearing retirement.<sup><a href="#s20">20</a></sup></p></div><div class="sg" role="cell"><p><code>LU-601</code> technician-match finds the certified person across countries and Tolvara. Capsules hold rules. They don't hold a veteran's judgement, and that still has to be taught.</p></div></div>
+    <p class="hz-note">Figures are industry context from the cited sources. Nothing here describes a real company.</p>
+  </div>
+</section>
+
+<section class="sec" id="platform" aria-labelledby="h-plat">
+  <div class="sh">
+    <div><p class="sheet"><b>Sheet 04</b> / 08 <span class="md">·</span> The group on Compile-Once</p><h2 id="h-plat">Sixteen spheres, twenty-two capsules, three constellations</h2></div>
+    <p class="intro">Engineers keep two lists beside every P&amp;ID: an equipment list and an instrument index. Strathlund's spheres and capsules read the same way. Every contract id is versioned, every capsule has an owner, and the index shows which capsules each business line installs.</p>
+  </div>
+  <div class="two" id="eqlist"></div>
+  <div class="blk idx" id="index"></div>
+  <div class="cons" id="cons"></div>
+</section>
+
+<section class="sec" id="people" aria-labelledby="h-people">
+  <div class="sh">
+    <div><p class="sheet"><b>Sheet 05</b> / 08 <span class="md">·</span> The people side</p><h2 id="h-people">Who signs the drawing</h2></div>
+    <p class="intro">Process plants already know how to change a running system safely: management of change, named owners, signed revisions. Compile-Once borrows that discipline for software. The software team stops writing the same check five times and starts owning contracts, governing the Forge and curating the catalogue.</p>
+  </div>
+  <div class="ppl">
+    <article class="role"><p class="k">Per sphere</p><h3>Contract owners</h3><p>Each sphere has one. The Head of Trade Compliance owns <code>trade.v3</code>; Aftermarket Operations owns <code>installed.v4</code>. They approve every contract change, the way a process owner signs a P&amp;ID revision.</p></article>
+    <article class="role"><p class="k">Group</p><h3>Forge governance board</h3><p>It works like the management-of-change board plants already run. Every new capsule and every regeneration is a change with tests, an owner, a version and a rollback path. Small, specific reviews, so nobody rubber-stamps.</p></article>
+    <article class="role"><p class="k">Group</p><h3>Exchange curators</h3><p>They keep the catalogue clean: merge near-duplicates, retire capsules nobody uses, and make sure a plant in Czechia finds the capsule a plant in Mexico already built.</p></article>
+    <article class="role"><p class="k">New role</p><h3>Forward deployed engineers</h3><p>A forward deployed engineer (FDE) works inside a business line, for example with Tolvara's service team in Santiago, writing the first contracts and capsules with the people who will own them. The title is new and still settling across the industry.</p></article>
+    <article class="role"><p class="k">Business lines</p><h3>Engineers, planners, officers</h3><p>They stay the decision points. A project director still prices the change, a service planner still dispatches, a trade-compliance officer still classifies. What changes is that they get one answer instead of five.</p></article>
+    <article class="role"><p class="k">Software team</p><h3>From tickets to contracts</h3><p>Fewer tickets for routine functions. More time on contracts, test suites, plant deployment and the hard integrations that no capsule removes.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="edges" aria-labelledby="h-edges">
+  <div class="sh">
+    <div><p class="sheet"><b>Sheet 06</b> / 08 <span class="md">·</span> Edges, honestly</p><h2 id="h-edges">Where this gets hard at an industrial group</h2></div>
+    <p class="intro">An architecture is credible when it says where it stops. These are the places where Strathlund would feel friction first.</p>
+  </div>
+  <ol class="edges">
+    <li><h3>Engineered work is creative</h3><p>Hydraulic sizing, a new compressor train, a risk assessment for an unusual site: engineers do this. Capsules serve the repeatable part around it.</p></li>
+    <li><h3>Some answers are legal judgements</h3><p>Export classification, CE conformity and CBAM default values need a person who signs. Capsules apply recorded decisions; they never invent one.</p></li>
+    <li><h3>Master data is messy</h3><p>Nine ERPs disagree on item numbers and units. Contracts expose that before they fix it, so the first weeks go to data owners, not code.</p></li>
+    <li><h3>Plants run on change windows</h3><p>Capsules inside OT networks deploy through plant change control and downtime windows. Some sites have no cloud access at all.</p></li>
+    <li><h3>Acquired data has gaps</h3><p>Tolvara's spreadsheets lack serial numbers for older pumps from other makers. Some records won't map, and technicians verify them on site.</p></li>
+  </ol>
+</section>
+
+<section class="cta" id="talk" aria-labelledby="h-cta">
+  <div>
+    <p class="sheet"><b>Sheet 07</b> / 08 <span class="md">·</span> Next step</p>
+    <h2 id="h-cta">Planning 2027 at industrial manufacturing scale? Let's map your first Data Sphere.</h2>
+    <p>One business line, one sphere and its contract, and a handful of capsules that the line actually uses. Then one reuse in a second line or an acquired company, measured honestly.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">→</span></a>
+  </div>
+  <div>
+    <p class="pilot-k">An illustrative first 8 weeks</p>
+    <ol class="pilot">
+      <li><span class="w">Weeks 1–2</span><span><b>Pick one line and one sphere</b>For example aftermarket and <code>service.v4</code>. Write the contract with its owner: sources, schema, rules, access.</span></li>
+      <li><span class="w">Weeks 3–6</span><span><b>Forge 10–20 capsules</b>Warranty status, SLA clock, parts lookup and the like, each with tests, an owner and a manifest.</span></li>
+      <li><span class="w">Week 7</span><span><b>One cross-line reuse</b>Install one capsule in a second line or an acquired company, with local rules as parameters.</span></li>
+      <li><span class="w">Week 8</span><span><b>Measure</b>Runtime cost, latency, change backlog and audit readiness, against where you started.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="sources" aria-labelledby="h-src">
+  <div class="sh">
+    <div><p class="sheet"><b>Sheet 08</b> / 08 <span class="md">·</span> Sources</p><h2 id="h-src">Where the figures come from</h2></div>
+    <p class="intro">Every regulation, date and statistic above, with its source. Company figures for Strathlund Group and Tolvara Services are illustrative.</p>
+  </div>
+  <ol class="srcs">
+    <li id="s1">European Commission, Machinery: the Machinery Regulation (EU) 2023/1230. <a href="https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en" target="_blank" rel="noopener">single-market-economy.ec.europa.eu</a></li>
+    <li id="s2">Pilz, EU Machinery Regulation from 20 January 2027 (digital instructions). <a href="https://www.pilz.com/en-SG/support/law-standards-norms/manufacturer-machine-operators/machinery-regulation" target="_blank" rel="noopener">pilz.com</a></li>
+    <li id="s3">European Commission, Cyber Resilience Act: reporting obligations. <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a></li>
+    <li id="s4">Arthur Cox, Countdown to compliance: the Cyber Resilience Act reporting deadline has arrived (2026). <a href="https://www.arthurcox.com/knowledge/countdown-to-compliance-the-cyber-resilience-act-reporting-deadline-has-arrived/" target="_blank" rel="noopener">arthurcox.com</a></li>
+    <li id="s5">EY, EU adopts CBAM Omnibus Regulation (October 2025). <a href="https://www.ey.com/en_gl/technical/tax-alerts/eu-adopts-cbam-omnibus-regulation" target="_blank" rel="noopener">ey.com</a></li>
+    <li id="s6">BSI, Preparing for EU CBAM: the 2026/2027 transition explained. <a href="https://www.bsigroup.com/en-GB/insights-and-media/insights/blogs/preparing-for-eu-cbam-the-20262027-transition-explained" target="_blank" rel="noopener">bsigroup.com</a></li>
+    <li id="s7">US Bureau of Industry and Security, Department of Commerce adds 407 product categories to steel and aluminum tariffs (August 2025). <a href="https://www.bis.gov/press-release/department-commerce-adds-407-product-categories-steel-aluminum-tariffs" target="_blank" rel="noopener">bis.gov</a></li>
+    <li id="s8">The White House, Further adjusting the tariff regimes for imports of aluminum, steel, and copper into the United States (June 2026). <a href="https://www.whitehouse.gov/presidential-actions/2026/06/further-adjusting-the-tariff-regimes-for-imports-of-aluminum-steel-and-copper-into-the-united-states/" target="_blank" rel="noopener">whitehouse.gov</a></li>
+    <li id="s9">European Commission, 2025 update of the EU control list of dual-use items. <a href="https://policy.trade.ec.europa.eu/news/2025-update-eu-control-list-dual-use-items-2025-09-08_en" target="_blank" rel="noopener">policy.trade.ec.europa.eu</a></li>
+    <li id="s10">Baker McKenzie, EU Commission adopts 2026 delegated regulation updating Annex I of the EU Dual-Use Regulation. <a href="https://sanctionsnews.bakermckenzie.com/eu-commission-adopts-2026-delegated-regulation-updating-annex-i-of-the-eu-dual-use-regulation/" target="_blank" rel="noopener">sanctionsnews.bakermckenzie.com</a></li>
+    <li id="s11">Federal Register, One-year suspension of expansion of end-user controls for affiliates of certain listed entities (12 November 2025). <a href="https://www.federalregister.gov/documents/2025/11/12/2025-19846/one-year-suspension-of-expansion-of-end-user-controls-for-affiliates-of-certain-listed-entities" target="_blank" rel="noopener">federalregister.gov</a></li>
+    <li id="s12">Nixon Peabody, BIS formally suspends the Affiliates rule until January 10, 2027 (November 2026). <a href="https://www.nixonpeabody.com/insights/alerts/2026/11/06/bis-formally-suspends-the-affiliates-rule-until-january-10-2027" target="_blank" rel="noopener">nixonpeabody.com</a></li>
+    <li id="s13">Dragos, 2026 OT Cybersecurity Year in Review press release (February 2026). <a href="https://www.dragos.com/resources/press-release/dragos-2026-year-in-review-new-ot-threats-ransomware" target="_blank" rel="noopener">dragos.com</a></li>
+    <li id="s14">National Cyber Security Centre Ireland, NIS2 entities and sectors. <a href="https://www.ncsc.gov.ie/pdfs/NCSC_NIS2_2_ENTITIES.pdf" target="_blank" rel="noopener">ncsc.gov.ie</a></li>
+    <li id="s15">ISA, ISA/IEC 62443 series of standards. <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards" target="_blank" rel="noopener">isa.org</a></li>
+    <li id="s16">European Commission, Data Act. <a href="https://digital-strategy.ec.europa.eu/en/policies/data-act" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a></li>
+    <li id="s17">Competition and Consumer Protection Commission (Ireland), EU Data Act: access by design from September 2026. <a href="https://www.ccpc.ie/enforcement-and-regulation/data-regulation/eu-data-act" target="_blank" rel="noopener">ccpc.ie</a></li>
+    <li id="s18">BCG, Aftermarket services drive growth and higher margins for industrial manufacturers (February 2025). <a href="https://www.bcg.com/publications/2025/aftermarket-services-drive-growth-for-industrial-manufacturers" target="_blank" rel="noopener">bcg.com</a></li>
+    <li id="s19">Deloitte and The Manufacturing Institute, US manufacturing could need as many as 3.8 million new employees by 2033 (2024). <a href="https://www2.deloitte.com/us/en/pages/about-deloitte/articles/press-releases/us-manufacturing-could-need-new-employees-by-2033.html" target="_blank" rel="noopener">deloitte.com</a></li>
+    <li id="s20">SMACNA, ServiceTrade releases 2025 Technician Insights Report (February 2025). <a href="https://www.smacna.org/news/news-archive/article/2025/02/26/servicetrade-releases-2025-technician-insights-report" target="_blank" rel="noopener">smacna.org</a></li>
+    <li id="s21">McKinsey, Optimizing performance in infrastructure project delivery. <a href="https://www.mckinsey.com/capabilities/operations/our-insights/optimizing-performance-in-infrastructure-project-delivery" target="_blank" rel="noopener">mckinsey.com</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>The Compile-Once Enterprise</b> <span class="md">·</span> concept and architecture by Muthukumar Subramanian <span class="md">·</span> Agentic AI Architect <span class="md">·</span> <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Strathlund Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  <p>Figures marked illustrative are examples, not measurements.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ------------------------------------------------------------------ data */
+var ALL=["u100","u200","u300","u400","u500"];
+var UNITS=[
+ {id:"u100",no:"100",nm:"Projects",full:"Projects · engineer-to-order",ct:"DE · US · ZA · KR · IN",d:"Engineered pump and compressor packages for desalination, water transfer, mining and process plants. About 140 live projects (illustrative).",lg:["project ERP","PLM","project controls"],lgL:["project ERP · PLM","project controls"],sp:["project","tender"],caps:["EX-101","CA-102","RC-103"]},
+ {id:"u200",no:"200",nm:"Products",full:"Products · configure-to-order",ct:"IT · CZ · MX · BR · CN",d:"Standard pumps and compressors configured to order and sold through about 600 distributors (illustrative).",lg:["CPQ","ERP ×5","MES ×5"],lgL:["CPQ · ERP ×5","MES ×5"],sp:["config","orders"],caps:["RC-211","LU-212"]},
+ {id:"u300",no:"300",nm:"Automation & IoT",full:"Automation and IoT · the software unit",ct:"SE · UK · DE",d:"Drives, controllers and the connected-equipment platform for about 410,000 installed units (illustrative).",lg:["IoT platform","device registry","build system"],lgL:["IoT platform","device registry · builds"],sp:["telemetry","devices"],caps:["MO-311","RC-312","LU-313"]},
+ {id:"u400",no:"400",nm:"Aftermarket",full:"Aftermarket and field service",ct:"34 service centres",d:"Spare parts, repairs, service contracts and about 2,900 field technicians in 60 countries (illustrative).",lg:["field-service mgmt ×2","depot WMS","contracts"],lgL:["field-service mgmt ×2","depot WMS · contracts"],sp:["installed","service","parts"],caps:["LU-411","LU-412","MO-413","LU-414"]},
+ {id:"u500",no:"500",nm:"Tolvara",full:"Tolvara Services · acquired 2026",ct:"CL · PE · BR · MX",d:"A regional service company for mines and water utilities, with about 420 technicians (illustrative).",lg:["own job system","spreadsheets","customer list"],lgL:["own job system","parts sheets · customers"],sp:[],caps:[],acq:true}
+];
+var UBY={};UNITS.forEach(function(u){UBY[u.id]=u;});
+var GROUP=["customer","product","supplier","finance","people","trade","quality"];
+var SPH={
+ customer:{n:"Customer",c:"customer.v6",lv:"g",h:"Accounts, sites, contacts and end users, one record per real customer.",s:"CRM ×3 and customer masters in 9 ERPs",o:"Group Commercial Data"},
+ product:{n:"Product",c:"product.v8",lv:"g",h:"Items, BOMs, revisions and where-used across every plant.",s:"PLM (two generations), ERP item masters",o:"Group Engineering"},
+ supplier:{n:"Supplier",c:"supplier.v5",lv:"g",h:"Suppliers, prices, lead times and supplier emissions declarations.",s:"Purchasing in 9 ERPs, supplier portal",o:"Group Supply Chain"},
+ finance:{n:"Finance",c:"finance.v7",lv:"g",h:"Ledgers, purchase orders, receipts, invoices and project cost.",s:"9 ERPs, group consolidation",o:"Group Controller"},
+ people:{n:"People",c:"people.v4",lv:"g",h:"Employees and contractors, skills, certifications and availability.",s:"HR system, learning records, field rosters",o:"Group HR"},
+ trade:{n:"Trade",c:"trade.v3",lv:"g",h:"Export classifications, destination rules, restricted-party lists, CBAM and tariff codes.",s:"Screening tool, customs broker feeds, official lists",o:"Head of Trade Compliance"},
+ quality:{n:"Quality",c:"quality.v4",lv:"g",h:"Nonconformances, test records and CE technical files.",s:"QMS, test benches via MES, document store",o:"Group Quality"},
+ project:{n:"Project",c:"project.v3",lv:"u100",h:"Work breakdown, change orders, milestones and cost to complete.",s:"Project ERP, project controls",o:"Projects PMO"},
+ tender:{n:"Tender",c:"tender.v2",lv:"u100",h:"Enquiries, scope and the engineered modules behind each quote.",s:"Tender tool, PLM",o:"Head of Tendering"},
+ config:{n:"Config",c:"config.v5",lv:"u200",h:"Options, compatibility rules and list prices.",s:"CPQ",o:"Product Management"},
+ orders:{n:"Orders",c:"orders.v6",lv:"u200",h:"Orders, promise dates and shipments.",s:"5 plant ERPs, MES",o:"Order Management"},
+ telemetry:{n:"Telemetry",c:"telemetry.v2",lv:"u300",h:"Sensor readings, alarms and run hours from connected units.",s:"IoT platform",o:"Digital Services"},
+ devices:{n:"Devices",c:"devices.v3",lv:"u300",h:"Controllers, firmware versions and software bills of materials.",s:"Device registry, firmware build system",o:"Product Security"},
+ installed:{n:"Installed",full:"Installed base",c:"installed.v4",lv:"u400",h:"Every unit in the field: site, configuration and history.",s:"Field-service management ×2, ERP serial records",o:"Aftermarket Operations"},
+ service:{n:"Service",c:"service.v4",lv:"u400",h:"Service contracts, SLAs, warranties and jobs.",s:"Field-service management ×2, contract system",o:"Head of Service Contracts"},
+ parts:{n:"Parts",c:"parts.v7",lv:"u400",h:"Parts, kits, depots and stock.",s:"ERP, depot warehouse system",o:"Aftermarket Logistics"}
+};
+var KIND={LU:"lookup",RC:"rules check",CA:"calculation",MA:"match",MO:"monitor",EX:"extraction"};
+var CAPS=[
+ ["RC-701","licence-check","trade","Trade Compliance",ALL,"Says whether an item needs an export licence for a destination and end user under each regime, and which list entry applies. Holds anything unclassified for an officer.",58],
+ ["RC-702","restricted-party-screen","trade","Trade Compliance",ALL,"Screens customers, end users and consignees against the restricted-party lists for each regime.",46],
+ ["MA-201","customer-duplicate-match","customer","Group Commercial Data",ALL,"Finds the same real customer across CRMs, ERPs and acquired lists, with a match score and the evidence.",39],
+ ["MA-501","three-way-match","finance","Group Controller",ALL,"Matches purchase order, goods receipt and supplier invoice, and routes exceptions to a person.",52],
+ ["LU-601","technician-match","people","Group HR with Service Operations",["u100","u300","u400","u500"],"Lists technicians certified for a model and task, by distance and availability.",33],
+ ["LU-301","bom-where-used","product","Group Engineering",["u100","u200","u400"],"Shows every product, project and installed unit that uses an item or module.",28],
+ ["CA-302","bom-delta","product","Group Engineering",["u100","u200"],"Computes the difference between two BOM revisions: parts added, removed and changed, with quantities.",35],
+ ["LU-401","supplier-lead-time","supplier","Group Supply Chain",["u100","u200","u400"],"Returns quoted and observed lead times for an item, by supplier and plant.",24],
+ ["CA-402","cbam-embedded-emissions","supplier","Sustainability and Customs",["u100","u200"],"Computes embedded emissions for CBAM goods from supplier declarations, and flags where a default value is needed.",41],
+ ["RC-801","ce-file-completeness","quality","Group Quality",["u100","u200","u300"],"Checks a machine's technical file against the group's checklist for the Machinery Regulation, whichever plant wrote it.",37],
+ ["LU-412","warranty-status","service","Head of Service Contracts",["u200","u400","u500"],"Gives warranty and contract cover for a serial number: terms, end date and exclusions.",44],
+ ["LU-414","parts-nearest-depot","parts","Aftermarket Logistics",["u400","u500"],"Finds the nearest depot holding a part or kit, with stock and shipping time.",27],
+ ["LU-411","installed-unit-lookup","installed","Aftermarket Operations",["u400","u500"],"Returns an installed unit's site, configuration, firmware and service history.",22],
+ ["MO-413","sla-clock","service","Head of Service Contracts",["u400","u500"],"Tracks response and repair clocks against each contract's SLA and warns before a breach.",30],
+ ["MO-311","vibration-trend","telemetry","Digital Services",["u300","u400"],"Watches vibration and temperature trends per unit and raises an alert when a trend crosses the limit set for that pump model.",36],
+ ["LU-313","firmware-exposure","devices","Product Security",["u300","u400"],"Lists every installed controller running a firmware version named in a vulnerability notice.",29],
+ ["RC-312","data-access-request","telemetry","Digital Services with Legal",["u300"],"Checks who may receive which product data under the user's contract and the EU Data Act, and prepares the export.",34],
+ ["EX-101","change-order-intake","project","Projects PMO",["u100"],"Reads a customer's change request into structured scope lines. Wraps a small local model for reading documents, declared in its manifest and tested like everything else.",48],
+ ["CA-102","margin-at-completion","project","Project Controls",["u100"],"Recomputes cost to complete and margin at completion when scope, cost or dates change.",40],
+ ["RC-103","tender-scope-check","tender","Head of Tendering",["u100"],"Checks an enquiry's scope against engineered modules the group already has, and lists what is new.",31],
+ ["RC-211","configuration-validity","config","Product Management",["u200"],"Checks a configured product against compatibility rules before the quote goes out.",55],
+ ["LU-212","order-promise-date","orders","Order Management",["u200"],"Gives a promise date from plant load and stock in the orders sphere.",26]
+];
+var CAP={};CAPS.forEach(function(r){CAP[r[0]]={tag:r[0],nm:r[1],sp:r[2],ow:r[3],us:r[4],w:r[5],t:r[6],k:KIND[r[0].slice(0,2)]};});
+var GCAPS={customer:["MA-201"],product:["LU-301","CA-302"],supplier:["LU-401","CA-402"],finance:["MA-501"],people:["LU-601"],trade:["RC-701","RC-702"],quality:["RC-801"]};
+var T5=["LU-412","LU-414","LU-601"]; /* capsules Tolvara installs at onboarding */
+var PARAM={u100:"EU · US · KR · IN · ZA",u200:"EU · US · CN · MX · BR",u300:"EU · UK",u400:"all 80 markets",u500:"US · CL · PE · BR · MX"};
+var ANS={u100:["E-mail from legal,","2024. Still valid?"],u200:["Order on hold:","screening flag"],u300:["Software downloads","never screened"],u400:["Spares shipped.","Not checked."],u500:["Own spreadsheet,","updated monthly"]};
+var CONS=[
+ {id:"c1",b:5,u:"u100",k:"Constellation 1",t:"A change order on a desalination project",
+  l:"An EPC contractor asks for larger pumps and a second compressor train on a desalination plant expansion.",
+  st:[["EX-101","Reads the request into 14 scope lines"],["CA-302","BOM delta: 212 parts changed, 38 new"],["LU-401","Two castings now quoted at 26 weeks"],["CA-402","Embedded emissions for imported steel in the new parts"],["RC-701","New controller cleared for the destination"],["CA-102","Margin falls 1.8 points unless the change is priced"]],
+  dp:["Project director","decides the price and schedule claim"]},
+ {id:"c2",b:6,u:"u500",k:"Constellation 2",t:"Onboarding Tolvara Services",
+  l:"Tolvara's systems stay where they are. They get contracts, and the group's existing capsules run on their data.",
+  st:[["SRC","Weeks 1–2: job system, spreadsheets and customer list mapped to contracts"],["MA-201","Week 3: 3,400 customers matched, 610 already in the group"],["RC-702","Week 4: every Tolvara customer screened"],["LU-412@u500","Week 5: warranty-status runs on Tolvara contracts"],["LU-414@u500","Week 6: parts-nearest-depot sees Tolvara stock"],["LU-601@u500","Week 6: technician-match adds 420 technicians"]],
+  dp:["Contract owners","sign each mapping; the group decides when the old job system retires"]},
+ {id:"c3",b:7,u:"u400",k:"Constellation 3",t:"An installed pump trending to failure",
+  l:"Vibration on a slurry pump at a copper mine in Chile has been rising for nine days.",
+  st:[["MO-311","Vibration trend crosses the limit for this pump model"],["LU-411","Unit found: site, configuration, last overhaul"],["LU-412","Warranty ended; contract with 8-hour response is active"],["LU-414","Bearing kit in stock at a depot 3 hours away"],["LU-601","Two certified technicians in reach, one from Tolvara"],["MO-413","SLA clock: 5 h 40 min left"]],
+  dp:["Service planner","confirms the dispatch and calls the site"]}
+];
+var BEATS=[
+ {s:"Today",bl:"Beat 1 of 8 · Today",h:"“Can we ship this order to this customer?”",
+  p:"Five business lines ask it every day, and five systems answer differently. Projects relies on an old e-mail from legal. Products holds orders on a screening flag. The automation unit never screened its software downloads, spare parts leave depots unchecked, and Tolvara keeps its own spreadsheet. The same check exists in seven versions, each with its own backlog.",
+  stats:[["5","answers to one question","r"],["7","versions of the same export check","r"],["1,180","routine change tickets waiting","r"]],fn:"Strathlund figures are illustrative."},
+ {s:"Spheres",bl:"Beat 2 of 8 · Data Spheres",h:"A contract at every nozzle",
+  p:"Seven group spheres sit on the main header and every line shares them: Customer, Product, Supplier, Finance, People, Trade and Quality. Each line keeps its own spheres inside its unit. The contract on each nozzle, such as trade.v3 or service.v4, names the source systems, the schema, the rules and the owner. ERPs, PLM and MES stay where they are, and data keeps flowing in.",
+  stats:[["7","group spheres, shared by every line",""],["9","business-line spheres",""],["0","records copied between spheres","g"]]},
+ {s:"Forge",bl:"Beat 3 of 8 · The Forge",h:"One request from Trade Compliance becomes a tested capsule",
+  p:"The Forge is the only reactor on the drawing and the only place a model runs. It reads trade.v3, writes a small program and its tests, runs them in a sandbox and checks that the code reads nothing outside its sphere. The Head of Trade Compliance reads the tests and approves. Out comes RC-701 licence-check.",
+  stats:[["58/58","tests passed: golden, edge, permission","g"],["1","named owner who approved it",""],["0","model calls at run time","h"]]},
+ {s:"Exchange",bl:"Beat 4 of 8 · Capsule Exchange",h:"Installed by every line, with local rules as parameters",
+  p:"RC-701 travels down the Exchange header into all five units. Each install sets its regimes as parameters: the EU dual-use list, the US Export Administration Regulations and national lists such as the UK's and Korea's. One code base, one test suite, no copies. Tolvara installs it in its first week, because it reads only the group's Trade sphere. The other 21 capsules in the catalogue spread the same way.",
+  stats:[["5","business lines installed it",""],["12","plant countries covered",""],["1","code base to change when a list changes","g"]]},
+ {s:"Change order",c:0},
+ {s:"Tolvara",c:1},
+ {s:"Failing pump",c:2},
+ {s:"Outcome",bl:"Beat 8 of 8 · Outcome",h:"The group after its first year on Compile-Once",
+  p:"Every line asks the same question and gets the same answer, from one owned and tested capsule. A rule changes once in the Forge and reaches every line and country as a new version. The model works only at build time, and the plants run plain code.",
+  stats:[["1,180 → 310","routine change tickets","g"],["7 → 1","versions of the export check","g"],["22","capsules, each with an owner",""],["0","model calls at run time","h"]],fn:"All outcome figures are illustrative."}
+];
+var DUR=[8000,8000,11000,9000,10000,10000,10000,8000];
+
+/* ------------------------------------------------------------------ helpers */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function dots(h){return h.replace(/ · /g,' <span class="md">·</span> ');}
+function clamp(v){return v<0?0:v>1?1:v;}
+function ease(t){t=clamp(t);return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function unitName(id){return UBY[id].nm;}
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)");
+var NS="http://www.w3.org/2000/svg";
+
+/* ------------------------------------------------------------------ geometry */
+function geo(P){
+ var g={P:P,W:P?420:1320,dr:{},cp:{},un:{},ve:{},drop:{}};
+ var R=P?{no:22,name:44,ct:63,vl:90,vt:98,vh:68,vtag:184,cap:238,cap2:282,cr:19,inst:334,ir:16,par:364,lgk:384,lg1:400,lg2:414,uh:426}
+        :{no:24,name:50,ct:72,vl:112,vt:122,vh:100,vtag:246,cap:312,cap2:312,cr:23,inst:410,ir:20,par:448,lgk:500,lg1:521,lg2:541,uh:560};
+ g.R=R;
+ if(!P){
+  var x0=232,slot=(1300-232)/7;
+  GROUP.forEach(function(id,i){g.dr[id]={cx:x0+slot*i+slot/2,cy:98,w:128,h:56,tag:150,cap:196,cr:22};});
+  g.fg={cx:110,top:52,w:100,h:160};
+  g.hy=252; g.gl={x:232,y:36};
+  UNITS.forEach(function(u,i){g.un[u.id]={x:30+i*254,y:300,w:244,h:R.uh};});
+  g.H=300+R.uh+16;
+  g.q={x:766,y:126,fs:34,lines:["“Can we ship this order to this customer?”"],sub:[766,172]};
+ } else {
+  var pos={customer:[0,0],product:[0,1],supplier:[0,2],finance:[1,0],people:[1,1],trade:[1,2],quality:[2,0]};
+  GROUP.forEach(function(id){var p=pos[id],top=40+p[0]*134;g.dr[id]={cx:70+p[1]*140,cy:top+30,w:118,h:46,tag:top+72,cap:top+104,cr:19};});
+  g.fg={cx:210,top:332,w:78,h:94};
+  g.hy=442; g.gl={x:286,y:330};
+  var ut=476;
+  UNITS.forEach(function(u,i){var r=Math.floor(i/2),c=i%2;g.un[u.id]={x:c?216:8,y:ut+r*(R.uh+12),w:196,h:R.uh};});
+  g.slot={x:216,y:ut+2*(R.uh+12),w:196,h:R.uh};
+  g.H=ut+3*(R.uh+12);
+  g.q={x:210,y:120,fs:27,lines:["“Can we ship this","order to this","customer?”"],sub:[210,250]};
+ }
+ /* group capsule positions */
+ GROUP.forEach(function(id){var d=g.dr[id],cs=GCAPS[id];
+  cs.forEach(function(t,k){var off=cs.length>1?(k?1:-1)*(P?28:31):0;g.cp[t]={x:d.cx+off,y:d.cap,r:d.cr};});});
+ /* units */
+ UNITS.forEach(function(u){var U=g.un[u.id],n=u.sp.length,vw=P?(n>2?38:48):(n>2?52:64);
+  var fr=n>2?(P?[.21,.5,.79]:[.17,.47,.77]):[.27,.66];
+  u.sp.forEach(function(s,k){g.ve[s]={cx:U.x+U.w*fr[k],top:U.y+R.vt,w:vw,h:R.vh,tagY:U.y+R.vtag+(n>2&&k===1?(P?16:18):0),labY:U.y+R.vl,n:n};});
+  var cs=u.id==="u500"?T5.map(function(t){return t+"@u500";}):u.caps;
+  cs.forEach(function(t,k){var x=U.x+16+(U.w-44)*(k+.5)/cs.length;g.cp[t]={x:x,y:U.y+R.cap,r:R.cr};});
+  g.cp["RC-701@"+u.id]={x:U.x+(P?34:44),y:U.y+R.inst,r:R.ir};
+  g.cp["HS@"+u.id]={x:U.x+U.w-(P?34:46),y:U.y+R.inst,r:R.ir};
+  /* drop path from header into the unit's installed row */
+  var dx=U.x+U.w-(P?12:16),ent=g.cp["RC-701@"+u.id];
+  if(!P) g.drop[u.id]=[[g.fg.cx,g.hy],[dx,g.hy],[dx,U.y+R.inst],[ent.x,ent.y]];
+  else g.drop[u.id]=[[g.fg.cx,g.fg.top+g.fg.h],[210,U.y-6],[dx,U.y-6],[dx,U.y+R.inst],[ent.x,ent.y]];
+ });
+ /* Tolvara source boxes */
+ var T=g.un.u500;g.srcs=[0,1,2].map(function(k){return {x:T.x+14,y:T.y+(P?84:106)+k*(P?36:44),w:T.w-(P?28:36),h:P?28:34};});
+ g.cp.SRC={x:g.srcs[1].x+g.srcs[1].w,y:g.srcs[1].y+g.srcs[1].h/2,r:0};
+ return g;
+}
+/* aftermarket phone layout: fix 2x2 grid of capsule bubbles */
+function fixPhoneCaps(g){
+ if(!g.P)return;
+ UNITS.forEach(function(u){var U=g.un[u.id],cs=u.caps;if(cs.length<4)return;
+  cs.forEach(function(t,k){var row=Math.floor(k/2),col=k%2;g.cp[t]={x:U.x+U.w*(col?.62:.3),y:U.y+(row?g.R.cap2:g.R.cap),r:g.R.cr};});});
+}
+
+/* ------------------------------------------------------------------ drawing primitives */
+function txt(x,y,s,cls,fs,anchor,extra){return '<text x="'+x+'" y="'+y+'" class="'+(cls||"tI")+'" font-size="'+fs+'"'+(anchor?' text-anchor="'+anchor+'"':"")+(extra||"")+">"+esc(s)+"</text>";}
+function bubble(id,c,x,y,r,rep,show,label){
+ var k=c.tag.slice(0,2),n=c.tag.slice(3);
+ return '<g class="cap" data-id="'+id+'" data-cap="'+c.tag+'"'+(show?' data-show="'+show+'"':"")+' tabindex="0" role="button" aria-label="'+esc(label||(c.tag+" "+c.nm+", "+c.k))+'" transform="translate('+x+" "+y+')">'+
+  (rep?'<rect class="rsq" x="'+(-r-4)+'" y="'+(-r-4)+'" width="'+(2*r+8)+'" height="'+(2*r+8)+'" fill="var(--sheet)"/>':"")+
+  '<circle class="bub" r="'+r+'"/><line class="bl" x1="'+(-r)+'" x2="'+r+'" y1="0" y2="0"/>'+
+  '<text y="'+(-r*.2).toFixed(1)+'" class="tB" font-size="'+(r*.64).toFixed(1)+'" font-weight="700" text-anchor="middle">'+k+"</text>"+
+  '<text y="'+(r*.64).toFixed(1)+'" class="tI2" font-size="'+(r*.56).toFixed(1)+'" font-weight="600" text-anchor="middle">'+n+"</text></g>";
+}
+function cloud(x,y,w,h,step){
+ var pts=[],i,nx=Math.max(2,Math.round(w/step)),ny=Math.max(2,Math.round(h/step));
+ for(i=0;i<nx;i++)pts.push([x+w*i/nx,y]);for(i=0;i<ny;i++)pts.push([x+w,y+h*i/ny]);
+ for(i=0;i<nx;i++)pts.push([x+w-w*i/nx,y+h]);for(i=0;i<ny;i++)pts.push([x,y+h-h*i/ny]);
+ var d="M"+pts[0][0].toFixed(1)+" "+pts[0][1].toFixed(1);
+ for(i=1;i<=pts.length;i++){var p=pts[i%pts.length],q=pts[i-1],r=Math.hypot(p[0]-q[0],p[1]-q[1])*.58;d+=" A"+r.toFixed(1)+" "+r.toFixed(1)+" 0 0 1 "+p[0].toFixed(1)+" "+p[1].toFixed(1);}
+ return d+"Z";
+}
+function polyLen(pts){var L=0,cum=[0];for(var i=1;i<pts.length;i++){L+=Math.abs(pts[i][0]-pts[i-1][0])+Math.abs(pts[i][1]-pts[i-1][1]);cum.push(L);}return {L:L,cum:cum};}
+function along(pts,f){var pl=polyLen(pts),d=pl.L*clamp(f);for(var i=1;i<pts.length;i++){if(d<=pl.cum[i]||i===pts.length-1){var s=pl.cum[i]-pl.cum[i-1]||1,t=clamp((d-pl.cum[i-1])/s);return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t];}}return pts[pts.length-1];}
+function ptsToD(pts){return pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");}
+
+/* constellation polyline: orthogonal hops through lanes (desktop corridor under the header; phone spine between unit columns) */
+function conPts(g,c){
+ var P=g.P,keys=c.st.map(function(s){return s[0];}).concat(["HS@"+c.u]),pts=[],prev=null,pk=null;
+ keys.forEach(function(key){
+  var q=g.cp[key],pt=[q.x,q.y];
+  if(prev){
+   var ua=unitOfKey(pk),ub=unitOfKey(key);
+   if(ua&&ua===ub){ if(prev[1]!==pt[1])pts.push([prev[0],pt[1]]); pts.push(pt); }
+   else if(!ua&&!ub){
+    if(Math.abs(prev[1]-pt[1])<1&&Math.abs(prev[0]-pt[0])<80){pts.push(pt);}
+    else {var ln=Math.max(prev[1],pt[1])+(P?28:36);pts.push([prev[0],ln],[pt[0],ln],pt);}
+   }
+   else if(!P){pts.push([prev[0],280],[pt[0],280],pt);}
+   else {
+    if(ua&&ub){pts.push([prev[0],g.un[ua].y-6],[210,g.un[ua].y-6],[210,g.un[ub].y-6],[pt[0],g.un[ub].y-6],pt);}
+    else if(ub){pts.push([prev[0],prev[1]+26],[278,prev[1]+26],[278,458],[210,458],[210,g.un[ub].y-6],[pt[0],g.un[ub].y-6],pt);}
+    else {pts.push([prev[0],g.un[ua].y-6],[210,g.un[ua].y-6],[210,458],[278,458],[278,pt[1]+26],[pt[0],pt[1]+26],pt);}
+   }
+  } else pts.push(pt);
+  prev=pt;pk=key;
+ });
+ return pts;
+}
+function unitOfKey(key){
+ if(!key)return null;
+ if(key==="SRC")return "u500";
+ if(key.indexOf("@")>0)return key.split("@")[1];
+ var c=CAP[key];if(!c)return null;
+ var s=SPH[c.sp];return s.lv==="g"?null:s.lv;
+}
+
+/* ------------------------------------------------------------------ build svg */
+var G=null,svg=document.getElementById("fs");
+function build(){
+ var P=window.matchMedia("(max-width: 720px)").matches;
+ var g=geo(P);fixPhoneCaps(g);G=g;
+ var R=g.R,o=[],F=P?{u:15,uno:12,ct:11.5,vl:13.5,tag:11.5,dl:14.5,lg:11,q:27}:{u:18,uno:13,ct:13,vl:15,tag:13,dl:17,lg:12.5,q:34};
+ svg.setAttribute("viewBox","0 0 "+g.W+" "+g.H);
+ o.push('<title id="fs-t">Strathlund Group drawn as a process flow sheet</title>');
+
+ /* beat-1 redline layer: question + bypass arcs */
+ o.push('<g data-show="1">');
+ g.q.lines.forEach(function(l,i){o.push(txt(g.q.x,g.q.y+i*(g.q.fs*1.18),l,"tR sans",g.q.fs,"middle",' font-weight="800"'));});
+ o.push(txt(g.q.sub[0],g.q.sub[1],"asked about 4,000 times a week (illustrative)","tI3",P?12.5:15,"middle"));
+ o.push("</g>");
+
+ /* group label */
+ o.push('<g data-show="2-8">');
+ if(!P){o.push(txt(g.gl.x,g.gl.y,"GROUP SPHERES · SHARED BY ALL FIVE BUSINESS LINES","tI3",13,"",' font-weight="700" letter-spacing="1"'));}
+ else{["GROUP SPHERES","shared by all five","business lines"].forEach(function(l,i){o.push(txt(g.gl.x,g.gl.y+i*18,l,i?"tI3":"tI2",i?12:12.5,"",i?"":' font-weight="700"'));});}
+ o.push("</g>");
+
+ /* header + drops */
+ o.push('<g class="hdr">');
+ if(!P){o.push('<path class="pipeH" d="M'+g.fg.cx+" "+(g.fg.top+g.fg.h)+" L"+g.fg.cx+" "+g.hy+" L"+(g.un.u500.x+g.un.u500.w-16)+" "+g.hy+'"/>');
+  o.push('<g data-show="2-8">'+txt(176,g.hy-10,"CAPSULE EXCHANGE HEADER","tI2 halo",13,"",' font-weight="700" letter-spacing="1"')+"</g>");}
+ else{o.push('<path class="pipeH" d="M210 '+(g.fg.top+g.fg.h)+" L210 "+(g.un.u500.y-6)+'"/>');
+  o.push('<g data-show="2-8">'+txt(218,g.hy+4,"CAPSULE EXCHANGE","tI2 halo",11.5,"",' font-weight="700"')+"</g>");}
+ UNITS.forEach(function(u){var d=g.drop[u.id];
+  var sub=P?d.slice(1,4):d.slice(1,3);
+  o.push('<path class="pipe" d="'+ptsToD(sub)+'"/>');
+  var vx=P?d[2][0]:d[1][0],vy=P?d[2][1]+34:g.hy+22;
+  o.push('<path class="valve" d="M'+(vx-6)+" "+(vy-8)+" L"+(vx+6)+" "+(vy+8)+" L"+(vx-6)+" "+(vy+8)+" L"+(vx+6)+" "+(vy-8)+'Z"/>');
+ });
+ o.push("</g>");
+
+ /* constellation paths (under units, so bubbles and labels sit on top) */
+ CONS.forEach(function(c){
+  var pts=conPts(g,c),d=ptsToD(pts),pl=polyLen(pts);
+  o.push('<g class="con" data-con="'+c.id+'" data-show="'+c.b+',8">');
+  o.push('<path class="hlp" d="'+d+'" data-len="'+pl.L+'"/><path class="hli" d="'+d+'" data-len="'+pl.L+'"/>');
+  o.push("</g>");
+ });
+ /* forge */
+ var f=g.fg,fx=f.cx-f.w/2;
+ o.push('<g class="fg" id="forge" data-id="forge" tabindex="0" role="button" aria-label="The Forge, the only place a model runs">');
+ o.push('<rect class="fg-jk" x="'+(fx-7)+'" y="'+(f.top+f.h*.3)+'" width="'+(f.w+14)+'" height="'+(f.h*.55)+'" rx="10"/>');
+ o.push('<rect class="fg-body" x="'+fx+'" y="'+f.top+'" width="'+f.w+'" height="'+f.h+'" rx="'+(f.w/2)+'" ry="'+(f.w*.28)+'"/>');
+ var BLY=f.top+f.h*(P?.84:.88);
+ o.push('<line class="fg-shaft" x1="'+f.cx+'" x2="'+f.cx+'" y1="'+(f.top-8)+'" y2="'+BLY+'"/>');
+ o.push('<rect class="fg-motor" x="'+(f.cx-15)+'" y="'+(f.top-26)+'" width="30" height="18" rx="3"/>'+txt(f.cx,f.top-12.5,"M","tH",12,"middle",' font-weight="700"'));
+ o.push('<g id="blades" data-y="'+BLY+'" transform="translate('+f.cx+" "+BLY+')"><line class="fg-shaft" x1="'+(-f.w*.3)+'" x2="'+(f.w*.3)+'" y1="0" y2="0" stroke-width="3"/><line class="fg-shaft" x1="0" x2="0" y1="-6" y2="6" stroke-width="3"/></g>');
+ if(!P){var fy=f.top+36;
+  o.push(txt(f.cx,fy,"R-001","tH halo",13,"middle",' font-weight="700"'));
+  o.push(txt(f.cx,fy+25,"THE","tI halo sans",17,"middle",' font-weight="800"'));
+  o.push(txt(f.cx,fy+45,"FORGE","tI halo sans",17,"middle",' font-weight="800"'));
+  o.push(txt(f.cx,fy+68,"model runs","tH halo",12,"middle",' font-weight="600"'));
+  o.push(txt(f.cx,fy+83,"here only","tH halo",12,"middle",' font-weight="600"'));
+ } else {var fy=f.top+26;
+  o.push(txt(f.cx,fy,"R-001","tH halo",11,"middle",' font-weight="700"'));
+  o.push(txt(f.cx,fy+19,"THE","tI halo sans",14,"middle",' font-weight="800"'));
+  o.push(txt(f.cx,fy+36,"FORGE","tI halo sans",14,"middle",' font-weight="800"'));
+ }
+ o.push("</g>");
+
+ /* group drums */
+ o.push('<g data-show="2-8" id="gdrums">');
+ GROUP.forEach(function(id){var d=g.dr[id],s=SPH[id],x=d.cx-d.w/2,y=d.cy-d.h/2;
+  o.push('<g class="sph" data-id="sph:'+id+'" tabindex="0" role="button" aria-label="'+s.n+' group sphere, contract '+s.c+'">');
+  o.push('<path class="pipe" d="M'+(x+d.w*.22)+" "+(y+d.h)+" l-6 9 h16 z M"+(x+d.w*.78-10)+" "+(y+d.h)+' l-6 9 h16 z" stroke-width="1.5"/>');
+  o.push('<rect class="vesG" x="'+x+'" y="'+y+'" width="'+d.w+'" height="'+d.h+'" rx="'+(d.h*.42)+'" ry="'+(d.h/2)+'"/>');
+  o.push(txt(d.cx,d.cy+(P?5:6),s.n,"tI sans",F.dl,"middle",' font-weight="800"'));
+  o.push('<rect class="nz" x="'+(d.cx-5)+'" y="'+(y+d.h)+'" width="10" height="7"/>');
+  o.push(txt(d.cx,d.tag,s.c,"tB halo",F.tag,"middle",' font-weight="600"'));
+  o.push("</g>");
+ });
+ o.push("</g>");
+
+ /* units */
+ UNITS.forEach(function(u){var U=g.un[u.id];
+  o.push('<g class="unit" data-unit="'+u.id+'">');
+  o.push('<g data-id="unit:'+u.id+'" tabindex="0" role="button" aria-label="Unit '+u.no+', '+esc(u.full)+'"><rect class="'+(u.acq?"ubA":"ub")+'" x="'+U.x+'" y="'+U.y+'" width="'+U.w+'" height="'+U.h+'" rx="4"/>');
+  o.push(txt(U.x+14,U.y+R.no,"UNIT "+u.no+(u.acq?" · TIE-IN":""),u.acq?"tH":"tB",F.uno,"",' font-weight="700" letter-spacing=".5"'));
+  o.push(txt(U.x+14,U.y+R.name,u.nm,"tI sans halo",F.u,"",' font-weight="800"'));
+  o.push(txt(U.x+14,U.y+R.ct,u.ct,"tI3 halo",F.ct,""));
+  o.push(txt(U.x+14,U.y+R.lgk,"SOURCES STAY IN PLACE","tI3 halo",P?10:11,"",' font-weight="700" letter-spacing=".5"'));
+  o.push(txt(U.x+14,U.y+R.lg1,u.lgL[0],"tI2 halo",F.lg,""));
+  o.push(txt(U.x+14,U.y+R.lg2,u.lgL[1],"tI2 halo",F.lg,""));
+  o.push("</g>");
+  /* today's answer cloud */
+  var cw=U.w-28,ch=P?70:96,cx=U.x+14,cy=U.y+(P?84:112);
+  o.push('<g data-show="1"><path class="cloud" d="'+cloud(cx,cy,cw,ch,P?20:24)+'"/>');
+  ANS[u.id].forEach(function(l,i){o.push(txt(cx+cw/2,cy+(P?30:42)+i*(P?18:24),l,"tR sans",P?13:17,"middle",' font-weight="700"'));});
+  o.push("</g>");
+  /* vessels */
+  o.push('<g data-show="2-8">');
+  u.sp.forEach(function(sid){var v=g.ve[sid],s=SPH[sid],x=v.cx-v.w/2;
+   o.push('<g class="sph" data-id="sph:'+sid+'" tabindex="0" role="button" aria-label="'+(s.full||s.n)+' sphere, contract '+s.c+'">');
+   o.push('<path class="pipe" stroke-width="1.5" d="M'+(x+5)+" "+(v.top+v.h-4)+" l-3 12 M"+(x+v.w-5)+" "+(v.top+v.h-4)+' l3 12"/>');
+   o.push('<rect class="ves" x="'+x+'" y="'+v.top+'" width="'+v.w+'" height="'+v.h+'" rx="'+(v.w/2)+'" ry="'+(v.w*.3)+'"/>');
+   o.push(txt(v.cx,v.labY,s.n,"tI sans halo",(P&&v.n>2)?12:F.vl,"middle",' font-weight="800"'));
+   o.push('<rect class="nz" x="'+(v.cx-5)+'" y="'+(v.top+v.h)+'" width="10" height="7"/>');
+   o.push(txt(v.cx,v.tagY,s.c,"tB halo",P?10.5:F.tag,"middle",' font-weight="600"'));
+   o.push("</g>");
+  });
+  o.push("</g>");
+  /* signal lines from own capsules to their vessel */
+  o.push('<g data-show="4-8">');
+  u.caps.forEach(function(t){var c=CAP[t],p=g.cp[t],v=g.ve[c.sp];var y1=p.y-p.r,yv=v.tagY+6,ym=(y1+yv)/2+4;
+   o.push('<path class="sig" d="M'+p.x+" "+y1+" L"+p.x+" "+ym+" L"+v.cx+" "+ym+" L"+v.cx+" "+yv+'"/>');});
+  o.push("</g>");
+  /* Tolvara source boxes */
+  if(u.acq){
+   var lbl=[["job system","service.v4"],["parts sheets","parts.v7"],["customers","customer.v6"]];
+   g.srcs.forEach(function(b,k){
+    o.push('<g data-show="2-8"><rect class="src" x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="3"/>');
+    o.push(txt(b.x+10,b.y+b.h/2+(P?4:5),lbl[k][0],"tI2",P?11.5:12.5,"",' font-weight="600"'));
+    o.push('<g data-show="2-5">'+txt(b.x+b.w-8,b.y+b.h/2+(P?4:5),P?"pending":"not tied in","tH",P?10:12,"end")+"</g>");
+    o.push('<g data-show="6-8"><rect class="src srcOk" x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="3" fill="none"/>'+txt(b.x+b.w-8,b.y+b.h/2+(P?4:5),"→ "+lbl[k][1],"tG",P?10:12,"end",' font-weight="700"')+"</g>");
+    o.push("</g>");
+   });
+  }
+  /* own capsules */
+  u.caps.forEach(function(t){var p=g.cp[t];o.push(bubble(t,CAP[t],p.x,p.y,p.r,false,"4-8"));});
+  /* installed replicas */
+  var r=g.cp["RC-701@"+u.id];
+  o.push('<g class="rep701" data-u="'+u.id+'" data-show="4-8">'+bubble("RC-701@"+u.id,CAP["RC-701"],r.x,r.y,r.r,true,"","RC-701 licence-check installed in "+u.nm)+"</g>");
+  var px0=r.x+r.r+(P?10:14),pl=PARAM[u.id].replace(/ · /g," ");
+  o.push('<g data-show="4" data-par="1">'+txt(px0,r.y-(P?4:5),"regimes","tI3",P?10:11.5,"",' font-weight="700"')+txt(px0,r.y+(P?11:13),pl,"tB",P?10.5:13,"",' font-weight="700"')+"</g>");
+  if(u.acq){T5.forEach(function(t){var p=g.cp[t+"@u500"];o.push(bubble(t+"@u500",CAP[t],p.x,p.y,p.r,true,"6-8",t+" "+CAP[t].nm+" installed in Tolvara"));});}
+  /* decision point */
+  var h=g.cp["HS@"+u.id],cn=CONS.filter(function(c){return c.u===u.id;})[0];
+  if(cn){var hr=h.r;
+   o.push('<g class="hs" data-show="'+cn.b+'" data-hs="'+cn.id+'" transform="translate('+h.x+" "+h.y+')"><rect x="'+(-hr*.78)+'" y="'+(-hr*.78)+'" width="'+(hr*1.56)+'" height="'+(hr*1.56)+'" transform="rotate(45)"/>'+txt(0,4,"HS","in",P?10:12,"middle")+"</g>");
+   var short={c1:"Director decides",c2:"Owners sign",c3:"Planner decides"};
+   o.push('<g data-show="'+cn.b+'" data-hsl="'+cn.id+'">'+(P?txt(h.x+hr,h.y+hr+20,short[cn.id],"tI halo sans",12.5,"end",' font-weight="800"'):(txt(h.x+hr,h.y+hr+22,cn.dp[0],"tI halo sans",14,"end",' font-weight="800"')+txt(h.x+hr,h.y+hr+39,"decides","tI2 halo",12.5,"end")))+"</g>");}
+  o.push("</g>");
+ });
+
+ /* group capsules (on top of drums) */
+ o.push('<g id="gcaps">');
+ GROUP.forEach(function(id){GCAPS[id].forEach(function(t){var p=g.cp[t];
+  if(t==="RC-701")o.push('<g id="c701" data-show="3-8">'+bubble(t,CAP[t],p.x,p.y,p.r,false,"")+"</g>");
+  else o.push(bubble(t,CAP[t],p.x,p.y,p.r,false,"4-8"));});});
+ o.push("</g>");
+
+ /* bypass arcs (today) */
+ o.push('<g data-show="1">');
+ var pairs=P?[["u100","u200"],["u200","u300"],["u300","u400"],["u400","u500"],["u100","u400"]]:[["u100","u200"],["u200","u300"],["u300","u400"],["u400","u500"],["u100","u300"],["u200","u500"]];
+ pairs.forEach(function(pr,i){var A=g.un[pr[0]],B=g.un[pr[1]];var ay=A.y+(P?260:340)+(i%2)*(P?18:26),by=B.y+(P?260:340)+(i%2)*(P?18:26);
+  var ax=A.x+A.w*.5,bx=B.x+B.w*.5,lift=P?60:(70+i*16);
+  o.push('<path class="byp" d="M'+ax+" "+ay+" C"+ax+" "+(ay+lift)+" "+bx+" "+(by+lift)+" "+bx+" "+by+'"/><circle cx="'+ax+'" cy="'+ay+'" r="4" fill="var(--red)"/><circle cx="'+bx+'" cy="'+by+'" r="4" fill="var(--red)"/>');});
+ var lu=g.un.u300;o.push(txt(lu.x+lu.w/2,lu.y+(P?250:322),"point-to-point fixes","tR halo",P?11.5:14,"middle",' font-weight="700"'));
+ o.push("</g>");
+
+ /* constellation step markers (on top) */
+ CONS.forEach(function(c){
+  o.push('<g class="mkg" data-show="'+c.b+'">');
+  c.st.forEach(function(s,k){var q=g.cp[s[0]],mx=q.x+(q.r?q.r*.85:0),my=q.y-(q.r?q.r*.85:14);
+   o.push('<g class="mk" data-mk="'+c.id+":"+k+'"><circle cx="'+mx+'" cy="'+my+'" r="'+(P?10:12)+'"/>'+txt(mx,my+(P?4:4.5),String(k+1),"",P?11:13,"middle")+"</g>");});
+  o.push("</g>");
+ });
+
+ /* forge card (beat 3) */
+ o.push(cardSVG(g));
+ /* phone legend slot */
+ if(P){var s=g.slot,ly=s.y+28;
+  o.push('<g data-show="1-8"><rect x="'+s.x+'" y="'+s.y+'" width="'+s.w+'" height="'+s.h+'" rx="4" fill="var(--sheet2)" stroke="var(--line)"/>');
+  o.push(txt(s.x+14,ly,"LEGEND","tI3",11.5,"",' font-weight="700" letter-spacing="1"'));
+  var L=[["drum","Group sphere"],["ves","Line sphere"],["bub","Capsule"],["rep","Installed from","Exchange"],["hs","A person decides"],["hl","Constellation"],["fg","The Forge"],["cl","Today's problem"]];
+  L.forEach(function(it,i){var y=ly+30+i*38,x=s.x+30;var sym="";
+   if(it[0]==="drum")sym='<rect x="'+(x-16)+'" y="'+(y-9)+'" width="32" height="18" rx="8" ry="9" class="vesG"/>';
+   if(it[0]==="ves")sym='<rect x="'+(x-8)+'" y="'+(y-13)+'" width="16" height="26" rx="8" ry="5" class="ves"/>';
+   if(it[0]==="bub")sym='<circle cx="'+x+'" cy="'+y+'" r="12" class="bub"/><line class="bl" x1="'+(x-12)+'" x2="'+(x+12)+'" y1="'+y+'" y2="'+y+'"/>';
+   if(it[0]==="rep")sym='<rect x="'+(x-15)+'" y="'+(y-15)+'" width="30" height="30" class="rsq"/><circle cx="'+x+'" cy="'+y+'" r="12" class="bub"/>';
+   if(it[0]==="hs")sym='<rect x="'+(x-9)+'" y="'+(y-9)+'" width="18" height="18" transform="rotate(45 '+x+" "+y+')" fill="var(--pipe)"/>';
+   if(it[0]==="hl")sym='<line x1="'+(x-16)+'" x2="'+(x+16)+'" y1="'+y+'" y2="'+y+'" stroke="var(--hl)" stroke-width="12" stroke-linecap="round"/><line x1="'+(x-16)+'" x2="'+(x+16)+'" y1="'+y+'" y2="'+y+'" class="hli"/>';
+   if(it[0]==="fg")sym='<rect x="'+(x-9)+'" y="'+(y-14)+'" width="18" height="28" rx="9" ry="6" class="fg-body"/>';
+   if(it[0]==="cl")sym='<path class="cloud" d="'+cloud(x-15,y-10,30,20,10)+'"/>';
+   o.push(sym+txt(x+26,y+(it[2]?-3:5),it[1],"tI2 sans",13.5,"",' font-weight="600"')+(it[2]?txt(x+26,y+13,it[2],"tI2 sans",13.5,"",' font-weight="600"'):""));});
+  o.push(txt(s.x+14,s.y+s.h-44,"LU lookup · RC rules","tI3",10.5,"")+txt(s.x+14,s.y+s.h-28,"CA calc · MA match","tI3",10.5,"")+txt(s.x+14,s.y+s.h-12,"MO monitor · EX extract","tI3",10.5,""));
+  o.push("</g>");
+ }
+ svg.innerHTML=o.join("");
+ bindSvg();
+ applyBeat(true);
+}
+
+/* forge card */
+var REQ_L=["“Before any quote, order or spare-part shipment, tell me whether this item needs","an export licence for this destination and end user, and which list entry applies.","Use our recorded classifications. Never guess one.”"];
+var REQ_P=["“Before any quote, order or spare-","part shipment, tell me whether this","item needs an export licence for this","destination and end user, and which","list entry applies. Use our recorded","classifications. Never guess one.”"];
+var CODE_L=["def licence_check(item, dest, end_user, regime):","    c = trade.classification(item, regime)","    if c is None:","        return hold(\"unclassified: route to officer\")","    if trade.is_restricted(end_user, regime):","        return hold(\"restricted party\")","    r = trade.destination_rule(c, dest, regime)","    return result(r.licence_required, c.entry)"];
+var CODE_P=["def licence_check(item, dest,","                  user, regime):","  c = trade.classify(item, regime)","  if c is None:","    return hold(\"unclassified\")","  if trade.restricted(user, regime):","    return hold(\"restricted party\")","  r = trade.rule(c, dest, regime)","  return result(r.licence, c.entry)"];
+var SUITES=[["golden",31],["edge",19],["permission",8]];
+function cardSVG(g){
+ var P=g.P,o=[],x,y,w,h;
+ if(!P){x=244;y=292;w=1046;h=572;}else{x=12;y=480;w=396;h=820;}
+ o.push('<g id="card" data-show="3"><rect class="card" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/>');
+ /* pointer from forge */
+ var f=g.fg;
+ var px=x+(P?18:30),yy=y+(P?32:40);
+ o.push(txt(px,yy,P?"REQUEST · TRADE COMPLIANCE":"REQUEST · HEAD OF TRADE COMPLIANCE, GROUP LEGAL AND EXPORT CONTROL","tH",P?11.5:13.5,"",' font-weight="700" letter-spacing=".6"'));
+ if(!P)o.push(txt(x+w-30,yy,"sphere: trade · contract: trade.v3","tB",13.5,"end",' font-weight="600"'));
+ var rq=P?REQ_P:REQ_L;yy+=P?30:40;
+ rq.forEach(function(l,i){o.push(txt(px,yy+i*(P?22:31),l,"tI sans",P?16:22,"",' font-weight="600"'));});
+ yy+=rq.length*(P?22:31)+(P?14:12);
+ o.push('<line x1="'+px+'" x2="'+(x+w-(P?18:30))+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line2)"/>');
+ var cy0=yy+(P?30:36),cx0=px;
+ o.push(txt(cx0,cy0,"GENERATED BY THE FORGE · capsule RC-701","tI3",P?11:13,"",' font-weight="700"'));
+ var code=P?CODE_P:CODE_L;
+ code.forEach(function(l,i){o.push('<g class="cl" data-cl="'+i+'">'+'<text x="'+cx0+'" y="'+(cy0+(P?24:32)+i*(P?20:27))+'" class="tI2" font-size="'+(P?12.5:15.5)+'" xml:space="preserve">'+esc(l)+"</text></g>");});
+ var tx,ty;
+ if(!P){tx=x+640;ty=cy0;}else{tx=px;ty=cy0+30+code.length*20+20;}
+ o.push(txt(tx,ty,"TESTS IN THE SANDBOX","tI3",P?11:13,"",' font-weight="700"'));
+ var bw=P?220:260;
+ SUITES.forEach(function(s,i){var by=ty+(P?24:34)+i*(P?40:46);
+  o.push(txt(tx,by,s[0],"tI2",P?13:15,"",' font-weight="600"'));
+  o.push('<text x="'+(tx+bw+(P?120:110))+'" y="'+by+'" class="tG" font-size="'+(P?13:15)+'" font-weight="700" text-anchor="end" data-tn="'+i+'">0/'+s[1]+"</text>");
+  o.push('<rect class="bar0" x="'+tx+'" y="'+(by+8)+'" width="'+(bw+(P?120:110))+'" height="'+(P?8:10)+'" rx="3"/><rect class="bar1" data-tb="'+i+'" x="'+tx+'" y="'+(by+8)+'" width="0" height="'+(P?8:10)+'" rx="3" data-w="'+(bw+(P?120:110))+'"/>');});
+ var sy=ty+(P?24:34)+3*(P?40:46)+(P?18:20);
+ o.push('<g id="stamp" class="stamp" transform="translate('+(tx+(P?8:6))+" "+sy+') rotate(-3)"><rect x="0" y="0" width="'+(P?330:360)+'" height="'+(P?70:80)+'" rx="4"/>'+txt(18,P?30:34,"APPROVED","tG sans",P?20:24,"",' font-weight="800" letter-spacing="2"')+txt(18,P?52:60,"Head of Trade Compliance · RC-701 v1.0.0","tG",P?11.5:13.5,"",' font-weight="600"')+"</g>");
+ o.push('<g id="mani">'+txt(tx,sy+(P?104:118),"manifest: build.model_use = build-time-only","tI2",P?11.5:13.5,"")+txt(tx,sy+(P?124:142),"runtime.llm_calls = none","tH",P?12.5:15,"",' font-weight="700"')+"</g>");
+ o.push("</g>");
+ return o.join("");
+}
+
+/* ------------------------------------------------------------------ state */
+var beat=0,prog=0,playing=!RM.matches,visible=false,sel=null,last=null;
+var beatsEl=document.getElementById("beats"),narEl=document.getElementById("nar"),playBtn=document.getElementById("play");
+BEATS.forEach(function(b,i){var bt=document.createElement("button");bt.type="button";bt.innerHTML="<b>"+(i+1)+"</b><span>"+esc(b.s)+"</span>";bt.setAttribute("aria-label","Beat "+(i+1)+": "+b.s);bt.addEventListener("click",function(){go(i,true);});beatsEl.appendChild(bt);});
+
+function inRange(spec,b){return spec.split(",").some(function(part){var r=part.split("-");var a=+r[0],z=r.length>1?+r[1]:a;return b>=a&&b<=z;});}
+function applyBeat(rebuild){
+ var b=beat+1;
+ svg.querySelectorAll("[data-show]").forEach(function(el){el.classList.toggle("off",!inRange(el.getAttribute("data-show"),b));});
+ /* dimming */
+ var active=null;if(b>=5&&b<=7)active=CONS[b-5];
+ var inv={};if(active){active.st.forEach(function(s){inv[s[0]]=1;});}
+ svg.querySelectorAll(".cap").forEach(function(el){var id=el.getAttribute("data-id");
+  el.classList.toggle("dim",!!active&&!inv[id]);el.classList.toggle("on",!!active&&!!inv[id]);
+  el.classList.toggle("lit",b===4&&id.indexOf("RC-701")===0);});
+ svg.querySelectorAll(".sph").forEach(function(el){el.classList.toggle("dim",b===3&&el.getAttribute("data-id")!=="sph:trade");});
+ svg.querySelectorAll(".con").forEach(function(el){el.classList.toggle("faint",b===8);});
+ document.getElementById("forge").classList.toggle("hot",b===3);
+ /* buttons + narration */
+ beatsEl.querySelectorAll("button").forEach(function(bt,i){bt.setAttribute("aria-pressed",i===beat?"true":"false");});
+ renderNar();
+ progress(RM.matches||!playing?1:prog);
+}
+function renderNar(){
+ var B=BEATS[beat],h="";
+ if(B.c!==undefined){var c=CONS[B.c];
+  h='<div><p class="bl">Beat '+(beat+1)+" of 8 · "+esc(c.k)+'</p><h3>'+esc(c.t)+'</h3><p>'+esc(c.l)+' '+conSummary(c)+' Figures are illustrative.</p></div>'+
+   '<ol class="steps">'+c.st.map(function(s){var t=s[0].split("@")[0];return "<li>"+(t==="SRC"?"":"<span><code>"+esc(t)+"</code> ")+esc(s[1])+(t==="SRC"?"":"</span>")+"</li>";}).join("")+'<li class="dp">'+esc(c.dp[0])+" "+esc(c.dp[1])+"</li></ol>";
+ } else {
+  h='<div><p class="bl">'+esc(B.bl)+'</p><h3>'+esc(B.h)+'</h3><p>'+esc(B.p)+'</p></div><div class="stats">'+B.stats.map(function(s){return '<div class="stat '+s[2]+'"><b>'+esc(s[0])+"</b><span>"+esc(s[1])+"</span></div>";}).join("")+(B.fn?'<p class="fn">'+esc(B.fn)+"</p>":"")+"</div>";
+ }
+ narEl.innerHTML=dots(h);
+}
+function conSummary(c){var caps=c.st.map(function(s){return s[0].split("@")[0];}).filter(function(t){return t!=="SRC";});var sp={};caps.forEach(function(t){sp[CAP[t].sp]=1;});
+ var w=["zero","one","two","three","four","five","six","seven"];var n=caps.length,m=Object.keys(sp).length;
+ return (w[n].charAt(0).toUpperCase()+w[n].slice(1))+" capsules run in order across "+w[m]+" spheres, as plain code. "+(c.id==="c2"?"Contract owners ":"The "+c.dp[0].toLowerCase()+" ")+c.dp[1]+".";}
+function setT(el,x,y){el.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+")");}
+function progress(p){
+ var b=beat+1,g=G;if(!g)return;
+ /* forge beat */
+ var blades=document.getElementById("blades");
+ if(blades){var f=g.fg;blades.setAttribute("transform","translate("+f.cx+" "+blades.getAttribute("data-y")+") scale("+(b===3&&p<.8?Math.cos(p*40):1).toFixed(2)+" 1)");}
+ svg.querySelectorAll("[data-cl]").forEach(function(el){var i=+el.getAttribute("data-cl");el.style.opacity=b!==3?1:(p>.12+i*.045?1:0);});
+ SUITES.forEach(function(s,i){var k=b!==3?1:clamp((p-.5-i*.05)/.18),n=Math.round(s[1]*k);
+  var tn=svg.querySelector('[data-tn="'+i+'"]'),tb=svg.querySelector('[data-tb="'+i+'"]');
+  if(tn)tn.textContent=n+"/"+s[1];if(tb)tb.setAttribute("width",(+tb.getAttribute("data-w")*k).toFixed(1));});
+ var st=document.getElementById("stamp"),mn=document.getElementById("mani");
+ if(st)st.style.opacity=b!==3||p>.78?1:0;if(mn)mn.style.opacity=b!==3||p>.84?1:0;
+ /* RC-701 born in the forge, travels to the Trade drum */
+ var c701=svg.querySelector('#c701 .cap');
+ if(c701){var fin=g.cp["RC-701"],start=[g.fg.cx,g.fg.top+g.fg.h*.5];
+  var path=g.P?[start,[g.fg.cx,g.hy],[fin.x,g.hy],[fin.x,fin.y]]:[start,[g.fg.cx,g.hy],[fin.x,g.hy],[fin.x,fin.y]];
+  var q=b===3?ease((p-.82)/.18):1;var pos=b===3&&p<.82?start:along(path,q);
+  setT(c701,pos[0],pos[1]);c701.style.opacity=b===3&&p<.7?0:1;}
+ /* replicas travel down the exchange */
+ UNITS.forEach(function(u,k){var el=svg.querySelector('[data-id="RC-701@'+u.id+'"]');if(!el)return;
+  var pts=g.drop[u.id].slice();var fin=pts[pts.length-1];
+  if(b===4){var src=g.cp["RC-701"];var pp=[[src.x,src.y],[src.x,g.P?g.hy:g.hy]].concat(g.P?[[210,g.hy]].concat(pts.slice(1)):pts.slice(1));
+   var q=ease((p-.04-k*.09)/.4);var pos=along(pp,q);setT(el,pos[0],pos[1]);el.style.opacity=q>0?1:0;}
+  else{setT(el,fin[0],fin[1]);el.style.opacity=1;}});
+ svg.querySelectorAll("[data-par]").forEach(function(el){el.style.opacity=b!==4||p>.72?1:0;});
+ /* constellation paths */
+ CONS.forEach(function(c,ci){var grp=svg.querySelector('[data-con="'+c.id+'"]');if(!grp)return;
+  var q=b===c.b?clamp(p/.85):1;
+  grp.querySelectorAll("path").forEach(function(pa){var L=+pa.getAttribute("data-len");pa.style.strokeDasharray=L+" "+L;pa.style.strokeDashoffset=(L*(1-q)).toFixed(1);});
+  var pts=conPts(g,c),pl=polyLen(pts);
+  c.st.forEach(function(s,k){var mk=svg.querySelector('[data-mk="'+c.id+":"+k+'"]');if(!mk)return;
+   var key=s[0],q2=g.cp[key];var idx=-1;for(var i=0;i<pts.length;i++){if(pts[i][0]===q2.x&&pts[i][1]===q2.y){idx=i;break;}}
+   var reach=idx>=0?pl.cum[idx]/pl.L:1;mk.style.opacity=(b===8)?0:(q>=reach-.001?1:0);});
+  var hs=svg.querySelector('[data-hs="'+c.id+'"]'),hl=svg.querySelector('[data-hsl="'+c.id+'"]');
+  var on=b!==c.b||q>=.98;if(hs)hs.style.opacity=on?1:0;if(hl)hl.style.opacity=on?1:0;});
+}
+function go(i,user){beat=(i+BEATS.length)%BEATS.length;prog=0;if(user&&playing){}applyBeat();}
+function setPlay(v){playing=v;playBtn.textContent=v?"Pause":"Play";playBtn.setAttribute("aria-label",v?"Pause the animation":"Play the animation");if(!v)progress(1);}
+playBtn.addEventListener("click",function(){if(!playing&&prog>=1)prog=0;setPlay(!playing);if(playing){last=null;}});
+document.getElementById("prev").addEventListener("click",function(){go(beat-1,true);});
+document.getElementById("next").addEventListener("click",function(){go(beat+1,true);});
+function tick(ts){
+ if(last===null)last=ts;var dt=Math.min(100,ts-last);last=ts;
+ if(playing&&visible&&!RM.matches){prog+=dt/DUR[beat];
+  if(prog>=1.28){go(beat+1);} else progress(Math.min(1,prog));}
+ requestAnimationFrame(tick);
+}
+
+/* ------------------------------------------------------------------ explore */
+var insp=document.getElementById("insp");
+function usedIn(tag){return CONS.filter(function(c){return c.st.some(function(s){return s[0].split("@")[0]===tag;});}).map(function(c){return c.k+": "+c.t;});}
+function showDetail(id){
+ var h="";
+ if(!id){h='<p class="k">Explore</p><h4>Select a unit, a vessel or an instrument</h4><p>Every element on the flow sheet opens here: what a capsule does, which contract it reads, who owns it and which business lines installed it. Use Tab and Enter to move through the drawing with a keyboard.</p>';}
+ else if(id==="forge"){h='<p class="k">R-001 · the Forge</p><h4>The only place a model runs</h4><p>A person asks in plain English against one sphere. The Forge reads that sphere\'s contract, drafts a program and its tests, runs them in a sandbox, checks data access and presents the result to a named owner. When a rule or a contract changes, it regenerates and retests. It never sits in the path of routine work.</p>';}
+ else if(id.indexOf("sph:")===0){var sid=id.slice(4),s=SPH[sid],bound=CAPS.filter(function(r){return r[2]===sid;}).map(function(r){return r[0]+" "+r[1];});
+  h='<p class="k">'+(s.lv==="g"?"Group sphere · shared by every line":"Business-line sphere · unit "+UBY[s.lv].no+" "+esc(UBY[s.lv].nm))+'</p><h4><code>'+esc(s.c)+"</code>"+esc(s.full||s.n)+'</h4><p>'+esc(s.h)+'</p><dl><dt>Sources</dt><dd>'+esc(s.s)+' (they stay where they are)</dd><dt>Owner</dt><dd>'+esc(s.o)+'</dd><dt>Capsules</dt><dd>'+esc(bound.join(" · ")||"none yet")+"</dd></dl>";}
+ else if(id.indexOf("unit:")===0){var u=UBY[id.slice(5)];
+  var inst=CAPS.filter(function(r){return r[4].indexOf(u.id)>=0;}).length;
+  h='<p class="k">Unit '+u.no+(u.acq?" · tie-in, acquired 2026":"")+'</p><h4>'+esc(u.full)+'</h4><p>'+esc(u.d)+'</p><dl><dt>Countries</dt><dd>'+esc(u.ct)+'</dd><dt>Runs on</dt><dd>'+esc(u.lg.join(" · "))+'</dd><dt>Own spheres</dt><dd>'+esc(u.sp.map(function(s){return SPH[s].c;}).join(" · ")||"none: its systems map to group contracts")+'</dd><dt>Installs</dt><dd>'+inst+" capsules from the Exchange</dd></dl>";}
+ else {var t=id.split("@")[0],c=CAP[t],at=id.split("@")[1];
+  h='<p class="k">'+esc(c.tag)+" · "+esc(c.k)+(at?" · installed in "+esc(UBY[at].nm):"")+'</p><h4><code>'+esc(c.tag)+"</code>"+esc(c.nm)+'</h4><p>'+esc(c.w)+'</p><dl><dt>Contract</dt><dd>'+esc(SPH[c.sp].c)+" ("+esc(SPH[c.sp].full||SPH[c.sp].n)+' sphere)</dd><dt>Owner</dt><dd>'+esc(c.ow)+'</dd><dt>Tests</dt><dd>'+c.t+"/"+c.t+' passed · golden, edge, permission</dd><dt>Run time</dt><dd>plain code, 0 model calls'+(t==="EX-101"?", one declared local model for reading documents":"")+'</dd><dt>Installed by</dt><dd>'+esc(c.us.map(unitName).join(" · "))+'</dd>'+(usedIn(t).length?'<dt>Used in</dt><dd>'+esc(usedIn(t).join(" · "))+"</dd>":"")+(t==="RC-701"?'<dt>Parameters</dt><dd>regime per install: EU dual-use list, US EAR, national lists</dd>':"")+"</dl>";}
+ insp.innerHTML=dots(h);
+}
+function bindSvg(){
+ svg.querySelectorAll("[data-id]").forEach(function(el){
+  function pick(){if(sel){var o=svg.querySelector('[data-id="'+sel+'"]');if(o)o.classList.remove("sel");}sel=el.getAttribute("data-id");el.classList.add("sel");showDetail(sel);}
+  el.addEventListener("click",function(e){e.stopPropagation();pick();});
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
+ });
+ if(sel){var o=svg.querySelector('[data-id="'+sel+'"]');if(o)o.classList.add("sel");}
+}
+
+/* ------------------------------------------------------------------ sheet 04 lists */
+function eqList(){
+ function li(id){var s=SPH[id];return '<li><span class="c">'+esc(s.c)+'<small>'+(s.lv==="g"?"group":"unit "+UBY[s.lv].no)+'</small></span><span class="x"><b>'+esc(s.full||s.n)+'</b><span>'+esc(s.h)+'</span><em>'+esc(s.s)+" · owner: "+esc(s.o)+"</em></span></li>";}
+ var line=Object.keys(SPH).filter(function(k){return SPH[k].lv!=="g";});
+ document.getElementById("eqlist").innerHTML='<div class="blk"><p class="k">Equipment list · group spheres</p><h3>Seven drums on the main header</h3><ul class="eq">'+GROUP.map(li).join("")+'</ul></div><div class="blk"><p class="k">Equipment list · business-line spheres</p><h3>Nine vessels inside the units</h3><ul class="eq">'+line.map(li).join("")+"</ul></div>";
+}
+function index(){
+ var groups=[["Installed by all five lines",function(c){return c.us.length===5;}],["Shared by two to four lines",function(c){return c.us.length>1&&c.us.length<5;}],["Used by one line",function(c){return c.us.length===1;}]];
+ var h='<p class="k">Instrument index · capsules, grouped by who installs them</p><h3>Twenty-two capsules, each with an owner and a test suite</h3>';
+ groups.forEach(function(gr){var list=CAPS.map(function(r){return CAP[r[0]];}).filter(gr[1]);
+  h+='<p class="grp">'+esc(gr[0])+" · "+list.length+'</p><table class="ii"><thead><tr><th>Tag</th><th>Capsule</th><th>Kind</th><th>Contract</th><th>Owner</th><th>Installed by unit</th></tr></thead><tbody>';
+  list.forEach(function(c){h+='<tr><td class="tg">'+c.tag+'</td><td class="nm">'+esc(c.nm)+"<small>"+esc(c.w)+'</small><span class="meta">'+esc(c.k)+" · "+esc(SPH[c.sp].c)+" · "+esc(c.ow)+'</span></td><td class="dk">'+esc(c.k)+'</td><td class="ct dk">'+esc(SPH[c.sp].c)+'</td><td class="dk">'+esc(c.ow)+'</td><td><div class="us" aria-label="Installed by '+esc(c.us.map(unitName).join(", "))+'">'+ALL.map(function(u){return '<span class="'+(c.us.indexOf(u)>=0?"on":"")+'">'+UBY[u].no+"</span>";}).join("")+"</div></td></tr>";});
+  h+="</tbody></table>";});
+ document.getElementById("index").innerHTML=h;
+ document.getElementById("cons").innerHTML=CONS.map(function(c){return '<div class="con"><p class="k">'+esc(c.k)+'</p><h3>'+esc(c.t)+'</h3><p class="l">'+esc(c.l)+'</p><ol class="steps">'+c.st.map(function(s){var t=s[0].split("@")[0];return "<li>"+(t==="SRC"?"":"<span><code>"+esc(t)+"</code> ")+esc(s[1])+(t==="SRC"?"":"</span>")+"</li>";}).join("")+'<li class="dp">'+esc(c.dp[0])+" "+esc(c.dp[1])+"</li></ol></div>";}).join("");
+}
+
+/* ------------------------------------------------------------------ theme, layout, init */
+document.getElementById("theme").addEventListener("click",function(){
+ var r=document.documentElement,cur=r.getAttribute("data-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ r.setAttribute("data-theme",cur==="dark"?"light":"dark");
+});
+var mq=window.matchMedia("(max-width: 720px)"),lastP=mq.matches;
+function onMq(){if(mq.matches!==lastP){lastP=mq.matches;build();}}
+if(mq.addEventListener)mq.addEventListener("change",onMq);else mq.addListener(onMq);
+function onRM(){if(RM.matches){setPlay(false);}applyBeat();}
+if(RM.addEventListener)RM.addEventListener("change",onRM);
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;});},{threshold:.25}).observe(document.getElementById("stage"));}else visible=true;
+eqList();index();showDetail(null);build();
+if(RM.matches)setPlay(false);else{playBtn.textContent="Pause";}
+requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>

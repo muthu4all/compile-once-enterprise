@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Higher Education</title>
+<meta name="description" content="A multi-campus university system on the Compile-Once Enterprise: campuses in three countries, an online school, research institutes, housing and international recruitment, drawn as a campus map that becomes one timetable. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/higher-education/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Higher Education">
+<meta property="og:description" content="A multi-campus university system on the Compile-Once Enterprise: campuses in three countries, an online school, research institutes, housing and international recruitment, drawn as a campus map that becomes one timetable. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/higher-education/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/higher-education/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,500..600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&display=swap">
+<style>
+/* Visual world: a university's printed campus map that folds into one timetable.
+   Indigo = group spheres (rows every line shares). Teal = a business line's own sphere.
+   Marigold = capsules, drawn as stamped credit badges. Red = today's pain. Green = a person decides / approved. */
+:root{
+  --bg:#eef0f5; --paper:#ffffff; --paper2:#f6f7fa; --ink:#161c2e; --ink2:#394157; --ink3:#5a6379;
+  --line:#cdd2de; --line2:#e2e5ed;
+  --ind:#3b3a98; --indsoft:rgba(59,58,152,.09); --indfill:#e3e3f5; --indfill2:#d8d8f0;
+  --teal:#0a6f6b; --tealsoft:rgba(10,111,107,.09); --tealfill:#d9eeec;
+  --gold:#7d5200; --goldfill:#f2b640; --goldsoft:rgba(242,182,64,.24); --ongold:#2a1b00;
+  --red:#b3302a; --redsoft:rgba(179,48,42,.08); --redfill:#fbe6e3;
+  --ok:#1f7344; --oksoft:rgba(31,115,68,.10);
+  --lawn:#d7e6cf; --bldg:#c5cad6; --bldgline:#848ca0; --path:#f6f4ec;
+  --mapbg:#f3f5ef;
+  --cta-bg:#1b1e3d; --cta-ink:#f4f4fb; --cta-mut:#c9cbe4; --cta-dim:#9a9dc0;
+  --shadow:rgba(22,28,46,.07);
+  --f-disp:"Literata",Georgia,"Times New Roman",serif;
+  --f-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"Atkinson Hyperlegible Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1120; --paper:#151a2c; --paper2:#1a2035; --ink:#eaecf5; --ink2:#c2c7d8; --ink3:#949bb2;
+    --line:#2e3552; --line2:#222842;
+    --ind:#aeabff; --indsoft:rgba(174,171,255,.12); --indfill:#24264a; --indfill2:#2b2d57;
+    --teal:#56d3c7; --tealsoft:rgba(86,211,199,.11); --tealfill:#163535;
+    --gold:#f5c862; --goldfill:#f0b43c; --goldsoft:rgba(240,180,60,.16); --ongold:#231600;
+    --red:#ff8073; --redsoft:rgba(255,128,115,.11); --redfill:#3a1d1f;
+    --ok:#72d6a0; --oksoft:rgba(114,214,160,.12);
+    --lawn:#1b2d20; --bldg:#2c3349; --bldgline:#66708f; --path:#20263a;
+    --mapbg:#121626;
+    --cta-bg:#232a56; --cta-ink:#f2f3fb; --cta-mut:#c3c6e2; --cta-dim:#9599bd;
+    --shadow:rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1120; --paper:#151a2c; --paper2:#1a2035; --ink:#eaecf5; --ink2:#c2c7d8; --ink3:#949bb2;
+  --line:#2e3552; --line2:#222842;
+  --ind:#aeabff; --indsoft:rgba(174,171,255,.12); --indfill:#24264a; --indfill2:#2b2d57;
+  --teal:#56d3c7; --tealsoft:rgba(86,211,199,.11); --tealfill:#163535;
+  --gold:#f5c862; --goldfill:#f0b43c; --goldsoft:rgba(240,180,60,.16); --ongold:#231600;
+  --red:#ff8073; --redsoft:rgba(255,128,115,.11); --redfill:#3a1d1f;
+  --ok:#72d6a0; --oksoft:rgba(114,214,160,.12);
+  --lawn:#1b2d20; --bldg:#2c3349; --bldgline:#66708f; --path:#20263a;
+  --mapbg:#121626;
+  --cta-bg:#232a56; --cta-ink:#f2f3fb; --cta-mut:#c3c6e2; --cta-dim:#9599bd;
+  --shadow:rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 8px}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--ind)}
+:focus-visible{outline:3px solid var(--ind);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--f-mono)}
+code,.cid{font-family:var(--f-mono);font-size:.86em;background:var(--indsoft);color:var(--ind);padding:.05em .4em;border-radius:5px;white-space:nowrap}
+.cid.t{background:var(--tealsoft);color:var(--teal)}
+sup{font-size:.62em;line-height:0;font-family:var(--f-mono);color:var(--ink3)}
+sup a{color:inherit;text-decoration:none}
+.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:0 0 14px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:650;letter-spacing:-.012em;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.14;max-width:22ch}
+.lede{font-size:18.5px;color:var(--ink2);max-width:64ch}
+section.block{padding:72px 0 8px}
+.sechead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-bottom:30px}
+.sechead p{margin:0}
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:16px}
+.brand span{font-weight:400;color:var(--ink3)}
+.themebtn{font:500 14px var(--f-mono);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;flex:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;padding:60px 0 30px;align-items:start}
+.hero h1{font-size:clamp(34px,4.6vw,60px);line-height:1.08;margin-bottom:26px}
+.hero h1 .mark{background:linear-gradient(transparent 62%, var(--goldsoft) 62%, var(--goldsoft) 94%, transparent 94%);font-style:italic;font-weight:600}
+.hero p{color:var(--ink2);margin:0 0 16px;max-width:62ch}
+.credit{font-size:15.5px;color:var(--ink2)}
+.credit b{color:var(--ink)}
+.fict{font-size:14.5px;color:var(--ink3);border-left:3px solid var(--goldfill);padding:2px 0 2px 12px}
+.planner{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px var(--shadow);overflow:hidden}
+.planner .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 20px 12px;border-bottom:2px solid var(--ink)}
+.planner .ph b{font-family:var(--f-disp);font-size:21px;font-weight:650}
+.planner .ph span{font-family:var(--f-mono);font-size:12px;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.terms span{padding:6px 12px;border-bottom:1px solid var(--line)}
+.terms span:nth-child(1){background:var(--indsoft);color:var(--ind)}
+.terms span:nth-child(2){background:var(--tealsoft);color:var(--teal)}
+.terms span:nth-child(3){background:var(--goldsoft);color:var(--gold)}
+.prow{display:grid;grid-template-columns:132px minmax(0,1fr);border-bottom:1px solid var(--line2)}
+.prow:last-child{border-bottom:0}
+.prow .d{padding:14px 12px 14px 20px;border-right:1px solid var(--line);font-family:var(--f-mono);font-weight:600;font-size:15px;color:var(--ink);line-height:1.35}
+.prow .d small{display:block;font-weight:400;font-size:12px;color:var(--ink3);margin-top:3px}
+.prow .t{padding:14px 18px;font-size:15.5px;color:var(--ink2);line-height:1.5}
+.answer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 30px;align-items:center;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ind);border-radius:12px;padding:22px 26px;margin:6px 0 0}
+.answer .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.12em;color:var(--ind);text-transform:uppercase}
+.answer p{margin:0;color:var(--ink2)}
+.answer .line{font-family:var(--f-disp);font-size:24px;font-weight:650;white-space:nowrap}
+.answer .line em{color:var(--ind);font-style:normal}
+.answer .line i{color:var(--teal);font-style:normal}
+/* group map: a campus quad */
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"lon chi mel onl" "res yard yard hos" "liv rec par bri";gap:14px;background:var(--mapbg);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.bld{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:14px 16px 16px;min-width:0;position:relative}
+.bld .no{position:absolute;top:-12px;left:12px;font:600 12px var(--f-mono);background:var(--ink);color:var(--paper);border-radius:999px;padding:2px 9px}
+.bld h3{font-size:20px;line-height:1.2;margin:6px 0 4px}
+.bld .meta{font:500 13px var(--f-mono);color:var(--teal);margin-bottom:8px;letter-spacing:.02em}
+.bld p{margin:0 0 10px;font-size:15px;color:var(--ink2);line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:500 12px var(--f-mono);color:var(--ink2);background:var(--paper2);border:1px solid var(--line);border-radius:4px;padding:2px 7px}
+.bld.join{border-style:dashed;border-color:var(--gold);background:var(--paper)}
+.bld.join .no{background:var(--goldfill);color:var(--ongold)}
+.bld.partners{border:2px solid var(--line);background:var(--paper2)}
+.bld.partners .no{background:var(--ink3)}
+.yard{grid-area:yard;background:var(--lawn);border-radius:12px;padding:20px 22px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.yard h3{font-size:22px}
+.yard .k{font:600 12.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14.5px;font-weight:500}
+.yard .q{font-family:var(--f-disp);font-style:italic;font-size:18px;line-height:1.4;margin:0;color:var(--ink)}
+.yard .q small{display:block;font:400 13.5px var(--f-body);font-style:normal;color:var(--ink2);margin-top:6px}
+/* stage */
+.stagebox{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px var(--shadow);padding:18px 18px 16px}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start;margin-bottom:14px}
+.cap .n{font:600 12.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ind)}
+.cap h3{font-size:24px;line-height:1.2;margin:4px 0 6px}
+.cap p{margin:0;color:var(--ink2);font-size:16px;max-width:78ch;min-height:3.2em}
+.ctrl{display:flex;gap:8px;align-items:center}
+.ctrl button{font:600 14px var(--f-body);background:var(--paper2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-width:44px;min-height:40px}
+.ctrl button.play{background:var(--ink);color:var(--paper);border-color:var(--ink);min-width:92px}
+.canvaswrap{position:relative;outline:none;border-radius:10px}
+canvas#stage{display:block;width:100%;touch-action:manipulation}
+.beats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px 6px;margin-top:14px}
+.beats button{font:500 13px var(--f-body);text-align:left;background:transparent;color:var(--ink3);border:0;border-top:3px solid var(--line);padding:8px 2px 2px;cursor:pointer;line-height:1.3;min-width:0}
+.beats button b{display:block;font:600 12px var(--f-mono);color:inherit}
+.beats button[aria-current="step"]{color:var(--ink);border-top-color:var(--ind)}
+.beats button.done{border-top-color:var(--indfill2)}
+.detail{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 22px;font-size:15.5px;min-height:76px}
+.detail .dk{font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.detail .dv{color:var(--ink2)}
+.detail .dv b{color:var(--ink)}
+.detail .dv .row{margin:2px 0}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:2px solid var(--ink)}
+.pain{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 22px;padding:24px 0;border-bottom:1px solid var(--line);min-width:0}
+.pain .fig{font-family:var(--f-disp);font-weight:650;font-size:30px;line-height:1.05;color:var(--ind)}
+.pain .fig small{display:block;font:600 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:8px}
+.pain h3{font-size:21px;line-height:1.25;margin:0 0 6px}
+.pain p{margin:0 0 10px;font-size:16px;color:var(--ink2)}
+.pain .with{border-left:3px solid var(--teal);padding:2px 0 2px 12px;color:var(--ink);font-size:15.5px;margin:0}
+.pain .with b{color:var(--teal)}
+/* compile-once registry */
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-bottom:34px}
+.regcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.regcard .rh{padding:14px 18px;border-bottom:2px solid var(--ind);display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.regcard.t .rh{border-bottom-color:var(--teal)}
+.regcard .rh b{font-family:var(--f-disp);font-size:19px}
+.regcard .rh span{font:500 12.5px var(--f-mono);color:var(--ink3)}
+.sp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:12px 18px;border-bottom:1px solid var(--line2)}
+.sp:last-child{border-bottom:0}
+.sp .nm{font-weight:700;font-size:15.5px}
+.sp .nm .cid{display:inline-block;margin-top:4px;font-size:12.5px}
+.sp .ds{font-size:14.5px;color:var(--ink2);line-height:1.5}
+.sp .ds i{font-style:normal;color:var(--ink3)}
+.cat{columns:3;column-gap:18px;margin-bottom:34px}
+.catg{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px 6px;min-width:0;break-inside:avoid;display:inline-block;width:100%;margin:0 0 18px}
+.catg h3{font-size:18.5px;margin-bottom:10px}
+.capi{border-top:1px dashed var(--line);padding:11px 0 11px}
+.capi .cn{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.capi .cn b{font:600 14.5px var(--f-mono);color:var(--ink)}
+.kind{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--goldsoft);color:var(--gold);border-radius:4px;padding:2px 6px}
+.capi p{margin:5px 0 4px;font-size:14.5px;color:var(--ink2);line-height:1.45}
+.capi .use{font-size:13.5px;color:var(--ink3)}
+.capi .use .re{white-space:nowrap;font:600 11.5px var(--f-mono);color:var(--ok);background:var(--oksoft);border-radius:4px;padding:1px 6px;margin-left:4px}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.con{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px;min-width:0}
+.con .ck{font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ind)}
+.con h3{font-size:20px;margin:6px 0 4px}
+.con .who{font-size:14px;color:var(--ink3);margin:0 0 10px}
+.con ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.con li{position:relative;padding:8px 0 8px 36px;border-top:1px solid var(--line2);font-size:14.5px;color:var(--ink2);line-height:1.45}
+.con li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--ind);color:var(--ind);font:600 12px/20px var(--f-mono);text-align:center}
+.con li b{font-family:var(--f-mono);font-size:13.5px;color:var(--ink)}
+.con li.dec::before{content:"";border-color:var(--ok);background:var(--oksoft);border-radius:3px;transform:rotate(45deg) scale(.82)}
+.con li.dec{color:var(--ink)}
+.con li.dec b{font-family:var(--f-body);color:var(--ok)}
+.con li .wk{font:600 11.5px var(--f-mono);color:var(--gold);margin-right:4px}
+/* people & edges */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;border-top:2px solid var(--ink)}
+.role{padding:20px 0;border-bottom:1px solid var(--line);min-width:0}
+.role h3{font-size:19.5px;margin-bottom:6px}
+.role p{margin:0;font-size:15.5px;color:var(--ink2)}
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.edge{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:10px;padding:16px 16px 14px;min-width:0}
+.edge h3{font-size:17.5px;line-height:1.3;margin-bottom:8px}
+.edge p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.5}
+/* CTA */
+.cta{background:var(--cta-bg);color:var(--cta-ink);border-radius:18px;padding:48px 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;margin-top:8px}
+.cta h2{color:var(--cta-ink);max-width:18ch}
+.cta p{color:var(--cta-mut)}
+.cta .btn{display:inline-block;margin-top:10px;background:var(--goldfill);color:#2a1b00;font-weight:700;font-size:17px;text-decoration:none;border-radius:10px;padding:14px 22px}
+.cta .btn:focus-visible{outline-color:var(--goldfill)}
+.cta .note{font-size:14px;color:var(--cta-dim);margin-top:14px}
+.weeks{list-style:none;margin:0;padding:0;border-left:2px solid rgba(255,255,255,.22)}
+.weeks li{position:relative;padding:0 0 18px 22px}
+.weeks li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--goldfill)}
+.weeks b{display:block;font:600 13px var(--f-mono);color:var(--goldfill);letter-spacing:.06em;text-transform:uppercase}
+.weeks span{color:var(--cta-ink);font-size:16px}
+.weeks .il{font-size:13.5px;color:var(--cta-dim);padding-left:22px}
+/* sources & footer */
+.src{columns:2;column-gap:40px;font-size:14px;color:var(--ink2);padding-left:22px;margin:0}
+.src li{break-inside:avoid;margin:0 0 9px}
+.src a{word-break:break-word}
+footer{margin-top:56px;padding:22px 0 28px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+footer p{margin:4px 0}
+@media (max-width:1060px){
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat{columns:2}
+  .cons{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:40px}
+  .sechead{grid-template-columns:minmax(0,1fr);gap:14px}
+  .answer{grid-template-columns:minmax(0,1fr)}
+  .answer .line{white-space:normal}
+  .quad{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"yard yard" "lon chi" "mel onl" "res hos" "liv rec" "par bri"}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .reg{grid-template-columns:minmax(0,1fr)}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{grid-template-columns:minmax(0,1fr);padding:34px 24px}
+  .beats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .src{columns:1}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  section.block{padding-top:56px}
+  .quad{grid-template-columns:minmax(0,1fr);grid-template-areas:"yard" "lon" "chi" "mel" "onl" "res" "hos" "liv" "rec" "par" "bri";padding:16px 12px}
+  .cat{columns:1}
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .pain{grid-template-columns:minmax(0,1fr)}
+  .pain .fig{font-size:28px}
+  .prow{grid-template-columns:108px minmax(0,1fr)}
+  .prow .d{padding-left:14px;font-size:14px}
+  .stagebox{padding:14px 10px 12px;border-radius:12px}
+  .cap{grid-template-columns:minmax(0,1fr)}
+  .cap h3{font-size:21px}
+  .cap p{font-size:15px;min-height:0}
+  .detail{grid-template-columns:minmax(0,1fr)}
+  .sp{grid-template-columns:minmax(0,1fr)}
+  .top .brand span{display:none}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<div class="top">
+  <div class="brand">The Compile-Once Enterprise <span>· Higher education · enterprise-wide concept</span></div>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="Switch colour theme">Light / dark</button>
+</div>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">Universities · three countries · planning for 2027</p>
+    <h1>New international students in the US fell 17% in fall 2025. <span class="mark">Every campus still checks the visa rules its own way.</span></h1>
+    <p>That is the Institute of International Education's fall 2025 snapshot.<sup><a href="#s1">1</a></sup> The UK shortens the Graduate route to 18 months from 1 January 2027,<sup><a href="#s2">2</a></sup> and Australia holds its planning level at 295,000 new international students for 2026 and 2027.<sup><a href="#s3">3</a></sup> A university that teaches in three countries runs three reporting clocks, three fee rules and three answers to the same question, while England's regulator models 45% of providers in deficit for 2025–26.<sup><a href="#s4">4</a></sup></p>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <p class="fict">Pellridge University is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <aside class="planner" aria-label="Dates and figures on a university planner">
+    <div class="ph"><b>On the 2027 planner</b><span>Sourced</span></div>
+    <div class="terms" aria-hidden="true"><span>Recruit</span><span>Comply</span><span>Protect</span></div>
+    <div class="prow"><div class="d">−17%<small>Fall 2025</small></div><div class="t">New international enrolment at US institutions, in the IIE snapshot.<sup><a href="#s1">1</a></sup></div></div>
+    <div class="prow"><div class="d">1 Jan 2027<small>UK</small></div><div class="t">The Graduate route falls from two years to 18 months for most graduates.<sup><a href="#s2">2</a></sup></div></div>
+    <div class="prow"><div class="d">295,000<small>Australia</small></div><div class="t">National Planning Level for new international students, held for 2027.<sup><a href="#s3">3</a></sup></div></div>
+    <div class="prow"><div class="d">26 Apr 2027<small>US</small></div><div class="t">ADA Title II web and app accessibility deadline for large public entities, after a one-year extension.<sup><a href="#s18">18</a></sup></div></div>
+    <div class="prow"><div class="d">98%<small>UK, 2026</small></div><div class="t">of higher education institutions identified a cyber breach or attack in the past year.<sup><a href="#s20">20</a></sup></div></div>
+  </aside>
+</header>
+
+<div class="answer">
+  <div class="k">The answer</div>
+  <p><b>The Compile-Once Enterprise</b> uses a large language model to build each routine rule once, as a small tested program that a named owner approves. Every campus installs it from one catalogue, with its own country's rules as parameters. At run time it is plain code, with zero model calls.</p>
+  <div class="line"><em>The LLM builds.</em> <i>Code runs.</i></div>
+</div>
+
+<section class="block" id="group" aria-labelledby="h-group">
+  <div class="sechead">
+    <div><p class="eyebrow">Meet the group</p>
+    <h2 id="h-group">Pellridge University: three countries, 120,000 students, one college joining</h2></div>
+    <p class="lede">A fictional university group built from what the largest real ones look like. Three campuses, an online school, research institutes, teaching hospitals, a housing company and recruitment offices on four continents. Each grew its own systems. The shared functions in the middle try to hold it together.</p>
+  </div>
+  <div class="quad" role="list" aria-label="Pellridge University group map">
+    <div class="bld" style="grid-area:lon" role="listitem"><span class="no">B1</span><h3>London campus</h3><div class="meta">UK · 46,000 students</div><p>The founding campus: eleven faculties, the group registry and the UK student sponsor licence.</p><div class="tags"><span>Student records (UK)</span><span>Timetabling</span><span>Attendance capture</span></div></div>
+    <div class="bld" style="grid-area:chi" role="listitem"><span class="no">B2</span><h3>Chicago campus</h3><div class="meta">US · 21,000 students</div><p>Business, engineering and nursing. Federal student aid and an F-1 programme with its own officials.</p><div class="tags"><span>Student records (US)</span><span>Financial aid</span><span>SEVIS batch link</span></div></div>
+    <div class="bld" style="grid-area:mel" role="listitem"><span class="no">B3</span><h3>Melbourne campus</h3><div class="meta">Australia · 27,000 students</div><p>Health, design and IT, with a large international intake and its own course-variation reporting.</p><div class="tags"><span>Student records (AU)</span><span>PRISMS link</span><span>Timetabling</span></div></div>
+    <div class="bld" style="grid-area:onl" role="listitem"><span class="no">B4</span><h3>Online School</h3><div class="meta">140 countries · 26,000</div><p>Degrees and short courses online. It also runs the learning platform every campus uses.</p><div class="tags"><span>Learning platform</span><span>Online admissions CRM</span><span>Proctoring</span></div></div>
+    <div class="yard" role="listitem">
+      <div class="k">Shared functions · the quad</div>
+      <div class="chips"><span>Admissions</span><span>Student finance and aid</span><span>Research office</span><span>HR, academic and professional</span><span>Finance</span><span>Estates</span><span>IT and cyber</span><span>Legal and compliance</span></div>
+      <p class="q">"Which students changed status yesterday, and what do we owe each regulator?"<small>Nobody can answer it in one place. Group legacy: a finance ERP, HR and payroll per country, research administration, a recruitment CRM.</small></p>
+    </div>
+    <div class="bld" style="grid-area:res" role="listitem"><span class="no">B5</span><h3>Research Institutes</h3><div class="meta">4 institutes · 30 funders</div><p>Climate materials, health data, ocean systems and AI policy, with collaborators in 40 countries.</p><div class="tags"><span>Research administration</span><span>Grant costing</span><span>Lab inventory</span></div></div>
+    <div class="bld" style="grid-area:hos" role="listitem"><span class="no">B6</span><h3>Teaching hospitals</h3><div class="meta">Affiliation · Ashwick Health Network</div><p>Medical and nursing students on clinical placement in three partner hospitals.</p><div class="tags"><span>Placement management</span><span>Occupational health</span></div></div>
+    <div class="bld" style="grid-area:liv" role="listitem"><span class="no">B7</span><h3>Pellridge Living</h3><div class="meta">Housing company · 15,800 beds</div><p>Owned and leased residences in all three cities, run as a separate business.</p><div class="tags"><span>Housing management</span><span>Rent ledger</span><span>Maintenance desk</span></div></div>
+    <div class="bld" style="grid-area:rec" role="listitem"><span class="no">B8</span><h3>International recruitment</h3><div class="meta">11 offices · 900 agents</div><p>Lagos, Delhi, Ho Chi Minh City, São Paulo, Dubai, Jakarta, Nairobi, Mexico City and more.</p><div class="tags"><span>Recruitment CRM</span><span>Agent portal</span><span>Offer-making tool</span></div></div>
+    <div class="bld partners" style="grid-area:par" role="listitem"><span class="no">Partners</span><h3>Outside the walls</h3><p>Visa authorities and regulators in three countries, 30 research funders, 900 agents, landlords, partner hospitals and exam boards.</p></div>
+    <div class="bld join" style="grid-area:bri" role="listitem"><span class="no">Joining</span><h3>Quillmoor College</h3><div class="meta">UK · 7,500 students · 2026–27</div><p>A specialist design and engineering college merging into the group, with its own records, finance package and HR spreadsheets. Mergers are back on the agenda: in the UK, Kent and Greenwich completed theirs in August 2026.<sup><a href="#s21">21</a></sup></p></div>
+  </div>
+</section>
+
+<section class="block" id="map" aria-labelledby="h-map">
+  <div class="sechead">
+    <div><p class="eyebrow">The signature view</p>
+    <h2 id="h-map">The campus map becomes one timetable</h2></div>
+    <p class="lede">Press play, or step through the eight beats. Click a business line, a sphere or a capsule to see what it holds.</p>
+  </div>
+  <div class="stagebox">
+    <div class="cap">
+      <div aria-live="polite"><div class="n" id="capN">Beat 1 of 8</div><h3 id="capT">Today: one question, eight answers</h3><p id="capD"></p></div>
+      <div class="ctrl"><button type="button" id="prevB" aria-label="Previous beat">&#8592;</button><button type="button" class="play" id="playB">Play</button><button type="button" id="nextB" aria-label="Next beat">&#8594;</button></div>
+    </div>
+    <div class="canvaswrap" id="cwrap" tabindex="0" aria-label="Animated timetable. Left and right arrow keys step through beats, space plays or pauses.">
+      <canvas id="stage" role="img" aria-label="Pellridge University's campuses drawn as a map, then as one timetable of shared data spheres, capsules and constellations."></canvas>
+    </div>
+    <div class="beats" id="beats"></div>
+    <div class="detail" id="detail" aria-live="polite"><div class="dk">Explore</div><div class="dv">Click a business line, a sphere or a capsule in the timetable.</div></div>
+  </div>
+</section>
+
+<section class="block" id="pains" aria-labelledby="h-pains">
+  <div class="sechead">
+    <div><p class="eyebrow">Across the whole group</p>
+    <h2 id="h-pains">What's hurting universities right now</h2></div>
+    <p class="lede">Ten pressures a vice-chancellor, a president, a CFO or a registrar will recognise. Each one lands on more than one campus and more than one shared function.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><div class="fig">45%<small>Finance</small></div><div><h3>Deficits and course closures</h3><p>England's regulator models 124 providers, about 45% of the sector, reporting a deficit in 2025–26 without further action.<sup><a href="#s4">4</a></sup> Savings get found faculty by faculty, while the same back-office rule is maintained in every campus system.</p><p class="with"><b>With Compile-Once:</b> <code>course-margin</code> and <code>fee-refund-rule</code> run on <code>finance.v9</code> and are installed by every campus, so a fix made once is made everywhere. Which courses to close stays a decision for people.</p></div></article>
+    <article class="pain"><div class="fig">−17%<small>Recruitment</small></div><div><h3>Recruitment caps and shorter post-study work</h3><p>New international enrolment in the US fell 17% in fall 2025.<sup><a href="#s1">1</a></sup> The UK cuts the Graduate route to 18 months from 1 January 2027,<sup><a href="#s2">2</a></sup> and Australia holds new students to a 295,000 planning level.<sup><a href="#s3">3</a></sup></p><p class="with"><b>With Compile-Once:</b> <code>offer-conditions</code> and <code>agent-commission</code> read their contracts, so a policy change in one country becomes a parameter change, tested once. Forecasting demand stays human judgement, helped by a model if you choose.</p></div></article>
+    <article class="pain"><div class="fig">10·21·31<small>Visa compliance</small></div><div><h3>Sponsor reporting duties</h3><p>A UK sponsor reports a withdrawal within 10 working days.<sup><a href="#s5">5</a></sup> A US school updates SEVIS within 21 days of a status change.<sup><a href="#s6">6</a></sup> An Australian provider reports through PRISMS within 31 days, or 14 for students under 18.<sup><a href="#s7">7</a></sup> Late reports put the licence at risk.</p><p class="with"><b>With Compile-Once:</b> <code>status-change-clock</code>, one capsule with three parameter sets, installed by every campus. A compliance officer still files each report.</p></div></article>
+    <article class="pain"><div class="fig">3 months<small>Student aid</small></div><div><h3>Financial aid errors</h3><p>The 2024–25 FAFSA launched three months late with a series of technical problems, and nearly three-quarters of calls to the help centre went unanswered in the first five months, the GAO found.<sup><a href="#s8">8</a></sup> Aid offices reworked packages by hand as corrected records arrived.</p><p class="with"><b>With Compile-Once:</b> <code>aid-disbursement-check</code> on <code>title-iv-aid.v5</code> re-runs every package against corrected records the same day. Professional-judgement cases go to an aid officer.</p></div></article>
+    <article class="pain"><div class="fig">15%<small>Research finance</small></div><div><h3>Indirect costs under pressure</h3><p>In February 2025 NIH tried to cap indirect costs at 15%;<sup><a href="#s9">9</a></sup> courts blocked it and the appeals court upheld the block in January 2026.<sup><a href="#s10">10</a></sup> Funders still pay overheads differently: negotiated rates, a 15% US de minimis,<sup><a href="#s11">11</a></sup> 25% flat in Horizon Europe,<sup><a href="#s12">12</a></sup> 80% of full economic cost at UKRI.<sup><a href="#s13">13</a></sup></p><p class="with"><b>With Compile-Once:</b> <code>indirect-cost-rate</code> holds each funder's rule as a parameter. When a funder changes it, the Forge regenerates and retests once.</p></div></article>
+    <article class="pain"><div class="fig">2 Dec 2025<small>Research security</small></div><div><h3>Research security and export control</h3><p>NSF has required research security training for senior and key personnel since 2 December 2025,<sup><a href="#s14">14</a></sup> and the EU adopted a Council Recommendation on research security in May 2024.<sup><a href="#s15">15</a></sup> Institutes screen collaborators, technology areas and visitors before work starts.</p><p class="with"><b>With Compile-Once:</b> <code>deemed-export-screen</code> checks projects against the lists in <code>research-sec.v2</code>. A research security officer decides every flagged case; the capsule never clears one alone.</p></div></article>
+    <article class="pain"><div class="fig">13.6%<small>Students</small></div><div><h3>Retention and wellbeing</h3><p>Of US students who started college in fall 2023, 13.6% were no longer enrolled by the spring.<sup><a href="#s16">16</a></sup> The early signals sit in different systems: attendance, the learning platform, rent arrears, a missed placement.</p><p class="with"><b>With Compile-Once:</b> <code>attendance-gap</code> raises the same signal on every campus. An adviser decides who to call and what to say; a model can help draft the message, with the adviser accountable.</p></div></article>
+    <article class="pain"><div class="fig">94%<small>Teaching</small></div><div><h3>AI and academic integrity</h3><p>HEPI's 2026 survey found 94% of UK undergraduates use generative AI to support assessed work.<sup><a href="#s17">17</a></sup> Policies differ by module, and students don't always know which applies.</p><p class="with"><b>With Compile-Once:</b> <code>ai-use-declaration-check</code> matches each submission's declaration to the module's AI-use category in <code>curriculum.v4</code>. Judging misconduct stays with academics.</p></div></article>
+    <article class="pain"><div class="fig">26 Apr 2027<small>Accessibility</small></div><div><h3>Accessibility deadlines</h3><p>The ADA Title II rule requires WCAG 2.1 AA for the web content and apps of US state and local governments, public universities included; for large entities the deadline is now 26 April 2027.<sup><a href="#s18">18</a></sup> EU public bodies have had duties under the Web Accessibility Directive since 2018.<sup><a href="#s19">19</a></sup></p><p class="with"><b>With Compile-Once:</b> <code>alt-text-gap</code> counts pages, documents and videos missing alt text or captions every night. Writing good alt text needs a person or a model, used on purpose.</p></div></article>
+    <article class="pain"><div class="fig">98%<small>Cyber</small></div><div><h3>Cyber attacks</h3><p>98% of UK higher education institutions identified a breach or attack in the past year, and 29% at least weekly.<sup><a href="#s20">20</a></sup></p><p class="with"><b>With Compile-Once:</b> routine work sends no student records to a model at run time, and <code>access-review</code> checks leavers' and movers' access across systems nightly. Detection and response stay with the security team.</p></div></article>
+  </div>
+</section>
+
+<section class="block" id="platform" aria-labelledby="h-plat">
+  <div class="sechead">
+    <div><p class="eyebrow">The group on Compile-Once</p>
+    <h2 id="h-plat">Six group spheres, nine line spheres, 24 capsules</h2></div>
+    <p class="lede">Group spheres are shared by every business line, each through one versioned contract. Each line also owns spheres only it needs. Capsules are listed by who uses them; a green mark means three or more lines install the same capsule.</p>
+  </div>
+  <div class="reg" id="reg"></div>
+  <div class="cat" id="cat"></div>
+  <p class="eyebrow" style="margin-top:8px">Three constellations that cross business lines</p>
+  <div class="cons" id="cons"></div>
+</section>
+
+<section class="block" id="people" aria-labelledby="h-people">
+  <div class="sechead">
+    <div><p class="eyebrow">The people side</p>
+    <h2 id="h-people">Registrars own contracts. Advisers keep the decisions.</h2></div>
+    <p class="lede">The software team stops rebuilding the same rule for each campus. Its work moves to owning contracts, governing the Forge and curating the Exchange. Titles for some of these roles are still settling.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><h3>Contract owners per sphere</h3><p>The Group Registrar owns <code>student.v6</code>, the Research Office owns <code>research.v7</code>, Group HR owns <code>people.v5</code>. A contract change is a planned event with tests, not a surprise in someone's spreadsheet.</p></div>
+    <div class="role"><h3>Forge governance board</h3><p>Registry, finance, research integrity, data protection, IT security and a student representative. They set what the Forge may build, which data each capsule may read, and how approvals work.</p></div>
+    <div class="role"><h3>Exchange curators</h3><p>They merge near-duplicates (three campuses asking for three refund rules), retire capsules nobody owns or uses, and publish what each capsule does in plain English.</p></div>
+    <div class="role"><h3>Forward deployed engineers</h3><p>Engineers who sit with a department, such as visa compliance in Melbourne or the aid office in Chicago, and turn its backlog into Forge requests and tests. The term comes from software firms and is spreading.</p></div>
+    <div class="role"><h3>Compliance officers and advisers</h3><p>They stand at the decision points: filing visa reports, calling a student who has gone quiet, clearing a flagged research collaborator.</p></div>
+    <div class="role"><h3>Academics</h3><p>Assessment design, misconduct cases and mitigating circumstances stay academic judgements. Capsules supply the facts; they don't decide.</p></div>
+  </div>
+</section>
+
+<section class="block" id="edges" aria-labelledby="h-edges">
+  <div class="sechead">
+    <div><p class="eyebrow">Edges, honestly</p>
+    <h2 id="h-edges">Where this gets hard at a university</h2></div>
+    <p class="lede">Compile-Once makes routine rules cheap, testable and shared. It doesn't make a university's hardest calls for it.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Judgement about students stays human</h3><p>Withdrawal, misconduct, wellbeing and sponsorship decisions change lives. Capsules prepare the facts and the deadline; a named person decides and is accountable.</p></div>
+    <div class="edge"><h3>Three regulators change rules mid-year</h3><p>Guidance is revised several times a year in each country. Every parameter set needs an owner who reads the new guidance and asks the Forge to retest.</p></div>
+    <div class="edge"><h3>Faculties guard their autonomy</h3><p>Departments resist central catalogues, often for good reasons. Local rules belong in parameters that faculties own, or the Exchange will be ignored.</p></div>
+    <div class="edge"><h3>Privacy law differs by campus</h3><p>UK GDPR, the US FERPA and Australia's Privacy Act set different limits.<sup><a href="#s22">22</a></sup> Contracts carry access rules per jurisdiction, and some reports must still cross borders.</p></div>
+    <div class="edge"><h3>Messy documents from 140 countries</h3><p>Scanned transcripts, references and personal statements need a declared small model or a person. Credential checks on unfamiliar documents stay with admissions staff.</p></div>
+  </div>
+</section>
+
+<section class="block" id="talk" aria-labelledby="h-cta">
+  <div class="cta">
+    <div>
+      <p class="eyebrow" style="color:var(--cta-dim)">For university leaders</p>
+      <h2 id="h-cta">Planning 2027 at university-group scale? Let's map your first Data Sphere.</h2>
+      <p>Start with one campus, one sphere and one contract. Build the capsules your compliance and student teams ask for most, prove one reuse on a second campus, and measure what changed.</p>
+      <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn</a>
+      <p class="note">Muthukumar Subramanian · Agentic AI Architect · linkedin.com/in/muthu4all</p>
+    </div>
+    <div>
+      <p class="eyebrow" style="color:var(--cta-dim)">An illustrative first eight weeks</p>
+      <ol class="weeks">
+        <li><b>Weeks 1–2</b><span>Pick one business line, such as one campus's international office, and one sphere. Write its contract with the registrar who owns it.</span></li>
+        <li><b>Weeks 3–6</b><span>Forge 10–20 capsules from the team's real backlog: status clocks, enrolment lookups, refund rules. Each with tests and a named owner.</span></li>
+        <li><b>Weeks 5–7</b><span>Prove one cross-line reuse: a second campus installs a capsule with its own country's rules as parameters.</span></li>
+        <li><b>Weeks 7–8</b><span>Measure run-time cost, latency, change backlog and audit readiness: how long it takes to answer a sponsor-compliance question with evidence.</span></li>
+      </ol>
+      <p class="il">Illustrative plan, not a promise of results.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sources" aria-labelledby="h-src">
+  <p class="eyebrow">Sources</p>
+  <h2 id="h-src" style="margin-bottom:22px">Where the figures come from</h2>
+  <ol class="src">
+    <li id="s1">Institute of International Education, Fall 2025 Snapshot on International Student Enrollment. <a href="https://www.iie.org/publications/fall-2025-snapshot-on-international-student-enrollment/" target="_blank" rel="noopener">iie.org</a></li>
+    <li id="s2">UK Home Office, Statement of Changes HC 1333 (14 October 2025), impact assessment: Graduate route to 18 months from 1 January 2027. <a href="https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1333-14-october-2025/autumn-2025-immigration-rules-impact-assessment-accessible-version" target="_blank" rel="noopener">gov.uk</a>; Times Higher Education. <a href="https://www.timeshighereducation.com/node/739481" target="_blank" rel="noopener">timeshighereducation.com</a></li>
+    <li id="s3">Australian Government Department of Education, A managed system for international education (National Planning Level 295,000 for 2026, held for 2027). <a href="https://www.education.gov.au/managed-system-international-education-2026" target="_blank" rel="noopener">education.gov.au</a></li>
+    <li id="s4">Office for Students, "Significant challenges continue to face higher education finances" (20 November 2025). <a href="https://www.officeforstudents.org.uk/news-blog-and-events/press-and-media/significant-challenges-continue-to-face-higher-education-finances-with-nearly-half-facing-deficits-in-2025-26/" target="_blank" rel="noopener">officeforstudents.org.uk</a></li>
+    <li id="s5">UK Home Office, Student Sponsor Guidance Document 2: sponsorship duties (reporting within 10 working days). <a href="https://assets.publishing.service.gov.uk/media/69ce5bf2d6a236570a263dac/Student_Sponsor_Guidance_Doc_2_Version_04_2026.pdf" target="_blank" rel="noopener">gov.uk (PDF)</a></li>
+    <li id="s6">U.S. Immigration and Customs Enforcement, SEVP, DSO requirements (report changes within 21 days). <a href="https://www.ice.gov/sevis/dso-requirements" target="_blank" rel="noopener">ice.gov</a></li>
+    <li id="s7">Australian Skills Quality Authority, ESOS obligations checklist 2025 (PRISMS reporting within 31 days, 14 for under-18s). <a href="https://asqa.gov.au/sites/default/files/2025-02/ESOS_Obligations_checklist_2025.pdf" target="_blank" rel="noopener">asqa.gov.au (PDF)</a></li>
+    <li id="s8">U.S. Government Accountability Office, GAO-24-107407, FAFSA rollout (24 September 2024). <a href="https://www.gao.gov/products/gao-24-107407" target="_blank" rel="noopener">gao.gov</a></li>
+    <li id="s9">NIH, NOT-OD-25-068, Supplemental Guidance on Indirect Cost Rates (7 February 2025). <a href="https://grants.nih.gov/grants/guide/notice-files/not-od-25-068.html" target="_blank" rel="noopener">grants.nih.gov</a></li>
+    <li id="s10">Holland &amp; Knight, "The NIH Proposed 15 Percent Indirect Cost Rate Cap Is Out, for Now" (January 2026, on the First Circuit ruling). <a href="https://www.hklaw.com/en/insights/publications/2026/01/the-nih-proposed-15-percent-indirect-cost-rate-cap-is-out-for-now" target="_blank" rel="noopener">hklaw.com</a></li>
+    <li id="s11">U.S. EPA, 2024 revision of 2 CFR Part 200 (de minimis indirect rate raised to 15%). <a href="https://www.epa.gov/grants/2024-revision-2-cfr-part-200" target="_blank" rel="noopener">epa.gov</a></li>
+    <li id="s12">FFG (Austrian Research Promotion Agency), Indirect costs in Horizon Europe (25% flat rate). <a href="https://www.ffg.at/en/europe/heu/legal-financial/theme_indirect-costs" target="_blank" rel="noopener">ffg.at</a></li>
+    <li id="s13">UK Research and Innovation, What costs are eligible for UKRI funding (usually 80% of full economic cost). <a href="https://www.ukri.org/apply-for-funding/develop-your-application/what-costs-are-eligible-for-ukri-funding/" target="_blank" rel="noopener">ukri.org</a></li>
+    <li id="s14">U.S. National Science Foundation, Important Notice No. 149 (research security training effective 2 December 2025). <a href="https://www.nsf.gov/notices/important/important-notice-no-149-updates-nsf-research-security/in149" target="_blank" rel="noopener">nsf.gov</a></li>
+    <li id="s15">Council of the EU, Recommendation of 23 May 2024 on enhancing research security (C/2024/3510). <a href="https://eur-lex.europa.eu/eli/C/2024/3510/oj/eng" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s16">National Student Clearinghouse, "More Than 86% of College Freshmen Return for Their Second Semester" (26 June 2025). <a href="https://www.studentclearinghouse.org/news/more-than-86-of-college-freshmen-return-for-their-second-semester/" target="_blank" rel="noopener">studentclearinghouse.org</a></li>
+    <li id="s17">Higher Education Policy Institute and Kortext, Student Generative AI Survey 2026 (HEPI Report 199). <a href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/" target="_blank" rel="noopener">hepi.ac.uk</a></li>
+    <li id="s18">U.S. Department of Justice, Extension of compliance dates, ADA Title II web and mobile accessibility, Federal Register (20 April 2026). <a href="https://www.govinfo.gov/content/pkg/FR-2026-04-20/html/2026-07663.htm" target="_blank" rel="noopener">govinfo.gov</a></li>
+    <li id="s19">Directive (EU) 2016/2102 on the accessibility of public sector websites and mobile applications. <a href="https://eur-lex.europa.eu/eli/dir/2016/2102/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s20">UK Government, Cyber security breaches survey 2025/2026: education institutions findings (30 April 2026). <a href="https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026-education-institutions-findings" target="_blank" rel="noopener">gov.uk</a></li>
+    <li id="s21">University of Kent, "Kent completes landmark 'super-university' merger with Greenwich" (August 2026). <a href="https://www.kent.ac.uk/news/uncategorized/38260/kent-completes-landmark-super-university-merger-with-greenwich" target="_blank" rel="noopener">kent.ac.uk</a></li>
+    <li id="s22">Privacy law: ICO, UK GDPR guidance <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener">ico.org.uk</a>; U.S. Department of Education, FERPA <a href="https://studentprivacy.ed.gov/ferpa" target="_blank" rel="noopener">studentprivacy.ed.gov</a>; OAIC, The Privacy Act <a href="https://www.oaic.gov.au/privacy/privacy-legislation/the-privacy-act" target="_blank" rel="noopener">oaic.gov.au</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>The Compile-Once Enterprise · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · linkedin.com/in/muthu4all</p>
+  <p>Figures marked illustrative are examples, not measurements. Pellridge University and Quillmoor College are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+/* ---------- data ---------- */
+var LINES=[
+ {id:"lon",nm:"London",full:"London campus",sub:"UK · 46k",country:"United Kingdom",size:"46,000 students",desc:"Founding campus, group registry and the UK student sponsor licence.",legacy:"Student records (UK), timetabling, attendance capture",own:"ukvi",ans:["38 to report","weekly spreadsheet"]},
+ {id:"chi",nm:"Chicago",full:"Chicago campus",sub:"US · 21k",country:"United States",size:"21,000 students",desc:"Business, engineering and nursing; federal student aid; F-1 programme.",legacy:"Student records (US), financial aid system, SEVIS batch link",own:"aid",ans:["“About 20”","SEVIS batch on Friday"]},
+ {id:"mel",nm:"Melbourne",full:"Melbourne campus",sub:"AU · 27k",country:"Australia",size:"27,000 students",desc:"Health, design and IT, with a large international intake.",legacy:"Student records (AU), PRISMS link, timetabling",own:"esos",ans:["31 or 44?","two systems disagree"]},
+ {id:"onl",nm:"Online",full:"Online School",sub:"140 countries",country:"Global",size:"26,000 students",desc:"Online degrees and short courses; runs the learning platform for every campus.",legacy:"Learning platform, online admissions CRM, proctoring",own:"lms",ans:["Not tracked","“no visas here”"]},
+ {id:"res",nm:"Research",full:"Research Institutes",sub:"4 institutes",country:"All three countries",size:"4 institutes, 30 funders",desc:"Climate materials, health data, ocean systems, AI policy.",legacy:"Research administration, grant costing, lab inventory",own:"rsec",ans:["PhD visa holders","in their own sheet"]},
+ {id:"hos",nm:"Hospitals",full:"Teaching hospitals",sub:"with Ashwick",country:"UK and Australia",size:"3 partner hospitals",desc:"Clinical placements with the Ashwick Health Network.",legacy:"Placement management, occupational health",own:"plc",ans:["“Ask the","medical school”"]},
+ {id:"liv",nm:"Housing",full:"Pellridge Living",sub:"15,800 beds",country:"All three cities",size:"15,800 beds",desc:"The group's housing company, run as a separate business.",legacy:"Housing management, rent ledger, maintenance desk",own:"resd",ans:["We find out when","the rent stops"]},
+ {id:"rec",nm:"Recruitment",full:"International recruitment",sub:"11 offices",country:"Four continents",size:"11 offices, 900 agents",desc:"Offices from Lagos to Mexico City, plus a network of agents.",legacy:"Recruitment CRM, agent portal, offer-making tool",own:"agt",ans:["The agent","hears first"]},
+ {id:"bri",nm:"Quillmoor",full:"Quillmoor College",sub:"joining · 7.5k",country:"United Kingdom",size:"7,500 students",desc:"Specialist design and engineering college merging into the group in 2026–27.",legacy:"Its own student records system, a finance package, HR spreadsheets",own:null,ans:["",""]}
+];
+var ROWS=["student","curriculum","finance","people","research","estates"];
+var SPH={
+ student:{nm:"Student",cid:"student.v6",g:1,owner:"Group Registrar",holds:"applicants, enrolments, study status, visa route, attendance summary",src:"three campus student-record systems, the recruitment CRM, the online admissions CRM"},
+ curriculum:{nm:"Curriculum",cid:"curriculum.v4",g:1,owner:"Academic Registry",holds:"programmes, modules, credits, grade schemes, each module's AI-use category",src:"curriculum management and the three student-record systems"},
+ finance:{nm:"Finance",cid:"finance.v9",g:1,owner:"Group Finance",holds:"fees, invoices, refunds, budgets, cost rates",src:"the group finance ERP, the housing rent ledger, the grant costing tool"},
+ people:{nm:"People",cid:"people.v5",g:1,owner:"Group HR",holds:"staff, contracts, payroll, right to work, system access",src:"HR and payroll systems in each country, the identity directory"},
+ research:{nm:"Research",cid:"research.v7",g:1,owner:"Research Office",holds:"awards, funders, terms, budgets by category, reporting dates",src:"research administration and funder portals"},
+ estates:{nm:"Estates",cid:"estates.v3",g:1,owner:"Group Estates",holds:"buildings, rooms, timetabled space, energy meters",src:"estates management, timetabling, building meters"},
+ ukvi:{nm:"Sponsor duties",cid:"ukvi-sponsor.v3",line:"lon",owner:"Student Compliance, London",holds:"CAS records, contact points, reporting history",src:"the UK student-record system and the sponsor reporting log"},
+ aid:{nm:"Federal aid",cid:"title-iv-aid.v5",line:"chi",owner:"Financial Aid Office, Chicago",holds:"aid packages, disbursements, verification status",src:"the financial aid system"},
+ sevis:{nm:"SEVIS records",cid:"sevis.v2",line:"chi",owner:"International Office, Chicago",holds:"F-1 and M-1 records and event history",src:"the SEVIS batch link",nogrid:1},
+ esos:{nm:"ESOS and CoE",cid:"esos.v2",line:"mel",owner:"International Compliance, Melbourne",holds:"confirmations of enrolment, course variations",src:"the PRISMS link and the AU student-record system"},
+ lms:{nm:"Learning platform",cid:"lms.v3",line:"onl",owner:"Digital Learning, Online School",holds:"courses, content, activity and accessibility metadata for every campus",src:"the learning platform"},
+ rsec:{nm:"Export and security",cid:"research-sec.v2",line:"res",owner:"Research Security Office",holds:"technology areas, control-list classifications, collaborator screening records",src:"research administration and screening logs"},
+ plc:{nm:"Placements",cid:"placements.v2",line:"hos",owner:"Clinical Education Office",holds:"placements, clearances, supervisor sign-offs",src:"placement management and occupational health"},
+ resd:{nm:"Residences",cid:"residences.v4",line:"liv",owner:"Pellridge Living",holds:"beds, tenancies, rent status, notices",src:"housing management and the rent ledger"},
+ agt:{nm:"Agents and offers",cid:"agents.v3",line:"rec",owner:"International Recruitment",holds:"agents, contracts, commission terms, offers sent",src:"the recruitment CRM and agent portal"}
+};
+var ALL=["lon","chi","mel","onl","res","hos","liv","rec","bri"];
+/* capsules: id, short label, kind, sphere, owner, desc, use (lines), grid cells [line,row,param] */
+var CAPS=[
+ {id:"status-change-clock",s:"status clock",k:"monitor",sp:"student",ow:"Student Compliance, London",d:"Lists students on a sponsored study visa whose status changed, with the date the report to that country's authority is due.",use:["lon","chi","mel","bri"],cells:[["lon","student","UK · Student route · 10 working days"],["chi","student","US · F-1, M-1 · 21 days"],["mel","student","AU · subclass 500 · 31 days, 14 if under 18"],["bri","student","UK · 10 working days"]],tests:48,grp:0},
+ {id:"enrolment-status",s:"enrolment",k:"lookup",sp:"student",ow:"Group Registry",d:"Current study status of one student, from any campus.",use:ALL,cells:[["hos","student"],["liv","student"]],tests:36,grp:0},
+ {id:"attendance-gap",s:"attendance",k:"monitor",sp:"student",ow:"Student Services",d:"Flags students with no engagement for a set number of days; the number is a parameter per campus.",use:["lon","chi","mel","onl","bri"],cells:[["onl","student"]],tests:40,grp:0},
+ {id:"ai-use-declaration-check",s:"AI-use check",k:"rules check",sp:"curriculum",ow:"Academic Quality",d:"Matches a submission's AI-use declaration to the module's category. Flags mismatches to the module leader.",use:["onl","lon","chi","mel"],cells:[["onl","curriculum"],["chi","curriculum"],["mel","curriculum"]],tests:33,grp:0},
+ {id:"alt-text-gap",s:"alt-text gap",k:"monitor",sp:"lms",ow:"Digital Accessibility",d:"Counts pages, documents and videos missing alt text or captions, per course, every night.",use:["onl","lon","chi","mel"],cells:[["onl","own"]],tests:29,grp:0},
+ {id:"fee-refund-rule",s:"fee refund",k:"calculation",sp:"finance",ow:"Student Finance",d:"Tuition liability and refund for a withdrawal date, with each campus's fee terms as parameters.",use:["lon","chi","mel","onl","bri"],cells:[["lon","finance","UK fee terms"],["mel","finance","AU fee terms"],["onl","finance","online terms"],["bri","finance","Quillmoor terms to 2028"]],tests:52,grp:0},
+ {id:"room-utilisation",s:"room use",k:"calculation",sp:"estates",ow:"Group Estates",d:"Booked versus used hours for every teaching room, by week.",use:["lon","chi","mel"],cells:[["lon","estates"],["chi","estates"],["mel","estates"]],tests:24,grp:0},
+ {id:"budget-eligibility",s:"budget rules",k:"rules check",sp:"research",ow:"Research Office",d:"Checks each budget line against the funder's allowable-cost terms.",use:["res","lon","chi","mel"],cells:[["res","research"],["lon","research"],["mel","research"]],tests:45,grp:1},
+ {id:"indirect-cost-rate",s:"indirect rate",k:"calculation",sp:"finance",ow:"Research Finance",d:"Applies the funder's overhead rule: a negotiated rate, a de minimis rate, a flat rate or a share of full economic cost.",use:["res","lon","chi","mel"],cells:[["res","finance"]],tests:38,grp:1},
+ {id:"effort-payroll-split",s:"payroll split",k:"calculation",sp:"people",ow:"Research Finance",d:"Charges research staff salaries to grants by recorded effort.",use:["res","lon","mel"],cells:[["res","people"]],tests:31,grp:1},
+ {id:"deemed-export-screen",s:"export screen",k:"rules check",sp:"rsec",ow:"Research Security Office",d:"Screens a project's technology area and collaborators against the control lists in the contract. Never clears a flag on its own.",use:["res","chi","lon"],cells:[["res","own"],["chi","research"]],tests:57,grp:1},
+ {id:"offer-conditions",s:"offer check",k:"rules check",sp:"student",ow:"Admissions",d:"Checks whether an applicant has met the conditions of an offer.",use:["rec","onl"],cells:[["rec","student"]],tests:34,grp:2},
+ {id:"transcript-verify",s:"transcript",k:"lookup",sp:"curriculum",ow:"Academic Registry",d:"Confirms an award, its date and its classification for a verified requester.",use:["lon","chi","mel","rec","bri"],cells:[["lon","curriculum"],["rec","curriculum"]],tests:27,grp:2},
+ {id:"agent-commission",s:"commission",k:"calculation",sp:"agt",ow:"International Recruitment",d:"Commission due to an agent, with clawback if the student withdraws inside the agreed window.",use:["rec"],cells:[["rec","own"]],tests:30,grp:2},
+ {id:"right-to-work-check",s:"right to work",k:"rules check",sp:"people",ow:"Group HR",d:"Checks right-to-work evidence against each country's rules, set as parameters.",use:["lon","chi","mel","hos","bri"],cells:[["lon","people","UK"],["mel","people","AU"],["hos","people"],["bri","people","UK"]],tests:44,grp:3},
+ {id:"access-review",s:"access review",k:"rules check",sp:"people",ow:"IT Security",d:"Finds leavers and movers who still hold system access, nightly.",use:ALL,cells:[["chi","people"],["onl","people"],["liv","people"],["rec","people"]],tests:26,grp:3},
+ {id:"energy-anomaly",s:"energy watch",k:"monitor",sp:"estates",ow:"Group Estates",d:"Flags buildings using more energy than their occupancy explains.",use:["liv","res","lon","chi","mel"],cells:[["liv","estates"],["res","estates"]],tests:22,grp:3},
+ {id:"course-margin",s:"course margin",k:"calculation",sp:"finance",ow:"Group Finance",d:"Contribution per programme after teaching, space and support costs.",use:["chi","lon","mel","onl"],cells:[["chi","finance"]],tests:28,grp:3},
+ {id:"tenancy-notice",s:"tenancy",k:"rules check",sp:"resd",ow:"Pellridge Living",d:"Notice period and charges when a resident leaves early, by city and contract type.",use:["liv"],cells:[["liv","own"]],tests:25,grp:4},
+ {id:"placement-clearance",s:"clearance",k:"rules check",sp:"plc",ow:"Clinical Education Office",d:"Checks a student has every clearance a placement requires before day one.",use:["hos"],cells:[["hos","own"]],tests:32,grp:4},
+ {id:"sponsor-report-draft",s:"report draft",k:"extraction",sp:"ukvi",ow:"Student Compliance, London",d:"Prepares the fields for a UK sponsor report from the CAS record. A compliance officer files it.",use:["lon","bri"],cells:[["lon","own"]],tests:23,grp:5},
+ {id:"aid-disbursement-check",s:"aid check",k:"rules check",sp:"aid",ow:"Financial Aid Office, Chicago",d:"Re-checks an aid package against corrected records before disbursement.",use:["chi"],cells:[["chi","own"]],tests:61,grp:5},
+ {id:"prisms-variation",s:"PRISMS draft",k:"extraction",sp:"esos",ow:"International Compliance, Melbourne",d:"Prepares a course-variation report for PRISMS. A compliance officer submits it.",use:["mel"],cells:[["mel","own"]],tests:21,grp:5},
+ {id:"credit-equivalence",s:"credit map",k:"rules check",sp:"curriculum",ow:"Academic Registry",d:"Maps another institution's grades and credits to the group framework. The Academic Registrar approves each mapping.",use:["bri","lon"],cells:[["bri","curriculum"]],tests:39,grp:6}
+];
+var GROUPS=["Every campus and the online school","Research and grants","Admissions and recruitment","People, estates, IT and finance","Housing and teaching hospitals","One country only","Joining the group"];
+var CONS=[
+ {id:"visa",t:"A student's visa status changes",who:"London · Student Compliance, Student Services, Pellridge Living",steps:[
+  {c:"enrolment-status",l:"lon",r:"student",o:"Status: withdrawing from week 6"},
+  {c:"attendance-gap",l:"lon",r:"student",o:"No engagement for 19 days"},
+  {c:"status-change-clock",l:"lon",r:"student",o:"UK report due in 10 working days"},
+  {c:"sponsor-report-draft",l:"lon",r:"own",o:"Report fields drafted from the CAS record"},
+  {c:"tenancy-notice",l:"liv",r:"own",o:"Residence: four weeks' notice, no penalty"},
+  {c:"fee-refund-rule",l:"lon",r:"finance",o:"Tuition liability at week 6 calculated"},
+  {dec:1,l:"lon",r:"finance",who:"Adviser and compliance officer",o:"The adviser calls the student first. The officer files the report."}]},
+ {id:"grant",t:"A research grant arrives",who:"Research Institutes · Research Office, Research Finance, HR in Melbourne",steps:[
+  {c:"budget-eligibility",l:"res",r:"research",o:"$2.4M over four years; every line allowable"},
+  {c:"indirect-cost-rate",l:"res",r:"finance",o:"Funder's overhead rule applied"},
+  {c:"deemed-export-screen",l:"res",r:"own",o:"One collaborator flagged for review"},
+  {dec:1,l:"res",r:"own",who:"Research security officer",o:"Approves with a technology control plan."},
+  {c:"right-to-work-check",l:"mel",r:"people",o:"Visiting researcher in Melbourne cleared"},
+  {c:"effort-payroll-split",l:"res",r:"people",o:"Three postdocs charged by effort"}]},
+ {id:"merge",t:"Quillmoor College joins",who:"Group Registry, Finance, HR · weeks 1 to 7",steps:[
+  {c:null,l:"bri",r:"head",o:"Quillmoor records mapped to student.v6, finance.v9 and people.v5",wk:"Wk 1–3"},
+  {c:"credit-equivalence",l:"bri",r:"curriculum",o:"Quillmoor grades mapped to group credits",wk:"Wk 4"},
+  {dec:1,l:"bri",r:"curriculum",who:"Academic Registrar",o:"Approves the credit mapping.",wk:"Wk 4"},
+  {c:"transcript-verify",l:"bri",r:"curriculum",o:"41,000 alumni records verifiable",wk:"Wk 5"},
+  {c:"status-change-clock",l:"bri",r:"student",o:"620 sponsored students, UK parameters",wk:"Wk 6"},
+  {c:"right-to-work-check",l:"bri",r:"people",o:"900 staff on the group check",wk:"Wk 6"},
+  {c:"fee-refund-rule",l:"bri",r:"finance",o:"Quillmoor fee terms kept as parameters",wk:"Wk 7"}]}
+];
+var BEATS=[
+ {t:"Today: one question, eight answers",n:"Today",d:"Each campus and business line keeps its own systems and its own copy of the rules. Asked which international students must be reported this week, each gives a different answer, on a different day.",dur:7500},
+ {t:"The map becomes one timetable",n:"Spheres",d:"Six group spheres run across every line, like a lecture every timetable shares. Each line keeps its own sphere too. Every sphere is reached only through a versioned contract, and source systems stay where they are.",dur:7500},
+ {t:"The Forge builds one capsule",n:"Forge",d:"London's Student Compliance team asks in plain English. The Forge reads student.v6, writes a small program and 48 tests, checks data access in a sandbox, and a named owner approves.",dur:10500},
+ {t:"Installed, not copied",n:"Exchange",d:"Chicago and Melbourne install the same capsule from the Capsule Exchange, with their own country's rules as parameters. Other teams install the rest of the catalogue. Every capsule has an owner and tests.",dur:9000},
+ {t:"Constellation 1: a visa status changes",n:"Visa",d:"Six capsules across three spheres and two business lines run in order as plain code. The adviser and the compliance officer decide what happens next.",dur:9000},
+ {t:"Constellation 2: a research grant arrives",n:"Grant",d:"Budget rules, the funder's overhead rule, an export-control screen and payroll run across research, finance and HR on two campuses. A research security officer decides the flagged case.",dur:9000},
+ {t:"Constellation 3: Quillmoor College joins",n:"Merger",d:"Quillmoor's systems get contracts against the group spheres. Existing capsules then run on its data, with its own terms as parameters, within weeks.",dur:10500},
+ {t:"The group, one year on",n:"Outcome",d:"One rule, one owner, many installs. Illustrative figures for a group of this size over its first twelve months.",dur:8000}
+];
+/* ---------- helpers ---------- */
+var lineIdx={};LINES.forEach(function(l,i){lineIdx[l.id]=i;});
+var capById={};CAPS.forEach(function(c){capById[c.id]=c;});
+function clamp(x,a,b){return x<a?a:x>b?b:x;}
+function ease(x){x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function rnd(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280;};}
+var lineName=function(id){return LINES[lineIdx[id]].full;};
+
+/* ---------- static sections ---------- */
+(function(){
+ var reg=document.getElementById("reg"),h1="",h2="";
+ ROWS.forEach(function(k){var s=SPH[k];h1+='<div class="sp"><div class="nm">'+esc(s.nm)+'<br><span class="cid">'+s.cid+'</span></div><div class="ds">'+esc(s.holds)+'. <i>Owner: '+esc(s.owner)+'. Sources: '+esc(s.src)+'.</i></div></div>';});
+ Object.keys(SPH).forEach(function(k){var s=SPH[k];if(s.g)return;h2+='<div class="sp"><div class="nm">'+esc(s.nm)+'<br><span class="cid t">'+s.cid+'</span></div><div class="ds">'+esc(lineName(s.line))+': '+esc(s.holds)+'. <i>Owner: '+esc(s.owner)+'.</i></div></div>';});
+ reg.innerHTML='<div class="regcard"><div class="rh"><b>Group spheres</b><span>shared by every line</span></div>'+h1+'</div><div class="regcard t"><div class="rh"><b>Business-line spheres</b><span>owned by one line</span></div>'+h2+'</div>';
+ var cat=document.getElementById("cat"),out="";
+ GROUPS.forEach(function(g,gi){
+  out+='<div class="catg"><h3>'+esc(g)+'</h3>';
+  CAPS.forEach(function(c){if(c.grp!==gi)return;var n=c.use.length;
+   var who=n===ALL.length?"every business line":c.use.map(function(u){return LINES[lineIdx[u]].nm;}).join(", ");
+   out+='<div class="capi"><div class="cn"><b>'+c.id+'</b><span class="kind">'+c.k+'</span><span class="cid'+(SPH[c.sp].g?'':' t')+'">'+SPH[c.sp].cid+'</span></div><p>'+esc(c.d)+'</p><div class="use">Used by '+esc(who)+(n>=3?'<span class="re">reused · '+n+' lines</span>':'')+'</div></div>';});
+  out+='</div>';});
+ cat.innerHTML=out;
+ var cons=document.getElementById("cons"),o2="";
+ CONS.forEach(function(c,i){o2+='<div class="con"><div class="ck">Constellation '+(i+1)+'</div><h3>'+esc(c.t)+'</h3><p class="who">'+esc(c.who)+'</p><ol>';
+  c.steps.forEach(function(s){
+   if(s.dec)o2+='<li class="dec">'+(s.wk?'<span class="wk">'+s.wk+'</span>':'')+'<b>A person decides · '+esc(s.who)+'.</b> '+esc(s.o)+'</li>';
+   else o2+='<li>'+(s.wk?'<span class="wk">'+s.wk+'</span>':'')+(s.c?'<b>'+s.c+'</b> → ':'<b>contracts mapped</b> → ')+esc(s.o)+'</li>';});
+  o2+='</ol></div>';});
+ cons.innerHTML=o2;
+})();
+
+/* ---------- stage ---------- */
+var cv=document.getElementById("stage"),ctx=cv.getContext("2d"),cwrap=document.getElementById("cwrap");
+var C={},FD="Georgia,serif",FB="sans-serif",FM="monospace";
+var TOK=["bg","paper","paper2","ink","ink2","ink3","line","line2","ind","indsoft","indfill","indfill2","teal","tealsoft","tealfill","gold","goldfill","goldsoft","ongold","red","redsoft","redfill","ok","oksoft","lawn","bldg","bldgline","path","mapbg"];
+function readTok(){var cs=getComputedStyle(root);TOK.forEach(function(k){C[k]=cs.getPropertyValue("--"+k).trim();});
+ FD=cs.getPropertyValue("--f-disp").trim();FB=cs.getPropertyValue("--f-body").trim();FM=cs.getPropertyValue("--f-mono").trim();}
+var L={},dpr=1,hits=[];
+function layout(){
+ var W=Math.max(300,Math.floor(cwrap.clientWidth));var P=W<900;L={W:W,P:P};
+ if(!P){L.gut=176;L.headH=58;L.rowTop=68;L.rowH=40;L.rowGap=4;L.ownTop=L.rowTop+6*(L.rowH+L.rowGap)+12;L.ownH=78;L.gridH=L.ownTop+L.ownH;L.stripY=L.gridH+24;L.stripH=258;}
+ else{L.headW=W<420?92:118;L.ownW=clamp(Math.round(W*.25),86,170);L.topH=118;L.colW=(W-L.headW-L.ownW-8)/6;L.rowArea=9*37;L.gridH=L.topH+L.rowArea;L.stripY=L.gridH+22;L.stripH=W<420?418:380;}
+ L.H=L.stripY+L.stripH;
+ dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(L.H*dpr);cv.style.height=L.H+"px";
+ buildMap();
+}
+/* grid cells */
+function cell(li,row,m){
+ var R;
+ if(!L.P){var cw=(L.W-L.gut)/(8+m),x=L.gut+li*cw,w=li===8?cw*m:cw,y,h;
+  if(row==="head"){y=0;h=L.headH;}else if(row==="own"){y=L.ownTop;h=L.ownH;}else{var k=ROWS.indexOf(row);y=L.rowTop+k*(L.rowH+L.rowGap);h=L.rowH;}
+  R={x:x+2,y:y,w:Math.max(0,w-4),h:h};}
+ else{var rh=L.rowArea/(8+m),yy=L.topH+li*rh,hh=li===8?rh*m:rh,xx,ww;
+  if(row==="head"){xx=0;ww=L.headW-6;}else if(row==="own"){xx=L.headW+6*L.colW+8;ww=L.ownW;}else{var kk=ROWS.indexOf(row);xx=L.headW+kk*L.colW;ww=L.colW;}
+  R={x:xx+1,y:yy+2,w:Math.max(0,ww-2),h:Math.max(0,hh-4)};}
+ return R;
+}
+var CELLROWS=["head"].concat(ROWS).concat(["own"]);
+/* campus map */
+var MAP=[];
+function buildMap(){
+ MAP=[];var cols=L.P?2:4,rows=L.P?4:2,gap=L.P?10:14;
+ var iw=(L.W-gap*(cols-1))/cols,ih=(L.gridH-gap*(rows-1))/rows;
+ var slots=[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]];
+ for(var i=0;i<8;i++){
+  var cx=i%cols,cy=Math.floor(i/cols),r=rnd(17+i*31);
+  var ins={x:cx*(iw+gap),y:cy*(ih+gap),w:iw,h:ih};
+  var th=L.P?26:34,cb=L.P?34:44;
+  var A={x:ins.x+10,y:ins.y+th+4,w:ins.w-20,h:ins.h-th-cb-10};
+  var lw=A.w/3,lh=A.h/3,perm=slots.slice();
+  for(var j=perm.length-1;j>0;j--){var q=Math.floor(r()*(j+1));var t=perm[j];perm[j]=perm[q];perm[q]=t;}
+  var id=LINES[i].id,b=[];
+  for(var k=0;k<8;k++){var s=perm[k],sw=.5+r()*.38,sh=.42+r()*.4;
+   if(id==="liv"){sw=.86;sh=.34+r()*.12;} if(id==="rec"){sw=.32+r()*.14;sh=.42+r()*.18;} if(id==="res"){sw=.7+r()*.22;sh=.6+r()*.25;} if(id==="hos"&&k===0){sw=.95;sh=.9;}
+   var w=lw*sw,h=lh*sh,jx=(r()-.5)*lw*(1-sw)*.7,jy=(r()-.5)*lh*(1-sh)*.7;
+   b.push({x:A.x+s[0]*lw+(lw-w)/2+jx,y:A.y+s[1]*lh+(lh-h)/2+jy,w:w,h:h});}
+  MAP.push({ins:ins,A:A,b:b,quad:{x:A.x+lw*1.06,y:A.y+lh*1.08,w:lw*.88,h:lh*.84},th:th,cb:cb});
+ }
+}
+/* ---------- state ---------- */
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var beat=0,prog=0,playing=false,last=0,sel=null,hov=null,started=false;
+function mergeM(){return beat<6?0:beat===6?ease(seg(prog,0,.2)):1;}
+/* ---------- drawing primitives ---------- */
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function F(sz,w,fam){return (w||400)+" "+sz+"px "+(fam||FB);}
+function fit(t,maxW,sz,w,fam,min){ctx.font=F(sz,w,fam);while(sz>min&&ctx.measureText(t).width>maxW){sz-=.5;ctx.font=F(sz,w,fam);}return sz;}
+function wrap(t,maxW){var ws=String(t).split(" "),out=[],cur="";for(var i=0;i<ws.length;i++){var tr=cur?cur+" "+ws[i]:ws[i];if(ctx.measureText(tr).width>maxW&&cur){out.push(cur);cur=ws[i];}else cur=tr;}if(cur)out.push(cur);return out;}
+function text(t,x,y,maxW,lh,maxL){var ls=wrap(t,maxW);if(maxL&&ls.length>maxL){ls=ls.slice(0,maxL);ls[maxL-1]=ls[maxL-1].replace(/\s*\S*$/,"")+"…";}for(var i=0;i<ls.length;i++)ctx.fillText(ls[i],x,y+i*lh);return ls.length*lh;}
+function tick(x,y,s,col){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+s*.35,y+s*.35);ctx.lineTo(x+s,y-s*.4);ctx.stroke();ctx.restore();}
+function hit(r,o){hits.push({x:r.x,y:r.y,w:r.w,h:r.h,o:o});}
+/* capsule stamp */
+function pill(c,r,alpha,scale,dim,ring){
+ var cxp=r.x+r.w/2,cyp=r.y+r.h/2;ctx.save();ctx.globalAlpha=alpha*(dim?.25:1);ctx.translate(cxp,cyp);ctx.scale(scale,scale);
+ var small=L.P&&r.w<70;
+ if(small){var rad=Math.min(9.5,r.h/2-2);ctx.beginPath();ctx.arc(0,0,rad,0,7);ctx.fillStyle=C.goldfill;ctx.fill();ctx.setLineDash([2,2]);ctx.strokeStyle=C.ongold;ctx.globalAlpha*=.6;ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,rad-2.5,0,7);ctx.stroke();ctx.setLineDash([]);
+  if(ring){ctx.globalAlpha=alpha;ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,rad+4,0,7);ctx.stroke();}
+  ctx.restore();hit({x:cxp-rad-3,y:cyp-rad-3,w:2*rad+6,h:2*rad+6},{t:"cap",id:c.id});return;}
+ var sz=fit(c.s,r.w-22,L.P?11.5:12.5,700,FB,10.5);var tw=ctx.measureText(c.s).width,pw=Math.min(r.w-6,tw+20),ph=L.P?20:23;
+ rr(-pw/2,-ph/2,pw,ph,5);ctx.fillStyle=C.goldfill;ctx.fill();
+ ctx.setLineDash([2.5,2]);ctx.strokeStyle=C.ongold;ctx.lineWidth=1;ctx.globalAlpha*=.45;rr(-pw/2+2.5,-ph/2+2.5,pw-5,ph-5,3);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=alpha*(dim?.25:1);
+ ctx.fillStyle=C.ongold;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(c.s,0,.5);
+ if(ring){ctx.globalAlpha=alpha;ctx.strokeStyle=C.ink;ctx.lineWidth=2;rr(-pw/2-4,-ph/2-4,pw+8,ph+8,8);ctx.stroke();}
+ ctx.restore();hit({x:cxp-pw/2,y:cyp-ph/2,w:pw,h:ph},{t:"cap",id:c.id});
+}
+/* ---------- grid scene ---------- */
+function badgeState(c,ci,li,row){
+ var id=c.id,a=0,s=1,dim=false;
+ if(beat<2)return null;
+ if(beat===2){if(id==="status-change-clock"&&li==="lon"){var e=ease(seg(prog,.84,.94));if(e<=0)return null;return{a:e,s:1+.7*(1-e),dim:false};}return null;}
+ if(li==="bri"){
+  if(beat<6)return null;
+  if(beat===6){var st=null;CONS[2].steps.forEach(function(sx,i){if(sx.c===id&&sx.l==="bri")st=i;});var t0=st===null?.85:stepTime(2,st);var e2=ease(seg(prog,t0,t0+.06));if(e2<=0)return null;return{a:e2,s:1+.6*(1-e2),dim:false};}
+  return{a:1,s:1,dim:false};}
+ if(beat===3){
+  if(id==="status-change-clock"){if(li==="lon")return{a:1,s:1};var o=li==="chi"?.06:.16;var e3=ease(seg(prog,o,o+.1));if(e3<=0)return null;return{a:e3,s:1+.6*(1-e3)};}
+  var o2=.36+(ci%24)/24*.48;var e4=ease(seg(prog,o2,o2+.07));if(e4<=0)return null;return{a:e4,s:1+.5*(1-e4)};}
+ if(beat>=4&&beat<=6){var con=CONS[beat-4],on=false;con.steps.forEach(function(sx){if(sx.c===id&&sx.l===li)on=true;});return{a:1,s:1,dim:!on};}
+ return{a:1,s:1,dim:false};
+}
+function stepTime(ci,i){var n=CONS[ci].steps.length,a=ci===2?.26:.08,b=ci===2?.86:.78;return a+(b-a)*(i/(n-1||1));}
+function drawGrid(k,labA){
+ var m=mergeM(),P=L.P;
+ /* band backgrounds and labels */
+ ctx.save();ctx.globalAlpha=labA;
+ if(!P){
+  ctx.font=F(12,600,FM);ctx.fillStyle=C.ink3;ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  ctx.fillText("BUSINESS LINES →",0,24);ctx.font=F(12,600,FM);ctx.fillStyle=C.ind;ctx.fillText("GROUP SPHERES",0,L.rowTop-8+0);
+  ROWS.forEach(function(rk,i){var y=L.rowTop+i*(L.rowH+L.rowGap);var bw=L.W-L.gut;
+   ctx.fillStyle=i%2?C.indfill2:C.indfill;rr(L.gut-6,y,bw+6,L.rowH,6);ctx.fill();
+   ctx.fillStyle=C.ind;ctx.fillRect(L.gut-6,y+6,3,L.rowH-12);
+   var sp=SPH[rk],r={x:0,y:y,w:L.gut-10,h:L.rowH};
+   ctx.font=F(15,700);ctx.fillStyle=C.ink;ctx.textBaseline="alphabetic";ctx.fillText(sp.nm,0,y+17);
+   ctx.font=F(12,500,FM);ctx.fillStyle=C.ind;ctx.fillText(sp.cid,0,y+34);
+   if(labA>.5)hit(r,{t:"sph",id:rk});});
+  ctx.textBaseline="alphabetic";ctx.font=F(12,600,FM);ctx.fillStyle=C.teal;ctx.fillText("LINE SPHERES",0,L.ownTop+18);
+  ctx.font=F(13.5,400);ctx.fillStyle=C.ink3;text("each owned by one business line",0,L.ownTop+38,L.gut-20,17,2);
+ }else{
+  ROWS.forEach(function(rk,i){var x=L.headW+i*L.colW;ctx.fillStyle=i%2?C.indfill2:C.indfill;rr(x+1,L.topH-6,L.colW-2,L.rowArea*(8+m)/9+6,5);ctx.fill();
+   var sp=SPH[rk];ctx.save();ctx.translate(x+L.colW/2,L.topH-12);ctx.rotate(-Math.PI/2);ctx.textAlign="left";ctx.textBaseline="middle";
+   ctx.font=F(13,700);ctx.fillStyle=C.ink;ctx.fillText(sp.nm,0,0);ctx.restore();
+   if(labA>.5)hit({x:x,y:0,w:L.colW,h:L.topH},{t:"sph",id:rk});});
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";ctx.font=F(11,600,FM);ctx.fillStyle=C.ind;text("GROUP SPHERES →",0,L.topH-44,L.headW-4,14,2);
+  ctx.fillStyle=C.teal;ctx.font=F(11,600,FM);var ox=L.headW+6*L.colW+8;text("LINE SPHERE",ox,L.topH-30,L.ownW,14,2);
+ }
+ ctx.restore();
+ /* cells: morph from buildings */
+ var n=8+(m>0?1:0);
+ for(var li=0;li<n;li++){
+  var Lid=LINES[li].id;
+  for(var bi=0;bi<8;bi++){
+   var row=CELLROWS[bi];if(row==="own"&&!LINES[li].own)continue;
+   var tgt=cell(li,row,m);var kk=li<8?ease(seg(k,li*.035+bi*.012,li*.035+bi*.012+.55)):1;var src=li<8?MAP[li].b[bi]:tgt;
+   var r={x:src.x+(tgt.x-src.x)*kk,y:src.y+(tgt.y-src.y)*kk,w:src.w+(tgt.w-src.w)*kk,h:src.h+(tgt.h-src.h)*kk};
+   if(r.w<1)continue;
+   var dashed=(Lid==="onl"&&kk<1)||(Lid==="bri"&&beat===6&&prog<.26);
+   ctx.save();
+   if(kk<1){ctx.globalAlpha=1-kk;if(Lid==="onl"){ctx.setLineDash([4,3]);ctx.strokeStyle=C.bldgline;ctx.lineWidth=1.3;rr(r.x,r.y,r.w,r.h,2);ctx.stroke();ctx.setLineDash([]);}else{ctx.fillStyle=C.bldg;rr(r.x,r.y,r.w,r.h,2);ctx.fill();ctx.strokeStyle=C.bldgline;ctx.lineWidth=1;ctx.stroke();}}
+   ctx.globalAlpha=kk;
+   if(row==="head"){ctx.fillStyle=Lid==="bri"?C.goldsoft:C.paper;rr(r.x,r.y,r.w,r.h,6);ctx.fill();ctx.strokeStyle=Lid==="bri"?C.gold:C.line;ctx.lineWidth=1.2;if(dashed)ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);}
+   else if(row==="own"){ctx.fillStyle=C.tealfill;rr(r.x,r.y,r.w,r.h,6);ctx.fill();}
+   else{ctx.strokeStyle=C.paper;ctx.lineWidth=1;if(Lid==="bri"){ctx.fillStyle=dashed?"rgba(0,0,0,0)":C.indsoft;rr(r.x,r.y,r.w,r.h,4);ctx.fill();ctx.strokeStyle=C.gold;ctx.setLineDash(dashed?[4,3]:[]);ctx.stroke();ctx.setLineDash([]);}else{rr(r.x,r.y,r.w,r.h,4);ctx.stroke();}}
+   ctx.restore();
+   if(kk>=1&&labA>0){
+    if(row==="head")hit(r,{t:"line",id:Lid});else if(row==="own")hit(r,{t:"sph",id:LINES[li].own});else hit(r,{t:"sph",id:row});
+   }
+  }
+  /* labels */
+  if(labA>0){var hr=cell(li,"head",m);ctx.save();ctx.globalAlpha=labA*(li===8?ease(seg(m,.5,1)):1);ctx.textAlign="left";ctx.textBaseline="alphabetic";
+   var ln=LINES[li];
+   if(!P){var s1=fit(ln.nm,hr.w-16,15,700,FB,11.5);ctx.fillStyle=C.ink;ctx.fillText(ln.nm,hr.x+9,hr.y+24);fit(ln.sub,hr.w-16,12.5,400,FB,10.5);ctx.fillStyle=C.ink3;ctx.fillText(ln.sub,hr.x+9,hr.y+43);}
+   else{var y0=hr.y+hr.h/2;fit(ln.nm,hr.w-8,13,700,FB,10.5);ctx.fillStyle=C.ink;ctx.fillText(ln.nm,hr.x+4,y0-1);fit(ln.sub,hr.w-8,11,400,FB,9.5);ctx.fillStyle=C.ink3;ctx.fillText(ln.sub,hr.x+4,y0+13);}
+   if(ln.own){var orr=cell(li,"own",m),sp=SPH[ln.own];
+    if(!P){fit(sp.nm,orr.w-14,13,700,FB,10.5);ctx.fillStyle=C.teal;ctx.fillText(sp.nm,orr.x+8,orr.y+19);fit(sp.cid,orr.w-14,11.5,500,FM,9.5);ctx.fillStyle=C.ink2;ctx.fillText(sp.cid,orr.x+8,orr.y+36);}
+   }
+   ctx.restore();}
+ }
+}
+function capCells(){var out=[];CAPS.forEach(function(c,ci){c.cells.forEach(function(ce){out.push({c:c,ci:ci,l:ce[0],r:ce[1],p:ce[2]});});});return out;}
+var CC=capCells();
+function drawBadges(){
+ var m=mergeM();
+ var selCap=sel&&sel.t==="cap"?sel.id:(hov&&hov.t==="cap"?hov.id:null);
+ /* reuse threads */
+ var threadCap=selCap||(beat===3?"status-change-clock":null);
+ if(threadCap){var tc=capById[threadCap],pts=[];CC.forEach(function(x){if(x.c.id===threadCap){var st=badgeState(x.c,x.ci,x.l,x.r);if(st&&st.a>.3){var r=badgePos(x.l,x.r,m);pts.push(r);}}});
+  if(pts.length>1){ctx.save();ctx.strokeStyle=C.gold;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.globalAlpha=.85;for(var i=1;i<pts.length;i++){var a=pts[0],b=pts[i];ctx.beginPath();ctx.moveTo(a.x,a.y);var mx=(a.x+b.x)/2,my=Math.min(a.y,b.y)-(L.P?0:44);var mxx=L.P?Math.max(a.x,b.x)+28:mx;ctx.quadraticCurveTo(mxx,L.P?(a.y+b.y)/2:my,b.x,b.y);ctx.stroke();}ctx.restore();}}
+ CC.forEach(function(x){var st=badgeState(x.c,x.ci,x.l,x.r);if(!st)return;if(x.l==="bri"&&m<.6)return;
+  var r=cell(lineIdx[x.l],x.r,m);if(x.r==="own"&&!L.P)r={x:r.x,y:r.y+40,w:r.w,h:r.h-40};
+  pill(x.c,r,st.a,st.s||1,st.dim,selCap===x.c.id);});
+}
+function badgePos(l,row,m){var r=cell(lineIdx[l],row,m);if(row==="own"&&!L.P)return{x:r.x+r.w/2,y:r.y+40+(r.h-40)/2};return{x:r.x+r.w/2,y:r.y+r.h/2};}
+/* constellation path */
+function pathGeom(ci){
+ var con=CONS[ci],m=mergeM(),groups=[],byKey={},seq=[];
+ con.steps.forEach(function(s,i){var key=s.l+"|"+s.r;
+  if(s.dec){seq.push({dec:1,key:key,i:i});return;}
+  if(!byKey[key]){byKey[key]={key:key,l:s.l,r:s.r,nums:[],first:i};groups.push(byKey[key]);}
+  byKey[key].nums.push(numFor(con,i));seq.push({key:key,i:i});});
+ groups.forEach(function(g){var r=cell(lineIdx[g.l],g.r,m);var lab=g.nums.join(",");ctx.font=F(L.P?10:11.5,700,FM);var tw=ctx.measureText(lab).width;g.w=Math.max(L.P?17:22,tw+(L.P?9:12));g.h=L.P?17:22;
+  if(!L.P){g.x=r.x+6+g.w/2;g.y=r.y+(g.r==="own"?r.h+2:1);if(g.r==="head"){g.x=r.x+r.w-4-g.w/2;g.y=r.y+16;}}
+  else{g.x=g.r==="own"?r.x+4+g.w/2:r.x+r.w/2;g.y=r.y+r.h/2;if(g.r==="head")g.x=r.x+r.w-g.w/2-2;}
+  g.lab=lab;});
+ var decs=[];seq.forEach(function(q){if(q.dec){var s=con.steps[q.i],r=cell(lineIdx[s.l],s.r,m);decs.push({i:q.i,x:L.P?r.x+r.w-4:r.x+r.w-12,y:L.P?r.y+4:(s.r==="own"?r.y+r.h+2:r.y+1)});}});
+ /* path order: unique consecutive groups, then decision */
+ var pts=[],lastKey=null;seq.forEach(function(q){if(q.dec){var d=decs.filter(function(x){return x.i===q.i;})[0];pts.push({x:d.x,y:d.y,i:q.i});lastKey=null;return;}if(q.key===lastKey)return;lastKey=q.key;var g=byKey[q.key];pts.push({x:g.x,y:g.y,i:q.i});});
+ return{groups:groups,decs:decs,pts:pts};
+}
+function drawPathLine(ci){
+ var G=pathGeom(ci),pts=G.pts;if(pts.length<2)return;
+ var a=ci===2?.26:.08,b=ci===2?.86:.78;
+ var tot=0,segs=[];for(var i=1;i<pts.length;i++){var d=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);segs.push(d);tot+=d;}
+ /* draw up to the time of the latest revealed step */
+ var lim=0,acc=0;for(var j=1;j<pts.length;j++){var tt=stepTime(ci,pts[j].i);var f=seg(prog,stepTime(ci,pts[j-1].i),tt);lim=acc+segs[j-1]*f;acc+=segs[j-1];if(f<1)break;}
+ ctx.save();ctx.strokeStyle=C.ind;ctx.lineWidth=3;ctx.lineCap="round";ctx.lineJoin="round";ctx.globalAlpha=.85;ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);acc=0;
+ for(var k=1;k<pts.length;k++){var d2=segs[k-1];if(acc+d2<=lim){ctx.lineTo(pts[k].x,pts[k].y);acc+=d2;}else{var fr=(lim-acc)/d2;if(fr>0)ctx.lineTo(pts[k-1].x+(pts[k].x-pts[k-1].x)*fr,pts[k-1].y+(pts[k].y-pts[k-1].y)*fr);break;}}
+ if(lim>0)ctx.stroke();ctx.restore();
+}
+function drawPathMarks(ci){
+ var G=pathGeom(ci);
+ G.groups.forEach(function(g){var e=ease(seg(prog,stepTime(ci,g.first)-.02,stepTime(ci,g.first)+.04));if(e<=0)return;
+  ctx.save();ctx.globalAlpha=e;rr(g.x-g.w/2,g.y-g.h/2,g.w,g.h,g.h/2);ctx.fillStyle=C.ind;ctx.fill();ctx.strokeStyle=C.paper;ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=C.paper;ctx.font=F(L.P?10:11.5,700,FM);ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(g.lab,g.x,g.y+.5);ctx.restore();});
+ G.decs.forEach(function(d){var e=ease(seg(prog,stepTime(ci,d.i)-.02,stepTime(ci,d.i)+.04));if(e<=0)return;var rad=L.P?7:9;
+  ctx.save();ctx.globalAlpha=e;ctx.translate(d.x,d.y);ctx.rotate(Math.PI/4);var pulse=1+.12*Math.sin(performance.now()/260);ctx.scale(pulse,pulse);ctx.fillStyle=C.paper;ctx.strokeStyle=C.ok;ctx.lineWidth=2.6;ctx.fillRect(-rad,-rad,2*rad,2*rad);ctx.strokeRect(-rad,-rad,2*rad,2*rad);ctx.restore();});
+}
+function numFor(con,i){var n=0;for(var j=0;j<=i;j++)if(!con.steps[j].dec)n++;return n;}
+/* map scene */
+function drawMapBase(alpha){
+ if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;
+ MAP.forEach(function(M,i){var ln=LINES[i],I=M.ins;
+  ctx.fillStyle=C.mapbg;rr(I.x,I.y,I.w,I.h,10);ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.stroke();
+  if(ln.id!=="onl"){ctx.fillStyle=C.lawn;rr(M.quad.x,M.quad.y,M.quad.w,M.quad.h,6);ctx.fill();
+   ctx.strokeStyle=C.path;ctx.lineWidth=L.P?3:5;ctx.lineCap="round";var qc={x:M.quad.x+M.quad.w/2,y:M.quad.y+M.quad.h/2};
+   M.b.forEach(function(b){ctx.beginPath();ctx.moveTo(qc.x,qc.y);ctx.lineTo(b.x+b.w/2,b.y+b.h/2);ctx.stroke();});}
+ });ctx.restore();
+}
+function drawMap(alpha){
+ if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;
+ MAP.forEach(function(M,i){var ln=LINES[i],I=M.ins;
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";fit(ln.full,I.w-20-(L.P?0:60),L.P?12.5:15,700,FB,10.5);ctx.fillStyle=C.ink;ctx.fillText(ln.full,I.x+10,I.y+(L.P?17:23));
+  if(!L.P){ctx.font=F(12,500,FM);ctx.fillStyle=C.ink3;ctx.textAlign="right";ctx.fillText("B"+(i+1),I.x+I.w-10,I.y+23);ctx.textAlign="left";}
+  /* answer callout */
+  var cbh=M.cb-8,cy=I.y+I.h-cbh-6;ctx.fillStyle=C.redfill;rr(I.x+8,cy,I.w-16,cbh,6);ctx.fill();ctx.fillStyle=C.red;ctx.fillRect(I.x+8,cy+5,3,cbh-10);
+  var fs=L.P?11.5:13.5;fit(ln.ans[0],I.w-34,fs,700,FB,9.5);ctx.fillStyle=C.red;ctx.fillText(ln.ans[0],I.x+18,cy+(L.P?13:17));
+  fit(ln.ans[1],I.w-34,fs,400,FB,9.5);ctx.fillStyle=C.ink2;ctx.fillText(ln.ans[1],I.x+18,cy+(L.P?26:33));
+  if(alpha>.5)hit(I,{t:"line",id:ln.id});
+ });
+ ctx.restore();
+}
+/* ---------- strip ---------- */
+function card(x,y,w,h,stroke){rr(x,y,w,h,10);ctx.fillStyle=C.paper2;ctx.fill();ctx.strokeStyle=stroke||C.line;ctx.lineWidth=stroke?2:1;ctx.stroke();}
+function kicker(t,x,y,col){ctx.font=F(11.5,600,FM);ctx.fillStyle=col||C.ink3;ctx.textAlign="left";ctx.textBaseline="alphabetic";ctx.fillText(t.toUpperCase(),x,y);}
+function drawStrip(){
+ var X=0,Y=L.stripY,W=L.W,H=L.stripH,P=L.P;
+ ctx.save();ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,Y-12);ctx.lineTo(W,Y-12);ctx.stroke();ctx.restore();
+ ctx.textAlign="left";ctx.textBaseline="alphabetic";
+ var f=[stripToday,stripSpheres,stripForge,stripExchange,stripCon,stripCon,stripCon,stripOutcome][beat];f(X,Y,W,H,P);
+}
+function stripToday(X,Y,W,H,P){
+ var qW=P?W:W*.56;kicker("The same question, Monday morning",X,Y+16,C.red);
+ ctx.font=F(P?22:30,600,FD);ctx.fillStyle=C.ink;var hh=text("“Which international students must we report this week?”",X,Y+(P?46:56),qW-10,P?28:38,3);
+ ctx.font=F(P?15:17,400);ctx.fillStyle=C.ink2;text("Eight business lines, three regulators, eight answers. Nobody is wrong; every system is answering its own version of the question.",X,Y+(P?54:70)+hh,qW-20,P?20:24,4);
+ var items=[["9","copies of the same student-status rule, one per system"],["340","change requests waiting in the IT queue"],["10 · 21 · 31","days to report: UK working days, US, Australia"]];
+ var cx=P?X:X+W*.6,cw=P?W:W*.4,cy=P?Y+218:Y+10,rh=P?58:76;
+ items.forEach(function(it,i){var y=cy+i*rh;ctx.strokeStyle=C.line;ctx.beginPath();ctx.moveTo(cx,y);ctx.lineTo(cx+cw,y);ctx.stroke();
+  ctx.font=F(P?24:32,650,FD);ctx.fillStyle=C.red;ctx.fillText(it[0],cx,y+(P?30:42));var nw=Math.max(P?96:150,ctx.measureText(it[0]).width+16);
+  ctx.font=F(P?14:15.5,400);ctx.fillStyle=C.ink2;text(it[1],cx+nw,y+(P?22:30),cw-nw,P?18:21,2);});
+ if(P||true){ctx.font=F(12,500,FM);ctx.fillStyle=C.ink3;ctx.fillText("Figures for Pellridge are illustrative",cx,Y+H-6);}
+}
+function chipRow(list,x,y,w,P,col,soft,p){var cx=x,cy=y,hgt=P?26:30,gap=8;
+ list.forEach(function(k,i){var s=SPH[k];var e=ease(seg(p,i*.05,i*.05+.25));ctx.font=F(P?12.5:14,700);var t1=s.nm;var w1=ctx.measureText(t1).width;ctx.font=F(P?11:12.5,500,FM);var w2=ctx.measureText(s.cid).width;var cw=w1+w2+(P?24:30);
+  if(cx+cw>x+w){cx=x;cy+=hgt+gap;}
+  ctx.save();ctx.globalAlpha=e;rr(cx,cy,cw,hgt,hgt/2);ctx.fillStyle=soft;ctx.fill();ctx.textBaseline="middle";ctx.font=F(P?12.5:14,700);ctx.fillStyle=C.ink;ctx.fillText(t1,cx+(P?9:12),cy+hgt/2);ctx.font=F(P?11:12.5,500,FM);ctx.fillStyle=col;ctx.fillText(s.cid,cx+(P?9:12)+w1+(P?6:8),cy+hgt/2+.5);ctx.restore();
+  cx+=cw+gap;});return cy+hgt;}
+function stripSpheres(X,Y,W,H,P){
+ var p=seg(prog,.35,1),cw=P?W:W*.48;
+ kicker("Group spheres · one contract each, shared by every line",X,Y+16,C.ind);
+ var y1=chipRow(ROWS,X,Y+28,cw,P,C.ind,C.indfill,p);
+ var ox=P?X:X+W*.52,oy=P?y1+30:Y+16;
+ kicker("Line spheres · owned by one line",ox,oy,C.teal);
+ var y2=chipRow(["ukvi","aid","esos","lms","rsec","plc","resd","agt"],ox,oy+12,P?W:W*.48,P,C.teal,C.tealfill,seg(p,.2,1));
+ var ty=Math.max(y1,y2)+(P?34:44);ctx.save();ctx.globalAlpha=ease(seg(prog,.6,.9));ctx.font=F(P?16:20,600,FD);ctx.fillStyle=C.ink;
+ text("Source systems stay where they are. Data keeps flowing in, and nothing is copied across spheres.",X,ty,W-20,P?22:27,3);ctx.restore();
+}
+var CODE=["def report_due(c, rule):","    if c.route not in rule.routes:","        return None","    return rule.cal.add(","        c.known_on, rule.window)"];
+function stripForge(X,Y,W,H,P){
+ var g=12,r1,r2,r3,r4;
+ if(!P){var w=(W-3*g)/4;r1={x:X,y:Y,w:w,h:H-6};r2={x:X+w+g,y:Y,w:w,h:H-6};r3={x:X+2*(w+g),y:Y,w:w,h:H-6};r4={x:X+3*(w+g),y:Y,w:w,h:H-6};}
+ else{r1={x:X,y:Y,w:W,h:92};r2={x:X,y:Y+92+g,w:W,h:126};var hw=(W-g)/2;r3={x:X,y:r2.y+126+g,w:hw,h:H-(r2.y+126+g-Y)-4};r4={x:X+hw+g,y:r3.y,w:hw,h:r3.h};}
+ var pad=P?12:16;
+ /* request */
+ card(r1.x,r1.y,r1.w,r1.h,prog<.24?C.ind:null);kicker("Request · London, Student Compliance",r1.x+pad,r1.y+22,C.ind);
+ var req="Each morning, list students on a study visa whose status changed yesterday, and show the date our report is due.";
+ var nch=Math.round(req.length*seg(prog,.02,.22));ctx.font=F(P?15:17,500,FD);ctx.fillStyle=C.ink;text(req.slice(0,nch)+(nch<req.length&&prog>0?"▍":""),r1.x+pad,r1.y+(P?46:52),r1.w-2*pad,P?20:25,P?3:7);
+ /* code */
+ var a2=seg(prog,.22,.46);card(r2.x,r2.y,r2.w,r2.h,a2>0&&a2<1?C.ind:null);kicker("Reads student.v6 · writes the program",r2.x+pad,r2.y+22,a2>0?C.ind:C.ink3);
+ var csz=P?(W<380?11:12):12.5;ctx.font=F(csz,500,FM);var nl=Math.floor(CODE.length*a2+.001);
+ for(var i=0;i<CODE.length;i++){if(i>=nl&&!(i===nl&&a2>0))break;var ln=CODE[i];if(i===nl){ln=ln.slice(0,Math.round(ln.length*((CODE.length*a2)%1)));}
+  ctx.fillStyle=i===0?C.ind:C.ink2;ctx.fillText(ln,r2.x+pad,r2.y+(P?44:50)+i*(P?15:19));}
+ if(!P){ctx.font=F(13.5,400);ctx.fillStyle=C.ink3;ctx.globalAlpha=a2>=1?1:0;text("Plus a manifest and three parameter sets: UK, US, Australia.",r2.x+pad,r2.y+170,r2.w-2*pad,18,3);ctx.globalAlpha=1;}
+ /* tests */
+ var a3=seg(prog,.46,.7);card(r3.x,r3.y,r3.w,r3.h,a3>0&&a3<1?C.ind:null);kicker("Sandbox",r3.x+pad,r3.y+22,a3>0?C.ind:C.ink3);
+ var nt=Math.round(48*a3);ctx.font=F(P?26:34,650,FD);ctx.fillStyle=a3>=1?C.ok:C.ink;ctx.fillText(nt+" / 48",r3.x+pad,r3.y+(P?54:64));
+ var bw=r3.w-2*pad;rr(r3.x+pad,r3.y+(P?64:78),bw,7,3.5);ctx.fillStyle=C.line2;ctx.fill();if(a3>0){rr(r3.x+pad,r3.y+(P?64:78),bw*a3,7,3.5);ctx.fillStyle=a3>=1?C.ok:C.ind;ctx.fill();}
+ ctx.font=F(P?11.5:13,400);ctx.fillStyle=C.ink2;var ty=r3.y+(P?88:104);
+ var tl=P?["golden 30 · edge 12 · perm. 6","reads student.v6 only"]:["golden 30 · edge 12 · permission 6","edge: bank holidays, under-18s, back-dated withdrawals","reads student.v6 only"];
+ tl.forEach(function(t,i){ctx.globalAlpha=a3>=1?1:.35;var hgt=text(t,r3.x+pad+(i===tl.length-1?18:0),ty,bw-(i===tl.length-1?18:0),P?15:17,2);if(i===tl.length-1&&a3>=1)tick(r3.x+pad,ty-4,11,C.ok);ty+=hgt+4;});ctx.globalAlpha=1;
+ /* approval */
+ var a4=seg(prog,.7,.84);card(r4.x,r4.y,r4.w,r4.h,a4>=1?C.ok:null);kicker("Named owner",r4.x+pad,r4.y+22,a4>0?C.ok:C.ink3);
+ ctx.font=F(P?13:15,700);ctx.fillStyle=C.ink;text("Head of Student Compliance, London",r4.x+pad,r4.y+(P?42:48),r4.w-2*pad,P?17:20,2);
+ if(a4>0){var e=ease(a4);ctx.save();ctx.globalAlpha=e;var sx=r4.x+r4.w/2,sy=r4.y+(P?86:96);ctx.translate(sx,sy);ctx.rotate(-.08);ctx.scale(1+.5*(1-e),1+.5*(1-e));ctx.strokeStyle=C.ok;ctx.lineWidth=2.5;var sw2=Math.min(r4.w-2*pad,150);rr(-sw2/2,-17,sw2,34,5);ctx.stroke();ctx.font=F(P?14:17,700,FM);ctx.fillStyle=C.ok;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("APPROVED",0,1);ctx.restore();}
+ ctx.save();ctx.globalAlpha=seg(prog,.8,.9);ctx.font=F(P?10.5:12,500,FM);ctx.fillStyle=C.ink2;ctx.textAlign="left";ctx.textBaseline="alphabetic";
+ var ml=P?["v1.0.0","llm_calls: none"]:["status-change-clock v1.0.0","runtime.llm_calls: none"];ml.forEach(function(t,i){ctx.fillText(t,r4.x+pad,r4.y+(P?122:140)+i*(P?14:19));});ctx.restore();
+ /* link line from grid cell */
+ if(prog<.9){var c0=cell(0,"student",0);ctx.save();ctx.strokeStyle=C.ind;ctx.setLineDash([4,4]);ctx.lineWidth=1.5;ctx.globalAlpha=.7;ctx.beginPath();ctx.moveTo(c0.x+c0.w/2,c0.y+c0.h);ctx.lineTo(r1.x+(P?r1.w/2:r1.w*.4),r1.y);ctx.stroke();ctx.restore();
+  var pr=1+.08*Math.sin(performance.now()/220);ctx.save();ctx.strokeStyle=C.ind;ctx.lineWidth=2.5;rr(c0.x-3*pr,c0.y-3*pr,c0.w+6*pr,c0.h+6*pr,7);ctx.stroke();ctx.restore();}
+}
+function stripExchange(X,Y,W,H,P){
+ var c=capById["status-change-clock"],pad=P?12:16;
+ var lw=P?W:W*.36,lh=P?150:H-6;card(X,Y,lw,lh,C.gold);
+ kicker("Capsule Exchange · listing",X+pad,Y+22,C.gold);
+ ctx.font=F(P?15:18,700,FM);ctx.fillStyle=C.ink;fit(c.id,lw-2*pad,P?15:18,700,FM,11);ctx.fillText(c.id,X+pad,Y+(P?46:52));
+ ctx.font=F(P?12.5:14,400);ctx.fillStyle=C.ink2;var meta=["v1.0.0 · monitor · student.v6","48 / 48 tests · owner: Student Compliance, London","run-time model calls: none"];
+ meta.forEach(function(t,i){fit(t,lw-2*pad,P?12.5:14,400,FB,10);ctx.fillText(t,X+pad,Y+(P?68:78)+i*(P?18:22));});
+ var inst=1+ease(seg(prog,.06,.16))+ease(seg(prog,.16,.26));inst=Math.round(inst);
+ ctx.font=F(P?22:30,650,FD);ctx.fillStyle=C.ok;var by=Y+(P?136:lh-22);ctx.fillText("Installs "+inst,X+pad,by);var iw=ctx.measureText("Installs "+inst).width;ctx.fillStyle=C.ink;ctx.fillText("Copies 0",X+pad+iw+(P?20:28),by);
+ /* table */
+ var tx=P?X:X+lw+18,ty=P?Y+lh+22:Y+8,tw=P?W:W-lw-18;kicker("Installed by · local rules as parameters",tx,ty+10,C.ink3);
+ var rows=[["London","UK","Student route","10 working days",0],["Chicago","US","F-1 and M-1","21 days",.06],["Melbourne","AU","Subclass 500","31 days, 14 if under 18",.16]];
+ var rh=P?44:40;rows.forEach(function(r,i){var e=ease(seg(prog,r[4],r[4]+.1));ctx.save();ctx.globalAlpha=i===0?1:e;var y=ty+24+i*rh;
+  ctx.strokeStyle=C.line;ctx.beginPath();ctx.moveTo(tx,y);ctx.lineTo(tx+tw,y);ctx.stroke();
+  if(!P){ctx.font=F(15,700);ctx.fillStyle=C.ink;ctx.fillText(r[0],tx,y+26);ctx.font=F(13,600,FM);ctx.fillStyle=C.teal;ctx.fillText(r[1],tx+tw*.2,y+26);ctx.font=F(14.5,400);ctx.fillStyle=C.ink2;ctx.fillText(r[2],tx+tw*.3,y+26);ctx.font=F(14.5,700);ctx.fillStyle=C.ind;ctx.fillText(r[3],tx+tw*.58,y+26);}
+  else{ctx.font=F(14,700);ctx.fillStyle=C.ink;ctx.fillText(r[0]+" · "+r[1],tx,y+18);ctx.font=F(13,400);ctx.fillStyle=C.ink2;ctx.fillText(r[2]+" · ",tx,y+36);var w0=ctx.measureText(r[2]+" · ").width;ctx.font=F(13,700);ctx.fillStyle=C.ind;ctx.fillText(r[3],tx+w0,y+36);}
+  ctx.restore();});
+ var reused=CAPS.filter(function(c){return c.use.length>=3;}).length;
+ ctx.save();ctx.globalAlpha=ease(seg(prog,.4,.6));ctx.font=F(P?14:15.5,400);ctx.fillStyle=C.ink2;var fy=ty+24+3*rh+(P?24:30);
+ text("The rest of the catalogue follows: "+CAPS.length+" capsules, each with an owner and tests. "+reused+" of them are installed by three or more business lines.",tx,fy,tw,P?19:21,3);ctx.restore();
+}
+function stripCon(X,Y,W,H,P){
+ var ci=beat-4,con=CONS[ci],pad=P?10:14;
+ ctx.font=F(P?17:21,650,FD);ctx.fillStyle=C.ink;fit(con.t,P?W:W*.6,P?17:21,650,FD,13);ctx.fillText(con.t,X,Y+(P?16:20));
+ ctx.font=F(P?11:12.5,500,FM);ctx.fillStyle=C.ink3;var rt="plain code every run · 0 model calls";if(!P){ctx.textAlign="right";ctx.fillText(rt.toUpperCase(),X+W,Y+18);ctx.textAlign="left";}else ctx.fillText(rt.toUpperCase(),X,Y+34);
+ var n=con.steps.length,top=Y+(P?48:40);
+ if(ci===2){ctx.save();var wk=Math.max(1,Math.min(7,Math.ceil(seg(prog,.05,.88)*7)));ctx.font=F(P?13:15,700,FM);ctx.fillStyle=C.gold;ctx.textAlign="right";ctx.fillText("WEEK "+wk+" OF 7",X+W,Y+(P?16:40)+ (P?0:0));ctx.restore();if(!P)top=Y+50;}
+ con.steps.forEach(function(s,i){var tt=stepTime(ci,i),e=ease(seg(prog,tt-.02,tt+.05));
+  var r;if(!P){var g=10,w=(W-(n-1)*g)/n;r={x:X+i*(w+g),y:top,w:w,h:H-(top-Y)-6};}else{var rh=(H-(top-Y)-4)/n;r={x:X,y:top+i*rh,w:W,h:rh-5};}
+  ctx.save();ctx.globalAlpha=.25+.75*e;
+  rr(r.x,r.y,r.w,r.h,8);ctx.fillStyle=s.dec?C.oksoft:C.paper2;ctx.fill();ctx.strokeStyle=s.dec?C.ok:(e>.9?C.ind:C.line);ctx.lineWidth=s.dec?2:1;ctx.stroke();
+  var nx=r.x+(P?16:pad+11),ny=P?r.y+r.h/2:r.y+pad+11;
+  if(s.dec){ctx.save();ctx.translate(nx,ny);ctx.rotate(Math.PI/4);ctx.strokeStyle=C.ok;ctx.lineWidth=2.4;ctx.strokeRect(-7,-7,14,14);ctx.restore();}
+  else{ctx.beginPath();ctx.arc(nx,ny,P?10:11,0,7);ctx.fillStyle=C.ind;ctx.fill();ctx.fillStyle=C.paper;ctx.font=F(P?10.5:12,700,FM);ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(numFor(con,i)),nx,ny+.5);}
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  if(!P){var tx=r.x+pad,tw=r.w-2*pad,y=r.y+pad+48;
+   if(s.wk){ctx.font=F(11.5,700,FM);ctx.fillStyle=C.gold;ctx.fillText(s.wk,r.x+pad+30,r.y+pad+15);}
+   if(s.dec){ctx.font=F(11.5,700,FM);ctx.fillStyle=C.ok;ctx.fillText("PERSON DECIDES",tx,y-8);ctx.font=F(14,700);ctx.fillStyle=C.ink;y+=8+text(s.who,tx,y+8,tw,18,3);ctx.font=F(13.5,400);ctx.fillStyle=C.ink2;text(s.o,tx,y+8,tw,18,5);}
+   else{var nm=s.c||"contracts mapped";ctx.font=F(12.5,700,FM);ctx.fillStyle=C.ink;var parts=nm.replace(/-/g,"-​").split("​");var line="",yy=y-8;ctx.font=F(12.5,700,FM);
+    var lines=[];parts.forEach(function(pt){if(ctx.measureText(line+pt).width>tw&&line){lines.push(line);line=pt;}else line+=pt;});lines.push(line);lines.forEach(function(l,ii){ctx.fillText(l,tx,yy+ii*16);});yy+=lines.length*16+4;
+    if(s.c){var cl=SPH[capById[s.c].sp].cid+" · "+LINES[lineIdx[s.l]].nm;ctx.font=F(11,500,FM);if(ctx.measureText(cl).width>tw)cl=SPH[capById[s.c].sp].cid;fit(cl,tw,11,500,FM,9.5);ctx.fillStyle=SPH[capById[s.c].sp].g?C.ind:C.teal;ctx.fillText(cl,tx,yy+8);yy+=20;}
+    ctx.font=F(14,400);ctx.fillStyle=C.ink;text(s.o,tx,yy+12,tw,18,5);}
+  }else{var tx2=r.x+34,tw2=r.w-42,mid=r.y+r.h/2;
+   if(s.dec){ctx.font=F(12,700);ctx.fillStyle=C.ok;var lab=(s.wk?s.wk+" · ":"")+"Person decides: "+s.who;fit(lab,tw2,12,700,FB,9.5);ctx.fillText(lab,tx2,mid-10);ctx.font=F(11.5,400);ctx.fillStyle=C.ink2;text(s.o,tx2,mid+5,tw2,13,2);}
+   else{var nm2=(s.wk?s.wk+" · ":"")+(s.c||"contracts mapped");fit(nm2,tw2,11.5,700,FM,9);ctx.fillStyle=C.ink;ctx.fillText(nm2,tx2,mid-3);fit(s.o,tw2,12.5,400,FB,9.5);ctx.fillStyle=C.ink2;ctx.fillText(s.o,tx2,mid+13);}
+  }
+  ctx.restore();});
+}
+function stripOutcome(X,Y,W,H,P){
+ kicker("Illustrative · one group, first twelve months",X,Y+16,C.ink3);
+ var tiles=[["9 → 1","copies of the student-status rule, now one capsule"],["7% → 0.5%","sponsor reports filed late"],["340 → 110","change requests in the IT queue"],["Week 7","Quillmoor students and staff on group capsules"],["0","model calls at run time, on any campus"]];
+ var top=Y+30,g=12;
+ tiles.forEach(function(t,i){var e=ease(seg(prog,i*.08,i*.08+.25)),r;
+  if(!P){var w=(W-4*g)/5;r={x:X+i*(w+g),y:top,w:w,h:P?0:150};}else{var cols=2,w2=(W-g)/2,rh=100;r={x:X+(i%2)*(w2+g),y:top+Math.floor(i/2)*(rh+g),w:i===4?W:w2,h:rh};}
+  ctx.save();ctx.globalAlpha=e;rr(r.x,r.y,r.w,r.h,10);ctx.fillStyle=i===4?C.indsoft:C.paper2;ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();
+  var pad=P?12:16;fit(t[0],r.w-2*pad,P?24:32,650,FD,16);ctx.fillStyle=i===4?C.ind:C.ink;ctx.fillText(t[0],r.x+pad,r.y+(P?34:46));
+  ctx.font=F(P?13:14.5,400);ctx.fillStyle=C.ink2;text(t[1],r.x+pad,r.y+(P?56:74),r.w-2*pad,P?16:19,3);ctx.restore();});
+ ctx.save();ctx.globalAlpha=ease(seg(prog,.45,.7));ctx.font=F(P?20:26,650,FD);var ly=P?top+3*(100+g)+16:top+150+48;
+ ctx.fillStyle=C.ind;ctx.fillText("The LLM builds.",X,ly);var w1=ctx.measureText("The LLM builds. ").width;ctx.fillStyle=C.teal;ctx.fillText("Code runs.",X+w1,ly);ctx.restore();
+}
+/* ---------- frame ---------- */
+function draw(){
+ hits=[];ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,L.W,L.H);
+ var k=beat===0?0:beat===1?seg(prog,0,.62):1;var mapA=beat===0?1:beat===1?1-seg(prog,0,.4):0;var labA=beat===0?0:beat===1?seg(prog,.45,.85):1;
+ if(beat<=1)drawMapBase(mapA);
+ drawGrid(k,labA);
+ if(beat<=1)drawMap(mapA);
+ if(beat>=4&&beat<=6)drawPathLine(beat-4);
+ if(beat>=2)drawBadges();
+ if(beat>=4&&beat<=6)drawPathMarks(beat-4);
+ /* selection outline */
+ var s=sel||hov;if(s&&beat>=1&&labA>.5)outline(s);
+ drawStrip();
+}
+function outline(s){var m=mergeM();ctx.save();ctx.strokeStyle=C.ink;ctx.lineWidth=2;
+ if(s.t==="line"){var li=lineIdx[s.id];if(li===8&&m<1){ctx.restore();return;}var a=cell(li,"head",m),b=cell(li,LINES[li].own?"own":"estates",m);var r=L.P?{x:a.x-2,y:a.y-2,w:(b.x+b.w)-a.x+4,h:a.h+4}:{x:a.x-2,y:a.y-2,w:a.w+4,h:(b.y+b.h)-a.y+4};rr(r.x,r.y,r.w,r.h,8);ctx.stroke();}
+ else if(s.t==="sph"){var spx=SPH[s.id];if(spx.g){var k=ROWS.indexOf(s.id),a2=cell(0,s.id,m),b2=cell(m>0?8:7,s.id,m);var r2=L.P?{x:a2.x-2,y:L.topH-8,w:a2.w+4,h:(b2.y+b2.h)-L.topH+10}:{x:L.gut-8,y:a2.y-2,w:(b2.x+b2.w)-L.gut+10,h:a2.h+4};rr(r2.x,r2.y,r2.w,r2.h,7);ctx.stroke();}
+  else if(spx.line&&!spx.nogrid){var c3=cell(lineIdx[spx.line],"own",m);rr(c3.x-2,c3.y-2,c3.w+4,c3.h+4,8);ctx.stroke();}}
+ ctx.restore();}
+/* ---------- UI ---------- */
+var beatsEl=document.getElementById("beats"),playB=document.getElementById("playB");
+BEATS.forEach(function(b,i){var bt=document.createElement("button");bt.type="button";bt.innerHTML="<b>"+(i+1)+"</b>"+b.n;bt.addEventListener("click",function(){go(i,RM?1:0);if(!RM&&!playing)draw();});beatsEl.appendChild(bt);});
+function caption(){document.getElementById("capN").textContent="Beat "+(beat+1)+" of 8";document.getElementById("capT").textContent=BEATS[beat].t;document.getElementById("capD").textContent=BEATS[beat].d;
+ [].forEach.call(beatsEl.children,function(b,i){if(i===beat)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");b.classList.toggle("done",i<beat);});}
+function go(b,p){beat=clamp(b,0,7);prog=p||0;caption();draw();}
+function setPlay(v){playing=v;playB.textContent=v?"Pause":(beat===7&&prog>=1?"Replay":"Play");if(v){last=performance.now();requestAnimationFrame(loop);}}
+function loop(now){if(!playing)return;var dt=now-last;last=now;prog+=dt/BEATS[beat].dur;
+ if(prog>=1){if(beat<7){beat++;prog=0;caption();}else{prog=1;draw();setPlay(false);return;}}
+ draw();requestAnimationFrame(loop);}
+playB.addEventListener("click",function(){if(playing){setPlay(false);return;}if(beat===7&&prog>=1)go(0,0);if(RM){go(beat<7?beat+1:0,1);return;}setPlay(true);});
+document.getElementById("prevB").addEventListener("click",function(){setPlay(false);go(beat-1,RM?1:(beat-1>=0?.999:0));playB.textContent="Play";});
+document.getElementById("nextB").addEventListener("click",function(){setPlay(false);go(beat+1,RM?1:.999);playB.textContent="Play";});
+cwrap.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();document.getElementById("nextB").click();}else if(e.key==="ArrowLeft"){e.preventDefault();document.getElementById("prevB").click();}else if(e.key===" "){e.preventDefault();playB.click();}});
+function pick(ev){var b=cv.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;for(var i=hits.length-1;i>=0;i--){var h=hits[i];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h)return h.o;}return null;}
+cv.addEventListener("mousemove",function(e){var o=pick(e);cv.style.cursor=o?"pointer":"default";var same=(o&&hov&&o.t===hov.t&&o.id===hov.id)||(!o&&!hov);if(!same){hov=o;if(!playing)draw();}});
+cv.addEventListener("mouseleave",function(){hov=null;if(!playing)draw();});
+cv.addEventListener("click",function(e){var o=pick(e);sel=o;detail(o);if(!playing)draw();});
+var dEl=document.getElementById("detail");
+function detail(o){
+ if(!o){dEl.innerHTML='<div class="dk">Explore</div><div class="dv">Click a business line, a sphere or a capsule in the timetable.</div>';return;}
+ var h="";
+ if(o.t==="line"){var l=LINES[lineIdx[o.id]];var caps=CAPS.filter(function(c){return c.use.indexOf(o.id)>=0;}).map(function(c){return c.id;});
+  h='<div class="dk">Business line</div><div class="dv"><div class="row"><b>'+esc(l.full)+'</b> · '+esc(l.country)+' · '+esc(l.size)+'</div><div class="row">'+esc(l.desc)+'</div><div class="row">Legacy systems: '+esc(l.legacy)+'.</div>'+(l.own?'<div class="row">Own sphere: <span class="cid t">'+SPH[l.own].cid+'</span>'+(o.id==="chi"?' and <span class="cid t">sevis.v2</span>':'')+'</div>':'')+'<div class="row">Installs '+caps.length+' capsules: '+caps.map(function(c){return"<code>"+c+"</code>";}).join(" ")+'</div></div>';}
+ else if(o.t==="sph"){var s=SPH[o.id];var b=CAPS.filter(function(c){return c.sp===o.id;}).map(function(c){return"<code>"+c.id+"</code>";});
+  h='<div class="dk">'+(s.g?"Group sphere":"Line sphere")+'</div><div class="dv"><div class="row"><b>'+esc(s.nm)+'</b> · contract <span class="cid'+(s.g?'':' t')+'">'+s.cid+'</span> · owner: '+esc(s.owner)+'</div><div class="row">Holds '+esc(s.holds)+'. Sources stay in place: '+esc(s.src)+'.</div><div class="row">Capsules bound to it: '+(b.join(" ")||"none yet")+'</div></div>';}
+ else if(o.t==="cap"){var c=capById[o.id];var params=c.cells.filter(function(x){return x[2];}).map(function(x){return esc(LINES[lineIdx[x[0]]].nm)+": "+esc(x[2]);});
+  h='<div class="dk">Capsule · '+c.k+'</div><div class="dv"><div class="row"><b><code>'+c.id+'</code></b> · reads <span class="cid'+(SPH[c.sp].g?'':' t')+'">'+SPH[c.sp].cid+'</span> · '+c.tests+' tests · owner: '+esc(c.ow)+' · run-time model calls: none</div><div class="row">'+esc(c.d)+'</div><div class="row">Installed by '+(c.use.length===ALL.length?"every business line":c.use.map(function(u){return esc(LINES[lineIdx[u]].nm);}).join(", "))+'.'+(params.length?' Parameters: '+params.join("; ")+'.':'')+'</div></div>';}
+ dEl.innerHTML=h;
+}
+/* theme */
+var tb=document.getElementById("themeBtn");
+tb.addEventListener("click",function(){var cur=root.getAttribute("data-theme");var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;root.setAttribute("data-theme",dark?"light":"dark");});
+function retheme(){readTok();draw();}
+new MutationObserver(retheme).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",retheme);else if(mq.addListener)mq.addListener(retheme);
+/* sizing */
+var lastW=0;function resize(){var w=Math.floor(cwrap.clientWidth);if(w===lastW)return;lastW=w;layout();draw();}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(cwrap);else window.addEventListener("resize",resize);
+/* init */
+readTok();layout();
+if(RM){beat=7;prog=1;}
+caption();draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){readTok();draw();});
+if(!RM&&window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;setTimeout(function(){if(!playing&&beat===0&&prog===0)setPlay(true);},700);}});},{threshold:.35});io.observe(cwrap);}
+})();
+</script>
+
+</body>
+</html>

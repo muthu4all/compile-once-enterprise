@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Consumer Goods</title>
+<meta name="description" content="A whole consumer-goods group on the Compile-Once Enterprise: food, home care, personal care and premium beauty in 61 markets, drawn as one carton die-line that folds into a box. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/consumer-goods/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Consumer Goods">
+<meta property="og:description" content="A whole consumer-goods group on the Compile-Once Enterprise: food, home care, personal care and premium beauty in 61 markets, drawn as one carton die-line that folds into a box. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/consumer-goods/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/consumer-goods/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+/* Visual world: a consumer-goods group seen as one carton die-line on a printer's proof sheet.
+   Panels are business lines, the glue flap is the acquired brand, group spheres print as a
+   nutrition-panel band that wraps every panel, line spheres are ingredient panels, capsules are
+   barcodes, constellations run along the crease lines. Process inks (cyan, magenta, yellow, key)
+   carry meaning: magenta = crease / constellation / Forge, cyan = contracts, red = today's pain,
+   green = passed and approved. Each business line has its own spot colour. */
+:root{
+  --bg:#ECEEEA; --sheet:#F8F8F5; --paper:#FFFFFF; --ink:#15171B; --ink2:#353A41; --muted:#5B6169;
+  --line:#C9CDC6; --line2:#DFE2DC; --cut:#15171B; --crease:#C70A6C;
+  --c:#007FBE; --m:#C70A6C; --y:#EDB900; --k:#15171B;
+  --food:#C4501A; --home:#1E5DBE; --pers:#08796F; --beauty:#88305F; --nolwen:#8A6800;
+  --on-chip:#FFFFFF; --ok:#13734A; --bad:#BC2A20; --inside:#E3DDCF;
+  --tint:rgba(199,10,108,.07); --code:#F1F2EE; --focus:#007FBE;
+  --shadow:0 1px 0 rgba(21,23,27,.05),0 18px 40px -26px rgba(21,23,27,.35);
+  --f-sans:"Libre Franklin","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-mono:"Spline Sans Mono",ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D0F12; --sheet:#14171B; --paper:#1B1F24; --ink:#ECEEF1; --ink2:#C8CCD2; --muted:#98A0A8;
+    --line:#353B42; --line2:#262B31; --cut:#DDE1E5; --crease:#FF5CA8;
+    --c:#41B5EC; --m:#FF5CA8; --y:#FFD23F; --k:#ECEEF1;
+    --food:#FF8C4F; --home:#6CA3FF; --pers:#36C8B7; --beauty:#E489BF; --nolwen:#DDB94B;
+    --on-chip:#111316; --ok:#4FC78E; --bad:#FF6E61; --inside:#2A261F;
+    --tint:rgba(255,92,168,.11); --code:#101317; --focus:#41B5EC;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 18px 40px -24px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D0F12; --sheet:#14171B; --paper:#1B1F24; --ink:#ECEEF1; --ink2:#C8CCD2; --muted:#98A0A8;
+  --line:#353B42; --line2:#262B31; --cut:#DDE1E5; --crease:#FF5CA8;
+  --c:#41B5EC; --m:#FF5CA8; --y:#FFD23F; --k:#ECEEF1;
+  --food:#FF8C4F; --home:#6CA3FF; --pers:#36C8B7; --beauty:#E489BF; --nolwen:#DDB94B;
+  --on-chip:#111316; --ok:#4FC78E; --bad:#FF6E61; --inside:#2A261F;
+  --tint:rgba(255,92,168,.11); --code:#101317; --focus:#41B5EC;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 18px 40px -24px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.page{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px;overflow-x:clip}
+.wrap{max-width:1300px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+.mono{font-family:var(--f-mono)}
+sup{font-size:.62em;line-height:0;margin-left:1px}
+sup+sup{margin-left:3px}
+sup a{text-decoration:none;color:var(--m);font-family:var(--f-mono);font-weight:600}
+sup a:hover{text-decoration:underline}
+.kick{font:600 12.5px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.kick b{color:var(--m);font-weight:600}
+h2{font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0;max-width:18em}
+.sec{padding-top:96px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-bottom:34px}
+.sec-head p{margin:0;color:var(--ink2);max-width:36em}
+.ill{font:500 11.5px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+.top{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:16px;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{display:inline-flex;gap:2px}
+.brand i b{width:6px;height:14px;display:block}
+.top .ind{color:var(--muted);font-size:15px;white-space:nowrap}
+.top .note{margin-left:auto;color:var(--muted);font-size:13px;text-align:right}
+.tbtn{font:500 13px var(--f-mono);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:40px 64px;padding-top:64px;align-items:start}
+.hero h1{font-weight:800;font-size:clamp(34px,4.9vw,66px);line-height:1.03;letter-spacing:-.028em;margin:0 0 30px}
+.hero h1 .punch{color:var(--m)}
+.lede{font-size:18.5px;line-height:1.62;color:var(--ink2);margin:0 0 22px;max-width:36em}
+.motto{font-weight:800;font-size:23px;margin:26px 0 8px;letter-spacing:-.01em}
+.motto span{color:var(--m)}
+.credit{color:var(--muted);font-size:15px;margin:0}
+.credit b{color:var(--ink);font-weight:700}
+.fict{margin-top:22px;padding:8px 0 8px 14px;border-left:3px solid var(--y);font-size:14px;color:var(--muted);max-width:34em}
+/* regulatory facts panel, set like a nutrition-facts label */
+.facts{background:var(--paper);border:2px solid var(--ink);padding:12px 16px 14px;box-shadow:var(--shadow);margin-top:6px}
+.facts h3{font-weight:900;font-size:clamp(30px,3vw,40px);line-height:1;letter-spacing:-.03em;margin:0 0 4px}
+.facts .serv{font-size:14.5px;display:flex;justify-content:space-between;gap:12px;border-bottom:10px solid var(--ink);padding-bottom:6px}
+.facts .serv b{font-weight:800}
+.facts .hd{display:flex;justify-content:space-between;font:800 12px/1 var(--f-sans);letter-spacing:.04em;text-transform:uppercase;padding:7px 0 6px;border-bottom:4px solid var(--ink)}
+.facts ul{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:92px minmax(0,1fr) 30px;gap:10px;padding:8px 0;border-bottom:1px solid var(--ink);font-size:14.5px;line-height:1.38}
+.facts li .d{font:600 12.5px/1.45 var(--f-mono)}
+.facts li .r{font:700 12px/1.45 var(--f-mono);text-align:right}
+.facts li.hot .d,.facts li.hot strong{color:var(--m)}
+.facts strong{font-weight:800}
+.facts .foot{font-size:12.5px;color:var(--muted);padding-top:8px;border-top:6px solid var(--ink);margin-top:-1px}
+
+/* group map as a swatch book */
+.gmap{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px}
+.gbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:4px 2px 18px;border-bottom:3px solid var(--ink)}
+.gbar h3{margin:0;font-weight:900;font-size:26px;letter-spacing:-.02em}
+.gbar span{color:var(--ink2);font-size:15px}
+.gbar .ill{margin-left:auto}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:22px 0}
+.sw{border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;min-width:0;cursor:default}
+.sw .chip{background:var(--sc);color:var(--on-chip);padding:12px 14px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.sw .chip .code{font:600 12px var(--f-mono);letter-spacing:.06em;opacity:.92}
+.sw .chip b{font-weight:800;font-size:20px;line-height:1.12;letter-spacing:-.01em}
+.sw .body{padding:12px 14px 14px;font-size:14.5px;line-height:1.45;display:grid;gap:8px;min-width:0}
+.sw .body p{margin:0}
+.sw .body .k{font:600 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.sw .body .sys{font:500 12.5px/1.5 var(--f-mono);color:var(--ink2)}
+.sw.acq{border:2px dashed var(--nolwen)}
+.sw.acq .chip{background:repeating-linear-gradient(135deg,var(--sc) 0 10px,color-mix(in srgb,var(--sc) 82%,var(--paper)) 10px 20px)}
+.sw .tag{display:inline-block;font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--on-chip);color:var(--sc);padding:2px 6px;margin-top:6px;align-self:flex-start}
+.grows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:1px solid var(--line)}
+.grow{padding:16px 0;border-bottom:1px solid var(--line2);min-width:0}
+.grow h4{margin:0 0 10px;font:600 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pills span{border:1px solid var(--line);padding:4px 10px;font-size:14px;background:var(--sheet)}
+.pills span b{font-weight:700}
+.rtm{display:grid;gap:8px}
+.rtm div{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14.5px}
+.rtm i{display:block;height:8px;background:var(--line2);margin-top:4px;position:relative}
+.rtm i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ink)}
+.rtm em{font:600 13px var(--f-mono);font-style:normal;text-align:right}
+.regs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.regs div{border:1px solid var(--line);padding:8px 10px;background:var(--sheet)}
+.regs b{display:block;font:700 26px/1 var(--f-mono)}
+.regs span{font-size:13.5px;color:var(--ink2)}
+.floor{font:500 13.5px/1.5 var(--f-mono);color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 16px}
+.floor span{border-bottom:1px dashed var(--line)}
+
+/* stage */
+.stage{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ticket{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ctl{display:flex;gap:6px}
+.ctl button,.tabs button,.cons button{font:600 13px var(--f-mono);background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 11px;cursor:pointer;min-height:38px}
+.ctl button:hover,.tabs button:hover,.cons button:hover{border-color:var(--ink)}
+.ctl #play{min-width:92px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-weight:500;color:var(--ink2)}
+.tabs button span{color:var(--muted);margin-right:6px}
+.tabs button[aria-current="step"]{background:var(--m);color:#fff;border-color:var(--m)}
+.tabs button[aria-current="step"] span{color:#fff;opacity:.8}
+.ticket .proof{margin-left:auto;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) 336px;align-items:stretch}
+.cvw{position:relative;min-width:0;background:var(--sheet);border-right:1px solid var(--line)}
+#cv{display:block;width:100%;touch-action:manipulation;cursor:default}
+#cv:focus-visible{outline-offset:-3px}
+.rail{padding:20px 20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.rail .rk{font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.rail h3{margin:0;font-weight:800;font-size:23px;line-height:1.15;letter-spacing:-.015em}
+.rail p{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+.rb{display:grid;gap:10px;min-width:0}
+.q{border:1px solid var(--ink);padding:10px 12px;background:var(--sheet);display:grid;gap:3px}
+.q .mono{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.q b{font-size:16px;font-weight:700}
+.ans{list-style:none;margin:0;padding:0;display:grid}
+.ans li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:4px 10px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:14px;line-height:1.35}
+.ans li i{width:10px;height:10px;background:var(--lc);margin-top:4px;grid-row:span 2}
+.ans li span{color:var(--muted);font-size:12.5px}
+.ans li b{color:var(--bad);font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{border-top:3px solid var(--bad);padding-top:6px}
+.stats b{display:block;font:700 24px/1.05 var(--f-mono);color:var(--bad)}
+.stats span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.clist{display:flex;flex-wrap:wrap;gap:6px}
+.clist span{font:500 12.5px var(--f-mono);border:1px solid var(--line);padding:3px 7px;background:var(--sheet)}
+.clist span.g{border-color:var(--c);color:var(--c)}
+.clist .lbl{font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:0;background:none;padding:3px 0;width:100%}
+.forge{display:grid;gap:9px}
+.forge .fk{font:600 11.5px/1.35 var(--f-mono);color:var(--muted);letter-spacing:.04em}
+.forge blockquote{margin:0;padding:9px 12px;border-left:3px solid var(--m);background:var(--tint);font-size:14.5px;line-height:1.45}
+.forge pre{margin:0;padding:10px 10px;background:var(--code);border:1px solid var(--line2);font:500 11px/1.55 var(--f-mono);overflow-x:auto;color:var(--ink2);min-height:142px}
+.forge pre .cl{display:block;opacity:0;transition:opacity .25s}
+.forge pre .cl.on{opacity:1}
+.forge pre .kw{color:var(--m)}
+.tests{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.tests b{font:700 28px/1 var(--f-mono);color:var(--ink)}
+.tests b.done{color:var(--ok)}
+.own{font-size:13.5px;padding:7px 10px;border:1px dashed var(--line);color:var(--muted)}
+.own.done{border:1px solid var(--ok);color:var(--ok);font-weight:600}
+.rail .man{font:500 11.5px/1.6 var(--f-mono);color:var(--ink2);margin:0}
+.inst{list-style:none;margin:0;padding:0;display:grid}
+.inst li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line2);font-size:13.5px;line-height:1.35;opacity:.35;transition:opacity .3s}
+.inst li.on{opacity:1}
+.inst li i{width:10px;height:10px;background:var(--lc);margin-top:4px}
+.inst li em{font:500 11.5px var(--f-mono);font-style:normal;color:var(--muted);grid-column:2/4}
+.inst li b{font:600 12px var(--f-mono);color:var(--ok)}
+.cons{display:grid;gap:6px}
+.cons button{text-align:left;font:600 13px/1.3 var(--f-sans);display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:center}
+.cons button i{font:700 12px var(--f-mono);font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--m);color:var(--m)}
+.cons button[aria-pressed="true"]{border-color:var(--m);background:var(--tint)}
+.cons button[aria-pressed="true"] i{background:var(--m);color:#fff}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:3px 0;font-size:13px;line-height:1.36;opacity:.3;transition:opacity .3s}
+.steps li.on{opacity:1}
+.steps li .n{font:700 11px/22px var(--f-mono);text-align:center;width:22px;height:22px;border-radius:50%;background:var(--m);color:#fff}
+.steps li.dp .n{border-radius:2px;transform:rotate(45deg) scale(.82);background:var(--ink);color:var(--paper)}
+.steps li.dp .n span{display:inline-block;transform:rotate(-45deg)}
+.steps li code{font:600 12px var(--f-mono);color:var(--m)}
+.steps li.dp code{color:var(--ink)}
+.outc{display:grid;grid-template-columns:1fr;gap:0}
+.outc div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line2)}
+.outc b{font:700 19px/1.15 var(--f-mono);color:var(--ok)}
+.outc span{font-size:14px;line-height:1.4}
+.insp{margin-top:auto;border-top:3px solid var(--ink);padding-top:10px;font-size:14px;line-height:1.45}
+.insp .ik{font:600 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.insp h4{margin:4px 0 6px;font-size:17px;font-weight:800}
+.insp dl{margin:0;display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 10px}
+.insp dt{font:600 11.5px/1.5 var(--f-mono);color:var(--muted)}
+.insp dd{margin:0;min-width:0}
+.insp .hint{color:var(--muted)}
+.stage-foot{display:flex;flex-wrap:wrap;gap:8px 22px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.stage-foot b{color:var(--ink);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;border-top:3px solid var(--ink)}
+.pain{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
+.pain .n{font:600 13px var(--f-mono);color:var(--muted);padding-top:5px}
+.pain h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.pain .fig{font:700 22px/1.2 var(--f-mono);color:var(--m);margin:4px 0 6px}
+.pain p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.pain .co{margin-top:10px;padding:9px 12px;background:var(--sheet);border:1px solid var(--line2);font-size:15px}
+.pain .co b{font-weight:800}
+.pain code{font:600 13.5px var(--f-mono);color:var(--ink)}
+
+/* group on compile-once */
+.blk{margin-top:34px}
+.blk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px}
+.blk-h h3{margin:0;font-size:21px;font-weight:800}
+.blk-h span{color:var(--muted);font-size:15px}
+.nfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.nf{background:var(--paper);border:1.5px solid var(--ink);padding:8px 10px 10px;min-width:0}
+.nf b{font-weight:900;font-size:21px;line-height:1.05;letter-spacing:-.02em;display:block}
+.nf .cid{font:600 12.5px var(--f-mono);color:var(--c);display:block;border-top:6px solid var(--ink);margin-top:5px;padding-top:4px}
+.nf p{margin:5px 0 0;font-size:13.5px;line-height:1.42;border-top:1px solid var(--ink);padding-top:5px}
+.nf .ow{font-size:12.5px;color:var(--muted);border-top:3px solid var(--ink);padding-top:4px;margin-top:6px}
+.ingr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ig{background:var(--paper);border:1px solid var(--ink);padding:10px 12px;font-size:13.5px;line-height:1.45;position:relative;min-width:0}
+.ig::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--lc)}
+.ig{padding-left:16px}
+.ig b{font-weight:800;font-size:15.5px}
+.ig .cid{font:600 12.5px var(--f-mono);color:var(--c);margin-left:6px}
+.ig p{margin:4px 0 0}
+.ig.acq{border-style:dashed}
+.capgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 34px}
+.cg h4{margin:0 0 6px;font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.cap{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2);min-width:0}
+.cap svg{width:62px;height:28px;grid-row:span 2;display:block}
+.cap code{font:600 14px var(--f-mono);overflow-wrap:anywhere}
+.cap .meta{font-size:13px;color:var(--muted);grid-column:2/3}
+.cap .meta .sph{font-family:var(--f-mono);color:var(--c)}
+.cap .who{grid-row:span 2;display:flex;gap:3px}
+.cap .who i{width:20px;height:20px;display:grid;place-items:center;font:700 10.5px var(--f-mono);font-style:normal;border:1px solid var(--line);color:var(--line)}
+.cap .who i.on{background:var(--lc);border-color:var(--lc);color:var(--on-chip)}
+.cap .re{font:600 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-left:6px}
+.wholeg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:4px 0 14px}
+.wholeg i{display:inline-grid;place-items:center;width:18px;height:18px;font:700 10px var(--f-mono);font-style:normal;background:var(--lc);color:var(--on-chip);margin-right:5px;vertical-align:-3px}
+.conss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.con{background:var(--paper);border:1px solid var(--line);padding:16px;min-width:0;position:relative}
+.con::before{content:"";position:absolute;left:0;right:0;top:0;border-top:2px dashed var(--m)}
+.con h4{margin:0 0 3px;font-size:17.5px;font-weight:800;line-height:1.25}
+.con .who{font-size:13px;color:var(--muted);margin-bottom:8px}
+.con ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.con li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line2);font-size:14px;line-height:1.42}
+.con li .n{font:700 11px/22px var(--f-mono);text-align:center;width:22px;height:22px;border-radius:50%;background:var(--m);color:#fff}
+.con li.dp .n{border-radius:2px;transform:rotate(45deg) scale(.82);background:var(--ink);color:var(--paper)}
+.con li.dp .n span{display:inline-block;transform:rotate(-45deg)}
+.con li code{font:600 12.5px var(--f-mono);color:var(--m)}
+.con li.dp code{color:var(--ink)}
+
+/* people, edges */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;border-top:3px solid var(--ink)}
+.role{padding:18px 0;border-bottom:1px solid var(--line);min-width:0}
+.role h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.role p{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.edge{border-top:4px solid var(--y);padding-top:12px;min-width:0}
+.edge h3{margin:0 0 6px;font-size:17px;font-weight:800;line-height:1.3}
+.edge p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink2)}
+
+/* cta */
+.cta{margin-top:96px;background:var(--ink);color:var(--paper);padding:48px clamp(20px,4vw,52px);position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:0;top:0;bottom:0;width:14px;background:linear-gradient(var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,var(--paper) 75% 100%);opacity:.9}
+.cta .kick{color:var(--paper);opacity:.75}
+.cta h2{color:var(--paper);max-width:20em}
+.cta p.lead{max-width:44em;color:var(--paper);opacity:.85;font-size:17px;margin:16px 0 26px}
+.pilot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent);margin-bottom:30px}
+.pilot div{padding:16px 18px 16px 0;border-right:1px dashed color-mix(in srgb,var(--paper) 30%,transparent);margin-right:18px;min-width:0}
+.pilot div:last-child{border-right:0;margin-right:0}
+.pilot b{display:block;font:700 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin-bottom:6px}
+.pilot span{font-size:15px;line-height:1.5;opacity:.92}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--m);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:14px 22px;border-radius:4px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline-color:var(--y)}
+.cta .small{font-size:13.5px;opacity:.7;margin:14px 0 0}
+
+/* sources, footer */
+.srcs{columns:2;column-gap:40px;font-size:13.5px;line-height:1.45;padding:0;margin:0;list-style:none;counter-reset:s}
+.srcs li{break-inside:avoid;padding:6px 0 6px 34px;position:relative;border-bottom:1px solid var(--line2)}
+.srcs li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:6px;font:600 12px var(--f-mono);color:var(--m)}
+.srcs a{overflow-wrap:anywhere;color:var(--ink2)}
+.srcs a:hover{color:var(--m)}
+.srcs li:target{background:var(--tint)}
+footer{margin-top:56px;padding-top:20px;border-top:3px solid var(--ink);font-size:14px;color:var(--muted);display:grid;gap:4px}
+footer b{color:var(--ink)}
+
+@media (max-width:1180px){
+  .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .edges{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .sgrid{grid-template-columns:minmax(0,1fr)}
+  .cvw{border-right:0;border-bottom:1px solid var(--line)}
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .conss{grid-template-columns:minmax(0,1fr)}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pilot div:nth-child(2){border-right:0;margin-right:0}
+  .insp{margin-top:6px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .top{flex-wrap:wrap;gap:6px 12px}
+  .top .note{order:3;width:100%;text-align:left;margin:0;font-size:12.5px}
+  .tbtn{margin-left:auto}
+  .hero{padding-top:36px}
+  .lede{font-size:17px}
+  .sec{padding-top:72px}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grows{grid-template-columns:minmax(0,1fr)}
+  .regs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .capgrid{grid-template-columns:minmax(0,1fr)}
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .pilot{grid-template-columns:minmax(0,1fr)}
+  .pilot div{border-right:0;margin-right:0;border-bottom:1px dashed color-mix(in srgb,var(--paper) 30%,transparent)}
+  .srcs{columns:1}
+  .ticket .proof{display:none}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}
+  .tabs button{white-space:nowrap}
+  .facts li{grid-template-columns:78px minmax(0,1fr) 26px;font-size:14px}
+  .gmap{padding:14px}
+  .sw .chip{min-height:96px}
+  .sw .chip b{font-size:17px}
+}
+@media (max-width:430px){
+  .swatches{grid-template-columns:minmax(0,1fr)}
+  .stats b{font-size:21px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="page">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="The Compile-Once Enterprise"><i aria-hidden="true"><b style="background:var(--c)"></b><b style="background:var(--m)"></b><b style="background:var(--y)"></b><b style="background:var(--k)"></b></i>The Compile-Once Enterprise</a>
+  <span class="ind">· Consumer goods group</span>
+  <span class="note">Brisemont Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</span>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+</header>
+
+<section class="hero" id="top">
+  <div>
+    <p class="kick">Architecture concept · <b>whole consumer-goods group</b> · 2027 planning</p>
+    <h1>From 30 December 2026, the cocoa, coffee, palm oil and soy in your products must prove where they grew. <span class="punch">Can your group answer once, for every market?</span></h1>
+    <p class="lede">That is the EU Deforestation Regulation for large and medium operators, confirmed after a second one-year delay; small and micro operators follow on 30 June 2027.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> It lands on groups that already answer the same questions in every business line and every country. Is this retailer deduction valid? Which SKUs hold this lot? What does this pack owe in packaging fees? Each line answers with its own systems, behind its own change queue.</p>
+    <p class="lede">The Compile-Once Enterprise answers each question once. A model builds the function as small, tested code, a named owner approves it, and plain code runs it in every line and market.</p>
+    <p class="motto">The LLM builds. <span>Code runs.</span></p>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <p class="fict">Brisemont Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <aside class="facts" aria-label="Regulatory dates for consumer-goods groups, 2025 to 2027">
+    <h3>Regulatory Facts</h3>
+    <div class="serv"><span>Serving size</span><b>one consumer-goods group</b></div>
+    <div class="hd"><span>Applies from</span><span>Where</span></div>
+    <ul>
+      <li><span class="d">Jan 2025</span><span><strong>FDA proposes</strong> a front-of-package "Nutrition Info" box for packaged foods.<sup><a href="#s13">13</a></sup></span><span class="r">US</span></li>
+      <li><span class="d">Oct 2025</span><span><strong>Packaging EPR</strong> first fees: about £1.4bn raised from producers in year one.<sup><a href="#s10">10</a></sup></span><span class="r">UK</span></li>
+      <li><span class="d">5 Jan 2026</span><span><strong>Less-healthy food ads</strong> off TV 5:30am to 9pm and out of paid online media.<sup><a href="#s11">11</a></sup><sup><a href="#s12">12</a></sup></span><span class="r">UK</span></li>
+      <li><span class="d">18 Mar 2026</span><span><strong>Omnibus I</strong> in force: CSRD narrowed to 1,000+ staff and €450m turnover.<sup><a href="#s18">18</a></sup></span><span class="r">EU</span></li>
+      <li><span class="d">12 Aug 2026</span><span><strong>Packaging and Packaging Waste Regulation</strong> begins to apply, in phases.<sup><a href="#s9">9</a></sup></span><span class="r">EU</span></li>
+      <li class="hot"><span class="d">30 Dec 2026</span><span><strong>Deforestation Regulation</strong> for large and medium operators.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></span><span class="r">EU</span></li>
+      <li><span class="d">30 Jun 2027</span><span><strong>Deforestation Regulation</strong> for micro and small operators.<sup><a href="#s1">1</a></sup></span><span class="r">EU</span></li>
+    </ul>
+    <div class="foot">Not a complete list. Every date is sourced below.</div>
+  </aside>
+</section>
+
+<section class="sec" id="group" aria-labelledby="h-group">
+  <div class="sec-head">
+    <div><p class="kick"><b>01</b> · Meet the group</p><h2 id="h-group">Brisemont Group: four business lines, 61 markets, one brand still joining</h2></div>
+    <p>A fictional consumer-goods group built from what the largest real ones look like. Food and beverages, home care, personal care and a premium beauty division. Its own factories and 160 co-packers. Supermarkets such as Larkmere, 880 distributors serving small shops, e-commerce and quick commerce, and its own direct-to-consumer brands. In 2026 it bought Nolwen, a fast-growing D2C skincare brand. Drawn here as a printer's swatch book: one chip per line.</p>
+  </div>
+  <div class="gmap">
+    <div class="gbar"><h3>Brisemont Group</h3><span>61 markets · 92,000 people · 41 factories · 160 co-packers · 2.3 million small shops reached through 880 distributors</span><span class="ill">Illustrative</span></div>
+    <div class="swatches">
+      <div class="sw" style="--sc:var(--food)"><div class="chip"><span class="code">BRS-100</span><b>Food &amp; Beverages</b></div><div class="body"><p>Snacks, chocolate and confectionery, coffee, ready-to-drink, cooking sauces</p><p><span class="k">Sites · markets</span>19 factories · 70 co-packers · 58 markets</p><p><span class="k">Key inputs</span>Cocoa, coffee, palm oil, soy, sugar</p><p class="sys"><span class="k">Systems</span>ERP ×4 · TPM ×2 · PLM · distributor DMS ×9</p></div></div>
+      <div class="sw" style="--sc:var(--home)"><div class="chip"><span class="code">BRS-200</span><b>Home Care</b></div><div class="body"><p>Laundry, dishwash, surface care</p><p><span class="k">Sites · markets</span>11 factories · 30 co-packers · 44 markets</p><p><span class="k">Key inputs</span>Surfactants, enzymes, bottle resin</p><p class="sys"><span class="k">Systems</span>ERP ×3 · TPM ×2 · distributor DMS ×7</p></div></div>
+      <div class="sw" style="--sc:var(--pers)"><div class="chip"><span class="code">BRS-300</span><b>Personal Care</b></div><div class="body"><p>Oral care, hair, deodorants, skin cleansing</p><p><span class="k">Sites · markets</span>9 factories · 40 co-packers · 52 markets</p><p><span class="k">Key inputs</span>Palm-based ingredients, fragrance, aluminium cans</p><p class="sys"><span class="k">Systems</span>ERP ×3 · TPM ×2 · distributor DMS ×7</p></div></div>
+      <div class="sw" style="--sc:var(--beauty)"><div class="chip"><span class="code">BRS-400</span><b>Premium Beauty</b></div><div class="body"><p>Fragrance, skincare, make-up</p><p><span class="k">Sites · markets</span>2 factories · 3 labs · 20 co-packers · 36 markets</p><p><span class="k">Channels</span>Department stores, travel retail, own boutiques</p><p class="sys"><span class="k">Systems</span>ERP ×1 · TPM ×1 · clienteling ×2</p></div></div>
+      <div class="sw acq" style="--sc:var(--nolwen)"><div class="chip"><span class="code">BRS-500</span><b>Nolwen</b><span class="tag">Acquired 2026</span></div><div class="body"><p>D2C skincare subscriptions</p><p><span class="k">Scale</span>1.1 million subscribers · 9 markets · contract manufacturing</p><p class="sys"><span class="k">Systems</span>Own commerce platform · subscription billing · no ERP · no group contracts yet</p></div></div>
+    </div>
+    <div class="grows">
+      <div class="grow"><h4>Shared functions</h4><div class="pills"><span>Demand planning</span><span>Procurement and commodities</span><span>Trade marketing and revenue growth</span><span>Finance</span><span>Regulatory and product safety</span><span>Sustainability</span><span>HR</span><span>Legal</span><span>IT and cyber</span></div></div>
+      <div class="grow"><h4>Route to market · share of sales</h4><div class="rtm">
+        <div><span>Modern trade: supermarkets and hypermarkets, Larkmere among them<i style="--w:46%"></i></span><em>46%</em></div>
+        <div><span>Traditional trade via 880 distributors<i style="--w:31%"></i></span><em>31%</em></div>
+        <div><span>E-commerce and quick commerce<i style="--w:15%"></i></span><em>15%</em></div>
+        <div><span>Direct to consumer<i style="--w:8%"></i></span><em>8%</em></div>
+      </div></div>
+      <div class="grow"><h4>Markets by region</h4><div class="regs"><div><b>14</b><span>Americas</span></div><div><b>24</b><span>Europe</span></div><div><b>15</b><span>Asia-Pacific</span></div><div><b>8</b><span>Middle East and Africa</span></div></div></div>
+      <div class="grow"><h4>Under the floor · source systems by category</h4><div class="floor"><span>ERP ×11</span><span>Trade promotion management ×7</span><span>Distributor DMS formats ×23</span><span>PLM and regulatory ×4</span><span>Document management ×3</span><span>Demand planning ×3</span><span>HR and payroll ×12</span><span>Nolwen's own stack</span></div></div>
+    </div>
+  </div>
+  <p class="ill" style="margin-top:10px">All company figures are illustrative.</p>
+</section>
+
+<section class="sec" id="proof" aria-labelledby="h-proof">
+  <div class="sec-head">
+    <div><p class="kick"><b>02</b> · The signature view · die-line proof</p><h2 id="h-proof">The group as one carton. Panels are business lines, printed panels are spheres, barcodes are capsules.</h2></div>
+    <p>A die-line is the flat printed carton before it is folded. Each panel here is a business line and the glue flap is Nolwen, the brand still joining. Group spheres print as a band that wraps every panel; each line's own sphere prints on its panel. Capsules are barcodes: printed once, installed everywhere. Constellations run along the crease lines and pull a whole job together. Click any panel, printed sphere or barcode to inspect it.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="ticket">
+      <div class="ctl">
+        <button id="play" type="button" aria-pressed="false">Play</button>
+        <button id="prev" type="button" aria-label="Previous step">Back</button>
+        <button id="next" type="button" aria-label="Next step">Next</button>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Steps of the story"></div>
+      <span class="proof" id="proofLbl">Proof 1/6</span>
+    </div>
+    <div class="sgrid">
+      <div class="cvw" id="cvw"><canvas id="cv" tabindex="0" role="img" aria-label="Brisemont Group drawn as a flat carton die-line. Use the arrow keys to step through the story and the space bar to play or pause."></canvas></div>
+      <aside class="rail" aria-live="polite">
+        <div class="rk" id="rk"></div>
+        <h3 id="rt"></h3>
+        <p id="rn"></p>
+        <div class="rb" id="rb"></div>
+        <div class="insp" id="insp"><div class="ik">Inspect</div><p class="hint">Click a panel, a printed sphere or a barcode on the proof to see what sits there.</p></div>
+      </aside>
+    </div>
+    <div class="stage-foot"><span><b>Solid line</b> cut</span><span><b>Dashed line</b> crease, where panels fold and constellations run</span><span><b>Nutrition panels</b> group spheres</span><span><b>Ingredient panels</b> line spheres</span><span><b>Barcodes</b> capsules</span><span>All company figures illustrative</span></div>
+  </div>
+</section>
+
+<section class="sec" id="pains" aria-labelledby="h-pains">
+  <div class="sec-head">
+    <div><p class="kick"><b>03</b> · What's hurting consumer goods right now</p><h2 id="h-pains">Ten pressures across the whole group, from the shelf to the board</h2></div>
+    <p>Each one is felt in every business line and every region at once, which is why each line has built its own answer. For each, the capsule or constellation that answers it once, and where a model or a person must stay.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><span class="n">01</span><div><h3>Trade promotion ROI and retailer deductions</h3><div class="fig">up to 20% of revenue</div><p>Large manufacturers put up to a fifth of annual revenue into promotions, and Nielsen found about 60% of promotions across seven major markets lost money for the brand (2015).<sup><a href="#s4">4</a></sup> The money then comes back as retailer deductions, coded each retailer's own way and matched by hand.</p><div class="co"><b>With Compile-Once:</b> <code>promo-baseline</code>, <code>promo-uplift</code> and <code>deduction-match</code> give one tested definition of a promotion's result, run as the "close out a promotion" constellation. Planning next year's calendar stays with people, helped by a model if they choose.</div></div></article>
+    <article class="pain"><span class="n">02</span><div><h3>Distributor stock and secondary sales</h3><div class="fig">over 45% of FMCG sales in Asia</div><p>Traditional trade generates over 45% of FMCG sales in Asia through more than 18 million stores,<sup><a href="#s5">5</a></sup> and around R170 billion of FMCG sales a year moves through South Africa's street-level outlets.<sup><a href="#s6">6</a></sup> The group sees those sales only through distributors' own systems, in their own formats.</p><div class="co"><b>With Compile-Once:</b> <code>dms-normalise</code> maps each distributor's format to the <code>sellout.v2</code> contract and rejects what it can't read; <code>distributor-stock-cover</code> gives days of cover per SKU. Distributors still have to send the data.</div></div></article>
+    <article class="pain"><span class="n">03</span><div><h3>Commodity cost swings</h3><div class="fig">$12,163 → under $4,000 a tonne</div><p>New York cocoa futures passed $12,000 a tonne on 18 December 2024, then fell below $4,000 in January 2026.<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup> Every line that buys cocoa, coffee, sugar or palm oil needs to know its open exposure the same day.</p><div class="co"><b>With Compile-Once:</b> <code>commodity-exposure</code> computes open tonnage against cover from <code>supplier.v5</code>. Price forecasts and hedging decisions stay with the commodity desk; a model can help forecast, routed there on purpose.</div></div></article>
+    <article class="pain"><span class="n">04</span><div><h3>EU Deforestation Regulation (EUDR)</h3><div class="fig">30 December 2026</div><p>After two postponements, large and medium operators must comply from 30 December 2026, micro and small ones from 30 June 2027; the Commission's May 2026 review kept those dates.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> Each lot of a covered commodity needs geolocated origin and a due diligence statement.</p><div class="co"><b>With Compile-Once:</b> <code>eudr-plot-check</code> and <code>dds-reference-lookup</code> check that each lot's evidence is present and consistent, and the "cocoa lot fails" constellation traces it to SKUs and markets. Reading satellite imagery stays with specialists and their models.</div></div></article>
+    <article class="pain"><span class="n">05</span><div><h3>Packaging EPR and the PPWR</h3><div class="fig">about £1.4bn in year one</div><p>UK packaging extended producer responsibility raised about £1.4 billion from producers in its first year, 2025–26.<sup><a href="#s10">10</a></sup> The EU Packaging and Packaging Waste Regulation began to apply on 12 August 2026, with obligations phasing in over the following years.<sup><a href="#s9">9</a></sup> Fees and rules differ by country and by material.</p><div class="co"><b>With Compile-Once:</b> <code>epr-fee-calc</code> and <code>ppwr-pack-check</code> read pack weights and materials from <code>product.v9</code> once, with each country's fee table as a parameter. Redesigning a pack stays with packaging engineers.</div></div></article>
+    <article class="pain"><span class="n">06</span><div><h3>Reformulation and labelling rules</h3><div class="fig">5 January 2026</div><p>UK restrictions on less-healthy food and drink ads came into force on 5 January 2026: no identifiable products on TV between 5:30am and 9pm, and no paid online ads.<sup><a href="#s11">11</a></sup><sup><a href="#s12">12</a></sup> In the US, the FDA proposed a front-of-package "Nutrition Info" box in January 2025.<sup><a href="#s13">13</a></sup> Each market scores the same recipe differently.</p><div class="co"><b>With Compile-Once:</b> <code>nutrient-profile-check</code> scores each recipe in <code>recipe.v7</code> under each market's rules; <code>sku-ingredient-trace</code> finds every SKU a reformulation touches. Reformulating is R&amp;D's judgement.</div></div></article>
+    <article class="pain"><span class="n">07</span><div><h3>On-shelf availability</h3><div class="fig">$82bn in missed US sales</div><p>NielsenIQ estimated that empty shelves cost US retailers $82 billion in missed sales in 2021.<sup><a href="#s14">14</a></sup> In its European data, 70% of shoppers buy a different brand when their usual one is out of stock.<sup><a href="#s15">15</a></sup> For a brand, an empty shelf often means a lost customer as well as a lost sale.</p><div class="co"><b>With Compile-Once:</b> <code>osa-gap-monitor</code> flags store and SKU pairs selling far below expectation, daily, from <code>sellout.v2</code>. Fixing the shelf is still a person in a store.</div></div></article>
+    <article class="pain"><span class="n">08</span><div><h3>Counterfeits</h3><div class="fig">$467bn in fake goods</div><p>The OECD and EUIPO estimate global trade in counterfeit goods at $467 billion in 2021, up to 2.3% of world trade, and warn of risks to consumer safety.<sup><a href="#s16">16</a></sup> Fake shampoo or infant formula is a safety problem as well as a revenue problem.</p><div class="co"><b>With Compile-Once:</b> <code>code-authenticity-check</code> answers "is this a code we printed, for this market?" in milliseconds, for customs, retailers and consumers. Investigations stay with brand protection.</div></div></article>
+    <article class="pain"><span class="n">09</span><div><h3>Retail media spend</h3><div class="fig">$196.7bn forecast for 2026</div><p>WARC forecast worldwide retail media spend at $174.9 billion in 2025 and $196.7 billion in 2026.<sup><a href="#s17">17</a></sup> Each retailer network reports results its own way, which makes them hard for a brand to compare.</p><div class="co"><b>With Compile-Once:</b> <code>retail-media-lift</code> measures incremental sales with test and control stores in <code>sellout.v2</code>, the same way for every network. Which attribution method to trust is a decision the group owns and versions.</div></div></article>
+    <article class="pain"><span class="n">10</span><div><h3>Scope 3 emissions and CSRD</h3><div class="fig">26× operational emissions</div><p>The EU's Omnibus I Directive, in force since 18 March 2026, narrows CSRD reporting to groups with more than 1,000 employees and €450 million turnover.<sup><a href="#s18">18</a></sup> Companies reporting to CDP say their supply-chain emissions average 26 times their operational emissions.<sup><a href="#s19">19</a></sup></p><div class="co"><b>With Compile-Once:</b> <code>scope3-spend-estimate</code> applies versioned emission factors to purchased goods in <code>supplier.v5</code>, so every number traces to a factor and a lot. Assurance stays with the auditors.</div></div></article>
+  </div>
+</section>
+
+<section class="sec" id="system" aria-labelledby="h-system">
+  <div class="sec-head">
+    <div><p class="kick"><b>04</b> · The group on Compile-Once</p><h2 id="h-system">Twelve spheres, twenty-four capsules, three constellations</h2></div>
+    <p>Seven group spheres serve every line; each line keeps a sphere for what only it knows. Capsules are grouped by the people who use them. Most are installed by more than one line, with local rules passed in as parameters. All names, owners and counts are illustrative.</p>
+  </div>
+  <div class="blk">
+    <div class="blk-h"><h3>Group spheres</h3><span>Shared by every business line. Each reached only through its contract.</span></div>
+    <div class="nfs" id="nfs"></div>
+  </div>
+  <div class="blk">
+    <div class="blk-h"><h3>Business-line spheres</h3><span>Owned by one line, listed on the Exchange for the others.</span></div>
+    <div class="ingr" id="ingr"></div>
+  </div>
+  <div class="blk">
+    <div class="blk-h"><h3>Capsules, by who uses them</h3><span>Zero model calls at run time. One capsule wraps a declared local image model.</span></div>
+    <div class="wholeg" id="wholeg"></div>
+    <div class="capgrid" id="capgrid"></div>
+  </div>
+  <div class="blk">
+    <div class="blk-h"><h3>Constellations</h3><span>Written and tested once by the Forge. Each run is plain code, with a person at the decision point.</span></div>
+    <div class="conss" id="conss"></div>
+  </div>
+</section>
+
+<section class="sec" id="people" aria-labelledby="h-people">
+  <div class="sec-head">
+    <div><p class="kick"><b>05</b> · The people side</p><h2 id="h-people">Who owns what, once the Forge builds the code</h2></div>
+    <p>Work moves from writing the same rule in every line to owning contracts, governing the Forge and curating the Exchange. Some of these titles are new and still settling.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><h3>Sphere contract owners</h3><p>Each sphere has a named owner on the business side: <span class="mono">trade.v5</span> belongs to the head of customer finance, <span class="mono">supplier.v5</span> to procurement. They approve contract changes, and each change triggers regeneration and retesting of every bound capsule.</p></div>
+    <div class="role"><h3>Forge governance board</h3><p>Finance, regulatory, data protection, cyber and IT architecture decide what the Forge may build, review higher-risk capsules and hold one rule: no model in a capsule's path at run time unless it is declared and tested.</p></div>
+    <div class="role"><h3>Exchange curators</h3><p>One for each shared function. They merge near-duplicates, retire unused capsules and keep the parameters for 61 markets tidy, so the catalogue doesn't sprawl.</p></div>
+    <div class="role"><h3>Revenue growth and customer finance teams</h3><p>They become the people who request and own capsules. They review tests written in their own terms, such as "a deduction outside the promotion dates is flagged", instead of writing tickets.</p></div>
+    <div class="role"><h3>Forward deployed engineers</h3><p>An FDE is an engineer who works inside a business team, for example a distributor operations team in Jakarta or Lagos, and forges capsules with them on the spot. The title is still settling; some groups say solutions engineer.</p></div>
+    <div class="role"><h3>Distributor data stewards</h3><p>They work with distributors so that data arrives in a form <span class="mono">sellout.v2</span> accepts. A contract can check data. It can't create data that was never sent.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="edges" aria-labelledby="h-edges">
+  <div class="sec-head">
+    <div><p class="kick"><b>06</b> · Edges, honestly</p><h2 id="h-edges">Where code stops and a model or a person carries on</h2></div>
+    <p>The architecture makes the routine answers deterministic. These are the places in a consumer-goods group where that is not enough on its own.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Proof of performance is often a photo</h3><p><span class="mono">claim-proof-check</span> wraps a small local image model, declared in its manifest and tested like the rest. Any photo below its confidence threshold goes to a person, and the model never decides a dispute.</p></div>
+    <div class="edge"><h3>Distributor data is uneven</h3><p>Many distributors still send spreadsheets. A capsule can reject bad data; it can't invent missing data. Secondary-sales visibility improves as fast as distributors join, and no faster.</p></div>
+    <div class="edge"><h3>Retailer terms come from negotiation</h3><p>Capsules apply the agreed terms. Negotiating them, and deciding whether to dispute a large retailer, are commercial judgements that stay with people.</p></div>
+    <div class="edge"><h3>Regulatory sign-off needs qualified people</h3><p>Cosmetic safety assessments, deforestation risk assessments and borderline nutrient-profile cases are signed by qualified people. Capsules prepare the evidence and show the rule that was applied.</p></div>
+    <div class="edge"><h3>Forecasting and pricing are model work</h3><p>Demand forecasts, price elasticity and promotion planning involve uncertainty. Route them to models on purpose, with an accountable owner; capsules feed them contracted inputs and check their outputs against rules.</p></div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="h-cta">
+  <p class="kick">For leaders planning 2027</p>
+  <h2 id="h-cta">Planning 2027 at consumer-goods scale? Let's map your first Data Sphere.</h2>
+  <p class="lead">Start with one business line, one sphere and its contract, then prove one reuse across lines. An illustrative first eight weeks:</p>
+  <div class="pilot">
+    <div><b>Weeks 1–2</b><span>Pick one business line in one region, for example Home Care in North America, and write the <span class="mono">trade.v5</span> contract with its owner: sources, schema, rules, access.</span></div>
+    <div><b>Weeks 3–6</b><span>Forge 10–20 capsules with tests and named owners: <span class="mono">deduction-match</span>, <span class="mono">accrual-calc</span>, <span class="mono">promo-baseline</span> and whatever your backlog asks for.</span></div>
+    <div><b>Week 7</b><span>One cross-line reuse: Personal Care in another region installs <span class="mono">deduction-match</span> from the Exchange, with its local rules as parameters.</span></div>
+    <div><b>Week 8</b><span>Measure runtime cost, latency, deduction backlog and audit readiness against the old process, and decide what to scale.</span></div>
+  </div>
+  <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">→</span></a>
+  <p class="small">A working conversation about your own spheres. The pilot plan is illustrative.</p>
+</section>
+
+<section class="sec" id="sources" aria-labelledby="h-src">
+  <p class="kick"><b>07</b> · Sources</p>
+  <h2 id="h-src" style="font-size:26px;margin-bottom:18px">Every figure, regulation and date above</h2>
+  <ol class="srcs">
+    <li id="s1"><a href="https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation" target="_blank" rel="noopener">European Commission, Access2Markets: Delay until December 2026 and other developments in the implementation of the EUDR</a></li>
+    <li id="s2"><a href="https://taxnews.ey.com/news/2026-0237-eu-deforestation-regulation-application-postponed-to-30-december-2026" target="_blank" rel="noopener">EY Tax News (20 Jan 2026): EU Deforestation Regulation application postponed to 30 December 2026, Regulation (EU) 2025/2650</a></li>
+    <li id="s3"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52026DC0191" target="_blank" rel="noopener">European Commission, COM(2026) 191 (4 May 2026): Report on the EUDR simplification review</a></li>
+    <li id="s4"><a href="https://www.marketingweek.com/over-half-of-uk-retail-promotions-are-loss-making-for-brands/" target="_blank" rel="noopener">Marketing Week (2015): Over half of UK retail promotions are loss-making for brands (Nielsen research)</a></li>
+    <li id="s5"><a href="https://nielseniq.com/global/en/insights/analysis/2022/mapping-the-shift-in-fmcg-retail-channel-trends/" target="_blank" rel="noopener">NielsenIQ (2022): Mapping the shift in FMCG retail channel trends</a></li>
+    <li id="s6"><a href="https://nielseniq.com/global/en/insights/analysis/2026/why-street-level-retail-visibility-matters-more-than-ever-in-south-africa/" target="_blank" rel="noopener">NielsenIQ (12 May 2026): Why street-level retail visibility matters more than ever in South Africa</a></li>
+    <li id="s7"><a href="https://bnnbloomberg.ca/investing/commodities/2024/12/18/cocoa-soars-above-12000-to-reach-fresh-record-on-supply-fears" target="_blank" rel="noopener">Bloomberg via BNN Bloomberg (18 Dec 2024): Cocoa soars above $12,000 to reach fresh record on supply fears</a></li>
+    <li id="s8"><a href="https://www.bloomberg.com/news/articles/2026-01-30/cocoa-slumps-below-4-000-a-ton-as-weak-demand-roils-market" target="_blank" rel="noopener">Bloomberg (30 Jan 2026): Cocoa slumps below $4,000 a ton as weak demand roils market</a></li>
+    <li id="s9"><a href="https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en" target="_blank" rel="noopener">European Commission (11 Aug 2026): New EU rules on packaging enter into application</a></li>
+    <li id="s10"><a href="https://www.gov.uk/government/publications/packuk-annual-reports/packuk-annual-report-1-april-2025-to-31-march-2026" target="_blank" rel="noopener">GOV.UK: PackUK annual report, 1 April 2025 to 31 March 2026</a></li>
+    <li id="s11"><a href="https://www.asa.org.uk/news/new-rules-and-guidance-for-less-healthy-food-and-drink-advertising.html" target="_blank" rel="noopener">Advertising Standards Authority: New rules and guidance for less healthy food and drink advertising</a></li>
+    <li id="s12"><a href="https://www.gov.uk/government/news/landmark-junk-food-ad-ban-to-protect-kids-health" target="_blank" rel="noopener">GOV.UK: Landmark junk food ad ban to protect kids' health</a></li>
+    <li id="s13"><a href="https://www.hklaw.com/en/insights/publications/2025/01/fdas-new-year-new-rules-labeling-for-healthier-choices" target="_blank" rel="noopener">Holland &amp; Knight (Jan 2025): FDA's New Year, New Rules: Labeling for Healthier Choices</a></li>
+    <li id="s14"><a href="https://nielseniq.com/global/en/insights/analysis/2022/empty-shelves-in-america-u-s-retailers-lost-over-82-billion-in-2021/" target="_blank" rel="noopener">NielsenIQ (2022): Empty shelves in America, US retailers lost over $82 billion in 2021</a></li>
+    <li id="s15"><a href="https://nielseniq.com/global/en/insights/education/2022/can-the-fmcg-industry-afford-to-lose-billions-from-empty-shelves" target="_blank" rel="noopener">NielsenIQ (2022): Can the FMCG industry afford to lose billions from empty shelves?</a></li>
+    <li id="s16"><a href="https://www.oecd.org/en/about/news/press-releases/2025/05/global-trade-in-fake-goods-reached-USD-467-billion-posing-risks-to-consumer-safety-and-compromising-intellectual-property.html" target="_blank" rel="noopener">OECD (May 2025): Global trade in fake goods reached USD 467 billion</a></li>
+    <li id="s17"><a href="https://www.advanced-television.com/2025/11/04/report-global-retail-media-ad-market-nears-200bn/" target="_blank" rel="noopener">Advanced Television (4 Nov 2025): Global retail media ad market nears $200bn (WARC Media forecast)</a></li>
+    <li id="s18"><a href="https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal" target="_blank" rel="noopener">Latham &amp; Watkins: EU Sustainability Omnibus published in the Official Journal</a></li>
+    <li id="s19"><a href="https://www.cdp.net/pt/press-releases/corporates-supply-chain-scope-3-emissions-are-26-times-higher-than-their-operational-emissions" target="_blank" rel="noopener">CDP (2024): Corporates' supply chain Scope 3 emissions are 26 times higher than their operational emissions</a></li>
+  </ol>
+</section>
+
+<footer>
+  <span><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></span>
+  <span>Figures marked illustrative are examples, not measurements.</span>
+  <span>Brisemont Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</span>
+</footer>
+
+</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const root = document.documentElement;
+const $ = s => document.querySelector(s);
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+/* ---------------- data ---------------- */
+const LINES = {
+  nolwen:{name:"Nolwen", short:"Nolwen", sub:"D2C skincare · joining", col:"nolwen", letter:"N", code:"BRS-500",
+    what:"D2C skincare subscriptions, acquired in 2026", sites:"Contract manufacturing, one 3PL", markets:"9 markets, 1.1M subscribers",
+    systems:"Own commerce platform, subscription billing, no ERP", sphere:"subscriber.v1", today:"No retail deductions yet. First listing at Larkmere is planned."},
+  food:{name:"Food & Beverages", short:"Food & Bev.", sub:"19 factories · 58 markets", col:"food", letter:"F", code:"BRS-100",
+    what:"Snacks, chocolate and confectionery, coffee, ready-to-drink, cooking sauces", sites:"19 factories, 70 co-packers", markets:"58 markets",
+    systems:"ERP ×4, TPM ×2, PLM, distributor DMS ×9", sphere:"recipe.v7", today:"UK: auto-approves any deduction under $50,000."},
+  home:{name:"Home Care", short:"Home Care", sub:"44 markets", col:"home", letter:"H", code:"BRS-200",
+    what:"Laundry, dishwash, surface care", sites:"11 factories, 30 co-packers", markets:"44 markets",
+    systems:"ERP ×3, TPM ×2, distributor DMS ×7", sphere:"formula.v4", today:"US: deductions wait 9 weeks in a manual queue."},
+  pers:{name:"Personal Care", short:"Personal Care", sub:"9 factories · 52 markets", col:"pers", letter:"P", code:"BRS-300",
+    what:"Oral care, hair, deodorants, skin cleansing", sites:"9 factories, 40 co-packers", markets:"52 markets",
+    systems:"ERP ×3, TPM ×2, distributor DMS ×7", sphere:"cosmetic.v3", today:"Brazil: unmatched deductions written off at 120 days."},
+  beauty:{name:"Premium Beauty", short:"Premium Beauty", sub:"36 markets", col:"beauty", letter:"B", code:"BRS-400",
+    what:"Fragrance, skincare, make-up; department stores, travel retail, boutiques", sites:"2 factories, 3 labs, 20 co-packers", markets:"36 markets",
+    systems:"ERP ×1, TPM ×1, clienteling ×2", sphere:"clientele.v2", today:"France: each deduction disputed by email."}
+};
+const ORDER = ["nolwen","food","home","pers","beauty"];
+const GROUP = [
+  {id:"customer.v6", name:"Customer", fact:["Outlets","2.3M"], holds:"Retailers, 880 distributors, 2.3 million small shops, D2C consumers with consent", src:"CRM ×6, ERP customer masters ×11, distributor outlet lists", owner:"Group customer data owner, Sales Operations"},
+  {id:"trade.v5", name:"Trade", fact:["Claims","410k"], holds:"Promotion agreements, retailer terms, claims, deductions, proofs of performance", src:"Trade promotion management ×7, ERP receivables ×11, retailer remittance portals", owner:"Head of Customer Finance, group"},
+  {id:"sellout.v2", name:"Sell-out", fact:["Formats","23"], holds:"Secondary sales from distributors, retailer POS feeds, e-commerce and quick-commerce sales, distributor stock", src:"Distributor DMS ×23 formats, retailer data portals, marketplace reports", owner:"Head of Revenue Growth Management"},
+  {id:"product.v9", name:"Product", fact:["SKUs","46k"], holds:"SKUs, GTINs, bills of materials, ingredient specs, pack components and weights, printed codes", src:"PLM and regulatory ×4, ERP item masters, artwork system", owner:"Group product data owner"},
+  {id:"supplier.v5", name:"Supplier", fact:["Plots","64k"], holds:"Suppliers, certificates, geolocated origin plots, commodity contracts, lots received", src:"Procurement suite, supplier portal, traceability platform", owner:"Chief Procurement Officer's office"},
+  {id:"finance.v4", name:"Finance", fact:["Ledgers","74"], holds:"Ledgers, accruals, invoices, FX, cost centres", src:"ERP ×11, group consolidation", owner:"Group Controller"},
+  {id:"people.v3", name:"People", fact:["People","92k"], holds:"Roles, field sales teams, skills, territories; personal data minimised", src:"HR and payroll ×12", owner:"Group HR data owner"}
+];
+const LSPH = {
+  food:{id:"recipe.v7", name:"Recipes & Nutrition", holds:"recipes, nutrients per 100 g, allergens, nutrient-profile scores", owner:"Food regulatory lead"},
+  home:{id:"formula.v4", name:"Formulas & Safety", holds:"formulas, safety data sheets, hazard classes", owner:"Home Care product safety lead"},
+  pers:{id:"cosmetic.v3", name:"Cosmetic Files", holds:"product files, claims and evidence, safety assessment references", owner:"Personal Care regulatory lead (shared with Beauty by contract)"},
+  beauty:{id:"clientele.v2", name:"Clientele", holds:"selective outlets, beauty advisors, clienteling consent", owner:"Beauty CRM lead"},
+  nolwen:{id:"subscriber.v1", name:"Subscribers", holds:"subscriptions, consent, returns", owner:"Nolwen head of operations"}
+};
+const CAPS = [
+  ["Customer and trade finance",[
+    ["deduction-match","match","trade.v5","FHPBN",72,"Customer finance lead, Food & Beverages UK","Matches each retailer deduction to the promotion agreement and proof it claims; flags over-rate, out-of-dates, missing proof and already-paid."],
+    ["claim-proof-check","rules + local image model","trade.v5","FHPB",58,"Customer finance","Checks that proof of performance exists for each claim. Wraps a small, declared local image model; low-confidence photos go to a person."],
+    ["accrual-calc","calculation","finance.v4","FHPB",64,"Group Controller","Calculates trade accruals per agreement and releases them when claims settle."],
+    ["promo-baseline","calculation","sellout.v2","FHPB",49,"Revenue growth management","Expected sales without the promotion, from comparable weeks and stores."],
+    ["promo-uplift","calculation","sellout.v2","FHPB",44,"Revenue growth management","Actual sales against baseline, by store, SKU and week."],
+    ["retail-media-lift","calculation","sellout.v2","FPBN",38,"Brand media lead","Incremental sales from test and control stores, the same way for every retailer network."]]],
+  ["Sales and distribution",[
+    ["dms-normalise","extraction","sellout.v2","FHP",96,"Distributor operations","Maps each distributor's file format to the sell-out contract; rejects what it can't read."],
+    ["distributor-stock-cover","calculation","sellout.v2","FHP",41,"Distributor operations","Days of stock cover per distributor and SKU."],
+    ["osa-gap-monitor","monitor","sellout.v2","FHPB",52,"Sales operations","Flags store and SKU pairs selling far below expectation, daily."],
+    ["lot-location-lookup","lookup","sellout.v2","FHPBN",33,"Supply chain","Which distributors and retailers hold a given lot of finished goods."],
+    ["field-team-capacity","calculation","people.v3","FHP",29,"Sales operations","Store visits each field team can cover this week, by territory."]]],
+  ["Procurement and sustainability",[
+    ["eudr-plot-check","rules","supplier.v5","FPB",81,"Responsible sourcing lead","Checks every lot links to geolocated plots and that the evidence says no deforestation after 31 Dec 2020."],
+    ["dds-reference-lookup","lookup","supplier.v5","FPB",27,"Trade compliance","Due diligence statements that reference a lot."],
+    ["copacker-lot-map","lookup","supplier.v5","FHPB",35,"Supply chain quality","Which factories and co-packers received an ingredient lot."],
+    ["commodity-exposure","calculation","supplier.v5","FHP",46,"Commodity risk lead","Open tonnage against cover, per commodity and line."],
+    ["scope3-spend-estimate","calculation","supplier.v5","FHPBN",53,"Sustainability reporting","Purchased-goods emissions with versioned factors, traceable to lots."]]],
+  ["Regulatory, product and packaging",[
+    ["sku-ingredient-trace","lookup","product.v9","FHPBN",39,"Product safety","Every SKU and market that contains a given ingredient or lot."],
+    ["nutrient-profile-check","rules","recipe.v7","F",88,"Food regulatory lead","Scores each recipe under each market's nutrient-profile rules."],
+    ["epr-fee-calc","calculation","product.v9","FHPBN",67,"Packaging compliance","Packaging fees per country from pack weights and materials."],
+    ["ppwr-pack-check","rules","product.v9","FHPBN",74,"Packaging compliance","Flags packs to review against the EU packaging rules."],
+    ["sds-version-check","rules","formula.v4","H",31,"Home Care product safety","Confirms each shipped formula has a current safety data sheet per market."],
+    ["claim-substantiation-lookup","lookup","cosmetic.v3","PBN",42,"Personal Care regulatory","Matches each product claim to its evidence file."],
+    ["code-authenticity-check","lookup","product.v9","FPB",36,"Brand protection","Is this a code we printed, for this market?"]]],
+  ["Consumer and D2C",[
+    ["subscriber-consent-map","rules","customer.v6","BN",47,"Data protection officer","Maps each subscriber's consent to the group's consent model, per market."]]]
+];
+const CAPIDX = {}; CAPS.forEach(g => g[1].forEach(c => CAPIDX[c[0]] = {id:c[0],kind:c[1],sphere:c[2],users:c[3],tests:c[4],owner:c[5],desc:c[6],group:g[0]}));
+const CONS = [
+  {short:"Close out a Larkmere promotion", title:"Close out a promotion at Larkmere", who:"Food & Beverages UK · customer finance · revenue growth management", lines:["food"], dec:"food", steps:[
+    ["promo-baseline","sellout.v2","Expected sales without the promotion: 41,200 cases."],
+    ["promo-uplift","sellout.v2","Actual 63,900 cases: uplift of 55% over four weeks."],
+    ["osa-gap-monitor","sellout.v2","Out of shelf on 6% of store-days in week two, logged against the promotion."],
+    ["claim-proof-check","trade.v5","Display photos from 312 stores checked; 9 go to a person."],
+    ["deduction-match","trade.v5","Larkmere deducted $212,400: $198,100 matches the agreement, $14,300 is over the agreed rate."],
+    ["accrual-calc","finance.v4","$198,100 released against the accrual; $14,300 held."],
+    ["@","","The customer finance lead decides whether to dispute the $14,300."]]},
+  {short:"A cocoa lot fails its EUDR check", title:"A cocoa lot fails its deforestation check", who:"Procurement · Food & Beverages · Premium Beauty · regulatory", lines:["food","beauty"], dec:"food", steps:[
+    ["eudr-plot-check","supplier.v5","Lot CC-2611: 3 of 41 plots overlap land cleared after 2020. The lot fails."],
+    ["dds-reference-lookup","supplier.v5","Two due diligence statements reference the lot."],
+    ["copacker-lot-map","supplier.v5","Received by one own factory and two co-packers."],
+    ["sku-ingredient-trace","product.v9","14 Food SKUs and 2 Beauty lip balms contain it."],
+    ["commodity-exposure","supplier.v5","380 tonnes to replace for EU-bound production."],
+    ["@","","The head of procurement picks a replacement origin; regulatory holds EU-bound stock."],
+    ["lot-location-lookup","sellout.v2","Finished goods at 6 distributors and 2 retailers. Notice list ready."]]},
+  {short:"Onboard Nolwen, the acquired brand", title:"Onboard Nolwen, the acquired D2C brand", who:"Nolwen · group IT · legal · packaging compliance · customer finance", lines:["nolwen"], dec:"nolwen", steps:[
+    ["contracts","glue","Weeks 1–2: contracts map Nolwen's platform to customer.v6, product.v9 and finance.v4; its own sphere is subscriber.v1."],
+    ["epr-fee-calc","product.v9","Week 3: packaging fees for UK, German and French sales, from the same capsule."],
+    ["ppwr-pack-check","product.v9","Week 3: two mailer boxes flagged for review against the EU packaging rules."],
+    ["claim-substantiation-lookup","cosmetic.v3","Week 4: 140 product claims matched to evidence; 11 need new evidence."],
+    ["subscriber-consent-map","customer.v6","Week 5: consent mapped for 1.1 million subscribers in 9 markets."],
+    ["@","","Nolwen's founder and group legal approve the consent mapping."],
+    ["deduction-match","trade.v5","Week 6: Nolwen's first Larkmere listing. Its first deduction is matched by the same capsule."]]}
+];
+const INSTALLS = [ // [line, market, params]
+  ["food","UK","GBP · tolerance 0.5% · 180-day window · origin"],
+  ["food","ID","IDR · distributor scheme claims · proof: DMS invoice"],
+  ["home","US","USD · retailer reason-code map · 90-day window"],
+  ["home","MX","MXN · 120-day window"],
+  ["pers","BR","BRL · 120-day window · distributor claims"],
+  ["pers","NG","NGN · distributor scheme claims"],
+  ["beauty","FR","EUR · co-op and gift-with-purchase claims"],
+  ["beauty","AE","AED · travel-retail terms"],
+  ["food","DE","EUR · retailer reason-code map · 90-day window"]
+];
+const MKT = {UK:"United Kingdom",ID:"Indonesia",US:"United States",MX:"Mexico",BR:"Brazil",NG:"Nigeria",FR:"France",AE:"UAE",DE:"Germany"};
+const BEATS = [
+  {k:"Today", d:8, kick:"Proof 1/6 · Today", title:"One deduction, five ways to judge it",
+   n:"A retailer short-pays an invoice and writes a promotion code on the remittance. Is the deduction valid? Each business line answers with its own trade promotion system, its own spreadsheets and its own rules. The same matching logic exists five times, and nobody can say what the group writes off."},
+  {k:"Spheres", d:8.5, kick:"Proof 2/6 · Data Spheres", title:"Seven group spheres wrap every line",
+   n:"The group's data is split into bounded spheres, each reached through a versioned contract. Seven group spheres print as a band around all four lines. Each line keeps its own sphere for what only it knows. The ERPs, trade promotion systems and distributor files stay where they are; contracts read them."},
+  {k:"Forge", d:11, kick:"Proof 3/6 · The Forge", title:"Customer finance asks once",
+   n:"A customer finance lead in Food & Beverages UK writes the request in plain English. The Forge reads the trade.v5 contract, writes a small program and its tests, runs them in a sandbox and checks data access. A named owner approves. The barcode prints."},
+  {k:"Exchange", d:9.5, kick:"Proof 4/6 · Capsule Exchange", title:"Written once, installed nine times",
+   n:"Home Care in the US installs deduction-match from the Capsule Exchange instead of raising a ticket. So do Personal Care in Brazil and Nigeria, Premium Beauty in France and the UAE, and Food in Indonesia and Germany. Local rules travel as parameters, not copies: one version, one owner, one set of tests."},
+  {k:"Constellations", d:33, kick:"Proof 5/6 · Constellations", title:"Three jobs that cross the whole group",
+   n:"Constellations run along the creases, where panels meet. Each composes capsules across spheres and lines, tested once by the Forge, with a person at the decision point."},
+  {k:"Folded", d:12, kick:"Proof 6/6 · Folded", title:"The die-line folds into one group",
+   n:"Fold the carton and the lines become one shape. Group spheres wrap it, each capsule is printed once and installed everywhere, and the acquired brand is glued in. The figures below are illustrative."}
+];
+const OUTCOME = [["5 → 1","deduction-matching rules, now one capsule with 9 installs"],["9 wk → 3 days","deduction queue in Home Care US"],["0","model calls at run time"],["6 weeks","for group capsules to run on Nolwen's data"],["1,640 → 610","open change requests across the group"]];
+
+/* ---------------- static sections built from the same data ---------------- */
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+const BARS = {};
+function barsOf(seed){
+  if(BARS[seed]) return BARS[seed];
+  let h = hashStr(seed); const out = [];
+  for(let i=0;i<26;i++){ h = (Math.imul(h,1103515245)+12345)>>>0; out.push(1+((h>>>16)%3), 1+((h>>>9)%2)); }
+  return (BARS[seed] = out);
+}
+function barSVG(seed){
+  const b = barsOf(seed); const tot = b.reduce((a,c)=>a+c,0)+6; let x=1; let r="";
+  r += `<rect x="0" y="0" width="1" height="28"/>`;
+  x = 2;
+  b.forEach((w,i)=>{ if(i%2===0) r += `<rect x="${x}" y="0" width="${w}" height="24"/>`; x+=w; });
+  r += `<rect x="${x+1}" y="0" width="1" height="28"/>`;
+  return `<svg viewBox="0 0 ${tot} 28" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">${r}</svg>`;
+}
+(function buildStatic(){
+  $("#nfs").innerHTML = GROUP.map(g=>`<div class="nf"><b>${esc(g.name)}</b><span class="cid">${g.id}</span><p>${esc(g.holds)}</p><p><span class="mono" style="font-size:12px">Sources:</span> ${esc(g.src)}</p><div class="ow">Owner: ${esc(g.owner)}</div></div>`).join("");
+  $("#ingr").innerHTML = ORDER.map(id=>{const s=LSPH[id],l=LINES[id];return `<div class="ig${id==="nolwen"?" acq":""}" style="--lc:var(--${l.col})"><b>${esc(s.name)}</b><span class="cid">${s.id}</span><p><span class="mono" style="font-size:12px;color:var(--muted)">${esc(l.name)}${id==="nolwen"?" · joins in week 1":""}</span></p><p>Contains: ${esc(s.holds)}.</p><p style="color:var(--muted)">Owner: ${esc(s.owner)}</p></div>`}).join("");
+  $("#wholeg").innerHTML = ORDER.slice(1).concat(["nolwen"]).map(id=>`<span style="--lc:var(--${LINES[id].col})"><i>${LINES[id].letter}</i>${esc(LINES[id].name)}</span>`).join("");
+  $("#capgrid").innerHTML = CAPS.map(g=>`<div class="cg"><h4>${esc(g[0])}</h4>${g[1].map(c=>{
+      const users=c[3]; const n=users.length;
+      const dots=["F","H","P","B","N"].map(L=>{const id={F:"food",H:"home",P:"pers",B:"beauty",N:"nolwen"}[L];return `<i class="${users.includes(L)?"on":""}" style="--lc:var(--${LINES[id].col})" title="${esc(LINES[id].name)}">${L}</i>`}).join("");
+      return `<div class="cap"><span style="color:var(--ink)">${barSVG(c[0])}</span><code>${c[0]}${n>1?`<span class="re">reused ×${n}</span>`:""}</code><span class="who" aria-label="Used by ${n} business line${n>1?"s":""}">${dots}</span><span class="meta">${esc(c[1])} · <span class="sph">${c[2]}</span> · ${c[4]} tests</span></div>`}).join("")}</div>`).join("");
+  $("#conss").innerHTML = CONS.map((c,i)=>`<div class="con"><h4>${i+1}. ${esc(c.title)}</h4><div class="who">${esc(c.who)}</div><ol>${c.steps.map((s,j)=>s[0]==="@"?`<li class="dp"><span class="n"><span>?</span></span><span><code>person decides</code> · ${esc(s[2])}</span></li>`:`<li><span class="n">${j+1}</span><span><code>${s[0]==="contracts"?"contracts":s[0]}</code> · ${esc(s[2])}</span></li>`).join("")}</ol></div>`).join("");
+})();
+
+/* ---------------- theme ---------------- */
+const C = {};
+const TOK = ["bg","sheet","paper","ink","ink2","muted","line","line2","cut","crease","c","m","y","k","food","home","pers","beauty","nolwen","ok","bad","inside","on-chip"];
+function readColors(){ const cs = getComputedStyle(root); TOK.forEach(t => C[t] = cs.getPropertyValue("--"+t).trim()); }
+$("#themeBtn").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); draw(); });
+new MutationObserver(() => { readColors(); draw(); }).observe(root, {attributes:true, attributeFilter:["data-theme"]});
+
+/* ---------------- canvas helpers ---------------- */
+const cv = $("#cv"), ctx = cv.getContext("2d"), cvw = $("#cvw");
+const SANS = '"Libre Franklin","Helvetica Neue",Arial,sans-serif';
+const MONO = '"Spline Sans Mono",ui-monospace,Menlo,Consolas,monospace';
+const F = (w,s,m) => `${w} ${s}px ${m?MONO:SANS}`;
+const cl = (x,a,b) => Math.max(a,Math.min(b,x));
+const seg01 = (p,a,b) => cl((p-a)/(b-a),0,1);
+const ease = x => { x=cl(x,0,1); return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; };
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r); ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r); ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r); ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r); ctx.closePath(); }
+function wrapLines(text, maxW, font){
+  ctx.font = font; const words = String(text).split(" "); const lines = []; let cur = "";
+  words.forEach(w => { const t = cur ? cur+" "+w : w; if(ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; } });
+  if(cur) lines.push(cur); return lines;
+}
+function fitFont(text, maxW, w, size, min, mono){ let s=size; ctx.font=F(w,s,mono); while(s>min && ctx.measureText(text).width>maxW){ s-=0.5; ctx.font=F(w,s,mono);} return s; }
+function textLines(lines, x, y, lh, maxLines){ const n = Math.min(lines.length, maxLines||99); for(let i=0;i<n;i++){ let t=lines[i]; if(i===n-1 && lines.length>n){ while(t.length>3 && ctx.measureText(t+"…").width > ctx.measureText(lines[i]).width) t=t.slice(0,-1); t=t.replace(/[ ,·]+$/,"")+"…"; } ctx.fillText(t, x, y+i*lh); } return n*lh; }
+function barcode(x,y,w,h,seed,prog,col){
+  const b = barsOf(seed); const tot = b.reduce((a,c)=>a+c,0)+4; const u = w/tot; let px = x;
+  ctx.fillStyle = col; const lim = x + w*cl(prog==null?1:prog,0,1);
+  ctx.fillRect(px, y, Math.max(1,u), h+3); px += u*2;
+  for(let i=0;i<b.length;i++){ const bw=b[i]*u; if(i%2===0 && px<lim) ctx.fillRect(px, y, Math.max(0.8,Math.min(bw, lim-px)), h); px += bw; }
+  if(prog==null || prog>=1) ctx.fillRect(x+w-u, y, Math.max(1,u), h+3);
+}
+
+/* ---------------- layout ---------------- */
+let LY = null, DPR = 1, RAILH = 0;
+function computeLayout(){
+  const cw = Math.max(300, Math.floor(cvw.clientWidth));
+  const phone = cw < 620;
+  const g = phone ? {G:2,Wd:6,D:3.4,H:11,T:0,dust:0,lids:false} : {G:3.2,Wd:10,D:5.6,H:11,T:1.3,dust:3,lids:true};
+  const lens = [g.G,g.Wd,g.D,g.Wd,g.D];
+  const segs = []; let s = 0;
+  ORDER.forEach((id,i) => { segs.push({id,i,s0:s,s1:s+lens[i],len:lens[i]}); s += lens[i]; });
+  const Ls = s; let k, ox, oy, ch;
+  if(!phone){ const side=34, top=50, bot=50, above=g.D+g.T; k = Math.min((cw-2*side)/Ls, 31); ch = Math.round((above*2+g.H)*k+top+bot); ox = Math.round((cw-Ls*k)/2); oy = top+above*k;
+    if(RAILH>ch){ oy += Math.round((RAILH-ch)/2); ch = RAILH; } }
+  else { const side=10, top=36, bot=40; k = (cw-2*side)/g.H; ch = Math.round(Ls*k+top+bot); ox = side; oy = top; }
+  LY = {cw,ch,k,ox,oy,g,segs,Ls,phone,seg:{}};
+  segs.forEach(sg => LY.seg[sg.id] = sg);
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(cw*DPR); cv.height = Math.round(ch*DPR); cv.style.height = ch+"px";
+  buildGeometry();
+}
+function P(s,a){ const L=LY; return L.phone ? [L.ox+(L.g.H-a)*L.k, L.oy+s*L.k] : [L.ox+s*L.k, L.oy+a*L.k]; }
+function R(s0,a0,s1,a1){ const p=P(s0,a0), q=P(s1,a1); return {x:Math.min(p[0],q[0]), y:Math.min(p[1],q[1]), w:Math.abs(q[0]-p[0]), h:Math.abs(q[1]-p[1])}; }
+function zones(sg){
+  const g = LY.g;
+  if(!LY.phone){ const i=.36; return {panel:R(sg.s0,0,sg.s1,g.H), title:R(sg.s0+i,.32,sg.s1-i,2.45), sph:R(sg.s0+i,2.62,sg.s1-i,5.5), codes:R(sg.s0+i,8.72,sg.s1-i,10.78)}; }
+  const t = Math.min(1.55, sg.len*.5);
+  return {panel:R(sg.s0,0,sg.s1,g.H), title:R(sg.s0+.18,10.78,sg.s0+.18+t,6.0), sph:R(sg.s0+.3+t,10.78,sg.s1-.16,6.0), codes:R(sg.s0+.22,2.78,sg.s1-.22,.26)};
+}
+const BAND = {d:[5.82,8.4], p:[3.02,5.78]};
+function bandA(){ return LY.phone ? BAND.p : BAND.d; }
+function cellRect(i){
+  const L=LY, a=bandA(), s0=L.seg.food.s0, len=L.Ls-s0, gap=.2, cl_=(len-gap*8)/7;
+  const ss = s0+gap+i*(cl_+gap); return {r:R(ss,a[0],ss+cl_,a[1]), sMid:ss+cl_/2, s0:ss, s1:ss+cl_};
+}
+function glueCell(){ const a=bandA(), G=LY.g.G; return {r:R(.22,a[0],G-.22,a[1]), sMid:G/2}; }
+
+let FACES = [], CREASES = [];
+function buildGeometry(){
+  const L=LY, g=L.g, H=g.H, sg=L.seg; FACES=[]; CREASES=[];
+  const G=g.G;
+  FACES.push({id:"nolwen", kind:"panel", seg:"nolwen", poly:[[0,.9],[G,0],[G,H],[0,H-.9]]});
+  ["food","home","pers","beauty"].forEach(id => { const q=sg[id]; FACES.push({id, kind:"panel", seg:id, poly:[[q.s0,0],[q.s1,0],[q.s1,H],[q.s0,H]]}); });
+  for(let i=1;i<5;i++) CREASES.push([[L.segs[i].s0,0],[L.segs[i].s0,H]]);
+  if(g.lids){
+    const D=g.D, T=g.T, du=g.dust, p=sg.pers, f=sg.food;
+    FACES.push({id:"lidT", kind:"lid", side:"top", seg:"pers", poly:[[p.s0,0],[p.s0,-D],[p.s1,-D],[p.s1,0]]});
+    FACES.push({id:"tuckT", kind:"tuck", side:"top", seg:"pers", poly:[[p.s0+.5,-D],[p.s0+.9,-D-T],[p.s1-.9,-D-T],[p.s1-.5,-D]]});
+    FACES.push({id:"lidB", kind:"lid", side:"bot", seg:"food", poly:[[f.s0,H],[f.s1,H],[f.s1,H+D],[f.s0,H+D]]});
+    FACES.push({id:"tuckB", kind:"tuck", side:"bot", seg:"food", poly:[[f.s0+.5,H+D],[f.s1-.5,H+D],[f.s1-.9,H+D+T],[f.s0+.9,H+D+T]]});
+    ["home","beauty"].forEach(id => { const q=sg[id];
+      FACES.push({id:"dT"+id, kind:"dust", side:"top", seg:id, poly:[[q.s0,0],[q.s0+.35,-du+.7],[q.s0+1.1,-du],[q.s1-.25,-du],[q.s1,0]]});
+      FACES.push({id:"dB"+id, kind:"dust", side:"bot", seg:id, poly:[[q.s0,H],[q.s1,H],[q.s1-.25,H+du],[q.s0+1.1,H+du],[q.s0+.35,H+du-.7]]});
+      CREASES.push([[q.s0,0],[q.s1,0]],[[q.s0,H],[q.s1,H]]);
+    });
+    CREASES.push([[p.s0,0],[p.s1,0]],[[p.s0+.5,-D],[p.s1-.5,-D]],[[f.s0,H],[f.s1,H]],[[f.s0+.5,H+D],[f.s1-.5,H+D]]);
+  }
+}
+
+/* ---------------- state ---------------- */
+let beat = 0, prog = 1, playing = false, raf = 0, lastTs = 0, conPick = -1, inspected = null, visible = false, everPlayed = false;
+let HITS = [];
+function stateFor(b, p){
+  const s = {b, p, legacy:0, stamps:0, sweep:-1, spheres:false, forge:-1, inst:-1, allInst:false, con:-1, cq:0, joined:false, fold:0, hl:null};
+  if(b===0){ s.legacy=1; s.stamps=seg01(p,.04,.6); }
+  if(b===1){ s.legacy=1; s.sweep=seg01(p,.05,.8); }
+  if(b>=2) s.spheres=true;
+  if(b===2) s.forge=p;
+  if(b===3) s.inst=p;
+  if(b>=4) s.allInst=true;
+  if(b===4){ const c=Math.min(2,Math.floor(p*3)); s.con=c; s.cq=cl(p*3-c,0,1); if(c===2) s.joined = s.cq>.1; }
+  if(b===5){ s.joined=true; s.fold=p; }
+  return s;
+}
+function stepShown(n, j, q){ return q > .05 + j*(.8/n); }
+
+/* ---------------- content drawing (in flat layout px) ---------------- */
+function lineCol(id){ return C[LINES[id].col]; }
+function drawPanelHead(sg, st, rec){
+  const z = zones(sg), L=LY, k=L.k, l=LINES[sg.id], col=lineCol(sg.id), phone=L.phone;
+  // spot-colour strip along the panel's top edge
+  ctx.fillStyle = col;
+  const strip = phone ? R(sg.s0+.04,.04,sg.s1-.04,.3) : R(sg.s0+.04,.04,sg.s1-.04,.3);
+  if(sg.id==="nolwen" && !phone){ ctx.save(); ctx.beginPath(); const a=P(0,.9),b=P(sg.s1,0),c=P(sg.s1,.3),d=P(0,1.2); ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.lineTo(...d);ctx.closePath(); ctx.fill(); ctx.restore(); }
+  else ctx.fillRect(strip.x, strip.y, strip.w, strip.h);
+  const t = z.title; ctx.textBaseline="top"; ctx.fillStyle = C.ink;
+  if(sg.id==="nolwen"){
+    const joined = st.joined;
+    ctx.font = F(600, phone?10.5:11, true); ctx.fillStyle = col;
+    ctx.fillText(joined ? "JOINED" : "JOINING", t.x, t.y+(phone?0:22));
+    ctx.fillStyle = C.ink; ctx.font = F(800, phone?14:15, false);
+    ctx.fillText("Nolwen", t.x, t.y+(phone?14:36));
+    if(!phone){ ctx.font=F(500,11,true); ctx.fillStyle=C.muted; ctx.fillText("glue flap", t.x, t.y+55); }
+  } else {
+    ctx.font = F(600, phone?10.5:11.5, true); ctx.fillStyle = col; ctx.fillText(l.code, t.x, t.y+(phone?0:2));
+    const nameMax = t.w; let fs = phone?15:Math.min(18, k*.72);
+    const nm = (!phone && sg.len<7) ? l.name : l.name;
+    let lines = wrapLines(nm, nameMax, F(800,fs,false));
+    if(lines.length>2){ fs-=2; lines = wrapLines(nm, nameMax, F(800,fs,false)); }
+    ctx.fillStyle = C.ink; ctx.font = F(800,fs,false);
+    const y0 = t.y + (phone?14:18);
+    textLines(lines, t.x, y0, fs*1.08, 2);
+    const used = Math.min(lines.length,2)*fs*1.08;
+    if(y0+used+15 <= t.y+t.h+2){ ctx.font = F(500, phone?11:12, false); ctx.fillStyle = C.muted; textLines(wrapLines(l.sub, t.w, F(500,phone?11:12,false)), t.x, y0+used+3, 14, 1); }
+  }
+  if(rec) HITS.push({kind:"line", id:sg.id, r:z.panel});
+}
+function drawLineSphere(sg, st, rec, alpha){
+  if(sg.id==="nolwen") return;
+  const z = zones(sg), r = z.sph, s = LSPH[sg.id], phone = LY.phone;
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.fillStyle = C.paper; ctx.fillRect(r.x, r.y, r.w, r.h);
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.strokeRect(r.x+.5, r.y+.5, r.w-1, r.h-1);
+  ctx.fillStyle = lineCol(sg.id); ctx.fillRect(r.x, r.y, 4, r.h);
+  const px = r.x+10, mw = r.w-16; let y = r.y+6;
+  const fs = phone?12.5:Math.min(14.5, LY.k*.56);
+  let lines = wrapLines(s.name, mw, F(800,fs,false));
+  ctx.fillStyle = C.ink; ctx.font = F(800,fs,false); ctx.textBaseline="top";
+  const nl = Math.min(lines.length, r.h<50?1:2); textLines(lines, px, y, fs*1.12, nl); y += nl*fs*1.12+2;
+  ctx.font = F(600, phone?11:12, true); ctx.fillStyle = C.c; ctx.fillText(s.id, px, y); y += phone?14:16;
+  const rem = r.y+r.h-y-4;
+  if(rem >= 13){ ctx.font = F(400, phone?11:12, false); ctx.fillStyle = C.ink2;
+    const cl2 = wrapLines("Contains: "+s.holds, mw, F(400,phone?11:12,false)); textLines(cl2, px, y, phone?13:14.5, Math.max(1,Math.floor(rem/(phone?13:14.5)))); }
+  ctx.restore();
+  if(rec) HITS.push({kind:"lsph", id:sg.id, r});
+}
+function drawCell(i, alpha, st, rec){
+  const c = cellRect(i), r = c.r, g = GROUP[i], phone = LY.phone;
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.fillStyle = C.paper; ctx.fillRect(r.x, r.y, r.w, r.h);
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.strokeRect(r.x+.75, r.y+.75, r.w-1.5, r.h-1.5);
+  const px = r.x+7, mw = r.w-14; let y = r.y+5; ctx.textBaseline="top";
+  const fs = fitFont(g.name, mw, 900, phone?14:Math.min(17,LY.k*.66), 11, false);
+  ctx.fillStyle = C.ink; ctx.fillText(g.name, px, y); y += fs+3;
+  ctx.fillRect(px, y, mw, phone?3:4); y += phone?6:7;
+  ctx.font = F(600, phone?11:12, true); ctx.fillStyle = C.c; ctx.fillText(g.id, px, y); y += phone?14:16;
+  if(y+13 < r.y+r.h-2){ ctx.fillStyle = C.ink; ctx.fillRect(px, y, mw, 1); y += 4;
+    ctx.font = F(500, phone?10.5:11.5, false); ctx.fillStyle = C.ink2; ctx.fillText(g.fact[0], px, y);
+    ctx.font = F(800, phone?10.5:11.5, false); ctx.fillStyle = C.ink; ctx.textAlign="right"; ctx.fillText(g.fact[1], px+mw, y); ctx.textAlign="left"; }
+  ctx.restore();
+  if(rec) HITS.push({kind:"sphere", id:i, r});
+}
+function drawGlueCell(alpha, rec){
+  const c = glueCell(), r = c.r, phone=LY.phone;
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.fillStyle = C.paper; ctx.fillRect(r.x, r.y, r.w, r.h);
+  ctx.strokeStyle = C.nolwen; ctx.lineWidth = 1.5; ctx.strokeRect(r.x+.75, r.y+.75, r.w-1.5, r.h-1.5);
+  ctx.textBaseline="top"; const px=r.x+5, mw=r.w-10;
+  const fs = fitFont("Subscribers", mw, 800, phone?12:12.5, 8.5, false); ctx.fillStyle=C.ink; ctx.fillText("Subscribers", px, r.y+5);
+  const fm = fitFont("subscriber.v1", mw, 600, phone?10.5:11, 7.5, true); ctx.fillStyle=C.c; ctx.fillText("subscriber.v1", px, r.y+8+fs);
+  ctx.restore();
+  if(rec) HITS.push({kind:"lsph", id:"nolwen", r});
+}
+function drawStamp(sg, a){
+  if(a<=0) return;
+  const z = zones(sg), r = z.sph, phone=LY.phone; const l = LINES[sg.id];
+  const mk = {food:["UK","Auto-approved under $50k"], home:["US","Queued for 9 weeks"], pers:["BRAZIL","Written off at 120 days"], beauty:["FRANCE","Disputed by email"], nolwen:["","No retail yet"]}[sg.id];
+  if(sg.id==="nolwen" && phone) return;
+  ctx.save(); ctx.globalAlpha = ease(a);
+  const cx = r.x + r.w/2, cy = r.y + r.h/2; ctx.translate(cx, cy); ctx.rotate(-.045);
+  const sc = 1 + (1-ease(a))*.25; ctx.scale(sc, sc);
+  const mw = (sg.id==="nolwen" ? r.w-4 : r.w-14);
+  const fs = sg.id==="nolwen" ? 11 : (phone?13:Math.min(15.5, LY.k*.6));
+  const lines = wrapLines(mk[1], mw-12, F(800,fs,false));
+  const h = (mk[0]?(phone?14:16):0) + lines.length*fs*1.12 + 14;
+  const w = mw;
+  ctx.strokeStyle = C.bad; ctx.lineWidth = 2; ctx.strokeRect(-w/2, -h/2, w, h); ctx.lineWidth=1; ctx.strokeRect(-w/2+3, -h/2+3, w-6, h-6);
+  ctx.textBaseline="top"; ctx.fillStyle = C.bad; let y = -h/2+7;
+  if(mk[0]){ ctx.font = F(600, phone?10.5:11, true); ctx.fillText(mk[0]+" · TODAY", -w/2+8, y); y += phone?14:16; }
+  ctx.font = F(800,fs,false); lines.forEach((t,i)=>ctx.fillText(t, -w/2+8, y+i*fs*1.12));
+  ctx.restore();
+}
+function drawLegacy(sg, a){
+  if(a<=0) return;
+  const z = zones(sg), r = z.codes, phone = LY.phone;
+  const txt = {nolwen:"own stack", food:"ERP ×4 · TPM ×2 · DMS ×9", home:"ERP ×3 · TPM ×2 · DMS ×7", pers:"ERP ×3 · TPM ×2 · DMS ×7", beauty:"ERP ×1 · TPM ×1 · CRM ×2"}[sg.id];
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.setLineDash([3,3]); ctx.strokeStyle = C.muted; ctx.lineWidth=1;
+  const pad = 2; ctx.strokeRect(r.x+pad+.5, r.y+pad+.5, r.w-2*pad-1, r.h-2*pad-1); ctx.setLineDash([]);
+  ctx.font = F(500, phone?10.5:11.5, true); ctx.fillStyle = C.muted; ctx.textBaseline="top";
+  const parts = phone ? txt.split(" · ") : wrapLines(txt, r.w-16, F(500,11.5,true));
+  const lh = phone?13:14; const maxL = Math.max(1, Math.floor((r.h-10)/lh));
+  textLines(parts, r.x+8, r.y+7, lh, maxL);
+  ctx.restore();
+}
+function chipsFor(id, st){
+  let list = [];
+  INSTALLS.forEach((ins,ix) => { if(ins[0]!==id) return;
+    if(st.allInst || st.b===5) list.push(ins[1]);
+    else if(st.inst>=0){ if(ix===0 || st.inst > flightT(ix)+.1) list.push(ins[1]); }
+    else if(st.forge>=0 && ix===0 && st.forge>.3) list.push(ins[1]);
+  });
+  if(id==="nolwen" && (st.b===5 || (st.con===2 && stepShown(7,6,st.cq)))) list = ["UK"];
+  return list;
+}
+function flightT(ix){ return .08 + (ix-1)*.095; }
+function tagRect(sg){
+  const z = zones(sg), r = z.codes, phone=LY.phone;
+  if(phone){ return {bx:r.x+2, by:r.y+3, bw:Math.min(r.w-4, 70), bh:Math.min(22, r.h*.4), cx:r.x+2, cy:r.y+3+Math.min(22,r.h*.4)+5, cols:2, cw:Math.min(32,(r.w-6)/2)}; }
+  const bw = Math.min(r.w*.52, 3.9*LY.k, 120);
+  return {bx:r.x+2, by:r.y+3, bw, bh:r.h-21, cx:r.x+bw+10, cy:r.y+3, cols:sg.len<6?1:2, cw:30};
+}
+function drawTag(sg, st, rec){
+  const chips = chipsFor(sg.id, st);
+  const isFood = sg.id==="food";
+  let pr = 1, appr = true;
+  if(st.forge>=0 && st.b===2){ if(!isFood) return; pr = seg01(st.forge,.24,.55); appr = st.forge>.8; if(pr<=0) return; }
+  if(!chips.length && !(st.b===2 && isFood)) return;
+  const t = tagRect(sg), phone=LY.phone;
+  barcode(t.bx, t.by, t.bw, t.bh, "deduction-match", pr, C.ink);
+  if(!phone && sg.id!=="nolwen"){ ctx.font=F(600,11,true); ctx.fillStyle=C.ink; ctx.textBaseline="top";
+    const lbl = fitFont("deduction-match", t.bw+20, 600, 11, 8.5, true); ctx.fillText("deduction-match", t.bx, t.by+t.bh+5); }
+  chips.forEach((c,i) => { const cx = t.cx + (i%t.cols)*(t.cw+4), cy = t.cy + Math.floor(i/t.cols)*21;
+    ctx.fillStyle = lineCol(sg.id); rr(cx, cy, t.cw, 17, 2); ctx.fill();
+    ctx.fillStyle = C["on-chip"]; ctx.font = F(600, 10.5, true); ctx.textBaseline="middle"; ctx.textAlign="center"; ctx.fillText(c, cx+t.cw/2, cy+9); ctx.textAlign="left"; ctx.textBaseline="top"; });
+  if(st.b===2 && isFood && appr){
+    const a = seg01(st.forge,.8,.9); ctx.save(); ctx.globalAlpha = a;
+    const sx = t.bx + t.bw*.5, sy = t.by + t.bh*.5; ctx.translate(sx, sy); ctx.rotate(-.12);
+    ctx.font = F(800, 12, true); const w = ctx.measureText("APPROVED").width+16;
+    ctx.fillStyle = C.paper; ctx.fillRect(-w/2, -11, w, 22);
+    ctx.strokeStyle = C.ok; ctx.lineWidth = 2; ctx.strokeRect(-w/2, -11, w, 22);
+    ctx.fillStyle = C.ok; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("APPROVED", 0, 1); ctx.restore(); ctx.textAlign="left"; ctx.textBaseline="top";
+  }
+  if(rec) HITS.push({kind:"cap", id:"deduction-match", r:{x:t.bx-2, y:t.by-2, w:t.bw+4, h:t.bh+20}});
+}
+function drawContent(st, rec){
+  const L = LY;
+  // tints for constellation lines
+  const tintSeg = (id, col, al) => { const f = FACES.find(x => x.kind==="panel" && x.seg===id); ctx.save(); polyPath(f.poly); ctx.fillStyle=col; ctx.globalAlpha=al; ctx.fill(); ctx.restore(); };
+  if(st.con>=0) CONS[st.con].lines.forEach(id => tintSeg(id, C.m, .06));
+  if(inspected && inspected.kind==="line" && st.b<5) tintSeg(inspected.id, lineCol(inspected.id), .08);
+  L.segs.forEach(sg => drawPanelHead(sg, st, rec));
+  // spheres
+  const sweepS = st.sweep>=0 ? st.sweep*(L.Ls+2)-1 : null;
+  L.segs.forEach(sg => { if(st.spheres) drawLineSphere(sg, st, rec, 1); else if(sweepS!=null){ const mid=(sg.s0+sg.s1)/2; const a=cl((sweepS-mid)/1.5+.5,0,1); if(a>0) drawLineSphere(sg, st, rec && a>.9, a);} });
+  for(let i=0;i<7;i++){ if(st.spheres) drawCell(i,1,st,rec); else if(sweepS!=null){ const c=cellRect(i); const a=cl((sweepS-c.sMid)/1.2+.5,0,1); if(a>0) drawCell(i,a,st,rec && a>.9);} }
+  if(st.joined){ const a = st.b===4 ? seg01(st.cq,.1,.22) : 1; drawGlueCell(a, rec); }
+  if(st.b===0){ const a=bandA(), r=R(L.seg.food.s0+.25,a[0],L.Ls-.25,a[1]); ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=C.muted; ctx.lineWidth=1; ctx.strokeRect(r.x+.5,r.y+.5,r.w-1,r.h-1); ctx.setLineDash([]);
+    ctx.fillStyle=C.muted; ctx.font=F(600, L.phone?11:12.5, true); ctx.textAlign="center"; ctx.textBaseline="middle";
+    if(L.phone){ ctx.translate(r.x+r.w/2, r.y+r.h/2); ctx.rotate(-Math.PI/2); ctx.fillText("NO SHARED DATA DEFINITIONS · EVERY LINE KEEPS ITS OWN COPY", 0, 0); }
+    else ctx.fillText("NO SHARED DATA DEFINITIONS · EVERY LINE KEEPS ITS OWN COPY", r.x+r.w/2, r.y+r.h/2);
+    ctx.restore(); }
+  // contract connectors from source systems (beat 1)
+  if(st.b===1 && sweepS!=null){
+    ctx.save(); ctx.strokeStyle=C.c; ctx.lineWidth=1.2; ctx.setLineDash([2,3]);
+    L.segs.forEach(sg => { if(sg.id==="nolwen") return; const mid=(sg.s0+sg.s1)/2; const a=cl((sweepS-mid)/1.5+.5,0,1); if(a<=0) return; ctx.globalAlpha=a;
+      const z=zones(sg), ab=bandA(); const p1 = L.phone ? [z.codes.x+z.codes.w*0.0, z.codes.y+z.codes.h/2] : [z.codes.x+z.codes.w/2, z.codes.y];
+      const p2 = L.phone ? P(mid, ab[0]) : P(mid, ab[1]);
+      ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke(); });
+    ctx.restore();
+  }
+  // codes zone
+  L.segs.forEach(sg => {
+    const leg = st.legacy ? (st.b===1 ? 1-.45*seg01(st.p,.5,.9) : 1) : 0;
+    if(leg>0) drawLegacy(sg, leg);
+    if(st.b>=2) drawTag(sg, st, rec);
+  });
+  if(st.stamps>0) L.segs.forEach((sg,i) => drawStamp(sg, seg01(st.stamps, i*.12, i*.12+.45)));
+}
+
+/* overlays in flat view: print head, forge link, flights, constellation route */
+function anchorOf(sph){
+  const L=LY, a=bandA();
+  if(sph==="glue"){ return {p:P(L.g.G/2, L.phone?a[0]:a[1]), s:L.g.G/2}; }
+  const gi = GROUP.findIndex(g=>g.id===sph);
+  if(gi>=0){ const c=cellRect(gi); return {p:P(c.sMid, L.phone?a[0]:a[1]), s:c.sMid, cell:c}; }
+  const lid = Object.keys(LSPH).find(k=>LSPH[k].id===sph);
+  const sg = L.seg[lid], z = zones(sg).sph; const mid=(sg.s0+sg.s1)/2;
+  return {p: L.phone ? [z.x+z.w*0.0+2, z.y+z.h/2] : [z.x+z.w/2, z.y+z.h], s:mid};
+}
+function decisionAnchor(id){
+  const L=LY, sg=L.seg[id], z=zones(sg);
+  if(id==="nolwen") return L.phone ? {p:[z.codes.x+z.codes.w/2, z.codes.y+z.codes.h/2], s:(sg.s0+sg.s1)/2} : {p:[z.sph.x+z.sph.w/2, z.sph.y+z.sph.h*.62], s:(sg.s0+sg.s1)/2};
+  return L.phone ? {p:[z.codes.x+z.codes.w-14, z.codes.y+z.codes.h-14], s:sg.s1-.6} : {p:[z.codes.x+z.codes.w-16, z.codes.y+z.codes.h/2], s:sg.s1-.6};
+}
+function conPositions(ci){
+  const c = CONS[ci], used = {}, out = [];
+  c.steps.forEach((s,j) => {
+    if(s[0]==="@"){ out.push({...decisionAnchor(c.dec), dec:true, j}); return; }
+    const key = s[0]==="contracts" ? "glue" : s[1];
+    const an = anchorOf(key); used[key] = (used[key]||0)+1; out.push({...an, key, n:used[key]-1, j, cap:s[0]});
+  });
+  // spread markers that share an anchor along the chain
+  const L=LY;
+  out.forEach(o => { if(o.dec) return; const tot = used[o.key]; const off = (o.n-(tot-1)/2)*(L.phone?.8:.95);
+    o.p = L.phone ? P(o.s+off, bandA()[0]) : (o.cell||o.key==="glue" ? P(o.s+off, bandA()[1]) : [o.p[0]+off*L.k, o.p[1]]); if(!o.cell && o.key!=="glue" && L.phone) o.p=[o.p[0], o.p[1]+off*L.k]; o.s2 = o.s+off; });
+  return out;
+}
+function drawOverlay(st){
+  const L=LY, k=L.k, phone=L.phone;
+  // print head during spheres
+  if(st.b===1 && st.sweep>0 && st.sweep<1){
+    const sS = st.sweep*(L.Ls+2)-1; const cols=[C.c,C.m,C.y,C.k];
+    cols.forEach((c,i)=>{ const a = P(sS-.12*i, phone?-.2:-.3), b = P(sS-.12*i, L.g.H+(phone?.2:.3)); ctx.strokeStyle=c; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); });
+  }
+  // forge: trade cell highlight and binding line
+  if(st.b===2){
+    const c = cellRect(1).r, pulse = .5+.5*Math.sin(st.p*30);
+    ctx.save(); ctx.strokeStyle=C.m; ctx.lineWidth=2.5+pulse; ctx.strokeRect(c.x-3, c.y-3, c.w+6, c.h+6);
+    const t = tagRect(L.seg.food); const a = seg01(st.p,.12,.3);
+    if(a>0){ ctx.globalAlpha=a; ctx.setLineDash([5,4]); ctx.lineWidth=1.8; ctx.beginPath();
+      const from = phone ? [c.x, c.y+c.h/2] : [c.x+c.w/2, c.y+c.h+3]; const to = phone ? [t.bx+t.bw, t.by+t.bh/2] : [t.bx+t.bw/2, t.by-2];
+      ctx.moveTo(from[0],from[1]); ctx.lineTo(to[0],to[1]); ctx.stroke(); ctx.setLineDash([]);
+      if(!phone){ ctx.fillStyle=C.m; ctx.font=F(600,11.5,true); ctx.textBaseline="bottom";
+      const lab="reads trade.v5 only"; const w=ctx.measureText(lab).width;
+      const lx = phone ? cl(c.x - w - 8, 4, L.cw-w-4) : cl(c.x+c.w+8, 4, L.cw-w-4), ly = phone ? c.y+c.h/2-6 : c.y+c.h+18;
+      ctx.fillStyle=C.paper; ctx.fillRect(lx-3, ly-15, w+6, 17); ctx.fillStyle=C.m; ctx.fillText(lab, lx, ly); }
+    }
+    ctx.restore();
+  }
+  // exchange flights
+  if(st.b===3){
+    const src = tagRect(L.seg.food); const sx = src.bx+src.bw/2, sy = src.by+src.bh/2;
+    INSTALLS.forEach((ins,ix) => { if(ix===0) return; const t0 = flightT(ix), f = seg01(st.inst, t0, t0+.12); if(f<=0 || f>=1) return;
+      const dst = tagRect(L.seg[ins[0]]); const dx = dst.bx+dst.bw/2, dy = dst.by+dst.bh/2; const e = ease(f);
+      const mx = (sx+dx)/2 + (phone?-60:0), my = Math.min(sy,dy) - (phone?0:90);
+      const x = (1-e)*(1-e)*sx + 2*(1-e)*e*mx + e*e*dx, y = (1-e)*(1-e)*sy + 2*(1-e)*e*my + e*e*dy;
+      ctx.save(); ctx.strokeStyle=C.m; ctx.globalAlpha=.35; ctx.setLineDash([3,4]); ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(sx,sy); ctx.quadraticCurveTo(mx,my,dx,dy); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.fillStyle=C.paper; ctx.strokeStyle=C.m; ctx.lineWidth=1.5; rr(x-28,y-14,56,28,3); ctx.fill(); ctx.stroke();
+      barcode(x-22, y-9, 44, 14, "deduction-match", 1, C.ink); ctx.font=F(700,10,true); ctx.fillStyle=C.m; ctx.textAlign="center"; ctx.fillText(ins[1], x, y+7); ctx.textAlign="left"; ctx.restore();
+    });
+  }
+  // constellations
+  if(st.con>=0){
+    const c = CONS[st.con], pos = conPositions(st.con), n = c.steps.length;
+    const shown = pos.filter(o => stepShown(n, o.j, st.cq));
+    // crease lines crossed by the route
+    const joints = L.segs.slice(1).map(sg => sg.s0);
+    const hot = new Set();
+    for(let i=1;i<shown.length;i++){ const a=Math.min(shown[i-1].s2??shown[i-1].s, shown[i].s2??shown[i].s), b=Math.max(shown[i-1].s2??shown[i-1].s, shown[i].s2??shown[i].s); joints.forEach(j => { if(j>a && j<b) hot.add(j); }); }
+    hot.forEach(j => { const a=P(j,-.15), b=P(j,L.g.H+.15); ctx.save(); ctx.strokeStyle=C.m; ctx.lineWidth=11; ctx.globalAlpha=.2; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); ctx.globalAlpha=1; ctx.lineWidth=2.6; ctx.stroke(); ctx.restore(); });
+    // contracts arrows for onboarding
+    if(st.con===2 && shown.length){ const g = glueCell().r; const gx = phone? g.x+g.w/2 : g.x+g.w, gy = phone? g.y+g.h : g.y+g.h/2;
+      ["customer.v6","product.v9","finance.v4"].forEach((id,ii) => { const cc = cellRect(GROUP.findIndex(x=>x.id===id)).r; const f = seg01(st.cq,.08+ii*.03,.2+ii*.03); if(f<=0) return;
+        const tx = phone ? cc.x+cc.w*.3 : cc.x+cc.w/2, ty = phone ? cc.y+cc.h/2 : cc.y-4;
+        ctx.save(); ctx.strokeStyle=C.c; ctx.lineWidth=1.6; ctx.globalAlpha=f; ctx.setLineDash([4,3]); ctx.beginPath();
+        if(phone){ ctx.moveTo(gx-6-ii*8, gy); ctx.lineTo(gx-6-ii*8, ty); ctx.lineTo(tx, ty); }
+        else { const yy = g.y-3-ii*2.5; ctx.moveTo(gx, g.y+6); ctx.lineTo(gx+6, yy); ctx.lineTo(tx, yy); ctx.lineTo(tx, ty); }
+        ctx.stroke(); ctx.restore(); }); }
+    // route
+    if(shown.length>1){ ctx.save(); ctx.strokeStyle=C.m; ctx.lineWidth=2.6; ctx.lineJoin="round"; ctx.beginPath(); shown.forEach((o,i)=> i? ctx.lineTo(o.p[0],o.p[1]) : ctx.moveTo(o.p[0],o.p[1])); ctx.stroke(); ctx.restore(); }
+    const rad = phone?11:11.5;
+    shown.forEach((o,i) => {
+      ctx.save();
+      if(o.dec){ ctx.translate(o.p[0],o.p[1]); ctx.rotate(Math.PI/4); ctx.fillStyle=C.ink; ctx.fillRect(-rad*.85,-rad*.85,rad*1.7,rad*1.7); ctx.rotate(-Math.PI/4); ctx.fillStyle=C.paper; ctx.font=F(800,12,true); ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("?",0,1); }
+      else { ctx.beginPath(); ctx.arc(o.p[0],o.p[1],rad,0,Math.PI*2); ctx.fillStyle = C.m; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle=C.paper; ctx.stroke(); ctx.fillStyle="#fff"; ctx.font=F(700,11.5,true); ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(String(o.j+1), o.p[0], o.p[1]+.5); }
+      ctx.restore();
+    });
+    // label pill for the latest step
+    const last = shown[shown.length-1];
+    if(last){ const s = c.steps[last.j]; const lab = s[0]==="@" ? "person decides" : (s[0]==="contracts" ? "contracts mapped" : s[0]);
+      ctx.save(); ctx.font = F(700, phone?11.5:12.5, true); const w = ctx.measureText(lab).width + 18, h = 24;
+      let x = last.p[0] - w/2, y = last.p[1] + (last.dec?18:16);
+      if(phone){ y = last.p[1]-h/2; x = last.p[0] - w - 16; if(x<4) x = last.p[0]+16; }
+      x = cl(x, 4, L.cw - w - 4); y = cl(y, 4, L.ch - h - 4);
+      ctx.fillStyle = last.dec ? C.ink : C.m; rr(x, y, w, h, 3); ctx.fill();
+      ctx.fillStyle = last.dec ? C.paper : "#fff"; ctx.textBaseline="middle"; ctx.fillText(lab, x+9, y+h/2+.5); ctx.restore(); }
+  }
+}
+
+/* ---------------- die lines and sheet marks ---------------- */
+function polyPath(poly){ ctx.beginPath(); poly.forEach((q,i)=>{ const p=P(q[0],q[1]); i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); }); ctx.closePath(); }
+function drawDie(){
+  ctx.save(); ctx.strokeStyle = C.cut; ctx.lineWidth = 1.4; ctx.lineJoin="round";
+  FACES.forEach(f => { polyPath(f.poly); ctx.stroke(); });
+  CREASES.forEach(c => { const a=P(c[0][0],c[0][1]), b=P(c[1][0],c[1][1]);
+    ctx.strokeStyle = C.paper; ctx.lineWidth = 3; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    ctx.strokeStyle = C.crease; ctx.lineWidth = 1.4; ctx.setLineDash([7,5]); ctx.stroke(); });
+  ctx.restore();
+}
+function drawFaceFills(){
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.10)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = C.paper; FACES.forEach(f => { polyPath(f.poly); ctx.fill(); }); ctx.restore();
+  // flap print: shared functions on the top lid, the Exchange on the bottom lid, regions on dust flaps
+  if(!LY.lids && !LY.g.lids) return;
+  const g = LY.g, k = LY.k, sg = LY.seg;
+  const lt = R(sg.pers.s0+.4, -g.D+.35, sg.pers.s1-.4, -.3);
+  ctx.textBaseline="top"; ctx.font=F(600,11,true); ctx.fillStyle=C.muted; ctx.fillText("TOP LID · SHARED FUNCTIONS", lt.x, lt.y);
+  const funcs = ["Demand planning","Procurement","Trade marketing","Finance","Regulatory & safety","Sustainability","HR","Legal"];
+  ctx.font=F(600, Math.min(13,k*.5), false); ctx.fillStyle=C.ink2; let x=lt.x, y=lt.y+18;
+  funcs.forEach(t => { const w=ctx.measureText(t).width+14; if(x+w>lt.x+lt.w){ x=lt.x; y+=Math.min(13,k*.5)+11; } ctx.strokeStyle=C.line; ctx.lineWidth=1; ctx.strokeRect(x+.5,y-3.5,w-4,Math.min(13,k*.5)+8); ctx.fillText(t, x+5, y); x+=w; });
+  const lb = R(sg.food.s0+.4, g.H+.35, sg.food.s1-.4, g.H+g.D-.3);
+  ctx.font=F(600,11,true); ctx.fillStyle=C.muted; ctx.fillText("CAPSULE EXCHANGE · 24 LISTED", lb.x, lb.y);
+  const ids = Object.keys(CAPIDX); const cols=6, bw=(lb.w-(cols-1)*8)/cols, bh=Math.min(20, (lb.h-24)/4-8);
+  ids.forEach((id,i) => { const cx = lb.x + (i%cols)*(bw+8), cy = lb.y+18+Math.floor(i/cols)*(bh+8); barcode(cx, cy, bw, bh, id, 1, C.muted); });
+  [["home","top","Americas",14],["beauty","top","Europe",24],["home","bot","Asia-Pacific",15],["beauty","bot","Middle East & Africa",8]].forEach(d => {
+    const q = sg[d[0]]; const r = d[1]==="top" ? R(q.s0+1.25, -g.dust+.4, q.s1-.45, -.2) : R(q.s0+1.25, g.H+.25, q.s1-.45, g.H+g.dust-.35);
+    ctx.font=F(600,10.5,true); ctx.fillStyle=C.muted; ctx.fillText("MARKETS · "+d[3], r.x, r.y); fitFont(d[2], r.w, 700, Math.min(13,k*.5), 9, false); ctx.fillStyle=C.ink2; ctx.fillText(d[2], r.x, r.y+15); });
+}
+function drawMarks(st){
+  const L=LY, g=L.g, phone=L.phone;
+  const bb0 = phone ? P(0,g.H) : P(0,-g.D-g.T), bb1 = phone ? P(L.Ls,0) : P(L.Ls,g.H+g.D+g.T);
+  const x0=Math.min(bb0[0],bb1[0]), x1=Math.max(bb0[0],bb1[0]), y0=Math.min(bb0[1],bb1[1]), y1=Math.max(bb0[1],bb1[1]);
+  ctx.save(); ctx.strokeStyle=C.muted; ctx.lineWidth=1; const o=8, len=phone?9:14;
+  [[x0,y0,-1,-1],[x1,y0,1,-1],[x0,y1,-1,1],[x1,y1,1,1]].forEach(c => { ctx.beginPath(); ctx.moveTo(c[0]+c[2]*o, c[1]); ctx.lineTo(c[0]+c[2]*(o+len), c[1]); ctx.moveTo(c[0], c[1]+c[3]*o); ctx.lineTo(c[0], c[1]+c[3]*(o+len)); ctx.stroke(); });
+  if(!phone){ [[14, (y0+y1)/2],[L.cw-14,(y0+y1)/2]].forEach(p => { ctx.beginPath(); ctx.arc(p[0],p[1],6,0,Math.PI*2); ctx.moveTo(p[0]-10,p[1]); ctx.lineTo(p[0]+10,p[1]); ctx.moveTo(p[0],p[1]-10); ctx.lineTo(p[0],p[1]+10); ctx.stroke(); }); }
+  ctx.restore();
+  ctx.save(); ctx.textBaseline="middle"; ctx.font=F(600, phone?10:11, true); ctx.fillStyle=C.muted;
+  const slug = phone ? "BRISEMONT · DIE BRS-2027" : "BRISEMONT GROUP · DIE BRS-2027 · 4 LINES + 1 JOINING · 61 MARKETS";
+  ctx.fillText(slug, phone?10:x0, phone?16:20);
+  ctx.textAlign="right"; ctx.fillStyle=C.m; ctx.fillText(`PROOF ${st.b+1}/6 · ${BEATS[st.b].k.toUpperCase()}`, phone?L.cw-10:x1, phone?16:20); ctx.textAlign="left";
+  // colour bar
+  const cb = [C.c,C.m,C.y,C.k,C.food,C.home,C.pers,C.beauty,C.nolwen]; const sz = phone?11:13, by = L.ch-(phone?24:30);
+  let bx = phone?10:x0;
+  cb.forEach((c,i) => { ctx.fillStyle=c; ctx.fillRect(bx, by, sz, sz); if(i<4){ ctx.globalAlpha=.45; ctx.fillRect(bx, by+sz+2, sz, 4); ctx.globalAlpha=1; } bx += sz+3; if(i===3) bx += 6; });
+  if(!phone){ ctx.font=F(500,11,true); ctx.fillStyle=C.muted; ctx.textAlign="right"; ctx.fillText("PROCESS + SPOT INKS · ILLUSTRATIVE FIGURES", x1, by+sz/2); ctx.textAlign="left"; }
+  else { ctx.font=F(500,10,true); ctx.fillStyle=C.muted; ctx.textAlign="right"; ctx.fillText("ILLUSTRATIVE", L.cw-10, by+sz/2); ctx.textAlign="left"; }
+  ctx.restore();
+}
+
+/* ---------------- 3D fold ---------------- */
+function v(a,b,t){return [a[0]+b[0]*t,a[1]+b[1]*t,a[2]+b[2]*t];}
+function foldParams(t){
+  const L=LY;
+  const th = ease(seg01(t,.06,.42))*Math.PI/2, thG = ease(seg01(t,.06,.42))*Math.PI/2*1.025;
+  const dust = ease(seg01(t,.42,.55))*Math.PI/2*1.03, lid = ease(seg01(t,.5,.66))*Math.PI/2, tuck = ease(seg01(t,.62,.74))*Math.PI/2;
+  const cam = seg01(t,.04,.5), e = ease(cam);
+  const spin = ease(seg01(t,.74,1));
+  return {th,thG,dust,lid,tuck,e,spin};
+}
+function frames(fp){
+  const L=LY, sg=L.seg, F_={};
+  F_.food = {O:[sg.food.s0,0,0], U:[1,0,0], s0:sg.food.s0};
+  let O=[sg.food.s1,0,0], ang=0;
+  ["home","pers","beauty"].forEach(id => { ang += fp.th; const U=[Math.cos(ang),0,-Math.sin(ang)]; F_[id]={O:O.slice(),U,s0:sg[id].s0}; O=v(O,U,sg[id].len); });
+  F_.nolwen = {O:[sg.food.s0,0,0], U:[Math.cos(fp.thG),0,Math.sin(fp.thG)], s0:sg.food.s0};
+  Object.values(F_).forEach(f => f.N=[-f.U[2],0,f.U[0]]);
+  return F_;
+}
+function worldOf(face, s, a, fp, FR){
+  const g=LY.g, f=FR[face.seg], Y=[0,1,0], N=f.N, H=g.H;
+  const chain = (ss,aa) => [f.O[0]+(ss-f.s0)*f.U[0], -aa, f.O[2]+(ss-f.s0)*f.U[2]];
+  if(face.kind==="panel") return chain(s,a);
+  const phi = face.kind==="dust" ? fp.dust : fp.lid;
+  if(face.side==="top"){
+    const h = chain(s,0); const d1=[Math.cos(phi)*Y[0]-Math.sin(phi)*N[0], Math.cos(phi), -Math.sin(phi)*N[2]];
+    if(face.kind!=="tuck") return v(h, d1, -a);
+    const Dl = g.D - .08*Math.sin(phi); const e1 = v(h, d1, Dl); const ps=phi+fp.tuck; const d2=[-Math.sin(ps)*N[0], Math.cos(ps), -Math.sin(ps)*N[2]];
+    return v(e1, d2, -a-g.D);
+  } else {
+    const h = chain(s,H); const d1=[-Math.sin(phi)*N[0], -Math.cos(phi), -Math.sin(phi)*N[2]];
+    if(face.kind!=="tuck") return v(h, d1, a-H);
+    const Dl = g.D - .08*Math.sin(phi); const e1 = v(h, d1, Dl); const ps=phi+fp.tuck; const d2=[-Math.sin(ps)*N[0], -Math.cos(ps), -Math.sin(ps)*N[2]];
+    return v(e1, d2, a-H-g.D);
+  }
+}
+let st_fold = 0;
+function camera(fp){
+  const L=LY, g=L.g, e=fp.e;
+  const flatC = [L.Ls/2, -g.H/2, 0], boxC = [L.seg.food.s0+g.Wd/2, -g.H/2, -g.D/2];
+  const C3 = [flatC[0]+(boxC[0]-flatC[0])*e, flatC[1]+(boxC[1]-flatC[1])*e, flatC[2]+(boxC[2]-flatC[2])*e];
+  const sc0 = P(L.Ls/2, g.H/2), sc1 = [L.cw*.5, L.ch*(L.phone?.44:.48)];
+  const kFin = L.phone ? Math.min(L.cw*.84/(g.H*1.05), L.ch*.62/(g.Wd*.9+g.D*.7+3)) : Math.min(L.cw*.5/(g.Wd*.86+g.D*.5), L.ch*.62/(g.H*.95+(g.D*.85+g.Wd*.5)*.4));
+  const ek = ease(seg01(st_fold,.25,.7));
+  return {C:C3, sc:[sc0[0]+(sc1[0]-sc0[0])*e, sc0[1]+(sc1[1]-sc0[1])*e], k:L.k+(kFin-L.k)*ek,
+    yaw:-(0.46*e + 0.26*fp.spin), pitch:0.36*e, roll:(L.phone?Math.PI/2:0)};
+}
+function proj(P3, cam){
+  let x=P3[0]-cam.C[0], y=P3[1]-cam.C[1], z=P3[2]-cam.C[2];
+  const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw); const x1=x*cy+z*sy, z1=-x*sy+z*cy;
+  const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch); const y2=y*cp-z1*sp, z2=y*sp+z1*cp;
+  const bx=x1, by=-y2, cr=Math.cos(cam.roll), sr=Math.sin(cam.roll);
+  return [cam.sc[0]+cam.k*(bx*cr-by*sr), cam.sc[1]+cam.k*(bx*sr+by*cr), z2];
+}
+function draw3D(st){
+  st_fold = st.fold; const fp = foldParams(st.fold), FR = frames(fp), cam = camera(fp);
+    const list = FACES.map(f => {
+    const w = f.poly.map(q => worldOf(f,q[0],q[1],fp,FR)); const pr = w.map(p => proj(p,cam));
+    let area=0; for(let i=0;i<pr.length;i++){ const a=pr[i], b=pr[(i+1)%pr.length]; area += a[0]*b[1]-b[0]*a[1]; }
+    let depth = pr.reduce((s,p)=>s+p[2],0)/pr.length;
+    if(f.kind==="tuck" && fp.tuck>.3) depth -= 50;
+    if(f.id==="nolwen" && fp.th>1) depth -= 50;
+    if(f.kind==="dust" && (fp.lid>.5 || f.side==="bot")) depth -= 40;
+    if(f.side==="bot" && f.kind!=="dust") depth -= 45;
+    if(f.id==="lidT" && fp.lid>.5) depth += 40;
+    return {f, pr, area, depth};
+  });
+  // flat polygon orientation for reference
+  const ref = (()=>{ const f=FACES[1]; const pr=f.poly.map(q=>P(q[0],q[1])); let a=0; for(let i=0;i<pr.length;i++){const p=pr[i],q=pr[(i+1)%pr.length]; a+=p[0]*q[1]-q[0]*p[1];} return Math.sign(a); })();
+  list.sort((a,b)=>a.depth-b.depth);
+  const capA = seg01(st.fold,.8,.95);
+  if(capA>0){ ctx.save(); ctx.globalAlpha=capA; ctx.textAlign="center"; ctx.textBaseline="middle";
+    const y = LY.ch*(LY.phone?.74:.86), x = LY.cw/2;
+    ctx.font=F(800, LY.phone?17:22, false); ctx.fillStyle=C.ink; ctx.fillText("One carton. One group.", x, y);
+    ctx.font=F(600, LY.phone?10.5:12, true); ctx.fillStyle=C.m;
+    if(LY.phone){ ctx.fillText("12 CONTRACTS · 24 CAPSULES", x, y+24); ctx.fillText("0 MODEL CALLS AT RUN TIME", x, y+40); }
+    else ctx.fillText("12 CONTRACTS · 24 CAPSULES · 9 INSTALLS OF ONE MATCHING RULE · 0 MODEL CALLS AT RUN TIME", x, y+28);
+    ctx.restore(); }
+  const content = stateFor(5,1);
+  list.forEach(it => {
+    const front = Math.sign(it.area) === ref;
+    ctx.save(); ctx.beginPath(); it.pr.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath();
+    ctx.fillStyle = front ? C.paper : C.inside; ctx.fill();
+    if(front){
+      // affine from flat layout px to screen
+      const f=it.f, b=f.poly[0];
+      const l0=P(b[0],b[1]), l1=P(b[0]+1,b[1]), l2=P(b[0],b[1]+1);
+      const q0=proj(worldOf(f,b[0],b[1],fp,FR),cam), q1=proj(worldOf(f,b[0]+1,b[1],fp,FR),cam), q2=proj(worldOf(f,b[0],b[1]+1,fp,FR),cam);
+      const e1=[l1[0]-l0[0],l1[1]-l0[1]], e2=[l2[0]-l0[0],l2[1]-l0[1]], f1=[q1[0]-q0[0],q1[1]-q0[1]], f2=[q2[0]-q0[0],q2[1]-q0[1]];
+      const det = e1[0]*e2[1]-e2[0]*e1[1];
+      if(Math.abs(det)>1e-6){
+        const i11=e2[1]/det, i12=-e2[0]/det, i21=-e1[1]/det, i22=e1[0]/det;
+        const a=f1[0]*i11+f2[0]*i21, c=f1[0]*i12+f2[0]*i22, bb=f1[1]*i11+f2[1]*i21, d=f1[1]*i12+f2[1]*i22;
+        const tx=q0[0]-(a*l0[0]+c*l0[1]), ty=q0[1]-(bb*l0[0]+d*l0[1]);
+        ctx.clip();
+        ctx.setTransform(DPR*a, DPR*bb, DPR*c, DPR*d, DPR*tx, DPR*ty);
+        if(f.kind==="panel") drawContent(content,false);
+        else drawFlapPrint(f);
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+      // gentle shading by orientation
+      const sh = cl(.22 - Math.abs(it.area)/(LY.k*LY.k*400)*0, 0, .2);
+      const nrm = it.f.kind==="panel" ? (it.f.seg==="home"||it.f.seg==="beauty" ? .07 : 0) : (it.f.side==="top"? -.0 : .1);
+      if(nrm>0){ ctx.fillStyle="#000"; ctx.globalAlpha=nrm; ctx.fill(); ctx.globalAlpha=1; }
+    }
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); it.pr.forEach((p,i)=> i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.strokeStyle=C.cut; ctx.globalAlpha=.75; ctx.lineWidth=1.1; ctx.lineJoin="round"; ctx.stroke(); ctx.restore();
+  });
+}
+function drawFlapPrint(f){
+  // flap faces carry a little print in 3D too
+  const g=LY.g, sg=LY.seg, k=LY.k;
+  if(f.id==="lidT"){ const lt=R(sg.pers.s0+.4,-g.D+.35,sg.pers.s1-.4,-.3); ctx.translate(lt.x+lt.w/2, lt.y+lt.h/2); ctx.rotate(Math.PI); ctx.translate(-(lt.x+lt.w/2), -(lt.y+lt.h/2)); ctx.textBaseline="top"; ctx.font=F(800,Math.min(16,k*.62),false); ctx.fillStyle=C.ink; ctx.fillText("Brisemont Group", lt.x, lt.y+4); ctx.font=F(600,11,true); ctx.fillStyle=C.m; ctx.fillText("ONE EXCHANGE · 12 CONTRACTS", lt.x, lt.y+26); ctx.fillStyle=C.ink2; ctx.fillText("ZERO MODEL CALLS AT RUN TIME", lt.x, lt.y+42); [C.c,C.m,C.y,C.k].forEach((c,i)=>{ctx.fillStyle=c; ctx.fillRect(lt.x+i*16, lt.y+62, 12, 12);}); }
+  if(f.id==="lidB"){ const lb=R(sg.food.s0+.4,g.H+.35,sg.food.s1-.4,g.H+g.D-.3); const ids=Object.keys(CAPIDX), cols=6, bw=(lb.w-(cols-1)*8)/cols; ids.forEach((id,i)=>barcode(lb.x+(i%cols)*(bw+8), lb.y+18+Math.floor(i/cols)*28, bw, 18, id, 1, C.muted)); }
+}
+
+/* ---------------- frame ---------------- */
+let ST = stateFor(0,1);
+function draw(){
+  if(!LY || !C.ink) return;
+  ST = stateFor(beat, prog);
+  const L = LY; ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,L.cw,L.ch);
+  ctx.fillStyle = C.sheet; ctx.fillRect(0,0,L.cw,L.ch);
+  HITS = [];
+  if(ST.b===5 && ST.fold>0.01){ drawMarks(ST); draw3D(ST); }
+  else { drawMarks(ST); drawFaceFills(); drawDie(); drawContent(ST, true); drawOverlay(ST); }
+  updateRail();
+}
+
+/* ---------------- rail ---------------- */
+const rk=$("#rk"), rt=$("#rt"), rn=$("#rn"), rb=$("#rb"), insp=$("#insp"), proofLbl=$("#proofLbl");
+let railBeat = -1, railCon = -1;
+const CODE = [
+  '<span class="kw">def</span> match(d, terms, p):',
+  '  a = terms.agreement(d.promo_ref)',
+  '  <span class="kw">if not</span> a: <span class="kw">return</span> flag(d, "NO_AGREEMENT")',
+  '  <span class="kw">if not</span> a.covers(d.ship_date, p.grace):',
+  '    <span class="kw">return</span> flag(d, "OUT_OF_DATES")',
+  '  <span class="kw">if</span> d.rate &gt; a.rate * (1 + p.tol):',
+  '    <span class="kw">return</span> flag(d, "OVER_RATE")',
+  '  <span class="kw">if not</span> terms.proof_ok(d.claim, p.proof):',
+  '    <span class="kw">return</span> flag(d, "NO_PROOF")',
+  '  <span class="kw">if</span> terms.settled(d.claim):',
+  '    <span class="kw">return</span> flag(d, "PAID")',
+  '  <span class="kw">return</span> valid(d, a)'
+];
+function renderRail(){
+  const b = BEATS[beat]; rk.textContent = b.kick; rt.textContent = b.title; rn.textContent = b.n; proofLbl.textContent = `Proof ${beat+1}/6`;
+  let h = "";
+  if(beat===0){
+    h = `<div class="q"><span class="mono">Remittance · Larkmere · invoice 7713-UK</span><b>$48,300 deducted against promotion P-2611</b><span>Is this deduction valid?</span></div>
+    <ul class="ans sr">${["food","home","pers","beauty"].map(id=>`<li style="--lc:var(--${LINES[id].col})"><i></i><span>${esc(LINES[id].name)}</span><b>${esc(LINES[id].today)}</b></li>`).join("")}</ul>
+    <div class="stats"><div><b>5</b><span>copies of one matching rule</span></div><div><b>7</b><span>trade promotion systems</span></div><div><b>23</b><span>distributor data formats</span></div><div><b>1,640</b><span>open change requests</span></div></div><span class="ill">Illustrative</span>`;
+  } else if(beat===1){
+    h = `<div class="clist"><span class="lbl">Group spheres · every line</span>${GROUP.map(g=>`<span class="g">${g.id}</span>`).join("")}</div>
+    <div class="clist"><span class="lbl">Line spheres · one line each</span>${["food","home","pers","beauty"].map(id=>`<span>${LSPH[id].id}</span>`).join("")}<span style="border-style:dashed">subscriber.v1 · joins later</span></div>
+    <p style="font-size:13.5px">Source systems stay where they are: ERP ×11, trade promotion ×7, distributor formats ×23. Nothing is copied across spheres.</p>`;
+  } else if(beat===2){
+    h = `<div class="forge"><div class="fk">REQUEST · CUSTOMER FINANCE LEAD, FOOD &amp; BEVERAGES UK</div>
+    <blockquote>"Match every retailer deduction to the promotion agreement it claims. Flag anything over the agreed rate, outside the promotion dates, without proof of performance, or already paid."</blockquote>
+    <pre id="fcode" aria-label="Generated code, abridged">${CODE.map(l=>`<span class="cl">${l}</span>`).join("")}</pre>
+    <div class="tests"><b id="tcount">0</b><span>/ 72 tests · golden 40 · edge 24 · permission 8</span></div>
+    <div class="own" id="fown">Waiting for owner approval</div>
+    <p class="man">capsule deduction-match · v1.0.0 · kind match · contract trade.v5 · runtime.llm_calls: none · p95 41 ms</p></div>`;
+  } else if(beat===3){
+    h = `<ul class="inst" id="inst">${INSTALLS.map((r,i)=>`<li data-i="${i}" style="--lc:var(--${LINES[r[0]].col})"><i></i><span>${esc(LINES[r[0]].name)} · ${MKT[r[1]]}</span><b>${i===0?"origin":"installed"}</b><em>${esc(r[2])}</em></li>`).join("")}</ul>
+    <p style="font-size:13.5px"><b>1</b> capsule · <b>9</b> installs · <b>4</b> lines · <b>9</b> countries. Illustrative.</p>`;
+  } else if(beat===4){
+    const ci = ST.con<0?0:ST.con;
+    h = `<div class="cons" id="cons">${CONS.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===ci}"><i>${i+1}</i><span>${esc(c.short)}</span></button>`).join("")}</div>
+    <div class="fk mono" style="font-size:11.5px;color:var(--muted)" id="cwho">${esc(CONS[ci].who)}</div>
+    <ol class="steps" id="steps">${CONS[ci].steps.map((s,j)=>`<li class="${s[0]==="@"?"dp":""}" data-j="${j}"><span class="n">${s[0]==="@"?"<span>?</span>":j+1}</span><span><code>${s[0]==="@"?"person decides":esc(s[0])}</code> ${esc(s[2])}</span></li>`).join("")}</ol>`;
+    railCon = ci;
+  } else {
+    h = `<div class="outc">${OUTCOME.map(o=>`<div><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join("")}</div><span class="ill">Illustrative figures</span>`;
+  }
+  rb.innerHTML = h; railBeat = beat;
+  if(beat===4) rb.querySelectorAll("#cons button").forEach(btn => btn.addEventListener("click", () => pickCon(+btn.dataset.c)));
+  document.querySelectorAll("#tabs button").forEach((t,i)=> t.toggleAttribute("aria-current", false) || (i===beat && t.setAttribute("aria-current","step")));
+}
+function updateRail(){
+  if(railBeat!==beat || (beat===4 && ST.con!==railCon)) renderRail();
+  if(beat===2){ const p=ST.forge; const lines=rb.querySelectorAll("#fcode .cl"); const nOn = Math.floor(seg01(p,.2,.55)*lines.length+ (p>=.55?1:0));
+    lines.forEach((l,i)=>l.classList.toggle("on", i<nOn));
+    const tc=$("#tcount"); if(tc){ const n=Math.round(seg01(p,.55,.78)*72); tc.textContent=n; tc.classList.toggle("done", n===72); }
+    const fo=$("#fown"); if(fo){ const ok=p>.8; fo.textContent= ok?"Approved: Head of Customer Finance, group · published v1.0.0":"Waiting for owner approval"; fo.classList.toggle("done", ok); } }
+  if(beat===3){ rb.querySelectorAll("#inst li").forEach(li => { const i=+li.dataset.i; li.classList.toggle("on", i===0 || ST.inst > flightT(i)+.1); }); }
+  if(beat===4){ const n = CONS[ST.con].steps.length; rb.querySelectorAll("#steps li").forEach(li => li.classList.toggle("on", stepShown(n, +li.dataset.j, ST.cq))); }
+}
+function showInspect(hit){ showInspectHTML(hit); draw(); }
+function showInspectHTML(hit){
+  inspected = hit;
+  if(!hit){ insp.innerHTML = `<div class="ik">Inspect</div><p class="hint">Click a panel, a printed sphere or a barcode on the proof to see what sits there.</p>`; return; }
+  let h = "";
+  if(hit.kind==="line"){ const l=LINES[hit.id];
+    h = `<div class="ik">Business line · ${l.code}</div><h4>${esc(l.name)}</h4><dl><dt>Makes</dt><dd>${esc(l.what)}</dd><dt>Sites</dt><dd>${esc(l.sites)}</dd><dt>Markets</dt><dd>${esc(l.markets)}</dd><dt>Systems</dt><dd>${esc(l.systems)}</dd><dt>Own sphere</dt><dd class="mono">${l.sphere}</dd><dt>Today</dt><dd>${esc(l.today)}</dd></dl>`; }
+  else if(hit.kind==="sphere"){ const g=GROUP[hit.id];
+    h = `<div class="ik">Group sphere · every line</div><h4>${esc(g.name)} <span class="mono" style="font-size:13px;color:var(--c)">${g.id}</span></h4><dl><dt>Holds</dt><dd>${esc(g.holds)}</dd><dt>Sources</dt><dd>${esc(g.src)}</dd><dt>Owner</dt><dd>${esc(g.owner)}</dd><dt>Capsules</dt><dd>${Object.values(CAPIDX).filter(c=>c.sphere===g.id).length} bound to this contract</dd></dl>`; }
+  else if(hit.kind==="lsph"){ const s=LSPH[hit.id];
+    h = `<div class="ik">Line sphere · ${esc(LINES[hit.id].name)}</div><h4>${esc(s.name)} <span class="mono" style="font-size:13px;color:var(--c)">${s.id}</span></h4><dl><dt>Holds</dt><dd>${esc(s.holds)}</dd><dt>Owner</dt><dd>${esc(s.owner)}</dd><dt>Capsules</dt><dd>${Object.values(CAPIDX).filter(c=>c.sphere===s.id).map(c=>c.id).join(", ")||"none yet"}</dd></dl>`; }
+  else if(hit.kind==="cap"){ const c=CAPIDX[hit.id];
+    h = `<div class="ik">Capsule · ${esc(c.kind)}</div><h4 class="mono" style="font-size:16px">${c.id}</h4><dl><dt>Does</dt><dd>${esc(c.desc)}</dd><dt>Contract</dt><dd class="mono">${c.sphere}</dd><dt>Tests</dt><dd>${c.tests} of ${c.tests} passing</dd><dt>Owner</dt><dd>${esc(c.owner)}</dd><dt>Installs</dt><dd>${INSTALLS.map(i=>MKT[i[1]]).join(", ")}</dd><dt>Run time</dt><dd>No model calls · p95 41 ms</dd></dl>`; }
+  insp.innerHTML = h;
+}
+
+function measureRails(){
+  const rail = $(".rail");
+  if(!matchMedia("(min-width: 981px)").matches){ RAILH = 0; return; }
+  const sb = beat, sst = ST, si = inspected; let mx = 0;
+  showInspectHTML(null);
+  for(let b=0;b<6;b++){ beat=b; ST=stateFor(b, b===4 ? .5 : 1); renderRail();
+    const kids=[...rail.children]; let h = 42 + 14*(kids.length-1); kids.forEach(c => h += c.offsetHeight); mx = Math.max(mx, h); }
+  beat = sb; ST = sst; railBeat = -1; RAILH = Math.ceil(mx);
+  showInspectHTML(si);
+}
+/* ---------------- controls ---------------- */
+const playBtn = $("#play");
+$("#tabs").innerHTML = BEATS.map((b,i)=>`<button type="button" data-b="${i}"><span>${i+1}</span>${b.k}</button>`).join("");
+document.querySelectorAll("#tabs button").forEach(t => t.addEventListener("click", () => goBeat(+t.dataset.b)));
+function setPlaying(on){
+  playing = on; playBtn.textContent = on ? "Pause" : (beat===5 && prog>=1 ? "Replay" : "Play"); playBtn.setAttribute("aria-pressed", on?"true":"false");
+  cancelAnimationFrame(raf); if(on){ lastTs = performance.now(); raf = requestAnimationFrame(tick); }
+}
+function tick(ts){
+  if(!playing) return;
+  const dt = Math.min(.1, (ts-lastTs)/1000); lastTs = ts;
+  if(visible){ prog += dt/BEATS[beat].d;
+    if(prog>=1){ if(beat<5){ beat++; prog=0; } else { prog=1; draw(); setPlaying(false); return; } }
+    draw(); }
+  raf = requestAnimationFrame(tick);
+}
+function goBeat(b){
+  beat = cl(b,0,5); prog = (playing && !RM.matches) ? 0 : 1; if(beat===4 && prog===1) prog = .999; draw();
+}
+function pickCon(i){
+  if(beat!==4){ beat=4; }
+  prog = (playing && !RM.matches) ? i/3+.001 : (i+.999)/3; draw();
+}
+playBtn.addEventListener("click", () => {
+  if(playing){ setPlaying(false); return; }
+  if(beat===5 && prog>=1){ beat=0; prog=0; }
+  else if(prog>=.999 && beat<5){ prog = beat===4 ? prog : 0; if(beat!==4) prog=0; }
+  everPlayed = true; setPlaying(true);
+});
+$("#prev").addEventListener("click", () => goBeat(beat-1));
+$("#next").addEventListener("click", () => goBeat(beat+1));
+cv.addEventListener("keydown", e => {
+  if(e.key==="ArrowRight"){ e.preventDefault(); goBeat(beat+1); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); goBeat(beat-1); }
+  else if(e.key===" "){ e.preventDefault(); playBtn.click(); }
+});
+function hitAt(ev){ const r = cv.getBoundingClientRect(); const x = ev.clientX-r.left, y = ev.clientY-r.top;
+  const order = ["cap","sphere","lsph","line"];
+  for(const kind of order){ for(let i=HITS.length-1;i>=0;i--){ const h=HITS[i]; if(h.kind===kind && x>=h.r.x && x<=h.r.x+h.r.w && y>=h.r.y && y<=h.r.y+h.r.h) return h; } }
+  return null; }
+cv.addEventListener("click", ev => { const h = hitAt(ev); showInspect(h ? {kind:h.kind, id:h.id} : null); });
+cv.addEventListener("mousemove", ev => { cv.style.cursor = hitAt(ev) ? "pointer" : "default"; });
+
+/* ---------------- boot ---------------- */
+function relayout(){ computeLayout(); measureRails(); computeLayout(); draw(); }
+readColors(); relayout();
+new ResizeObserver(() => { const w = Math.floor(cvw.clientWidth); if(!LY || w!==LY.cw) relayout(); }).observe(cvw);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+new IntersectionObserver(es => { es.forEach(e => { visible = e.isIntersecting && e.intersectionRatio>0;
+  if(visible && !everPlayed && !RM.matches && e.intersectionRatio>=.3){ everPlayed = true; beat=0; prog=0; setPlaying(true); }
+}); }, {threshold:[0,.3]}).observe($("#stage"));
+RM.addEventListener && RM.addEventListener("change", () => { if(RM.matches) setPlaying(false); });
+})();
+</script>
+
+</body>
+</html>
