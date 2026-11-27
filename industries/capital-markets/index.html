@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Capital Markets</title>
+<meta name="description" content="A whole capital markets and asset management group on the Compile-Once Enterprise: funds, markets, custody, wealth and private markets in 15 countries, drawn as a long-exposure photograph of a trade&#x27;s life. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/capital-markets/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Capital Markets">
+<meta property="og:description" content="A whole capital markets and asset management group on the Compile-Once Enterprise: funds, markets, custody, wealth and private markets in 15 countries, drawn as a long-exposure photograph of a trade&#x27;s life. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/capital-markets/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/capital-markets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+/* Visual world: a trade's life as a long-exposure photograph.
+   Orders are light trails across a time axis from order to NAV. Blurred, doubled trails = the same trade re-keyed,
+   re-checked and re-reconciled in every line. Group spheres are aperture irises under the plate, line spheres are
+   lenses on each lane, capsules are filters that sharpen the image, constellations are single bright exposures.
+   Monochrome plus one accent (darkroom safelight red) for everything Compile-Once adds; a cool steel for group spheres. */
+:root{
+  --bg:#EDEEEE; --surface:#F8F8F8; --surface-2:#E3E5E6; --line:#D2D5D7; --line-2:#ADB2B6;
+  --ink:#111315; --ink-2:#2C3034; --muted:#565C62; --faint:#83898F;
+  --accent:#B9361B; --accent-soft:rgba(185,54,27,.09); --accent-line:rgba(185,54,27,.35);
+  --steel:#3B5B7C; --steel-soft:rgba(59,91,124,.10);
+  --ok:#2C7349;
+  --plate:#E4E6E7; --plate-2:#D8DBDD; --plate-ink:#16191C; --plate-text:#15181A; --plate-muted:#5A6066; --plate-dim:#9AA0A5; --plate-line:#C9CDD0;
+  --film:#17191B; --film-frame:#232629; --film-ink:#EEEFEE; --film-muted:#9DA3A8; --sprocket:#EDEEEE; --print:#FBFBFB;
+  --code:#ECEEEF;
+  --cta-bg:#141618; --cta-ink:#F2F2F1; --cta-muted:#A8AEB3; --cta-line:rgba(242,242,241,.14); --cta-btn:#E4573B; --cta-btn-ink:#FFFFFF;
+  --focus:#B9361B; --shadow:rgba(17,19,21,.10);
+  --f-disp:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --f-sans:"Geist","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0C0D; --surface:#131516; --surface-2:#1A1D1F; --line:#25292C; --line-2:#3A3F43;
+    --ink:#ECEDED; --ink-2:#C4C8CB; --muted:#949A9F; --faint:#676D72;
+    --accent:#FF6E4E; --accent-soft:rgba(255,110,78,.11); --accent-line:rgba(255,110,78,.40);
+    --steel:#9CB7D4; --steel-soft:rgba(156,183,212,.12);
+    --ok:#74CF9B;
+    --plate:#060708; --plate-2:#0D0F11; --plate-ink:#F4F0E8; --plate-text:#EDEDEC; --plate-muted:#959BA0; --plate-dim:#5B6166; --plate-line:#1C2023;
+    --film:#050606; --film-frame:#16181A; --film-ink:#EEEFEE; --film-muted:#9399A0; --sprocket:#202325; --print:#141618;
+    --code:#0F1113;
+    --cta-bg:#15181A; --cta-ink:#EEEFEE; --cta-muted:#A2A8AD; --cta-line:rgba(238,239,238,.13); --cta-btn:#FF6E4E; --cta-btn-ink:#1A0803;
+    --focus:#FF6E4E; --shadow:rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0C0D; --surface:#131516; --surface-2:#1A1D1F; --line:#25292C; --line-2:#3A3F43;
+  --ink:#ECEDED; --ink-2:#C4C8CB; --muted:#949A9F; --faint:#676D72;
+  --accent:#FF6E4E; --accent-soft:rgba(255,110,78,.11); --accent-line:rgba(255,110,78,.40);
+  --steel:#9CB7D4; --steel-soft:rgba(156,183,212,.12);
+  --ok:#74CF9B;
+  --plate:#060708; --plate-2:#0D0F11; --plate-ink:#F4F0E8; --plate-text:#EDEDEC; --plate-muted:#959BA0; --plate-dim:#5B6166; --plate-line:#1C2023;
+  --film:#050606; --film-frame:#16181A; --film-ink:#EEEFEE; --film-muted:#9399A0; --sprocket:#202325; --print:#141618;
+  --code:#0F1113;
+  --cta-bg:#15181A; --cta-ink:#EEEFEE; --cta-muted:#A2A8AD; --cta-line:rgba(238,239,238,.13); --cta-btn:#FF6E4E; --cta-btn-ink:#1A0803;
+  --focus:#FF6E4E; --shadow:rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1280px;margin:0 auto}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+h1,h2{margin:0;font-family:var(--f-disp);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.04}
+h3{margin:0;font-family:var(--f-sans);font-size:1.08rem;font-weight:600;line-height:1.3}
+p{margin:0}
+.eyebrow{font:500 .74rem/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.88em}
+.ref{font:500 .7rem var(--f-mono);color:var(--muted);vertical-align:super;line-height:0;text-decoration:none;margin-left:1px}
+.ref:hover{color:var(--accent)}
+.ref.r2::before{content:","}
+section{padding-block:clamp(48px,7vw,92px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 56px;align-items:end;margin-bottom:30px}
+.sec-head > *{min-width:0}
+.sec-head p{color:var(--ink-2);max-width:62ch}
+.ill{font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-2);border-radius:3px;padding:1px 5px;white-space:nowrap}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:18px 14px;border-bottom:1px solid var(--line)}
+.mast .brand{font:600 .95rem var(--f-sans)}
+.mast .brand span{color:var(--muted);font-weight:400}
+.mast .note{font-size:.8rem;color:var(--muted);margin-left:auto;text-align:right}
+.tbtn{font:500 .78rem var(--f-mono);color:var(--muted);background:transparent;border:1px solid var(--line-2);border-radius:4px;padding:6px 10px;cursor:pointer;flex:0 0 auto}
+.tbtn:hover{color:var(--ink)}
+
+/* hook */
+.hook{padding-top:clamp(34px,6vw,74px)}
+.hook h1{font-size:clamp(2.6rem,7.4vw,7rem);line-height:.98;margin-top:16px;max-width:none}
+.hook h1 em{display:block;font-style:italic;color:var(--accent);max-width:30ch;margin-top:.14em;font-size:.5em;line-height:1.06}
+.hook-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;margin-top:34px;align-items:start}
+.hook-grid > *{min-width:0}
+.lede{font-size:1.12rem;color:var(--ink-2);max-width:60ch}
+.answer{border-left:3px solid var(--accent);padding:4px 0 4px 20px}
+.answer p{color:var(--ink-2)}
+.answer .line{font:400 1.9rem/1.1 var(--f-disp);color:var(--ink);margin-top:14px}
+.answer .line i{color:var(--accent)}
+.credit{margin-top:20px;font-size:.95rem;color:var(--muted)}
+.credit b{color:var(--ink);font-weight:600}
+.fict{margin-top:10px;font-size:.84rem;color:var(--muted)}
+
+/* film strip */
+.film{position:relative;background:var(--film);border-radius:3px;padding:26px 10px;margin-top:40px}
+.film::before,.film::after{content:"";position:absolute;left:10px;right:10px;height:9px;
+  background:repeating-linear-gradient(90deg,transparent 0 9px,var(--sprocket) 9px 21px,transparent 21px 30px);border-radius:2px;opacity:.9}
+.film::before{top:8px}.film::after{bottom:8px}
+.frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.frame{background:var(--film-frame);color:var(--film-ink);padding:14px 14px 16px;min-width:0;position:relative}
+.frame .no{font:500 .68rem var(--f-mono);letter-spacing:.12em;color:var(--film-muted)}
+.frame .d{font:400 1.75rem/1.05 var(--f-disp);margin:6px 0 6px}
+.frame p{font-size:.88rem;line-height:1.45;color:var(--film-ink);opacity:.86}
+.frame.now .d{color:#FF7A5C}
+.frame.now{box-shadow:inset 0 0 0 1px rgba(255,122,92,.55)}
+
+/* contact sheet (group map) */
+.sheet{position:relative;background:var(--film);border-radius:3px;padding:30px 12px 18px}
+.sheet::before{content:"";position:absolute;left:12px;right:12px;top:10px;height:9px;
+  background:repeating-linear-gradient(90deg,transparent 0 9px,var(--sprocket) 9px 21px,transparent 21px 30px);border-radius:2px;opacity:.9}
+.sheet-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;color:var(--film-ink);padding:4px 4px 12px}
+.sheet-top b{font:400 1.6rem/1.1 var(--f-disp)}
+.sheet-top span{font:500 .76rem/1.5 var(--f-mono);color:var(--film-muted);letter-spacing:.05em}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.print{background:var(--print);color:var(--ink);padding:16px 18px 18px;position:relative;min-width:0}
+.print .fn{display:flex;justify-content:space-between;font:500 .7rem var(--f-mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.print h3{font:400 1.75rem/1.05 var(--f-disp);margin:8px 0 4px}
+.print .what{font-size:.94rem;color:var(--ink-2)}
+.print dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:.86rem}
+.print dt{font:500 .7rem/1.9 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.print dd{margin:0;color:var(--ink-2);min-width:0}
+.print .sp{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.chip{font:500 .74rem var(--f-mono);border:1px solid var(--line-2);border-radius:3px;padding:2px 6px;color:var(--ink-2);background:transparent;white-space:nowrap}
+.chip.g{border-color:var(--steel);color:var(--steel)}
+.chip.a{border-color:var(--accent);color:var(--accent)}
+.print.acq{outline:2px dashed var(--accent);outline-offset:-2px}
+.print .pencil{position:absolute;inset:-10px -8px;pointer-events:none;overflow:visible}
+.print .pencil ellipse{fill:none;stroke:var(--accent);stroke-width:2.4;opacity:.9}
+.shared{margin-top:14px;padding:12px 6px 2px;border-top:1px solid rgba(255,255,255,.14);color:var(--film-ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:baseline}
+.shared .k{font:500 .72rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--film-muted)}
+.shared .v{font-size:.95rem;line-height:1.55;min-width:0}
+.shared .v b{font-weight:600}
+
+/* stage */
+.stage-wrap{margin-top:8px}
+.stage{position:relative;background:var(--plate);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.stage canvas{display:block;width:100%;touch-action:manipulation;cursor:default}
+.stage.tall{max-width:620px;margin:0 auto}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.cbtn{font:500 .82rem var(--f-mono);color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:4px;padding:8px 12px;cursor:pointer;min-height:38px}
+.cbtn:hover{border-color:var(--ink)}
+.cbtn.play{min-width:92px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.beats{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
+.beat{position:relative;overflow:hidden;font:500 .8rem var(--f-mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 10px;cursor:pointer;min-height:38px}
+.beat .fill{position:absolute;left:0;bottom:0;height:2px;background:var(--accent);width:0}
+.beat[aria-current="step"]{color:var(--ink);border-color:var(--ink-2)}
+.beat b{font-weight:600;color:var(--accent);margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:.84rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend svg{flex:0 0 auto}
+.codes{display:none;margin-top:8px;font:500 .8rem/1.6 var(--f-mono);color:var(--muted)}
+.codes b{color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:20px 40px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.panel > *{min-width:0}
+.panel .bn{font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.panel h3{font:400 2rem/1.08 var(--f-disp);margin:8px 0 10px}
+.panel .bt{color:var(--ink-2)}
+.detail{font-size:.95rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl td,.tbl th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font:500 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tbl td.n{font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.stat{border-top:2px solid var(--ink);padding-top:6px;min-width:0}
+.stat b{display:block;font:400 1.9rem/1.05 var(--f-disp)}
+.stat span{font-size:.84rem;color:var(--muted)}
+.forge{display:grid;gap:10px}
+.fstep{opacity:.18;transition:opacity .35s}
+.fstep.on{opacity:1}
+.fstep .k{font:500 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.req{font:400 1.25rem/1.3 var(--f-disp);font-style:italic;border-left:2px solid var(--accent);padding-left:12px}
+pre.code{margin:0;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:400 .8rem/1.55 var(--f-mono);overflow-x:auto;color:var(--ink-2)}
+pre.code .c{color:var(--faint)}
+pre.code .s{color:var(--accent)}
+.tests{display:flex;align-items:center;gap:12px;font:500 .86rem var(--f-mono)}
+.tests .bar{flex:1 1 auto;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.tests .bar i{display:block;height:100%;width:0;background:var(--ok)}
+.tests .n{color:var(--ok);min-width:9ch;text-align:right}
+.stamp{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--accent);color:var(--accent);border-radius:3px;padding:6px 10px;font:600 .8rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.stamp span{color:var(--ink-2);text-transform:none;letter-spacing:0;font-weight:500}
+.installs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.installs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);opacity:.2;transition:opacity .35s}
+.installs li.on{opacity:1}
+.installs li > *{min-width:0}
+.installs .p{font:500 .8rem var(--f-mono);color:var(--accent);text-align:right}
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ctab{font:500 .76rem var(--f-mono);border:1px solid var(--line);border-radius:3px;padding:4px 8px;color:var(--muted)}
+.ctab.on{border-color:var(--accent);color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line);opacity:.3;transition:opacity .3s;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 .76rem/1.9 var(--f-mono);color:var(--muted)}
+.steps li.on{opacity:1}
+.steps li.dp::before{content:"\25C7";color:var(--accent);font-size:1rem;line-height:1.4}
+.steps li b{font-family:var(--f-mono);font-size:.84rem;font-weight:600}
+.steps li .sph{font:500 .74rem var(--f-mono);color:var(--steel);margin-left:6px}
+.steps li p{font-size:.88rem;line-height:1.45;color:var(--ink-2)}
+.panel .detail{min-height:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
+.tile{border-top:1px solid var(--line-2);padding-top:8px;min-width:0}
+.tile b{display:block;font:400 2rem/1.05 var(--f-disp)}
+.tile b i{font-style:normal;color:var(--accent)}
+.tile span{font-size:.86rem;color:var(--muted)}
+.explore{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;font-size:.86rem;color:var(--muted)}
+.explore select{font:500 .82rem var(--f-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:4px;padding:7px 8px;max-width:100%;min-height:38px}
+.card{position:absolute;z-index:3;width:min(340px,calc(100% - 20px));background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:4px;box-shadow:0 12px 30px var(--shadow);padding:14px 16px 14px;font-size:.88rem;line-height:1.5}
+.card[hidden]{display:none}
+.card .ck{font:500 .68rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h4{margin:4px 0 6px;font:400 1.45rem/1.1 var(--f-disp)}
+.card dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.card dt{font:500 .68rem/1.9 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card dd{margin:0;min-width:0;color:var(--ink-2)}
+.card .x{position:absolute;top:8px;right:8px;font:500 .8rem var(--f-mono);background:transparent;border:1px solid var(--line);border-radius:3px;color:var(--muted);cursor:pointer;padding:3px 7px}
+
+/* pains */
+.pains{border-top:1px solid var(--ink)}
+.pain{display:grid;grid-template-columns:52px minmax(0,250px) minmax(0,1fr);gap:10px 36px;padding:24px 0;border-bottom:1px solid var(--line)}
+.pain > *{min-width:0}
+.pain .no{font:500 .8rem/2.1 var(--f-mono);color:var(--muted)}
+.pain .fig b{display:block;font:400 2.5rem/1 var(--f-disp)}
+.pain .fig span{display:block;font-size:.86rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.pain h3{font-size:1.16rem;margin-bottom:6px}
+.pain p{color:var(--ink-2)}
+.pain .co{margin-top:10px;padding-left:14px;border-left:2px solid var(--accent);color:var(--ink)}
+.pain .co b{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-right:6px}
+
+/* group on compile-once */
+.sph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.sph-grid > *{min-width:0}
+.sph-col h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.srow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow > *{min-width:0}
+.srow .nm{font-weight:600;font-size:.96rem}
+.srow .fd{font-size:.84rem;color:var(--muted);line-height:1.4}
+.srow .ct{font:500 .8rem var(--f-mono);color:var(--steel);white-space:nowrap}
+.srow.l .ct{color:var(--ink-2)}
+.lgroup{margin-bottom:12px}
+.lgroup .lh{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+.matrix-wrap{margin-top:40px}
+.matrix{width:100%;border-collapse:collapse}
+.matrix th,.matrix td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.matrix th{font:500 .72rem var(--f-mono);letter-spacing:.06em;color:var(--muted);font-weight:500}
+.matrix th.cap,.matrix td.cap{text-align:left;padding-left:0}
+.matrix td.cap b{font:600 .86rem var(--f-mono);display:block;word-break:break-word}
+.matrix td.cap span{font-size:.8rem;color:var(--muted)}
+.matrix td.dz{text-align:left;font-size:.84rem;line-height:1.4;color:var(--ink-2);padding-right:18px;max-width:46ch}
+.matrix td.cap span i{font-style:normal;color:var(--steel);font-family:var(--f-mono);font-size:.76rem}
+.matrix tr.grp td{font:500 .72rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-align:left;padding-top:18px;border-bottom:1px solid var(--ink-2)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink-2)}
+.dot.o{background:var(--accent)}
+.dot.no{background:transparent;width:4px;height:4px;background:var(--line-2)}
+.mnote{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:.86rem;color:var(--muted)}
+.mnote span{display:inline-flex;align-items:center;gap:7px}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.con{border-top:3px solid var(--accent);padding-top:12px;min-width:0}
+.con .ck{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.con h3{font:400 1.7rem/1.08 var(--f-disp);margin:6px 0 6px}
+.con > p{font-size:.92rem;color:var(--muted);margin-bottom:8px}
+.con .steps li{opacity:1}
+
+/* people + edges */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.two > *{min-width:0}
+.roles{list-style:none;margin:0;padding:0}
+.roles li{padding:12px 0;border-bottom:1px solid var(--line)}
+.roles li b{display:block;margin-bottom:3px}
+.roles li span{color:var(--ink-2);font-size:.96rem}
+.edges{margin:0;padding:0;list-style:none;counter-reset:e}
+.edges li{counter-increment:e;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:.96rem}
+.edges li::before{content:counter(e,decimal-leading-zero);font:500 .8rem/1.9 var(--f-mono);color:var(--accent)}
+.edges li b{display:block;color:var(--ink);margin-bottom:2px}
+
+/* cta */
+.cta-box{background:var(--cta-bg);color:var(--cta-ink);border-radius:4px;padding:clamp(26px,5vw,56px);position:relative;overflow:hidden}
+.cta-box .eyebrow{color:var(--cta-muted)}
+.cta-box h2{color:var(--cta-ink);margin:12px 0 14px;max-width:24ch;font-size:clamp(2.1rem,4.6vw,3.6rem)}
+.cta-box h2 i{color:var(--cta-btn)}
+.cta-box > p{color:var(--cta-muted);max-width:64ch}
+.pilot{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--cta-line)}
+.pilot li{padding:14px 18px 6px 0;min-width:0;position:relative}
+.pilot li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--cta-btn)}
+.pilot .w{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cta-btn);margin-top:6px}
+.pilot b{display:block;margin:4px 0 4px;font-weight:600}
+.pilot span{font-size:.92rem;color:var(--cta-muted)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.cta-btn{display:inline-block;background:var(--cta-btn);color:var(--cta-btn-ink);font-weight:600;text-decoration:none;padding:14px 22px;border-radius:4px;font-size:1.02rem}
+.cta-btn:hover{filter:brightness(1.07)}
+.cta-btn:focus-visible{outline-color:var(--cta-ink)}
+.cta-row small{color:var(--cta-muted);font-size:.9rem}
+
+/* sources + footer */
+.sources{margin:0;padding-left:26px;font-size:.88rem;color:var(--muted);columns:2;column-gap:44px}
+.sources li{margin-bottom:7px;break-inside:avoid}
+.sources a{color:var(--ink-2)}
+.src-note{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);display:grid;gap:5px}
+footer b{color:var(--ink);font-weight:600}
+footer a{color:var(--ink-2)}
+
+@media (max-width:1060px){
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .prints{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .frames{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cons{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .sec-head,.hook-grid,.sph-grid,.two{grid-template-columns:minmax(0,1fr)}
+  .pain{grid-template-columns:40px minmax(0,1fr)}
+  .pain .txt{grid-column:1 / -1}
+  .pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sources{columns:1}
+  .codes{display:block}
+  .matrix .dz{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .mast .note{display:none}
+  .frames{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .frames .frame:last-child{grid-column:1 / -1}
+  .frame .d{font-size:1.45rem}
+  .hook h1 em{font-size:.6em}
+  .prints{grid-template-columns:minmax(0,1fr)}
+  .stats,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pilot{grid-template-columns:minmax(0,1fr)}
+  .shared{grid-template-columns:minmax(0,1fr)}
+  .matrix th,.matrix td{padding:6px 2px}
+  .matrix td.cap b{font-size:.78rem}
+  .matrix th{font-size:.64rem}
+  .dot{width:10px;height:10px}
+  .beat{padding:8px 8px;font-size:.74rem}
+  .beat .lbl{display:none}
+  .srow{grid-template-columns:26px minmax(0,1fr)}
+  .srow .ct{grid-column:2}
+  .installs li{grid-template-columns:minmax(0,1fr)}
+  .installs .p{text-align:left}
+}
+@media (prefers-reduced-motion: reduce){
+  .fstep,.installs li,.steps li{transition:none}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">The Compile-Once Enterprise <span>· Capital markets and asset management</span></div>
+    <div class="note">Calderhay Capital Group is a fictional composite.</div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </header>
+
+  <section class="hook" aria-labelledby="h1">
+    <div class="eyebrow">Architecture concept · whole capital markets group · planning for 2027</div>
+    <h1 id="h1">Europe settles in one day from 11&nbsp;October&nbsp;2027. <em>Most groups still check each trade once per desk, per fund, per country.</em></h1>
+    <div class="hook-grid">
+      <div>
+        <p class="lede">The US and Canada moved to T+1 in May 2024, and India's last batch of stocks moved in January 2023.<a class="ref" href="#src-3">3</a><a class="ref r2" href="#src-4">4</a><a class="ref r2" href="#src-5">5</a> On 11 October 2027 the EU, the UK and Switzerland follow.<a class="ref" href="#src-1">1</a><a class="ref r2" href="#src-2">2</a> Inside a group that runs funds, a broker, a custodian and a wealth platform, the same trade is checked by four middle offices, each with its own code, its own reference data and its own change backlog. A day of slack disappears, and every duplicate check becomes a place where a trade can fail.</p>
+        <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+        <p class="fict">Calderhay Capital Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+      </div>
+      <div class="answer">
+        <div class="eyebrow" style="margin-bottom:8px">The answer</div>
+        <p><b>The Compile-Once Enterprise</b> uses a large language model to build each business check once, as a small tested program with a named owner. Every business line and country installs it from one catalogue, with local market rules as parameters. At run time it is plain code, with zero model calls.</p>
+        <p class="line">The LLM builds. <i>Code runs.</i></p>
+      </div>
+    </div>
+
+    <div class="film" role="list" aria-label="Sourced dates, 2024 to 2027">
+      <div class="frames">
+        <div class="frame" role="listitem"><div class="no">FRAME 01</div><div class="d">29 Apr 2024</div><p>EMIR Refit goes live in the EU: reportable fields rise from 129 to 203, in ISO 20022 XML.<a class="ref" href="#src-8" style="color:inherit">8</a></p></div>
+        <div class="frame" role="listitem"><div class="no">FRAME 02</div><div class="d">28 May 2024</div><p>The US moves to T+1. Nearly 95% of trades are now affirmed by the 21:00 ET cut-off.<a class="ref" href="#src-3" style="color:inherit">3</a><a class="ref r2" href="#src-6" style="color:inherit">6</a></p></div>
+        <div class="frame" role="listitem"><div class="no">FRAME 03</div><div class="d">17 Jan 2025</div><p>DORA applies across EU financial entities, with a register of every ICT third-party arrangement.<a class="ref" href="#src-18" style="color:inherit">18</a></p></div>
+        <div class="frame" role="listitem"><div class="no">FRAME 04</div><div class="d">19 Nov 2025</div><p>The European Commission proposes SFDR changes: three sustainability product categories.<a class="ref" href="#src-14" style="color:inherit">14</a></p></div>
+        <div class="frame now" role="listitem"><div class="no">FRAME 05</div><div class="d">11 Oct 2027</div><p>The EU, the UK and Switzerland move to T+1 settlement on the same day.<a class="ref" href="#src-1" style="color:inherit">1</a><a class="ref r2" href="#src-2" style="color:inherit">2</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-group">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Meet the group</div>
+        <h2 id="h-group" style="margin-top:10px">Calderhay Capital Group, on one contact sheet</h2>
+      </div>
+      <p>Five business lines and one acquisition, fifteen countries, one set of shared functions. Each line grew its own order, accounting and servicing stack, so the same client, position and trade live in many systems. Scale figures are <span class="ill">illustrative</span></p>
+    </div>
+    <div class="sheet">
+      <div class="sheet-top">
+        <b>Calderhay Capital Group</b>
+        <span>15 COUNTRIES · ~14,000 PEOPLE · US · CA · BR · UK · IE · LU · DE · CH · AE · ZA · IN · SG · HK · JP · AU</span>
+      </div>
+      <div class="prints">
+        <article class="print"><div class="fn"><span>01A</span><span>Business line</span></div>
+          <h3>Investment Management</h3><p class="what">Mutual funds, ETFs and institutional mandates, including Aranthe Insurance Group's general account. About $640bn under management.</p>
+          <dl><dt>Hubs</dt><dd>London, New York, Dublin, Luxembourg, Tokyo, Sydney</dd><dt>Runs</dt><dd>An OMS per desk, portfolio accounting, performance and attribution, ETF basket files</dd></dl>
+          <div class="sp"><span class="chip">portfolio.v6</span><span class="chip">fund.v3</span></div></article>
+        <article class="print"><div class="fn"><span>02A</span><span>Business line</span></div>
+          <h3>Markets</h3><p class="what">Broker-dealer: cash equities, fixed income, FX, prime services and clearing for institutional clients.</p>
+          <dl><dt>Hubs</dt><dd>New York, London, Frankfurt, Hong Kong, Toronto</dd><dt>Runs</dt><dd>An EMS per desk, trade capture, the stock record, clearing ledgers</dd></dl>
+          <div class="sp"><span class="chip">execution.v5</span><span class="chip">financing.v2</span></div></article>
+        <article class="print"><div class="fn"><span>03A</span><span>Business line</span></div>
+          <h3>Securities Services</h3><p class="what">Global custody, fund accounting, transfer agency and depositary services. About $2.3tn under custody.</p>
+          <dl><dt>Hubs</dt><dd>Luxembourg, Dublin, Zurich, Singapore, Johannesburg</dd><dt>Runs</dt><dd>The custody platform, fund accounting and NAV, a transfer-agency register, a corporate-actions platform</dd></dl>
+          <div class="sp"><span class="chip">event.v3</span><span class="chip">nav.v4</span></div></article>
+        <article class="print"><div class="fn"><span>04A</span><span>Business line</span></div>
+          <h3>Wealth</h3><p class="what">An advised and self-directed platform for about 1.1 million clients, with discretionary model portfolios.</p>
+          <dl><dt>Hubs</dt><dd>London, Zurich, Dubai, Singapore, São Paulo, Mumbai</dd><dt>Runs</dt><dd>The wealth platform and app, CRM, suitability tools</dd></dl>
+          <div class="sp"><span class="chip">suitability.v2</span><span class="chip">model.v3</span></div></article>
+        <article class="print"><div class="fn"><span>05A</span><span>Business line</span></div>
+          <h3>Private Markets</h3><p class="what">Private equity, infrastructure and real estate funds. About $48bn of commitments.</p>
+          <dl><dt>Hubs</dt><dd>New York, London, Sydney</dd><dt>Runs</dt><dd>A deal pipeline, an investor portal, outsourced fund administration, valuation spreadsheets</dd></dl>
+          <div class="sp"><span class="chip">commitment.v3</span><span class="chip">valuation.v2</span></div></article>
+        <article class="print acq"><div class="fn"><span>06A</span><span style="color:var(--accent)">Acquired 2026 · joining</span></div>
+          <h3>Fenmarch Credit Partners</h3><p class="what">A private-credit manager lending to mid-sized companies. About $19bn of loans across direct-lending funds.</p>
+          <dl><dt>Hubs</dt><dd>New York, London</dd><dt>Runs</dt><dd>Its own loan-administration system, an investor register, covenant spreadsheets</dd></dl>
+          <div class="sp"><span class="chip a">loan.v1 (new)</span></div></article>
+      </div>
+      <div class="shared">
+        <div class="k">Shared functions</div>
+        <div class="v"><b>Risk</b> · <b>Compliance and surveillance</b> · <b>Finance and regulatory reporting</b> · <b>Operations</b> (middle and back office) · <b>Data office</b> · <b>Treasury</b> · <b>HR</b> · <b>Procurement</b> · <b>Legal</b> · <b>Cyber and resilience</b></div>
+        <div class="k">Partners</div>
+        <div class="v">Depositories and CSDs, clearing houses, trade repositories, sub-custodians, fund distributors, index and market-data providers, fund administrators</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-stage">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">The signature view</div>
+        <h2 id="h-stage" style="margin-top:10px">One long exposure of the group's trades</h2>
+      </div>
+      <p>Each light trail is one trade's life, from order to NAV, across a business line. Where the same trade is re-keyed and re-checked, the image blurs. Watch it come into focus as spheres open, the Forge builds one capsule, the group reuses it and three constellations run. Click a business line, a sphere or a capsule on the plate.</p>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="cv" role="img" aria-label="Animated long-exposure diagram of Calderhay Capital Group: five business lines as lanes of light trails from order to NAV, group data spheres as irises below, capsules as filters that sharpen the trails, and three constellations."></canvas>
+        <div class="card" id="card" hidden role="dialog" aria-live="polite" aria-label="Details"></div>
+      </div>
+      <div class="codes" id="codes"><b>IM</b> Investment Management · <b>MK</b> Markets · <b>SS</b> Securities Services · <b>WL</b> Wealth · <b>PM</b> Private Markets · <b>FC</b> Fenmarch Credit (acquired)</div>
+      <div class="controls">
+        <button class="cbtn play" id="playBtn" type="button">Pause</button>
+        <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">&larr; Prev</button>
+        <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">Next &rarr;</button>
+        <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><svg width="34" height="10"><path d="M1 5 Q 9 2 17 5 T 33 5" stroke="var(--ink)" stroke-width="1.6" fill="none"/></svg>a trade's light trail</span>
+        <span><svg width="34" height="12"><path d="M1 4 Q 9 1 17 4 T 33 4" stroke="var(--faint)" stroke-width="1.2" fill="none"/><path d="M1 8 Q 9 6 17 9 T 33 7" stroke="var(--faint)" stroke-width="1.2" fill="none"/></svg>blurred: re-keyed, re-checked</span>
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="7" stroke="var(--steel)" stroke-width="1.6" fill="none"/><polygon points="8,4 11.5,6 11.5,10 8,12 4.5,10 4.5,6" fill="none" stroke="var(--steel)"/></svg>group sphere</span>
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="6" stroke="var(--ink-2)" stroke-width="1.5" fill="none"/><circle cx="8" cy="8" r="2.4" fill="var(--ink-2)"/></svg>business-line sphere</span>
+        <span><svg width="18" height="14"><rect x="2" y="2" width="14" height="10" rx="2" stroke="var(--accent)" stroke-width="1.6" fill="none"/><line x1="6" y1="7" x2="12" y2="7" stroke="var(--accent)" stroke-width="1.4"/></svg>capsule</span>
+        <span><svg width="34" height="10"><path d="M1 5 Q 9 1 17 5 T 33 5" stroke="var(--accent)" stroke-width="2.2" fill="none"/></svg>constellation</span>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div>
+          <div class="bn" id="bnum">Beat 1 of 6</div>
+          <h3 id="btitle"></h3>
+          <p class="bt" id="btext"></p>
+        </div>
+        <div class="detail" id="bdetail"></div>
+      </div>
+      <div class="explore">
+        <span>Explore without a mouse:</span>
+        <select id="selLine" aria-label="Choose a business line"></select>
+        <select id="selSph" aria-label="Choose a data sphere"></select>
+        <select id="selCap" aria-label="Choose a capsule"></select>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pain">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">The exposure log</div>
+        <h2 id="h-pain" style="margin-top:10px">What's hurting capital markets and asset managers right now</h2>
+      </div>
+      <p>Ten problems across the whole enterprise, in the words post-trade, risk, compliance and finance teams use. Each says what Compile-Once would do, and where a model or a person must stay involved.</p>
+    </div>
+    <div class="pains">
+      <div class="pain"><div class="no">01</div><div class="fig"><b>11 Oct 2027</b><span>EU, UK and Switzerland move to T+1</span></div>
+        <div class="txt"><h3>T+1 in Europe, and every cut-off in the group</h3><p>Regulation (EU) 2025/2075, the UK and Switzerland move to one-day settlement on 11 October 2027.<a class="ref" href="#src-1">1</a><a class="ref r2" href="#src-2">2</a> The US and Canada moved in May 2024, and nearly 95% of US trades are now affirmed by the 21:00 ET cut-off.<a class="ref" href="#src-3">3</a><a class="ref r2" href="#src-4">4</a><a class="ref r2" href="#src-6">6</a> A group running funds, a broker, a custodian and a wealth platform must re-cut every cut-off, calendar and funding window in every line at once.</p>
+        <p class="co"><b>With Compile-Once</b>Cycles, calendars and cut-offs live in <span class="mono">instrument.v7</span> and in policy files. The affirmation watch and fail-risk score are written once; a market's move to T+1 becomes a parameter change and a retest.</p></div></div>
+      <div class="pain"><div class="no">02</div><div class="fig"><b>2.12%</b><span>average US CNS fail rate in July 2024, after the move to T+1</span></div>
+        <div class="txt"><h3>Settlement fails and CSDR cash penalties</h3><p>EU depositories have charged a cash penalty for every business day an instruction fails since 1 February 2022.<a class="ref" href="#src-7">7</a> In the US, fail rates stayed at T+2 levels after the switch.<a class="ref" href="#src-6">6</a> Most fails trace back to something knowable the evening before: a changed SSI, a short position, unfunded cash, an unaffirmed allocation.</p>
+        <p class="co"><b>With Compile-Once</b><span class="mono">ssi-check</span>, <span class="mono">fail-risk-score</span> and <span class="mono">csdr-penalty-estimate</span> run every evening on <span class="mono">settlement.v5</span>. Accepting a changed SSI still needs a person and a call-back.</p></div></div>
+      <div class="pain"><div class="no">03</div><div class="fig"><b>129 &rarr; 203</b><span>EMIR Refit reportable fields, in ISO 20022 XML</span></div>
+        <div class="txt"><h3>Trade and transaction reporting rewrites</h3><p>EMIR Refit went live in the EU on 29 April 2024 and in the UK on 30 September 2024.<a class="ref" href="#src-8">8</a><a class="ref r2" href="#src-9">9</a> Australia's rewritten rules started on 21 October 2024, and the MiFIR review, in force since 28 March 2024, reopens EU transaction reporting.<a class="ref" href="#src-10">10</a><a class="ref r2" href="#src-11">11</a> Each regime reads the same trades through a different field list.</p>
+        <p class="co"><b>With Compile-Once</b><span class="mono">trade-report-validate</span> checks every report against <span class="mono">trade.v6</span> with one field map per regime. A new regime is a new policy file, retested against all the old cases.</p></div></div>
+      <div class="pain"><div class="no">04</div><div class="fig"><b>77%</b><span>of firms say trade reconciliation still needs manual work (2025 survey)</span></div>
+        <div class="txt"><h3>Reconciliation breaks</h3><p>A 2025 survey of capital-markets leaders found manual intervention in 77% of trade reconciliation and 80% of regulatory reporting.<a class="ref" href="#src-12">12</a> In a group, one position is reconciled nightly between portfolio accounting, the custody platform, the broker's stock record and the wealth platform.</p>
+        <p class="co"><b>With Compile-Once</b><span class="mono">position-break-match</span> runs once per position on <span class="mono">position.v4</span> and sends each true break, with its evidence, to its owner. Deciding who absorbs a break stays with operations.</p></div></div>
+      <div class="pain"><div class="no">05</div><div class="fig"><b>67%</b><span>of asset-servicing errors tied to poor or inconsistent event data</span></div>
+        <div class="txt"><h3>Corporate actions</h3><p>The ValueExchange's 2025 research ties up to 67% of asset-servicing errors to event data, and reports that 91% of firms lost up to $100,000 to errors in 2025.<a class="ref" href="#src-13">13</a> One rights issue lands on funds, custody clients and wealth accounts in three systems, with three deadlines.</p>
+        <p class="co"><b>With Compile-Once</b>Constellation 1, below. Reading a free-text notice wraps a small local model, declared and tested. Elections stay with portfolio managers and clients.</p></div></div>
+      <div class="pain"><div class="no">06</div><div class="fig"><b>3 categories</b><span>in the Commission's November 2025 SFDR proposal</span></div>
+        <div class="txt"><h3>SFDR and sustainability categories</h3><p>The European Commission proposed replacing today's disclosures with three product categories (sustainable, transition and ESG basics), each needing at least 70% of the portfolio to support its strategy.<a class="ref" href="#src-14">14</a> The text is still in the legislative process, so funds and the wealth shelf may have to be re-tested more than once.</p>
+        <p class="co"><b>With Compile-Once</b><span class="mono">sfdr-category-test</span> runs the threshold tests on <span class="mono">portfolio.v6</span> with figures in a policy file. When the final text lands, the Forge regenerates and retests. The category decision stays with product governance.</p></div></div>
+      <div class="pain"><div class="no">07</div><div class="fig"><b>$2.1tn</b><span>private credit assets and commitments in 2023, IMF estimate</span></div>
+        <div class="txt"><h3>Private-markets data and valuation</h3><p>Private credit grew to about $2.1 trillion of assets and undeployed commitments in 2023.<a class="ref" href="#src-16">16</a> In March 2025 the UK FCA's review of private-market valuation found good practice alongside conflicts around fees and uneven independence in valuation processes.<a class="ref" href="#src-15">15</a> The data arrives as PDFs, spreadsheets and portal downloads.</p>
+        <p class="co"><b>With Compile-Once</b><span class="mono">valuation-staleness</span> flags marks older than policy and <span class="mono">covenant-test</span> runs on <span class="mono">loan.v1</span>. The valuation itself stays with the valuation committee.</p></div></div>
+      <div class="pain"><div class="no">08</div><div class="fig"><b>$600m+</b><span>SEC recordkeeping penalties in fiscal 2024, against 70+ firms</span></div>
+        <div class="txt"><h3>Off-channel communications and surveillance</h3><p>In fiscal 2024 the SEC's recordkeeping cases produced more than $600 million in penalties against more than 70 firms, and over $2 billion since December 2021.<a class="ref" href="#src-17">17</a> Capture gaps hide in roles, devices and channels that change every week.</p>
+        <p class="co"><b>With Compile-Once</b><span class="mono">comms-capture-gap</span> matches recorded roles in <span class="mono">people.v2</span> against capture coverage every morning. Reviewing what was said stays with surveillance analysts, and some of that needs a model, routed on purpose.</p></div></div>
+      <div class="pain"><div class="no">09</div><div class="fig"><b>17 Jan 2025</b><span>DORA applies across EU financial entities</span></div>
+        <div class="txt"><h3>Operational resilience and DORA</h3><p>Since 17 January 2025, in-scope entities keep a register of their ICT third-party arrangements at entity and consolidated level.<a class="ref" href="#src-18">18</a> A group in fifteen countries, with an acquisition joining, has to keep that register true as contracts change.</p>
+        <p class="co"><b>With Compile-Once</b><span class="mono">ict-register-entry</span> builds register rows from <span class="mono">supplier.v2</span>, and every capsule's manifest is itself an inventory entry. Resilience testing and incident calls stay with people.</p></div></div>
+      <div class="pain"><div class="no">10</div><div class="fig"><b>$49.2bn</b><span>global spend on financial market data and analysis in 2025</span></div>
+        <div class="txt"><h3>Market-data costs</h3><p>Burton-Taylor puts 2025 spending on financial market data and analysis at $49.2 billion, up 6.5% in a year.<a class="ref" href="#src-19">19</a> In a group, the same feed is licensed by several lines and few can say who still uses which terminal.</p>
+        <p class="co"><b>With Compile-Once</b><span class="mono">data-licence-usage</span> matches licences in <span class="mono">supplier.v2</span> against usage records each month. Negotiating with vendors stays with procurement.</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-on">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">The group on Compile-Once</div>
+        <h2 id="h-on" style="margin-top:10px">Nine group spheres, eleven line spheres, one Exchange</h2>
+      </div>
+      <p>Group spheres are shared by every business line; each line also keeps its own. A capsule reads one sphere through one contract. Capsules bound to group spheres are written once and installed across the group. Owners and versions are <span class="ill">illustrative</span></p>
+    </div>
+    <div class="sph-grid">
+      <div class="sph-col"><h3><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="var(--steel)" stroke-width="1.8" fill="none"/><polygon points="10,5 14.3,7.5 14.3,12.5 10,15 5.7,12.5 5.7,7.5" fill="none" stroke="var(--steel)" stroke-width="1.2"/></svg>Group spheres</h3><div id="gList"></div></div>
+      <div class="sph-col"><h3><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="var(--ink-2)" stroke-width="1.8" fill="none"/><circle cx="10" cy="10" r="3" fill="var(--ink-2)"/></svg>Business-line spheres</h3><div id="lList"></div></div>
+    </div>
+    <div class="matrix-wrap">
+      <h3 style="font:400 1.9rem/1.1 var(--f-disp);margin-bottom:6px">23 capsules, and who uses them</h3>
+      <p style="color:var(--ink-2);margin-bottom:10px;max-width:70ch">Grouped by how widely they are installed. The accent dot marks the line or function that owns the capsule.</p>
+      <table class="matrix" id="matrix" aria-label="Capsules and the business lines that use them"></table>
+      <div class="mnote"><span><i class="dot o" aria-hidden="true"></i>owner's line</span><span><i class="dot" aria-hidden="true"></i>installed</span><span id="reuseNote"></span></div>
+    </div>
+    <div class="cons" id="consList"></div>
+  </section>
+
+  <section aria-labelledby="h-people">
+    <div class="two">
+      <div>
+        <div class="eyebrow">The people side</div>
+        <h2 id="h-people" style="margin:10px 0 14px">Who changes jobs</h2>
+        <ul class="roles">
+          <li><b>Sphere contract owners</b><span>One named owner per sphere: Settlement &amp; SSIs with the Head of Settlements, Positions with the Group Operations data lead. A contract change they approve triggers regeneration and retesting of every capsule bound to it.</span></li>
+          <li><b>A Forge governance board</b><span>Risk, compliance, model risk, architecture and internal audit decide what the Forge may build, and which capsules need model validation before they touch NAV, risk or client reporting.</span></li>
+          <li><b>Capsule owners in every line</b><span>The Head of Middle Office owns <span class="mono">affirmation-cutoff-watch</span>. Owners read the tests before approving; small, specific reviews keep approval honest.</span></li>
+          <li><b>Exchange curators</b><span>They merge near-duplicates, retire capsules nobody owns or uses, and keep each market's policy files clean as cycles and cut-offs change.</span></li>
+          <li><b>Forward deployed engineers</b><span>An FDE is an engineer who sits inside a business team, say the corporate-actions desk in Luxembourg, and turns its backlog into Forge requests and contract changes. The title is still settling across the industry.</span></li>
+        </ul>
+        <p style="margin-top:14px;color:var(--ink-2)">Technology teams stop rebuilding the same check for each line. Their work moves to owning contracts, running the Forge and curating the Exchange.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Edges, honestly</div>
+        <h2 style="margin:10px 0 14px">Where this stops</h2>
+        <ol class="edges">
+          <li><div><b>Judgement stays with people</b>Best-execution reviews, valuation committees, elections on clients' behalf, suitability and surveillance escalations. Constellations mark these points and hand over the evidence.</div></li>
+          <li><div><b>Supervisors may call it a model</b>Generated code that wraps a small local model, or that feeds NAV, risk or client reports, can fall inside model risk management. Plan validation with the model-risk team from the first capsule.</div></li>
+          <li><div><b>Market structure is not uniform</b>Depositories, partial settlement, buy-in rules and holiday calendars differ by market. When a market's process differs, it gets its own capsule; parameters must not hide real legal differences.</div></li>
+          <li><div><b>Vendor platforms and data licences</b>Many OMS, fund-accounting and custody platforms are licensed, and market data often cannot be shared freely across entities. Contracts must respect those terms, and some capsules will run inside vendor boundaries.</div></li>
+          <li><div><b>Contracts drift during acquisitions and migrations</b>Fenmarch moved three contracts in two weeks. Versioning discipline and named owners are the work, and an unowned contract is a risk.</div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="h-cta">
+    <div class="cta-box">
+      <div class="eyebrow">For capital markets and asset management leaders</div>
+      <h2 id="h-cta">Planning 2027 at capital&#8209;markets scale? <i>Let's map your first Data Sphere.</i></h2>
+      <p>Start with one business line and one sphere. Eight weeks is enough to see whether forged capsules shrink the backlog in your estate, and whether a second line will install one instead of building its own. An illustrative first pilot:</p>
+      <ol class="pilot">
+        <li><div class="w">Weeks 1–2</div><b>One line, one sphere</b><span>Pick a business line in one country and one sphere, for example Settlement &amp; SSIs for custody in Luxembourg. Write its contract with the owners.</span></li>
+        <li><div class="w">Weeks 3–6</div><b>10–20 capsules</b><span>Forge them from that team's real backlog, each with tests and a named owner.</span></li>
+        <li><div class="w">Week 7</div><b>One cross-line reuse</b><span>A second line or country installs one capsule with its own policy file.</span></li>
+        <li><div class="w">Week 8</div><b>Measure</b><span>Run-time cost, latency, backlog change and audit readiness, against today.</span></li>
+      </ol>
+      <div class="cta-row">
+        <a class="cta-btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn</a>
+        <small>A working session on your estate, starting from one sphere.</small>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-src" style="padding-top:56px">
+    <div class="eyebrow" id="h-src" style="margin-bottom:10px">Sources</div>
+    <p class="src-note">Checked November 2026. Company figures, the animation's numbers, the constellations and the pilot are illustrative.</p>
+    <ol class="sources">
+      <li id="src-1"><a href="https://www.fca.org.uk/markets/about-t1-settlement" target="_blank" rel="noopener">FCA: About T+1 settlement (UK, with the EU and Switzerland, 11 October 2027)</a></li>
+      <li id="src-2"><a href="https://eur-lex.europa.eu/eli/reg/2025/2075/oj/eng" target="_blank" rel="noopener">EUR-Lex: Regulation (EU) 2025/2075 amending CSDR for a shorter settlement cycle, applying from 11 October 2027</a></li>
+      <li id="src-3"><a href="https://www.sec.gov/exams/educationhelpguidesfaqs/t1-faq" target="_blank" rel="noopener">US SEC: Shortening the securities transaction settlement cycle, FAQ (compliance date 28 May 2024; Rule 15c6-2)</a></li>
+      <li id="src-4"><a href="https://osc.ca/en/news-events/news/canadian-securities-regulators-announce-move-t1-settlement-cycle" target="_blank" rel="noopener">Ontario Securities Commission: Canadian securities regulators announce move to T+1 (27 May 2024)</a></li>
+      <li id="src-5"><a href="https://flow.db.com/securities-services/india-trumpets-t1-settlement" target="_blank" rel="noopener">Deutsche Bank flow: India trumpets T+1 settlement (final batch by 27 January 2023)</a></li>
+      <li id="src-6"><a href="https://www.sifma.org/resources/news/press-releases/sifma-ici-and-dtcc-release-t1-after-action-report-industry-coordination-led-to-successful-transition-reducing-risk-and-costs-in-the-system" target="_blank" rel="noopener">SIFMA, ICI and DTCC: T+1 After Action Report release (12 September 2024)</a></li>
+      <li id="src-7"><a href="https://www.esma.europa.eu/sites/default/files/library/esma70-450-1237_final_report_csdr_rts_art_19_amendment.pdf" target="_blank" rel="noopener">ESMA: Final report on amending Article 19 of the CSDR settlement discipline RTS (cash penalties since 1 February 2022)</a></li>
+      <li id="src-8"><a href="https://www.bloomberg.com/professional/insights/regulation/emir-refit-its-rts" target="_blank" rel="noopener">Bloomberg Professional: EMIR Refit ITS/RTS, reporting from 29 April 2024 (129 to 203 fields)</a></li>
+      <li id="src-9"><a href="https://www.sidley.com/en/insights/newsupdates/2024/02/2024-european-market-infrastructure-regulation-refit" target="_blank" rel="noopener">Sidley: 2024 EMIR Refit (EU 29 April 2024, UK 30 September 2024)</a></li>
+      <li id="src-10"><a href="https://asic.gov.au/regulatory-resources/markets/otc-derivatives/derivative-transaction-reporting/the-2024-rules-from-21-october-2024" target="_blank" rel="noopener">ASIC: The 2024 derivative transaction reporting rules from 21 October 2024</a></li>
+      <li id="src-11"><a href="https://eur-lex.europa.eu/eli/reg/2024/791/oj" target="_blank" rel="noopener">EUR-Lex: Regulation (EU) 2024/791, the MiFIR review (in force 28 March 2024)</a></li>
+      <li id="src-12"><a href="https://www.businesswire.com/news/home/20250617035481/en" target="_blank" rel="noopener">Business Wire: Xceptor-commissioned research with Crisil Coalition Greenwich on operational efficiency (17 June 2025)</a></li>
+      <li id="src-13"><a href="https://thevalueexchange.foleon.com/2026/cx25-broadening-asset-servicing-today/a-the-backdrop-part-3" target="_blank" rel="noopener">The ValueExchange: CX25, Broadening asset servicing today, the backdrop</a></li>
+      <li id="src-14"><a href="https://finance.ec.europa.eu/news/commission-proposes-improvements-sfdr-2025-11-21_en" target="_blank" rel="noopener">European Commission: Commission proposes improvements to SFDR (November 2025)</a></li>
+      <li id="src-15"><a href="https://www.fca.org.uk/publications/multi-firm-reviews/private-market-valuation-practices" target="_blank" rel="noopener">FCA: Multi-firm review of private market valuation practices (March 2025)</a></li>
+      <li id="src-16"><a href="https://www.imf.org/en/Blogs/Articles/2024/04/08/fast-growing-usd2-trillion-private-credit-market-warrants-closer-watch" target="_blank" rel="noopener">IMF: Fast-growing $2 trillion private credit market warrants closer watch (April 2024; GFSR chapter 2)</a></li>
+      <li id="src-17"><a href="https://www.sec.gov/newsroom/press-releases/2024-186" target="_blank" rel="noopener">US SEC: press release 2024-186, enforcement results for fiscal year 2024</a></li>
+      <li id="src-18"><a href="https://eba.europa.eu/activities/direct-supervision-and-oversight/digital-operational-resilience-act/preparation-dora-application" target="_blank" rel="noopener">EBA: Preparations for reporting of DORA registers of information (DORA applicable from 17 January 2025)</a></li>
+      <li id="src-19"><a href="https://mondovisione.com/media-and-resources/news/realtime-analytics-drive-record-growth-across-the-financial-market-data-landsca-2026326" target="_blank" rel="noopener">Burton-Taylor (TP ICAP), via Mondo Visione: real-time analytics drive record growth in financial market data, 2025 (26 March 2026)</a></li>
+      <li id="src-20"><a href="https://www.asx.com.au/markets/clearing-and-settlement-services/t1-settlement-cycle" target="_blank" rel="noopener">ASX: T+1 settlement cycle (Australian cash equities settle T+2 today)</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+    <div>Calderhay Capital Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <div>Figures marked illustrative are examples, not measurements.</div>
+  </footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+const ease = t => { t = clamp(t); return t<.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2; };
+const lerp = (a,b,t) => a + (b-a)*t;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- theme toggle ---------- */
+function isDark(){ const t = root.getAttribute('data-theme'); return t ? t === 'dark' : darkMQ.matches; }
+$('#themeBtn').addEventListener('click', () => root.setAttribute('data-theme', isDark() ? 'light' : 'dark'));
+
+/* ---------- data ---------- */
+const LINES = [
+  {id:'IM', name:'Investment Management', sub:'Funds · ETFs · mandates', hubs:'London, New York, Dublin, Luxembourg, Tokyo, Sydney', legacy:'OMS per desk, portfolio accounting, performance and attribution', scale:'About $640bn under management'},
+  {id:'MK', name:'Markets', sub:'Broker-dealer · prime · clearing', hubs:'New York, London, Frankfurt, Hong Kong, Toronto', legacy:'EMS per desk, trade capture, stock record, clearing ledgers', scale:'Cash equities, fixed income, FX, prime'},
+  {id:'SS', name:'Securities Services', sub:'Custody · fund administration', hubs:'Luxembourg, Dublin, Zurich, Singapore, Johannesburg', legacy:'Custody platform, fund accounting and NAV, transfer agency, corporate actions', scale:'About $2.3tn under custody'},
+  {id:'WL', name:'Wealth', sub:'Advised and self-directed', hubs:'London, Zurich, Dubai, Singapore, São Paulo, Mumbai', legacy:'Wealth platform and app, CRM, suitability tools', scale:'About 1.1 million clients'},
+  {id:'PM', name:'Private Markets', sub:'PE · infrastructure · real estate', hubs:'New York, London, Sydney', legacy:'Deal pipeline, investor portal, outsourced fund admin, valuation spreadsheets', scale:'About $48bn of commitments'},
+  {id:'FC', name:'Fenmarch Credit', sub:'Private credit · acquired', hubs:'New York, London', legacy:'Loan administration system, investor register, covenant spreadsheets', scale:'About $19bn of loans', acq:true}
+];
+const LIDX = Object.fromEntries(LINES.map((l,i) => [l.id, i]));
+const STAGES = [['Order'],['Execution'],['Allocation'],['Affirmation'],['Settlement'],['Positions','& cash'],['Asset','servicing'],['Reporting','& NAV']];
+const S_MIN = -0.35, S_MAX = 8.2;
+
+const GS = [
+  {id:'instrument', name:'Instruments & reference', short:'Instruments', c:'instrument.v7', fed:'Securities master, ISIN and CUSIP, holiday calendars, settlement cycles', owner:'Group Data Office'},
+  {id:'client', name:'Clients & accounts', short:'Clients', c:'client.v5', c2:'client.v6', fed:'LEIs, accounts, mandates, investor registers, KYC status', owner:'Group client data lead'},
+  {id:'trade', name:'Trades & allocations', short:'Trades', c:'trade.v6', fed:'Orders, fills, allocations and affirmation status from every OMS and EMS', owner:'Head of Group Operations'},
+  {id:'settlement', name:'Settlement & SSIs', short:'Settlement', c:'settlement.v5', fed:'Instructions, SSIs, depository status, fails and penalty rates', owner:'Head of Settlements'},
+  {id:'position', name:'Positions & holdings', short:'Positions', c:'position.v4', fed:'Positions per fund, account, custody client and wealth account; record-date snapshots', owner:'Group Operations data lead'},
+  {id:'cash', name:'Cash & funding', short:'Cash', c:'cash.v3', c2:'cash.v4', fed:'Nostro balances, FX trades, CLS status, capital calls', owner:'Group Treasury'},
+  {id:'ledger', name:'Finance & ledger', short:'Ledger', c:'ledger.v4', fed:'General ledger, fee schedules, expenses, revenue', owner:'Group Financial Controller'},
+  {id:'people', name:'People & access', short:'People', c:'people.v2', fed:'Roles, entitlements, certifications, communications-capture coverage', owner:'Chief Compliance Officer with HR'},
+  {id:'supplier', name:'Suppliers & ICT', short:'Suppliers & ICT', c:'supplier.v2', fed:'Vendors, ICT providers, contracts, market-data licences', owner:'Group Procurement with the CISO'}
+];
+const LS = [
+  {id:'portfolio', name:'Portfolios & mandates', c:'portfolio.v6', line:'IM', pos:0, fed:'Holdings, mandates, restrictions from portfolio accounting', owner:'Head of Investment Operations'},
+  {id:'fund', name:'Funds & share classes', c:'fund.v3', line:'IM', pos:7, fed:'Fund and share-class master, distribution data', owner:'Head of Fund Governance'},
+  {id:'execution', name:'Orders & executions', c:'execution.v5', line:'MK', pos:1, fed:'Client orders, fills, venues and prices from each EMS', owner:'Head of Execution Quality'},
+  {id:'financing', name:'Financing & stock loan', c:'financing.v2', line:'MK', pos:2, fed:'Borrows, loans, repo and collateral', owner:'Head of Prime Operations'},
+  {id:'event', name:'Corporate events', c:'event.v3', line:'SS', pos:6, fed:'Issuer and depository notices, record and ex dates, elections', owner:'Head of Corporate Actions'},
+  {id:'nav', name:'NAV & fund accounting', c:'nav.v4', line:'SS', pos:7.5, fed:'Fund ledgers, prices, accruals, NAV history', owner:'Head of Fund Accounting'},
+  {id:'suitability', name:'Advice & suitability', c:'suitability.v2', line:'WL', pos:0, fed:'Risk profiles, advice records, product approvals', owner:'Head of Advice Standards'},
+  {id:'model', name:'Model portfolios', c:'model.v3', line:'WL', pos:2, fed:'Discretionary models and rebalancing rules', owner:'Wealth CIO office'},
+  {id:'commitment', name:'Investors & commitments', c:'commitment.v3', line:'PM', pos:1, fed:'LP commitments, draws, distributions', owner:'Head of Investor Services'},
+  {id:'valuation', name:'Deals & valuations', c:'valuation.v2', line:'PM', pos:7, fed:'Deal terms, marks, valuation committee records', owner:'Valuation Committee secretariat'},
+  {id:'loan', name:'Loans & covenants', c:'loan.v1', line:'FC', pos:6, fed:"Fenmarch's loan administration system and borrower reports", owner:"Fenmarch's Head of Portfolio Monitoring"}
+];
+const SPH = {}; GS.forEach(s => SPH[s.id] = Object.assign({g:true}, s)); LS.forEach(s => SPH[s.id] = Object.assign({g:false}, s));
+const ALL = ['IM','MK','SS','WL','PM','FC'];
+const CAPS = [
+  {id:'lei-and-account-check', kind:'rules check', sph:'client', pos:.45, lines:ALL, own:'IM', owner:'Group client data team', tests:34, does:'Checks that every account on an order or instruction has a valid LEI, an open status and the right booking entity.'},
+  {id:'kyc-refresh-due', kind:'monitor', sph:'client', pos:1.3, lines:['SS','WL','PM','FC'], own:'WL', owner:'Group Financial Crime Compliance', tests:29, does:'Lists clients and investors whose KYC review falls due in the next 30 days, by risk rating and country.'},
+  {id:'sfdr-category-test', kind:'rules check', sph:'portfolio', pos:.95, lines:['IM','WL'], own:'IM', owner:'Product Governance, Investment Management', tests:41, does:"Runs a fund's holdings against the proposed category tests, including the 70% threshold, with figures in a policy file."},
+  {id:'data-licence-usage', kind:'matching', sph:'supplier', pos:1.65, lines:['IM','MK','WL'], own:'MK', owner:'Group Procurement, market data', tests:22, does:'Matches market-data licences and terminals against 90 days of usage per person and entity.'},
+  {id:'best-ex-check', kind:'rules check', sph:'execution', pos:1.35, lines:['MK'], own:'MK', owner:'Head of Execution Quality, Markets', tests:38, does:'Compares each fill with the venue and price evidence the best-execution policy asks for, and lists exceptions.'},
+  {id:'comms-capture-gap', kind:'monitor', sph:'people', pos:2.45, lines:ALL, own:'MK', owner:'Chief Compliance Officer', tests:27, does:'Lists people in recorded roles whose devices or channels lack capture, every morning.'},
+  {id:'trade-report-validate', kind:'rules check', sph:'trade', pos:2.8, lines:['IM','MK'], own:'MK', owner:'Regulatory Reporting, Group Finance', tests:64, does:'Checks each trade report against the field map of its regime (EU and UK EMIR, MiFIR, ASIC) before submission.'},
+  {id:'affirmation-cutoff-watch', short:'affirm-watch', kind:'monitor', sph:'trade', pos:3.15, lines:['IM','MK','SS','WL'], own:'IM', owner:'Head of Middle Office, Investment Management', tests:46, does:"Sixty minutes before each market's affirmation cut-off, lists every unaffirmed allocation with the missing field and the owning desk."},
+  {id:'ssi-check', kind:'rules check', sph:'settlement', pos:3.55, lines:['IM','MK','SS'], own:'SS', owner:'Head of Settlements', tests:31, does:"Compares each instruction's SSI with the verified record and flags any changed in the last five days."},
+  {id:'fail-risk-score', kind:'calculation', sph:'settlement', pos:3.95, lines:['IM','MK','SS'], own:'SS', owner:'Head of Settlements', tests:44, does:'Scores each pending settlement for fail risk from SSI, position, cash and affirmation status.'},
+  {id:'csdr-penalty-estimate', kind:'calculation', sph:'settlement', pos:4.35, lines:['IM','MK','SS'], own:'MK', owner:'Markets Operations', tests:26, does:"Estimates the CSDR cash penalty if a pending EU instruction fails, from the depository's published rates."},
+  {id:'funding-gap', kind:'calculation', sph:'cash', pos:4.8, lines:['IM','MK','SS','PM','FC'], own:'IM', owner:'Group Treasury', tests:39, does:'Calculates cash and FX needed per account and currency before each funding cut-off, including capital calls.'},
+  {id:'position-break-match', short:'position-break', kind:'matching', sph:'position', pos:5.25, lines:['IM','MK','SS','WL'], own:'SS', owner:'Head of Reconciliations, Securities Services', tests:57, does:'Matches positions across accounting, custody, stock record and wealth records, and returns true breaks with evidence.'},
+  {id:'ca-notice-reader', kind:'extraction', sph:'event', pos:5.65, lines:['SS'], own:'SS', owner:'Corporate Actions, Securities Services', tests:48, local:true, does:'Reads issuer and depository notices into event fields. Wraps a small local model, declared in its manifest and tested like the rest.'},
+  {id:'holders-on-record', kind:'lookup', sph:'position', pos:6.35, lines:['IM','SS','WL'], own:'SS', owner:'Corporate Actions, Securities Services', tests:24, does:'Lists every fund, custody client and wealth account holding a security on record date.'},
+  {id:'entitlement-calc', kind:'calculation', sph:'position', pos:6.7, lines:['IM','SS','WL'], own:'SS', owner:'Corporate Actions, Securities Services', tests:36, does:"Calculates entitlements per holder, with each market's rounding rule as a parameter."},
+  {id:'election-deadline', kind:'calculation', sph:'event', pos:7.05, lines:['SS','WL'], own:'SS', owner:'Client Service, Securities Services', tests:21, does:"Turns a market's election deadline into each client's local deadline, by channel."},
+  {id:'covenant-test', kind:'rules check', sph:'loan', pos:6.4, lines:['FC'], own:'FC', owner:"Fenmarch's Portfolio Monitoring", tests:33, does:"Tests each loan's financial covenants from borrower reports against the loan agreement terms."},
+  {id:'valuation-staleness', short:'valuation-stale', kind:'monitor', sph:'valuation', pos:7.4, lines:['PM','FC'], own:'PM', owner:'Valuation Committee secretariat', tests:19, does:'Flags marks older than policy, or not reviewed since a material event.'},
+  {id:'capital-call-notice', short:'capital-call', kind:'calculation', sph:'commitment', pos:1.65, lines:['PM','FC'], own:'PM', owner:'Investor Services, Private Markets', tests:28, does:"Calculates each investor's share of a capital call from commitments and prior draws."},
+  {id:'fee-accrual-check', kind:'calculation', sph:'ledger', pos:7.8, lines:['IM','WL','PM','FC'], own:'IM', owner:'Group Financial Control', tests:42, does:'Recalculates management and platform fee accruals from the fee schedule and flags differences.'},
+  {id:'nav-tolerance-check', kind:'rules check', sph:'nav', pos:7.9, lines:['SS'], own:'SS', owner:'Fund Accounting, Securities Services', tests:35, does:'Flags NAV moves beyond tolerance against benchmark and price checks before release.'},
+  {id:'ict-register-entry', kind:'lookup', sph:'supplier', pos:null, lines:ALL, own:'MK', owner:'CISO with Group Procurement', tests:18, does:'Builds DORA register rows from supplier contracts and the services they support.'}
+];
+const CAP = Object.fromEntries(CAPS.map(c => [c.id, c]));
+const FORGE_CAP = 'affirmation-cutoff-watch';
+
+const CONS = [
+  {id:'c1', title:'A rights issue reaches three businesses', tag:'Securities Services · Investment Management · Wealth · Treasury',
+   intro:'A listed European company offers one new share for every four held. Counts illustrative.',
+   nodes:[['SS','ca-notice-reader'],['SS','holders-on-record'],['IM','entitlement-calc'],['WL','entitlement-calc'],['WL','election-deadline']],
+   dec:{l:'WL', pos:7.55, label:'people elect'},
+   steps:[
+     ['ca-notice-reader','event.v3','Reads the issuer and depository notices into fields (a declared small local model) and checks them against the depository feed.'],
+     ['holders-on-record','position.v4','Finds every holder on record date: 37 funds, 212 custody clients, 4,860 wealth accounts.'],
+     ['entitlement-calc','position.v4',"Rights per holder, with each market's rounding rule as a parameter."],
+     ['election-deadline','event.v3',"Turns the market deadline into each client's local deadline, Sydney to São Paulo."],
+     ['funding-gap','cash.v3','Cash each fund needs if it takes up its rights.'],
+     ['Decision point',null,'Portfolio managers decide to take up, sell or lapse; wealth clients elect in the app; custody clients instruct.']
+   ]},
+  {id:'c2', title:'A T+1 trade at risk at 20:00 ET', tag:'Investment Management · Markets · Securities Services · Treasury',
+   intro:'A Luxembourg fund bought US shares through Markets in New York. Settlement is tomorrow. Times illustrative.',
+   nodes:[['IM','affirmation-cutoff-watch'],['SS','ssi-check'],['MK','fail-risk-score'],['IM','funding-gap']],
+   dec:{l:'IM', pos:5.3, label:'a person verifies'},
+   steps:[
+     ['affirmation-cutoff-watch','trade.v6','20:00 ET: the allocation is unaffirmed; the custodian account field is empty.'],
+     ['ssi-check','settlement.v5',"The custodian's SSI changed yesterday and the new one is not yet verified."],
+     ['fail-risk-score','settlement.v5','High risk; shows what a fail would cost and which cut-offs remain.'],
+     ['funding-gap','cash.v3','US dollars needed before the CLS cut-off; the FX is not yet booked.'],
+     ['Decision point',null,'The middle-office lead verifies the SSI by call-back and affirms at 20:41 ET; treasury books the FX.']
+   ]},
+  {id:'c3', title:'Onboarding Fenmarch Credit Partners', tag:'The acquisition · Private Markets · Treasury · Compliance · Risk',
+   intro:'Fenmarch keeps its systems. They get contracts, and group capsules run on its data. Weeks illustrative.',
+   nodes:[['FC','lei-and-account-check'],['FC','kyc-refresh-due'],['FC','funding-gap'],['FC','covenant-test'],['FC','valuation-staleness'],['FC','fee-accrual-check']],
+   dec:{l:'FC', pos:8.1, label:'week 6 sign-off'},
+   steps:[
+     ['Weeks 1–2 · contracts','loan.v1',"Fenmarch's loan system gets a new line contract; its investor register becomes a source of client.v6 and its accounts join cash.v4."],
+     ['Week 3 · regenerate','client.v6 · cash.v4','The Forge regenerates and retests every capsule bound to those contracts; old tests and new Fenmarch cases pass.'],
+     ['Week 4 · install',null,'lei-and-account-check, kyc-refresh-due, funding-gap, fee-accrual-check and comms-capture-gap come from the Exchange.'],
+     ['Week 5 · forge','loan.v1','covenant-test is forged on loan.v1; valuation-staleness is installed with private-credit parameters.'],
+     ['Decision point',null,"Week 6: the Group CRO and Fenmarch's CIO sign off. Fenmarch appears in group exposure and in the DORA register."]
+   ]}
+];
+
+const ANSWERS = {IM:['2,418,000','accounting · London'], MK:['2,431,200','stock record · NY'], SS:['2,396,500','custody · Luxembourg'], WL:['2,418,000','platform · yesterday'], PM:['none held','']};
+const PARAMS = {IM:['UK · T+2 today','T+1 from 11 Oct 2027'], MK:['US · T+1','cut-off 21:00 ET'], SS:['EU · T+2 today','T+1 from 11 Oct 2027'], WL:['CA · T+1','since 27 May 2024']};
+const INSTALL_T = {MK:.1, SS:.33, WL:.56};
+
+const BEATS = [
+  {k:'Today', dur:9500, title:'Today: one question, four answers',
+   text:'Group Risk asks how many shares of one issuer the group held on record date. Four systems answer, each right by its own cut-off. Every line has also built its own affirmation check, its own reconciliation and its own backlog. The trails blur where one trade is re-keyed, re-checked and re-reconciled.'},
+  {k:'Spheres', dur:8500, title:'Data Spheres open under the plate',
+   text:'Nine group spheres sit under every line: instruments, clients, trades, settlement, positions, cash, ledger, people and suppliers. Each business line also keeps its own spheres, such as corporate events in Securities Services. Every sphere is reached through a versioned contract, and source systems stay where they are.'},
+  {k:'Forge', dur:12500, title:'The Forge turns one request into one capsule',
+   text:'Middle Office in Investment Management, London, asks in plain English. The Forge reads the trade.v6 contract, writes a small program and its tests, runs them in a sandbox and checks data access. The owner approves. A model ran once, at build time; from here on it is plain code.'},
+  {k:'Reuse', dur:9500, title:'Reuse across the group: one capsule, many markets',
+   text:"Markets in New York, Securities Services in Luxembourg and Wealth in Toronto install the same capsule from the Capsule Exchange. Each market's cycle and cut-off is a parameter in a policy file, so one tested program serves every market, including Europe's move to T+1."},
+  {k:'Constellations', dur:22500, title:'', text:''},
+  {k:'Outcome', dur:9500, title:'The outcome across the group',
+   text:'The plate is sharp. Every line reads the same spheres through the same contracts, routine checks run as plain code, and the acquired manager runs on group capsules. Model calls at run time: zero. All figures are illustrative.'}
+];
+const CON_TEXT = [
+  'A rights issue touches funds, custody clients and wealth accounts at once. One constellation reads the notice, finds every holder, computes entitlements and local deadlines, then hands the decisions to people.',
+  'At 20:00 ET a fund purchase is still unaffirmed. Four capsules across three lines find the reason, the fail risk and the funding gap in seconds, and a person makes the call.',
+  "Fenmarch keeps its systems. Its data gets contracts, three group contracts move up a version, the Forge retests what is bound to them, and existing capsules run on Fenmarch's data within six weeks."
+];
+
+/* ---------- static sections ---------- */
+(function buildStatic(){
+  $('#gList').innerHTML = GS.map(s => `<div class="srow"><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="var(--steel)" stroke-width="1.8" fill="none"/><polygon points="13,7 18.2,10 18.2,16 13,19 7.8,16 7.8,10" fill="var(--steel-soft)" stroke="var(--steel)" stroke-width="1.2"/></svg><div><div class="nm">${esc(s.name)}</div><div class="fd">${esc(s.fed)} · owner: ${esc(s.owner)}</div></div><div class="ct">${esc(s.c)}${s.c2 ? ' &rarr; '+esc(s.c2.split('.')[1]) : ''}</div></div>`).join('');
+  $('#lList').innerHTML = LINES.map(l => {
+    const rows = LS.filter(s => s.line === l.id).map(s => `<div class="srow l"><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="9" stroke="var(--ink-2)" stroke-width="1.8" fill="none"/><circle cx="13" cy="13" r="3.4" fill="var(--ink-2)"/></svg><div><div class="nm">${esc(s.name)}</div><div class="fd">${esc(s.fed)}</div></div><div class="ct">${esc(s.c)}</div></div>`).join('');
+    return `<div class="lgroup"><div class="lh">${esc(l.name)}${l.acq ? ' · acquired' : ''}</div>${rows}</div>`;
+  }).join('');
+  const groups = [['Used across the group · 3 or more lines', c => c.lines.length >= 3], ['Shared by two lines', c => c.lines.length === 2], ['Kept in one line', c => c.lines.length === 1]];
+  let html = '<thead><tr><th class="cap" scope="col">Capsule · kind · sphere</th><th class="cap dz" scope="col">What it does</th>' + LINES.map(l => `<th scope="col" title="${esc(l.name)}">${l.id}</th>`).join('') + '</tr></thead><tbody>';
+  groups.forEach(([label, f]) => {
+    const rows = CAPS.filter(f);
+    html += `<tr class="grp"><td colspan="8">${label} · ${rows.length}</td></tr>`;
+    rows.forEach(c => {
+      html += `<tr><td class="cap"><b>${esc(c.id)}</b><span>${esc(c.kind)} · <i>${esc(SPH[c.sph].c)}</i></span></td><td class="dz">${esc(c.does)}</td>` + LINES.map(l => {
+        const on = c.lines.includes(l.id);
+        return `<td>${on ? `<i class="dot${c.own === l.id ? ' o' : ''}" role="img" aria-label="${esc(l.name)}${c.own === l.id ? ', owner' : ''}"></i>` : '<i class="dot no" aria-hidden="true"></i>'}</td>`;
+      }).join('') + '</tr>';
+    });
+  });
+  $('#matrix').innerHTML = html + '</tbody>';
+  const reused = CAPS.filter(c => c.lines.length >= 2).length;
+  $('#reuseNote').textContent = `Reused by two or more lines: ${reused} of ${CAPS.length} (illustrative)`;
+  $('#consList').innerHTML = CONS.map((c,i) => `<div class="con"><div class="ck">Constellation ${i+1} · ${esc(c.tag)}</div><h3>${esc(c.title)}</h3><p>${esc(c.intro)}</p><ol class="steps">${c.steps.map(s => `<li class="${s[0].startsWith('Decision') ? 'dp' : ''}"><div><b>${esc(s[0])}</b>${s[1] ? `<span class="sph">${esc(s[1])}</span>` : ''}<p>${esc(s[2])}</p></div></li>`).join('')}</ol></div>`).join('');
+  // explore selects
+  $('#selLine').innerHTML = '<option value="">Business line…</option>' + LINES.map(l => `<option value="line:${l.id}">${esc(l.name)}</option>`).join('');
+  $('#selSph').innerHTML = '<option value="">Data sphere…</option>' + GS.map(s => `<option value="sph:${s.id}">${esc(s.name)} (group)</option>`).join('') + LS.map(s => `<option value="sph:${s.id}">${esc(s.name)} (${s.line})</option>`).join('');
+  $('#selCap').innerHTML = '<option value="">Capsule…</option>' + CAPS.map(c => `<option value="cap:${c.id}">${esc(c.id)}</option>`).join('');
+})();
+
+/* ---------- canvas ---------- */
+const stage = $('#stage'), cv = $('#cv'), ctx = cv.getContext('2d'), card = $('#card');
+let W = 0, H = 0, dpr = 1, L = null, C = {};
+function readTokens(){
+  const cs = getComputedStyle(root);
+  ['plate','plate-2','plate-ink','plate-text','plate-muted','plate-dim','plate-line','accent','steel','ok','surface'].forEach(k => C[k] = cs.getPropertyValue('--'+k).trim());
+  C.dark = isDark();
+}
+const F = {
+  sans: (w,s) => `${w} ${s}px "Geist","Segoe UI",system-ui,sans-serif`,
+  mono: (w,s) => `${w} ${s}px "Geist Mono",ui-monospace,Consolas,monospace`,
+  serif: (s,it) => `${it ? 'italic ' : ''}400 ${s}px "Instrument Serif",Georgia,serif`
+};
+
+function layout(){
+  const w = stage.clientWidth || 360;
+  const wide = w >= 900;
+  stage.classList.toggle('tall', !wide);
+  W = Math.min(w, wide ? w : 620);
+  const o = {wide};
+  if (wide){
+    o.padL = 196; o.padR = 172; o.axisH = 48; o.capTop = 50; o.capH = 46;
+    o.lanesTop = o.capTop + o.capH + 4;
+    H = Math.round(clamp(W*0.5, 590, 660));
+    o.irisBand = 132; o.lanesBot = H - o.irisBand - 6;
+    o.x0 = o.padL; o.x1 = W - o.padR;
+    o.off = 1;
+    o.irisR = 23;
+    o.iris = GS.map((s,k) => ({x: 30 + (k+.5)*(W-60)/GS.length, y: H - o.irisBand + 42}));
+  } else {
+    o.padL = 86; o.headH = 40; o.capTop = 40; o.capH = 40;
+    o.rowsTop = o.capTop + o.capH + 8;
+    o.rowsH = Math.round((S_MAX - S_MIN) * 60);
+    o.irisTop = o.rowsTop + o.rowsH + 22;
+    o.cellH = 86; o.irisR = 19;
+    H = o.irisTop + 3*o.cellH + 6;
+    o.off = .55;
+    const cw = (W - 16) / 3;
+    o.iris = GS.map((s,k) => ({x: 8 + (k%3 + .5)*cw, y: o.irisTop + Math.floor(k/3)*o.cellH + 24}));
+    o.colL = o.padL; o.colR = W - 8;
+  }
+  L = o;
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  cv.style.height = H + 'px';
+  if (!wide) cv.style.width = W + 'px'; else cv.style.width = '100%';
+}
+function sx(s){ return L.x0 + (s - S_MIN)/(S_MAX - S_MIN) * (L.x1 - L.x0); }
+function sy(s){ return L.rowsTop + (s - S_MIN)/(S_MAX - S_MIN) * L.rowsH; }
+function laneC(i, k){ // centre of lane i, with k = how far the 6th lane has appeared
+  const c = n => L.wide ? L.lanesTop + (i+.5)*(L.lanesBot - L.lanesTop)/n : L.colL + (i+.5)*(L.colR - L.colL)/n;
+  if (i === 5) return c(6);
+  return lerp(c(5), c(6), k);
+}
+function pt(i, s, off, k){
+  const c = laneC(i, k);
+  return L.wide ? {x: sx(s), y: c + off*L.off} : {x: c + off*L.off, y: sy(s)};
+}
+
+/* trails: three per lane (two for the private lanes) */
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+const TRAILS = [];
+LINES.forEach((l,i) => {
+  const n = i >= 4 ? 2 : 3;
+  for (let j = 0; j < n; j++){
+    TRAILS.push({lane:i, j, s0: -.25 + j*.12 + rnd()*.1, s1: 8.05 - j*.18 - rnd()*.15, off: n === 3 ? (j-1)*11 : (j-.5)*13, ph: rnd()*6.28, amp: 2.5 + rnd()*2.5, fr: .9 + rnd()*.8, sp: .05 + rnd()*.03, mid: n === 3 ? j === 1 : j === 0});
+  }
+});
+
+/* ---------- state ---------- */
+const st = {beat:0, p:0, playing:!reduceMQ.matches, last:0, t:0, sel:null};
+if (reduceMQ.matches){ st.beat = 5; st.p = 1; }
+
+function V(){ // visual parameters for (beat, p)
+  const b = st.beat, p = st.p;
+  const v = {expo:1, blur:1, sharp:[Infinity,Infinity,Infinity,Infinity,Infinity,Infinity], iris:0, lsA:0, lsLab:0, caps:{}, k:0, answers:0, params:{}, forge:0, develop:0, exch:0, cons:[], conCur:-1, fcNew:false, lead:[], readCaps:0, flash:0};
+  const all = a => { CAPS.forEach(c => { if (c.pos !== null) c.lines.forEach(l => { if (l !== 'FC' || v.k > .5) v.caps[l+':'+c.id] = a; }); }); };
+  if (b === 0){ v.expo = .62 + .38*ease(p/.7); v.answers = clamp(.55 + p*1.5); }
+  if (b >= 1){ v.iris = b === 1 ? ease(p/.6) : 1; v.lsA = b === 1 ? ease((p-.2)/.5) : 1; v.lsLab = b === 1 ? v.lsA : 0; v.blur = b === 1 ? 1 - .2*ease(p) : .8; }
+  if (b === 2){
+    v.forge = ease(p/.12) * (1 - ease((p-.9)/.1));
+    v.develop = clamp((p-.14)/.62);
+    v.caps['IM:'+FORGE_CAP] = v.develop;
+    v.lead.push(['IM', FORGE_CAP]);
+    if (p > .78) v.sharp[0] = lerp(S_MAX, 3.15, ease((p-.78)/.22));
+  }
+  if (b === 3){
+    v.sharp[0] = 3.15; v.caps['IM:'+FORGE_CAP] = 1; v.exch = ease(p/.1); v.params.IM = 1;
+    Object.entries(INSTALL_T).forEach(([l,t0]) => {
+      const a = ease((p-t0)/.2); v.caps[l+':'+FORGE_CAP] = a; v.params[l] = a;
+      if (a > 0) v.inst = (v.inst || []).concat([[l, a]]);
+      if (p > t0 + .2) v.sharp[LIDX[l]] = lerp(S_MAX, 3.15, ease((p-t0-.2)/.18));
+    });
+  }
+  if (b === 4){
+    ['IM','MK','SS','WL'].forEach(l => { v.sharp[LIDX[l]] = 3.15; v.caps[l+':'+FORGE_CAP] = 1; });
+    v.blur = .7;
+    const sub = Math.min(2, Math.floor(p*3)), sp = clamp(p*3 - sub);
+    v.conCur = sub; v.conSp = sp;
+    v.k = sub === 2 ? ease(sp/.18) : 0;
+    v.fcNew = sub === 2 && sp > .3; v.flash = sub === 2 ? clamp(1 - Math.abs(sp-.3)/.12) : 0;
+    CONS.forEach((c,ci) => {
+      const prog = ci < sub ? 1 : ci === sub ? ease((sp - (ci === 2 ? .22 : .04))/(ci === 2 ? .66 : .78)) : 0;
+      if (prog <= 0) return;
+      v.cons.push({ci, prog, cur: ci === sub});
+      const n = c.nodes.length;
+      c.nodes.forEach(([l,id], ni) => { if (prog >= ni/(n) - .001) { v.caps[l+':'+id] = Math.max(v.caps[l+':'+id] || 0, clamp((prog - ni/n)*n*2.5)); if (ci === sub) v.lead.push([l,id]); } });
+      if (prog >= 1) c.nodes.forEach(([l]) => { v.sharp[LIDX[l]] = Math.min(v.sharp[LIDX[l]], ci === 2 ? 0 : -1); });
+    });
+    // lanes touched by finished constellations come fully into focus
+    v.cons.forEach(cn => { if (cn.prog >= 1) CONS[cn.ci].nodes.forEach(([l]) => v.sharp[LIDX[l]] = S_MIN); });
+  }
+  if (b === 5){
+    v.blur = 0; v.sharp = v.sharp.map(() => S_MIN); v.k = 1; v.fcNew = true; v.readCaps = ease(p/.3);
+    all(clamp(.35 + p*2));
+  }
+  return v;
+}
+function contractOf(id, v){ const s = SPH[id]; return (v.fcNew && s.c2) ? s.c2 : s.c; }
+
+/* ---------- drawing ---------- */
+let hits = [];
+function setFont(f){ ctx.font = f; }
+function fitText(txt, maxW, mk, size, min){ let s = size; setFont(mk(s)); while (s > min && ctx.measureText(txt).width > maxW){ s -= .5; setFont(mk(s)); } return s; }
+function strand(points, color, alpha, width, glow){
+  if (points.length < 2) return;
+  if (!C.dark){ alpha = Math.min(1, alpha*1.45); width += .35; }
+  ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const n = points.length, chunks = 8;
+  // glow is a wide, faint under-stroke (cheap); no canvas shadows
+  const passes = (glow && C.dark) ? [[width + glow*.7, .1], [width + glow*.25, .22], [width, 1]] : [[width, 1]];
+  passes.forEach(([lw, k]) => {
+    ctx.lineWidth = lw;
+    for (let c = 0; c < chunks; c++){
+      const a = Math.floor(c*(n-1)/chunks), z = Math.floor((c+1)*(n-1)/chunks);
+      if (z <= a) continue;
+      ctx.globalAlpha = alpha * k * (.35 + .65*((c+1)/chunks));
+      ctx.beginPath(); ctx.moveTo(points[a].x, points[a].y);
+      for (let q = a+1; q <= z; q++) ctx.lineTo(points[q].x, points[q].y);
+      ctx.stroke();
+    }
+  });
+  ctx.globalAlpha = 1;
+}
+function drawAxis(){
+  ctx.fillStyle = C['plate-muted'];
+  if (L.wide){
+    STAGES.forEach((lab, i) => {
+      const x = sx(i);
+      ctx.strokeStyle = C['plate-line']; ctx.lineWidth = 1; ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.moveTo(x, L.lanesTop - 2); ctx.lineTo(x, L.lanesBot + 4); ctx.setLineDash([2,5]); ctx.stroke(); ctx.setLineDash([]);
+      setFont(F.sans(500, 13)); ctx.textAlign = 'center'; ctx.fillStyle = C['plate-text'];
+      const spacing = sx(1) - sx(0);
+      const lines = (spacing > 120) ? [lab.join(' ')] : lab;
+      lines.forEach((t, k) => ctx.fillText(t, x, 20 + k*15 - (lines.length > 1 ? 0 : -6)));
+    });
+    ctx.textAlign = 'left'; setFont(F.mono(500, 11)); ctx.fillStyle = C['plate-muted'];
+    ctx.fillText('TIME →', 16, 26);
+    ctx.fillText('T  ·  T+1', 16, 41);
+    ctx.strokeStyle = C['plate-line']; ctx.beginPath(); ctx.moveTo(12, L.axisH); ctx.lineTo(W-12, L.axisH); ctx.stroke();
+  } else {
+    STAGES.forEach((lab, i) => {
+      const y = sy(i);
+      ctx.strokeStyle = C['plate-line']; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(L.colL - 4, y); ctx.lineTo(L.colR, y); ctx.setLineDash([2,5]); ctx.stroke(); ctx.setLineDash([]);
+      setFont(F.sans(500, 12.5)); ctx.textAlign = 'left'; ctx.fillStyle = C['plate-text'];
+      lab.forEach((t, k) => ctx.fillText(t, 8, y + 4 + (k - (lab.length-1)/2)*14));
+    });
+    ctx.strokeStyle = C['plate-line']; ctx.beginPath(); ctx.moveTo(L.padL - 8, 8); ctx.lineTo(L.padL - 8, L.rowsTop + L.rowsH); ctx.stroke();
+  }
+}
+function drawLanes(v){
+  const n = v.k > 0 ? 6 : 5;
+  for (let i = 0; i < n; i++){
+    const a = i === 5 ? v.k : 1;
+    if (a <= 0) continue;
+    const c = laneC(i, v.k), l = LINES[i];
+    const sel = st.sel && st.sel.type === 'line' && st.sel.id === l.id;
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = C['plate-line']; ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (L.wide){ ctx.moveTo(L.x0 - 8, c); ctx.lineTo(L.x1 + 4, c); } else { ctx.moveTo(c, L.rowsTop - 6); ctx.lineTo(c, L.rowsTop + L.rowsH); }
+    ctx.stroke();
+    if (L.wide){
+      const maxW = L.padL - 26;
+      fitText(l.name, maxW, s => F.sans(600, s), 15.5, 11.5);
+      ctx.fillStyle = sel ? C.accent : C['plate-text']; ctx.textAlign = 'left';
+      ctx.fillText(l.name, 16, c - 2);
+      fitText(l.sub, maxW, s => F.mono(400, s), 12.5, 9.5);
+      ctx.fillStyle = l.acq ? C.accent : C['plate-muted'];
+      ctx.fillText(l.sub, 16, c + 15);
+      hits.push({type:'line', id:l.id, x:8, y:c-20, w:L.padL-16, h:42});
+    } else {
+      setFont(F.mono(600, 13)); ctx.textAlign = 'center'; ctx.fillStyle = sel ? C.accent : (l.acq ? C.accent : C['plate-text']);
+      ctx.fillText(l.id, c, 24);
+      hits.push({type:'line', id:l.id, x:c-20, y:6, w:40, h:28});
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+function drawCaption(v){
+  const b = st.beat;
+  let txt = '';
+  if (b === 0) txt = L.wide ? 'Group Risk asks: how many shares of one issuer did we hold on record date?' : 'One question, four different answers';
+  else if (b === 1) txt = L.wide ? 'Spheres open: nine for the group, eleven for the lines, each behind a contract.' : 'Spheres open, each behind a contract';
+  else if (b === 2) txt = L.wide ? 'Middle Office, London, asks once.' : 'Middle Office, London, asks once';
+  else if (b === 3) txt = L.wide ? 'Capsule Exchange: installed by three more lines, local rules as parameters.' : 'Installed from the Capsule Exchange';
+  else if (b === 4) txt = L.wide ? (v.conCur + 1) + ' / 3  ·  ' + CONS[v.conCur].title : 'Constellation ' + (v.conCur + 1) + ' of 3';
+  else if (b === 5) txt = L.wide ? 'The same group, in focus. Model calls at run time: 0.' : 'In focus · model calls at run time: 0';
+  ctx.fillStyle = C['plate-text']; ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  if (L.wide){
+    let x = L.x0, maxW = L.x1 - L.x0;
+    if (b === 3){ x = sx(3.15) + 16; maxW = W - 16 - x; }
+    if (b === 2){ maxW = sx(3.15) - 90 - L.x0; }
+    fitText(txt, maxW, s => F.serif(s, true), 22, 14);
+    ctx.fillText(txt, x, L.capTop + 30);
+  } else {
+    fitText(txt, W - 16 - (b === 2 ? 150 : 0), s => F.sans(500, s), 13.5, 10.5);
+    ctx.fillStyle = C['plate-muted'];
+    ctx.fillText(txt, 8, L.capTop + 24);
+  }
+}
+function irisGlyph(x, y, r, open, col, sel, flash){
+  ctx.strokeStyle = col; ctx.lineWidth = sel ? 2.6 : 1.8;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.stroke();
+  const a = r * (.18 + .62*open);
+  const pts = [];
+  for (let k = 0; k < 6; k++){ const ang = -Math.PI/2 + k*Math.PI/3 + (1-open)*.6; pts.push([x + Math.cos(ang)*a, y + Math.sin(ang)*a, ang]); }
+  ctx.lineWidth = 1.2;
+  ctx.fillStyle = col; ctx.globalAlpha = .12 + .1*open; ctx.beginPath(); pts.forEach((q,k) => k ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = 1; ctx.stroke();
+  pts.forEach(q => { const t = q[2] + Math.PI/2.2; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(x + Math.cos(t)*r, y + Math.sin(t)*r); ctx.stroke(); });
+  if (sel || flash){ ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.globalAlpha = sel ? 1 : flash; ctx.beginPath(); ctx.arc(x, y, r + 6, 0, Math.PI*2); ctx.stroke(); ctx.globalAlpha = 1; }
+}
+function drawIrises(v){
+  if (L.wide){
+    ctx.strokeStyle = C['plate-line']; ctx.beginPath(); ctx.moveTo(12, H - L.irisBand); ctx.lineTo(W-12, H - L.irisBand); ctx.stroke();
+    setFont(F.mono(500, 11)); ctx.fillStyle = C['plate-muted']; ctx.textAlign = 'left';
+    ctx.fillText('GROUP SPHERES', 16, H - L.irisBand + 14);
+  } else {
+    ctx.strokeStyle = C['plate-line']; ctx.beginPath(); ctx.moveTo(8, L.irisTop - 10); ctx.lineTo(W-8, L.irisTop - 10); ctx.stroke();
+  }
+  GS.forEach((s, k) => {
+    const p = L.iris[k], sel = st.sel && st.sel.type === 'sph' && st.sel.id === s.id;
+    const fl = (s.c2 && v.flash) ? v.flash : 0;
+    ctx.globalAlpha = .35 + .65*Math.max(v.iris, .25);
+    irisGlyph(p.x, p.y, L.irisR, Math.max(.05, v.iris), C.steel, sel, fl);
+    ctx.globalAlpha = 1;
+    const maxW = L.wide ? (W-60)/GS.length - 8 : (W-16)/3 - 8;
+    fitText(s.short, maxW, z => F.sans(600, z), L.wide ? 13.5 : 12.5, 10);
+    ctx.textAlign = 'center'; ctx.fillStyle = C['plate-text'];
+    ctx.fillText(s.short, p.x, p.y + L.irisR + 18);
+    if (v.iris > .05){
+      setFont(F.mono(500, L.wide ? 12 : 11)); ctx.fillStyle = (s.c2 && v.fcNew) ? C.accent : C.steel; ctx.globalAlpha = Math.max(.4, v.iris);
+      ctx.fillText(contractOf(s.id, v), p.x, p.y + L.irisR + 34);
+      ctx.globalAlpha = 1;
+    }
+    hits.push({type:'sph', id:s.id, x:p.x - L.irisR - 6, y:p.y - L.irisR - 6, w:2*L.irisR + 12, h:2*L.irisR + 46});
+  });
+}
+function drawLineSpheres(v){
+  if (v.lsA <= 0) return;
+  LS.forEach(s => {
+    const i = LIDX[s.line]; if (i === 5 && v.k <= 0) return;
+    const a = v.lsA * (i === 5 ? v.k : 1);
+    const p = pt(i, s.pos, 0, v.k), r = L.wide ? 12 : 9;
+    const sel = st.sel && st.sel.type === 'sph' && st.sel.id === s.id;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = C.plate; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = sel ? C.accent : C['plate-ink']; ctx.lineWidth = sel ? 2.4 : 1.6; ctx.stroke();
+    ctx.fillStyle = C['plate-ink']; ctx.beginPath(); ctx.arc(p.x, p.y, r*.36, 0, Math.PI*2); ctx.fill();
+    const lab = (v.lsLab > 0 || sel) && L.wide;
+    if (lab){
+      setFont(F.mono(500, 11.5)); ctx.textAlign = 'center'; ctx.fillStyle = C['plate-text'];
+      ctx.globalAlpha = sel ? 1 : v.lsLab;
+      ctx.fillText(s.c, p.x, p.y - r - 7);
+    }
+    ctx.globalAlpha = 1;
+    hits.push({type:'sph', id:s.id, x:p.x - r - 4, y:p.y - r - 4, w:2*r + 8, h:2*r + 8});
+  });
+}
+function trailPoints(tr, s0, s1, v, ghost){
+  const pts = [];
+  const step = L.wide ? .045 : .06;
+  for (let s = s0; s <= s1 + 1e-6; s += step){
+    let off = tr.off + tr.amp*Math.sin(s*tr.fr + tr.ph);
+    if (ghost) off += ghost.g * ghost.amp * (.6 + .4*Math.sin(s*3.1 + tr.ph*ghost.g + st.t*.0004));
+    pts.push(pt(tr.lane, s, off, v.k));
+  }
+  return pts;
+}
+function drawTrails(v){
+  const ink = C['plate-ink'];
+  ctx.globalCompositeOperation = C.dark ? 'lighter' : 'source-over';
+  TRAILS.forEach(tr => {
+    if (tr.lane === 5 && v.k <= 0) return;
+    const la = tr.lane === 5 ? v.k : 1;
+    const head = lerp(tr.s0, tr.s1, clamp(v.expo + (tr.j*.04)));
+    const sf = clamp(v.sharp[tr.lane], S_MIN, S_MAX + 1);
+    const blur = v.blur;
+    const gaps = (blur > .5 && tr.mid) ? [[3.03,3.27],[5.13,5.37]] : [];
+    const segs = [];
+    let a = tr.s0;
+    gaps.forEach(([g0,g1]) => { if (g0 < head){ segs.push([a, Math.min(g0, head)]); a = g1; } });
+    if (a < head) segs.push([a, head]);
+    segs.forEach(([s0, s1]) => {
+      // blurred part
+      const bEnd = Math.min(s1, sf);
+      if (bEnd > s0 && blur > 0){
+        [{g:-1, amp:6.5*blur},{g:1, amp:7.5*blur},{g:2, amp:4*blur}].forEach(gh => strand(trailPoints(tr, s0, bEnd, v, gh), ink, .22*la, 1.1, 0));
+        strand(trailPoints(tr, s0, bEnd, v), ink, .5*la, 1.3, 0);
+      } else if (bEnd > s0){
+        strand(trailPoints(tr, s0, bEnd, v), ink, .85*la, 1.5, 6);
+      }
+      const sStart = Math.max(s0, sf);
+      if (s1 > sStart) strand(trailPoints(tr, sStart, s1, v), ink, .95*la, 1.6, 7);
+    });
+    // a break mark where today's re-keying splits the trail
+    if (gaps.length && v.blur > .5){
+      gaps.forEach(([g0,g1]) => { if ((g0+g1)/2 < head){ const p = pt(tr.lane, (g0+g1)/2, tr.off, v.k); ctx.strokeStyle = ink; ctx.globalAlpha = .75*la; ctx.lineWidth = 1.5; const d = 4; ctx.beginPath(); ctx.moveTo(p.x-d,p.y-d); ctx.lineTo(p.x+d,p.y+d); ctx.moveTo(p.x+d,p.y-d); ctx.lineTo(p.x-d,p.y+d); ctx.stroke(); ctx.globalAlpha = 1; } });
+    }
+    // photon: the light currently travelling the trail
+    if (!reduceMQ.matches){
+      const f = ((st.t*.001*tr.sp) + tr.ph/6.28) % 1;
+      const s = lerp(tr.s0, tr.s1, f);
+      if (s < head){
+        const sharp = s >= sf || blur === 0;
+        const p = pt(tr.lane, s, tr.off + tr.amp*Math.sin(s*tr.fr + tr.ph), v.k);
+        ctx.fillStyle = ink;
+        if (C.dark){ ctx.globalAlpha = (sharp ? .18 : .08)*la; ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI*2); ctx.fill(); }
+        ctx.globalAlpha = (sharp ? .95 : .45)*la;
+        ctx.beginPath(); ctx.arc(p.x, p.y, sharp ? 2.6 : 2, 0, Math.PI*2); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+  });
+  ctx.globalCompositeOperation = 'source-over';
+}
+function capGlyph(x, y, a, sel, hot){
+  const w = L.wide ? 17 : 13, h = L.wide ? 12 : 10;
+  ctx.globalAlpha = a;
+  ctx.fillStyle = C.plate; ctx.strokeStyle = C.accent; ctx.lineWidth = sel || hot ? 2.2 : 1.6;
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - w/2, y - h/2, w, h, 2.5); else ctx.rect(x - w/2, y - h/2, w, h);
+  ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x - w/2 + 4, y); ctx.lineTo(x + w/2 - 4, y); ctx.lineWidth = 1.3; ctx.stroke();
+  if (sel){ ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, w*.9, 0, Math.PI*2); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+}
+function sphereAnchor(id, v){
+  const s = SPH[id];
+  if (s.g){ const k = GS.findIndex(g => g.id === id); return {x: L.iris[k].x, y: L.iris[k].y - L.irisR, g:true}; }
+  const p = pt(LIDX[s.line], s.pos, 0, v.k); return {x:p.x, y:p.y, g:false};
+}
+function leader(from, to, a){
+  ctx.strokeStyle = C.accent; ctx.globalAlpha = a; ctx.lineWidth = 1.1; ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(from.x, from.y);
+  if (to.g){ const my = (from.y + to.y)/2; ctx.bezierCurveTo(from.x, my, to.x, my, to.x, to.y); }
+  else ctx.lineTo(to.x, to.y);
+  ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+}
+function drawCapsules(v){
+  // leaders first, so glyphs sit on top
+  const seen = new Set();
+  const leads = v.lead.slice();
+  if (st.sel && st.sel.type === 'cap'){ const c = CAP[st.sel.id]; if (c.pos !== null) c.lines.forEach(l => { if (l !== 'FC' || v.k > .5) leads.push([l, c.id]); }); }
+  if (st.sel && st.sel.type === 'sph'){ CAPS.filter(c => c.sph === st.sel.id && c.pos !== null).forEach(c => c.lines.forEach(l => { if ((v.caps[l+':'+c.id] || 0) > .3) leads.push([l, c.id]); })); }
+  leads.forEach(([l,id]) => {
+    const key = l+':'+id; if (seen.has(key)) return; seen.add(key);
+    const c = CAP[id]; if (c.pos === null) return;
+    const a = st.sel ? .9 : Math.min(1, (v.caps[key] || 0));
+    if (a <= 0) return;
+    leader(pt(LIDX[l], c.pos, 0, v.k), sphereAnchor(c.sph, v), a*.85);
+  });
+  Object.entries(v.caps).forEach(([key, a]) => {
+    if (a <= 0) return;
+    const [l, id] = key.split(':'); const c = CAP[id];
+    const i = LIDX[l]; if (i === 5 && v.k <= 0) return;
+    let p = pt(i, c.pos, 0, v.k);
+    // installs slide in from the owner lane during the reuse beat
+    if (st.beat === 3 && id === FORGE_CAP && l !== 'IM' && a < 1){ const o = pt(0, c.pos, 0, v.k); p = {x: lerp(o.x, p.x, a), y: lerp(o.y, p.y, a)}; }
+    const sel = st.sel && ((st.sel.type === 'cap' && st.sel.id === id) || (st.sel.type === 'line' && st.sel.id === l));
+    const hot = v.lead.some(q => q[0] === l && q[1] === id);
+    capGlyph(p.x, p.y, Math.min(1, a) * (i === 5 ? v.k : 1), sel, hot);
+    hits.push({type:'cap', id, x:p.x - 11, y:p.y - 9, w:22, h:18});
+  });
+  // labels for highlighted capsules (wide only)
+  if (L.wide){
+    const labs = [];
+    if (st.beat === 2 || st.beat === 3) labs.push(['IM', FORGE_CAP, -1]);
+    if (st.beat === 4 && v.conCur >= 0){ CONS[v.conCur].nodes.forEach(([l,id], ni) => labs.push([l, id, ni % 2 ? 1 : -1])); }
+    if (st.sel && st.sel.type === 'cap' && CAP[st.sel.id].pos !== null){ const c = CAP[st.sel.id]; labs.push([c.lines.includes('IM') ? 'IM' : c.lines[0], c.id, -1]); }
+    labs.forEach(([l, id, side]) => {
+      const a = Math.min(1, v.caps[l+':'+id] || (st.sel ? 1 : 0)); if (a <= 0) return;
+      const c = CAP[id], p = pt(LIDX[l], c.pos, 0, v.k);
+      const t = c.short || c.id;
+      setFont(F.mono(600, 12)); ctx.textAlign = 'center';
+      const tw = ctx.measureText(t).width;
+      const y = p.y + side*19 + (side > 0 ? 4 : 0);
+      ctx.globalAlpha = a*.92; ctx.fillStyle = C.plate; ctx.fillRect(p.x - tw/2 - 4, y - 11, tw + 8, 15);
+      ctx.globalAlpha = a; ctx.fillStyle = C.accent; ctx.fillText(t, p.x, y);
+      ctx.globalAlpha = 1;
+    });
+  }
+}
+function drawForge(v){
+  if (v.forge <= 0) return;
+  const target = pt(0, CAP[FORGE_CAP].pos, 0, v.k);
+  const hx = target.x, hy = L.wide ? L.capTop + 22 : L.capTop + 18;
+  // beam
+  ctx.globalAlpha = .22*v.forge;
+  const g = ctx.createLinearGradient(hx, hy, hx, target.y);
+  g.addColorStop(0, C.accent); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(hx - 10, hy + 12); ctx.lineTo(hx + 10, hy + 12); ctx.lineTo(hx + 26, target.y + 8); ctx.lineTo(hx - 26, target.y + 8); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = v.forge;
+  // enlarger head
+  const w = L.wide ? 132 : 110, h = 26;
+  ctx.fillStyle = C.plate; ctx.strokeStyle = C.accent; ctx.lineWidth = 1.6;
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(hx - w/2, hy - h/2, w, h, 3); else ctx.rect(hx - w/2, hy - h/2, w, h); ctx.fill(); ctx.stroke();
+  setFont(F.mono(600, 12)); ctx.textAlign = 'center'; ctx.fillStyle = C.accent;
+  ctx.fillText('FORGE · build time', hx, hy + 4);
+  // tests ticking around the developing capsule
+  const dev = v.develop;
+  if (dev > 0 && dev < 1){
+    ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.globalAlpha = .9;
+    ctx.beginPath(); ctx.arc(target.x, target.y, 17, -Math.PI/2, -Math.PI/2 + dev*Math.PI*2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+function drawExchange(v){
+  if (!v.exch) return;
+  const x = pt(0, CAP[FORGE_CAP].pos, 0, v.k).x;
+  if (!L.wide) return;
+  ctx.strokeStyle = C.accent; ctx.globalAlpha = .55*v.exch; ctx.setLineDash([5,5]); ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(x, L.capTop + 6); ctx.lineTo(x, L.lanesBot); ctx.stroke(); ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+}
+function catmull(pts, t){ // returns path up to fraction t
+  const out = [];
+  const seg = pts.length - 1, total = seg*16, upto = Math.floor(total*clamp(t));
+  for (let q = 0; q <= upto; q++){
+    const u = q/16, i = Math.min(seg-1, Math.floor(u)), f = u - i;
+    const p0 = pts[Math.max(0,i-1)], p1 = pts[i], p2 = pts[i+1], p3 = pts[Math.min(pts.length-1, i+2)];
+    const f2 = f*f, f3 = f2*f;
+    out.push({x: .5*((2*p1.x) + (-p0.x+p2.x)*f + (2*p0.x-5*p1.x+4*p2.x-p3.x)*f2 + (-p0.x+3*p1.x-3*p2.x+p3.x)*f3),
+              y: .5*((2*p1.y) + (-p0.y+p2.y)*f + (2*p0.y-5*p1.y+4*p2.y-p3.y)*f2 + (-p0.y+3*p1.y-3*p2.y+p3.y)*f3)});
+  }
+  return out;
+}
+function drawConstellations(v){
+  v.cons.forEach(cn => {
+    const c = CONS[cn.ci];
+    const pts = c.nodes.map(([l,id]) => pt(LIDX[l], CAP[id].pos, 0, v.k));
+    const d = pt(LIDX[c.dec.l], c.dec.pos, 0, v.k); pts.push(d);
+    const path = catmull(pts, cn.prog);
+    const a = cn.faint ? .3 : (cn.cur ? 1 : .35);
+    ctx.globalCompositeOperation = C.dark ? 'lighter' : 'source-over';
+    strand(path, C.accent, a, cn.cur ? 2.6 : 1.8, cn.cur ? 12 : 0);
+    ctx.globalCompositeOperation = 'source-over';
+    // head
+    if (cn.cur && cn.prog < 1 && path.length){ const h = path[path.length-1]; ctx.fillStyle = C.accent; ctx.globalAlpha = .25; ctx.beginPath(); ctx.arc(h.x, h.y, 9, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(h.x, h.y, 4, 0, Math.PI*2); ctx.fill(); }
+    // decision point: a hollow diamond where a person decides
+    if (cn.prog >= .98){
+      ctx.globalAlpha = cn.faint ? .45 : (cn.cur ? 1 : .5);
+      ctx.strokeStyle = C.accent; ctx.fillStyle = C.plate; ctx.lineWidth = 2;
+      const r = L.wide ? 8 : 6.5;
+      ctx.beginPath(); ctx.moveTo(d.x, d.y - r); ctx.lineTo(d.x + r, d.y); ctx.lineTo(d.x, d.y + r); ctx.lineTo(d.x - r, d.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (L.wide && cn.cur){ setFont(F.mono(600, 11.5)); ctx.fillStyle = C.accent; ctx.textAlign = 'left'; ctx.fillText(c.dec.label, d.x + 12, d.y + 4); }
+      ctx.globalAlpha = 1;
+    }
+  });
+}
+function drawReadouts(v){
+  if (!L.wide) return;
+  const x = L.x1 + 18, b = st.beat;
+  ctx.textAlign = 'left';
+  ctx.strokeStyle = C['plate-line']; ctx.beginPath(); ctx.moveTo(L.x1 + 8, L.lanesTop); ctx.lineTo(L.x1 + 8, L.lanesBot); ctx.stroke();
+  const n = v.k > 0 ? 6 : 5;
+  for (let i = 0; i < n; i++){
+    const l = LINES[i], c = laneC(i, v.k), la = i === 5 ? v.k : 1;
+    let t1 = '', t2 = '', a = 0, acc = false;
+    if (b === 0 && ANSWERS[l.id]){ [t1, t2] = ANSWERS[l.id]; a = v.answers; }
+    if (b === 3 && v.params[l.id]){ [t1, t2] = PARAMS[l.id]; a = v.params[l.id]; acc = true; }
+    if (b === 5){ const k = CAPS.filter(cp => cp.lines.includes(l.id)).length; t1 = k + ' capsules'; t2 = 'installed'; a = v.readCaps; }
+    if (b === 4 && i === 5 && v.k > 0){ t1 = 'joining'; t2 = 'acquired 2026'; a = v.k; acc = true; }
+    if (!t1 || a <= 0) continue;
+    ctx.globalAlpha = a*la;
+    const big = b === 0 || b === 5;
+    fitText(t1, W - x - 10, s => F.mono(600, s), big ? 16 : 13, 10);
+    ctx.fillStyle = acc ? C.accent : C['plate-text'];
+    ctx.fillText(t1, x, c - (t2 ? 2 : -4));
+    if (t2){ fitText(t2, W - x - 10, s => F.mono(400, s), 11.5, 9); ctx.fillStyle = C['plate-muted']; ctx.fillText(t2, x, c + 14); }
+    ctx.globalAlpha = 1;
+  }
+  setFont(F.mono(500, 11)); ctx.fillStyle = C['plate-muted'];
+  const head = b === 0 ? 'ANSWER GIVEN' : b === 3 ? 'POLICY FILE' : b === 5 ? 'PER LINE' : '';
+  if (head) ctx.fillText(head, x, L.lanesTop - 6);
+  if (b === 0) { ctx.fillText('illustrative', x, L.lanesBot + 2); }
+}
+function render(){
+  if (!L) return;
+  const v = V();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = C.plate; ctx.fillRect(0, 0, W, H);
+  hits = [];
+  drawAxis(); drawExchange(v); drawLanes(v); drawCaption(v); drawIrises(v); drawLineSpheres(v);
+  drawTrails(v); drawConstellations(v); drawCapsules(v); drawForge(v); drawReadouts(v);
+  updatePanel(v);
+}
+
+/* ---------- panel ---------- */
+const beatsEl = $('#beats');
+BEATS.forEach((b, i) => {
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'beat';
+  btn.innerHTML = `<b>${i+1}</b><span class="lbl">${b.k}</span><i class="fill"></i>`;
+  btn.setAttribute('aria-label', `Beat ${i+1}: ${b.k}`);
+  btn.addEventListener('click', () => go(i));
+  beatsEl.appendChild(btn);
+});
+let panelBeat = -1, panelSub = -1;
+function detailHTML(b, sub){
+  if (b === 0) return `<table class="tbl"><thead><tr><th>Line · system</th><th>Answer</th></tr></thead><tbody>
+    <tr><td>Investment Management · portfolio accounting, London</td><td class="n">2,418,000</td></tr>
+    <tr><td>Markets · stock record, New York (incl. pending borrow returns)</td><td class="n">2,431,200</td></tr>
+    <tr><td>Securities Services · custody platform, Luxembourg</td><td class="n">2,396,500</td></tr>
+    <tr><td>Wealth · platform snapshot, as of yesterday</td><td class="n">2,418,000</td></tr></tbody></table>
+    <div class="stats"><div class="stat"><b>4</b><span>affirmation checks, built separately</span></div><div class="stat"><b>1,140</b><span>reconciliations run each night</span></div><div class="stat"><b>380</b><span>open change tickets</span></div></div>
+    <p style="margin-top:8px;font-size:.82rem;color:var(--muted)">All figures illustrative.</p>`;
+  if (b === 1) return `<div class="eyebrow" style="margin-bottom:6px">Group spheres · shared by every line</div><div class="sp" style="display:flex;flex-wrap:wrap;gap:6px">${GS.map(s => `<span class="chip g">${esc(s.c)}</span>`).join('')}</div>
+    <div class="eyebrow" style="margin:14px 0 6px">Business-line spheres</div><div style="display:flex;flex-wrap:wrap;gap:6px">${LS.filter(s => s.line !== 'FC').map(s => `<span class="chip">${esc(s.c)}</span>`).join('')}</div>
+    <p style="margin-top:12px;font-size:.9rem;color:var(--ink-2)">A contract holds the connection reference, the schema, the data rules, access and the owner. Nothing is copied across spheres.</p>`;
+  if (b === 2) return `<div class="forge">
+    <div class="fstep" data-s="0"><div class="k">Request · Middle Office, Investment Management, London</div><p class="req">“Sixty minutes before each market's affirmation cut-off, list every allocation that is still unaffirmed, with the missing field and the desk that owns it.”</p></div>
+    <div class="fstep" data-s="1"><div class="k">Generated code · reads trade.v6 only</div><pre class="code"><span class="c"># affirmation-cutoff-watch 1.0.0 · forged, then frozen</span>
+def unaffirmed(allocs, market, now):
+    cut = cutoff(market, now)        <span class="c"># from policy file</span>
+    if cut - now &gt; timedelta(minutes=<span class="s">60</span>):
+        return []
+    return [(a.id, missing(a), a.desk)
+            for a in allocs if a.status != <span class="s">"AFFIRMED"</span>]</pre></div>
+    <div class="fstep" data-s="2"><div class="k">Tests in the sandbox · golden 22 · edge 17 · permission 7</div><div class="tests"><div class="bar"><i id="tbar"></i></div><span class="n" id="tnum">0 / 46</span></div></div>
+    <div class="fstep" data-s="3"><span class="stamp">Approved <span>Head of Middle Office · v1.0.0 · zero model calls at run time</span></span></div></div>`;
+  if (b === 3) return `<ul class="installs">
+    <li data-s="0"><div><b>Investment Management</b> · London · owner</div><div class="p">UK · T+2, T+1 from 11 Oct 2027</div></li>
+    <li data-s="1"><div><b>Markets</b> · New York</div><div class="p">US · T+1 · cut-off 21:00 ET</div></li>
+    <li data-s="2"><div><b>Securities Services</b> · Luxembourg</div><div class="p">EU · T+2, T+1 from 11 Oct 2027</div></li>
+    <li data-s="3"><div><b>Wealth</b> · Toronto</div><div class="p">CA · T+1 since 27 May 2024</div></li>
+    <li data-s="4"><div><b>Securities Services</b> · Zurich</div><div class="p">CH · T+2, T+1 from 11 Oct 2027</div></li>
+    <li data-s="5"><div><b>Wealth</b> · Sydney</div><div class="p">AU · T+2</div></li></ul>
+    <p style="margin-top:10px;font-size:.9rem;color:var(--ink-2)">One capsule, six policy files, one test suite. Market dates are sourced<a class="ref" href="#src-1">1</a><a class="ref r2" href="#src-3">3</a><a class="ref r2" href="#src-4">4</a><a class="ref r2" href="#src-20">20</a>; the installs are illustrative.</p>`;
+  if (b === 4){
+    const c = CONS[sub];
+    return `<div class="ctabs">${CONS.map((x,i) => `<span class="ctab${i === sub ? ' on' : ''}">${i+1} · ${esc(x.title.split(' ').slice(0,3).join(' '))}…</span>`).join('')}</div>
+      <p style="font-size:.88rem;color:var(--muted);margin-bottom:6px">${esc(c.intro)}</p>
+      <ol class="steps">${c.steps.map((s,i) => `<li data-s="${i}" class="${s[0].startsWith('Decision') ? 'dp' : ''}"><div><b>${esc(s[0])}</b>${s[1] ? `<span class="sph">${esc(s[1])}</span>` : ''}<p>${esc(s[2])}</p></div></li>`).join('')}</ol>`;
+  }
+  return `<div class="tiles">
+    <div class="tile"><b>4 &rarr; <i>1</i></b><span>affirmation checks maintained</span></div>
+    <div class="tile"><b>91% &rarr; <i>97%</i></b><span>same-day affirmation, group trades</span></div>
+    <div class="tile"><b>380 &rarr; <i>150</i></b><span>open change tickets</span></div>
+    <div class="tile"><b><i>19</i> of 23</b><span>capsules reused by two or more lines</span></div>
+    <div class="tile"><b>Week <i>6</i></b><span>Fenmarch running on group capsules</span></div>
+    <div class="tile"><b><i>0</i></b><span>model calls at run time</span></div></div>
+    <p style="margin-top:10px;font-size:.82rem;color:var(--muted)">All outcome figures are illustrative.</p>`;
+}
+function updatePanel(v){
+  const b = st.beat, sub = b === 4 ? v.conCur : 0;
+  if (b !== panelBeat || sub !== panelSub){
+    panelBeat = b; panelSub = sub;
+    $('#bnum').textContent = `Beat ${b+1} of 6 · ${BEATS[b].k}`;
+    $('#btitle').textContent = b === 4 ? `Constellation ${sub+1} of 3: ${CONS[sub].title}` : BEATS[b].title;
+    $('#btext').textContent = b === 4 ? CON_TEXT[sub] : BEATS[b].text;
+    $('#bdetail').innerHTML = detailHTML(b, sub);
+    [...beatsEl.children].forEach((el, i) => { if (i === b) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); });
+  }
+  [...beatsEl.children].forEach((el, i) => { el.querySelector('.fill').style.width = (i < b ? 100 : i === b ? st.p*100 : 0) + '%'; });
+  const p = st.p, det = $('#bdetail');
+  if (b === 2){
+    const th = [0, .22, .45, .78];
+    det.querySelectorAll('.fstep').forEach(el => el.classList.toggle('on', p >= th[+el.dataset.s]));
+    const n = Math.round(46*clamp((p-.45)/.3));
+    const tb = $('#tbar'), tn = $('#tnum'); if (tb){ tb.style.width = (n/46*100) + '%'; tn.textContent = `${n} / 46 passed`; }
+  }
+  if (b === 3){
+    const th = [0, .1, .33, .56, .75, .85];
+    det.querySelectorAll('.installs li').forEach(el => el.classList.toggle('on', p >= th[+el.dataset.s]));
+  }
+  if (b === 4){
+    const cn = v.cons.find(x => x.ci === sub), prog = cn ? cn.prog : 0;
+    const items = det.querySelectorAll('.steps li'), n = items.length;
+    items.forEach((el, i) => el.classList.toggle('on', prog >= i/(n) - .001 && prog > 0));
+  }
+}
+
+/* ---------- interaction ---------- */
+function go(i){ st.beat = (i + BEATS.length) % BEATS.length; st.p = (reduceMQ.matches || !st.playing) ? 1 : 0; st.hold = 0; render(); }
+$('#prevBtn').addEventListener('click', () => go(st.beat - 1));
+$('#nextBtn').addEventListener('click', () => go(st.beat + 1));
+const playBtn = $('#playBtn');
+function setPlaying(on){ st.playing = on; playBtn.textContent = on ? 'Pause' : 'Play'; playBtn.setAttribute('aria-pressed', on ? 'false' : 'true'); if (on){ if (st.beat === 5 && st.p >= 1){ st.beat = 0; st.p = 0; } st.last = 0; } }
+playBtn.addEventListener('click', () => setPlaying(!st.playing));
+setPlaying(st.playing);
+
+function itemCenter(sel){
+  const h = hits.find(q => q.type === sel.type && q.id === sel.id);
+  return h ? {x: sel.type === 'line' && L.wide ? h.x + h.w - 18 : h.x + h.w/2, y: h.y + h.h/2} : {x: W/2, y: H/2};
+}
+function showCard(sel){
+  st.sel = sel;
+  if (!sel){ card.hidden = true; render(); return; }
+  let html = '';
+  if (sel.type === 'line'){
+    const l = LINES.find(x => x.id === sel.id);
+    const sp = LS.filter(s => s.line === l.id).map(s => s.c).join(', ');
+    const caps = CAPS.filter(c => c.lines.includes(l.id));
+    html = `<div class="ck">Business line${l.acq ? ' · acquired 2026' : ''}</div><h4>${esc(l.name)}</h4><p>${esc(l.sub)} · ${esc(l.scale)} (illustrative)</p>
+      <dl><dt>Hubs</dt><dd>${esc(l.hubs)}</dd><dt>Runs</dt><dd>${esc(l.legacy)}</dd><dt>Spheres</dt><dd class="mono">${esc(sp)}</dd><dt>Capsules</dt><dd>${caps.length} installed, ${caps.filter(c => c.own === l.id).length} owned here</dd></dl>`;
+  } else if (sel.type === 'sph'){
+    const s = SPH[sel.id], v = V();
+    const caps = CAPS.filter(c => c.sph === s.id).map(c => c.id);
+    html = `<div class="ck">${s.g ? 'Group sphere · shared by every line' : 'Business-line sphere · ' + esc(LINES[LIDX[s.line]].name)}</div><h4>${esc(s.name)}</h4>
+      <dl><dt>Contract</dt><dd class="mono">${esc(contractOf(s.id, v))}${s.c2 ? ` <span style="color:var(--muted)">(${esc(s.c)} before Fenmarch)</span>` : ''}</dd><dt>Fed by</dt><dd>${esc(s.fed)}</dd><dt>Owner</dt><dd>${esc(s.owner)}</dd><dt>Capsules</dt><dd class="mono">${caps.length ? esc(caps.join(', ')) : 'none yet'}</dd></dl>`;
+  } else {
+    const c = CAP[sel.id], s = SPH[c.sph];
+    html = `<div class="ck">Capsule · ${esc(c.kind)}</div><h4 class="mono" style="font:600 1.05rem var(--f-mono)">${esc(c.id)}</h4><p>${esc(c.does)}</p>
+      <dl><dt>Reads</dt><dd class="mono">${esc(s.c)} · ${esc(s.name)}</dd><dt>Owner</dt><dd>${esc(c.owner)}</dd><dt>Used by</dt><dd>${c.lines.map(l => esc(LINES[LIDX[l]].name)).join(', ')}</dd><dt>Tests</dt><dd>${c.tests} / ${c.tests} passed</dd><dt>Run time</dt><dd>${c.local ? 'Plain code plus a declared small local model; no hosted model calls' : 'Plain code · zero model calls'}</dd></dl>`;
+  }
+  card.innerHTML = `<button class="x" type="button" aria-label="Close details">close</button>` + html;
+  card.querySelector('.x').addEventListener('click', () => showCard(null));
+  card.hidden = false;
+  render();
+  const c = itemCenter(sel), sw = stage.clientWidth, cw = card.offsetWidth, ch = card.offsetHeight;
+  const ox = (stage.clientWidth - W)/2;
+  let x = ox + c.x + 18, y = c.y - 20;
+  if (x + cw > sw - 10) x = ox + c.x - cw - 18;
+  if (x < 10) x = 10;
+  y = clamp(y, 10, Math.max(10, H - ch - 10));
+  card.style.left = x + 'px'; card.style.top = y + 'px';
+}
+function hitAt(e){
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width), y = (e.clientY - r.top) * (H / r.height);
+  for (let i = hits.length - 1; i >= 0; i--){ const q = hits[i]; if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) return q; }
+  return null;
+}
+cv.addEventListener('click', e => { const q = hitAt(e); showCard(q ? {type:q.type, id:q.id} : null); });
+cv.addEventListener('mousemove', e => { cv.style.cursor = hitAt(e) ? 'pointer' : 'default'; });
+['#selLine','#selSph','#selCap'].forEach(id => $(id).addEventListener('change', e => {
+  const val = e.target.value; if (!val) return;
+  const [type, key] = val.split(':');
+  if (type === 'cap' && CAP[key].pos === null){ showCard({type, id:key}); }
+  else showCard({type, id:key});
+  e.target.value = '';
+}));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) showCard(null); });
+
+/* ---------- loop ---------- */
+let visible = true;
+function frame(now){
+  if (visible && st.playing && !reduceMQ.matches){
+    if (!st.last) st.last = now;
+    const dt = Math.min(64, now - st.last); st.last = now;
+    st.t += dt;
+    st.p += dt / BEATS[st.beat].dur;
+    if (st.p >= 1){
+      if (st.beat < BEATS.length - 1){ st.beat++; st.p = 0; }
+      else { st.p = 1; st.hold = (st.hold || 0) + dt; if (st.hold > 2500){ st.hold = 0; st.beat = 0; st.p = 0; } }
+    }
+    render();
+  } else st.last = 0;
+  requestAnimationFrame(frame);
+}
+new IntersectionObserver(es => es.forEach(en => visible = en.isIntersecting), {threshold: 0}).observe(stage);
+function full(){ readTokens(); layout(); render(); if (!card.hidden && st.sel) showCard(st.sel); }
+new ResizeObserver(() => full()).observe(stage.parentElement);
+darkMQ.addEventListener('change', full);
+new MutationObserver(full).observe(root, {attributes:true, attributeFilter:['data-theme']});
+reduceMQ.addEventListener('change', () => { if (reduceMQ.matches){ setPlaying(false); st.p = 1; } render(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(full);
+full();
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Airline Group</title>
+<meta name="description" content="A whole airline group on the Compile-Once Enterprise: full-service, low-cost and regional carriers, cargo, loyalty, MRO and ground handling, drawn as one aircraft in cutaway. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/airlines/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Airline Group">
+<meta property="og:description" content="A whole airline group on the Compile-Once Enterprise: full-service, low-cost and regional carriers, cargo, loyalty, MRO and ground handling, drawn as one aircraft in cutaway. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/airlines/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/airlines/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Saira+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Visual world: the airline group as one aircraft in a top-down engineering cutaway.
+   Cabins = carriers, hold = cargo, tail = loyalty, engines = MRO, stand vehicles = ground handling.
+   Wing tank bays = group Data Spheres. Capsules = line-replaceable units.
+   Colour follows glass-cockpit convention: amber = caution (today), blue = structure (spheres),
+   cyan = build time (the Forge), green = run time (plain code), magenta = the active route (constellations). */
+:root{
+  --f-disp:"Saira Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Public Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-mono:"Azeret Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --bg:#EDF0F3; --bg-2:#E3E8ED; --stage:#F8FAFB; --surface:#FFFFFF; --surface-2:#F4F6F8;
+  --line:#C9D1DA; --line-2:#DCE2E8; --grid:#E6EBF0;
+  --ink:#0F1821; --ink-2:#26323F; --muted:#4B5867; --faint:#7C8897;
+  --hull:#FFFFFF; --hull-line:#4C5A6B; --wing:#F1F4F7; --seat:#CBD3DC; --seat-2:#DDE3E9;
+  --sph:#245E92; --sph-soft:#DCE8F3; --sph-ink:#FFFFFF;
+  --cyan:#08708F; --cyan-soft:#D9EEF4;
+  --grn:#14794A; --grn-soft:#DCF0E4;
+  --amb:#9C5A00; --amb-soft:#FBEAD0; --amb-line:#D99A3C;
+  --mag:#AE1679; --mag-soft:#F6DEEE;
+  --red:#B92B2B; --red-soft:#F8DEDC;
+  --mfd:#0A0F15; --mfd-2:#111923; --mfd-line:#243140; --mfd-ink:#E8EEF5; --mfd-muted:#97A7B8;
+  --mfd-mag:#FF63C6; --mfd-cyan:#55D4F2; --mfd-grn:#5EE08F; --mfd-amb:#FFB54A; --mfd-red:#FF7272; --mfd-sph:#86B8E8;
+  --m-fs:#17293B; --m-lc:#2D6CA6; --m-rg:#6C7E91; --m-cg:#8C6A12; --m-lh:#AE1679;
+  --btn:#0F1821; --btn-ink:#FFFFFF; --focus:#AE1679;
+  --shadow:0 1px 2px rgba(15,24,33,.06),0 8px 24px rgba(15,24,33,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#080C11; --bg-2:#0D131A; --stage:#0B1118; --surface:#101820; --surface-2:#141E28;
+    --line:#2A3746; --line-2:#1D2833; --grid:#141D27;
+    --ink:#E7EDF4; --ink-2:#C7D2DE; --muted:#9AA8B8; --faint:#6E7D8E;
+    --hull:#111A23; --hull-line:#9CB0C5; --wing:#0E161E; --seat:#2C3A49; --seat-2:#223040;
+    --sph:#86B8E8; --sph-soft:#132638; --sph-ink:#06111C;
+    --cyan:#55D4F2; --cyan-soft:#0D2A33;
+    --grn:#5EE08F; --grn-soft:#0E2819;
+    --amb:#FFB54A; --amb-soft:#2E210C; --amb-line:#B9832F;
+    --mag:#FF63C6; --mag-soft:#33122A;
+    --red:#FF7272; --red-soft:#351414;
+    --mfd:#05080C; --mfd-2:#0B1118; --mfd-line:#1E2934;
+    --m-fs:#DCE5EE; --m-lc:#6FA9E0; --m-rg:#8597AA; --m-cg:#D6AE4E; --m-lh:#FF63C6;
+    --btn:#E7EDF4; --btn-ink:#081018; --focus:#FF63C6;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#080C11; --bg-2:#0D131A; --stage:#0B1118; --surface:#101820; --surface-2:#141E28;
+  --line:#2A3746; --line-2:#1D2833; --grid:#141D27;
+  --ink:#E7EDF4; --ink-2:#C7D2DE; --muted:#9AA8B8; --faint:#6E7D8E;
+  --hull:#111A23; --hull-line:#9CB0C5; --wing:#0E161E; --seat:#2C3A49; --seat-2:#223040;
+  --sph:#86B8E8; --sph-soft:#132638; --sph-ink:#06111C;
+  --cyan:#55D4F2; --cyan-soft:#0D2A33;
+  --grn:#5EE08F; --grn-soft:#0E2819;
+  --amb:#FFB54A; --amb-soft:#2E210C; --amb-line:#B9832F;
+  --mag:#FF63C6; --mag-soft:#33122A;
+  --red:#FF7272; --red-soft:#351414;
+  --mfd:#05080C; --mfd-2:#0B1118; --mfd-line:#1E2934;
+  --m-fs:#DCE5EE; --m-lc:#6FA9E0; --m-rg:#8597AA; --m-cg:#D6AE4E; --m-lh:#FF63C6;
+  --btn:#E7EDF4; --btn-ink:#081018; --focus:#FF63C6;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--f-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+@media (min-width:900px){.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;letter-spacing:-.005em;margin:0;color:var(--ink)}
+h2{font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.06}
+h3{font-size:1.3rem;line-height:1.2}
+p{margin:0 0 1em}
+sup{font:600 .62em var(--f-mono);color:var(--sph);margin-left:1px}
+sup a{text-decoration:none}
+.eyebrow{font:600 .8rem/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.mono{font-family:var(--f-mono)}
+.cid{font:500 .86em var(--f-mono);color:var(--sph);white-space:nowrap}
+.note{font-size:.88rem;color:var(--muted)}
+section{padding-block:clamp(56px,7vw,104px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:34px}
+.sec-head > *{min-width:0}
+.sec-head p{color:var(--muted);margin:0;font-size:1.02rem}
+@media (max-width:860px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.top b{font-family:var(--f-disp);font-size:1.08rem;font-weight:700;letter-spacing:.01em}
+.top .brand span{color:var(--muted)}
+.top .r{display:flex;align-items:center;gap:16px;min-width:0}
+.top .fict{font-size:.8rem;color:var(--muted);text-align:right}
+.tbtn{font:600 .78rem var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+@media (max-width:860px){.top .fict{display:none}}
+@media (max-width:520px){.top .brand span{display:none}.top .brand b{font-size:1rem}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:40px 64px;padding-block:clamp(44px,6vw,84px) 0;align-items:start}
+.hero > *{min-width:0}
+.hero h1{font-size:clamp(2.45rem,5.6vw,4.7rem);line-height:1.01;letter-spacing:-.012em;margin:0 0 28px}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--mag-soft) 58%);padding:0 .04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1 .hl em{font-style:normal;color:var(--mag)}
+.lead{font-size:1.12rem;color:var(--ink-2);max-width:62ch}
+.intro{border-left:3px solid var(--cyan);padding:4px 0 4px 20px;margin:26px 0 18px;max-width:62ch;color:var(--ink-2)}
+.intro b{color:var(--ink)}
+.motto{font:600 1rem var(--f-mono);color:var(--grn);margin:0 0 18px;letter-spacing:.02em}
+.credit{font-size:.96rem;color:var(--muted);margin:0 0 6px}
+.credit b{color:var(--ink)}
+.fnote{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px;max-width:62ch}
+.tape{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.tape .th{font:600 .72rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 20px;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between}
+.rd{display:grid;grid-template-columns:12px minmax(0,1fr);gap:0 16px;padding:18px 20px;border-bottom:1px solid var(--line-2);position:relative}
+.rd:last-child{border-bottom:0}
+.rd i{display:block;background:repeating-linear-gradient(to bottom,var(--line) 0 2px,transparent 2px 9px);border-right:2px solid var(--line)}
+.rd .v{font:700 2.35rem/1 var(--f-disp);letter-spacing:-.01em;color:var(--ink)}
+.rd .v small{font:600 1rem var(--f-mono);color:var(--muted);margin-left:4px}
+.rd .v.warn{color:var(--amb)}
+.rd p{margin:6px 0 0;font-size:.93rem;color:var(--muted);line-height:1.45}
+@media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* group map */
+.gm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.gm > *{min-width:0}
+.gm-map{padding:22px 22px 14px;border-right:1px solid var(--line-2);background:var(--stage)}
+.gm-map svg{display:block;width:100%;height:auto}
+.gm-map .cap{font-size:.84rem;color:var(--muted);margin:8px 2px 0}
+.gm-side{padding:22px 24px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:.95rem;line-height:1.4}
+.lines li:last-child{border-bottom:0}
+.lines b{font-family:var(--f-disp);font-size:1.07rem;font-weight:700;display:block}
+.lines span{color:var(--muted)}
+.lines svg{margin-top:9px}
+.sf{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2)}
+.sf h4{margin:0 0 8px;font:600 .72rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gm-foot{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.gm-foot > div{padding:18px 22px;border-right:1px solid var(--line-2);min-width:0}
+.gm-foot > div:last-child{border-right:0}
+.gm-foot h4{margin:0 0 8px;font:600 .72rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gm-foot p{margin:0;font-size:.93rem;color:var(--ink-2);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.84rem;border:1px solid var(--line);border-radius:5px;padding:3px 8px;background:var(--surface-2);white-space:nowrap}
+@media (max-width:980px){.gm{grid-template-columns:minmax(0,1fr)}.gm-map{border-right:0;border-bottom:1px solid var(--line-2)}.gm-foot{grid-template-columns:minmax(0,1fr)}.gm-foot > div{border-right:0;border-bottom:1px solid var(--line-2)}}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 370px;background:var(--stage);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.stage > *{min-width:0}
+.fig{position:relative;padding:10px}
+.fig svg{display:block;width:100%;height:auto;font-family:var(--f-body)}
+.mfd{background:var(--mfd);color:var(--mfd-ink);padding:20px 22px 22px;display:flex;flex-direction:column;min-height:100%;border-left:1px solid var(--line)}
+.mfd .mt{display:flex;justify-content:space-between;gap:10px;font:600 .72rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mfd-muted);border-bottom:1px solid var(--mfd-line);padding-bottom:10px;margin-bottom:14px}
+.mfd .mt b{color:var(--mfd-cyan);font-weight:600}
+.mfd h3{color:var(--mfd-ink);font-size:1.42rem;margin:0 0 10px}
+.mfd .nar{font-size:.95rem;line-height:1.55;color:#C9D5E2;margin:0 0 14px}
+.ro{font:500 .8rem/1.5 var(--f-mono);color:var(--mfd-ink);border-top:1px solid var(--mfd-line);padding-top:12px}
+.ro .k{color:var(--mfd-muted);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin:10px 0 4px;display:block}
+.ro .k:first-child{margin-top:0}
+.ro .row{display:flex;gap:8px;align-items:baseline;padding:3px 0}
+.ro .row .l{flex:0 0 auto;color:var(--mfd-ink)}
+.ro .row .d{flex:1 1 auto;border-bottom:1px dotted #3A4857;transform:translateY(-4px);min-width:10px}
+.ro .row .r{flex:0 1 auto;text-align:right}
+.ro .amb{color:var(--mfd-amb)} .ro .grn{color:var(--mfd-grn)} .ro .cyn{color:var(--mfd-cyan)} .ro .mag{color:var(--mfd-mag)} .ro .red{color:var(--mfd-red)} .ro .sph{color:var(--mfd-sph)} .ro .mut{color:var(--mfd-muted)}
+.ro pre{margin:4px 0 6px;padding:10px 12px;background:var(--mfd-2);border:1px solid var(--mfd-line);border-radius:6px;font:500 .68rem/1.55 var(--f-mono);white-space:pre-wrap;color:#D7E1EC}
+.ro [data-at]{opacity:.12;transition:opacity .25s}
+.ro [data-at].on{opacity:1}
+.ro .big{font:700 1.7rem/1.1 var(--f-disp);color:var(--mfd-grn);letter-spacing:0}
+.ro .out{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--mfd-line)}
+.ro .out span{font-family:var(--f-body);font-size:.86rem;color:#C9D5E2;line-height:1.35}
+.ro .q{font-family:var(--f-body);font-size:.9rem;line-height:1.45;color:#E8EEF5;background:var(--mfd-2);border-left:2px solid var(--mfd-cyan);padding:8px 10px;margin:4px 0 6px;border-radius:0 6px 6px 0}
+.insp{margin-top:auto;border-top:1px solid var(--mfd-mag);padding-top:12px;margin-top:16px}
+.insp[hidden]{display:none}
+.insp .ih{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 .72rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mfd-mag)}
+.insp button{font:600 .72rem var(--f-mono);background:transparent;color:var(--mfd-muted);border:1px solid var(--mfd-line);border-radius:5px;padding:3px 8px;cursor:pointer}
+.insp h4{margin:8px 0 6px;font:700 1.15rem var(--f-disp);color:var(--mfd-ink)}
+.insp p{font-size:.88rem;line-height:1.5;color:#C9D5E2;margin:0 0 6px}
+.insp .kv{font:500 .76rem/1.5 var(--f-mono);color:var(--mfd-muted)}
+.insp .kv b{color:var(--mfd-ink);font-weight:500}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:var(--surface);grid-column:1/-1}
+.ctrl .pb{display:inline-flex;align-items:center;gap:8px;font:600 .86rem var(--f-body);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:7px;padding:8px 13px;cursor:pointer;min-height:40px}
+.ctrl .pb.main{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.ctrl .pb svg{width:14px;height:14px;fill:currentColor}
+.beats{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 380px;min-width:0}
+.beats button{font:600 .78rem var(--f-mono);border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:7px 9px;cursor:pointer;min-height:36px;position:relative;overflow:hidden}
+.beats button[aria-current="step"]{color:var(--ink);border-color:var(--ink);background:var(--surface-2)}
+.beats button .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--mag);width:0}
+.ctrl .hint{font-size:.84rem;color:var(--muted);flex:1 1 220px}
+@media (max-width:1100px){.stage{grid-template-columns:minmax(0,1fr)}.mfd{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){.fig{padding:6px}.beats button{padding:6px 7px;font-size:.74rem}.ctrl{padding:12px}}
+
+/* svg classes */
+.air *{vector-effect:non-scaling-stroke}
+.hull{fill:var(--hull);stroke:var(--hull-line);stroke-width:1.4}
+.wing{fill:var(--wing);stroke:var(--hull-line);stroke-width:1.2}
+.nac{fill:var(--hull);stroke:var(--hull-line);stroke-width:1.3}
+.seat{fill:var(--seat)}
+.seat2{fill:var(--seat-2);stroke:var(--seat);stroke-width:.8}
+.blk{stroke:var(--hull-line);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.gse{fill:var(--surface-2);stroke:var(--hull-line);stroke-width:1.1}
+.zf{fill:var(--amb-soft);opacity:0}
+.secf{fill:var(--sph-soft);stroke:var(--sph);stroke-width:1.2}
+.secl{fill:var(--sph);font:700 15px var(--f-disp)}
+.secc{fill:var(--sph);font:500 12px var(--f-mono)}
+.zl{fill:var(--ink);font:700 15px var(--f-disp);letter-spacing:.06em;text-transform:uppercase}
+.zs{fill:var(--muted);font:500 11.5px var(--f-mono)}
+.halo{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.plate rect{fill:var(--sph);stroke:none}
+.plate text{fill:var(--sph-ink);font:600 12px var(--f-mono)}
+.hit{fill:transparent;cursor:pointer;stroke:none}
+.hit:hover,.hit:focus{stroke:var(--mag);stroke-width:2;stroke-dasharray:6 4;outline:none}
+.box{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.box-a{fill:var(--amb-soft);stroke:var(--amb-line);stroke-width:1.2}
+.t-h{fill:var(--ink);font:700 15px var(--f-disp)}
+.t-b{fill:var(--ink-2);font:500 13.5px var(--f-body)}
+.t-m{fill:var(--muted);font:500 12px var(--f-mono)}
+.t-amb{fill:var(--amb)} .t-red{fill:var(--red)} .t-cyn{fill:var(--cyan)} .t-grn{fill:var(--grn)} .t-mag{fill:var(--mag)} .t-sph{fill:var(--sph)}
+.lead-l{stroke:var(--amb-line);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.forge{fill:var(--cyan-soft);stroke:var(--cyan);stroke-width:1.3}
+.lamp{fill:var(--surface);stroke:var(--cyan);stroke-width:1.4}
+.lamp.on{fill:var(--cyan)}
+.lru{fill:var(--surface);stroke:var(--cyan);stroke-width:1.5}
+.prog{fill:var(--cyan)}
+.slot{fill:var(--surface-2);stroke:var(--line);stroke-width:1;cursor:pointer}
+.slot.on{fill:var(--grn-soft);stroke:var(--grn)}
+.slot.hot{fill:var(--cyan-soft);stroke:var(--cyan);stroke-width:1.6}
+.slot:hover,.slot:focus{stroke:var(--mag);stroke-width:2;outline:none}
+.slt{fill:var(--ink-2);font:500 11px var(--f-mono);pointer-events:none}
+.tok{fill:var(--grn);stroke:var(--stage);stroke-width:1.5}
+.tok.b{fill:var(--cyan)}
+.ptag{fill:var(--grn);font:600 11.5px var(--f-mono)}
+.route{fill:none;stroke:var(--mag);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rnode circle{fill:var(--mag);stroke:var(--stage);stroke-width:2}
+.rnode text{fill:#fff;font:700 11px var(--f-mono)}
+.rlab,.rnode text.rlab{fill:var(--mag);font:600 12px var(--f-mono)}
+.dia{fill:var(--stage);stroke:var(--mag);stroke-width:2.4}
+.map-l{fill:none;stroke-dasharray:5 4;stroke:var(--mag);stroke-width:1.6}
+.lhtag rect{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.lhtag text{fill:var(--ink-2);font:500 11.5px var(--f-mono)}
+.lhtag.ok rect{fill:var(--sph-soft);stroke:var(--sph)}
+.lhtag.ok text{fill:var(--sph)}
+.dot{fill:var(--cyan)}
+
+/* pains: tech log */
+.tlog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.tl-h{display:flex;gap:12px;align-items:baseline;padding:14px 20px 10px;border-bottom:1px dashed var(--line)}
+.tl-h .n{font:600 .78rem var(--f-mono);color:var(--amb);letter-spacing:.08em;white-space:nowrap}
+.tl-h h3{font-size:1.24rem}
+.tl-b{padding:12px 20px 4px;font-size:.97rem;color:var(--ink-2);line-height:1.58}
+.tl-b p{margin:0 0 10px}
+.tl-w{margin:auto 0 0;padding:12px 20px 14px;background:var(--surface-2);border-top:1px solid var(--line-2);font-size:.95rem;line-height:1.55;color:var(--ink-2)}
+.tl-w b{font:600 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--grn);display:block;margin-bottom:3px}
+.tl-w code{font:500 .86em var(--f-mono);color:var(--grn)}
+@media (max-width:900px){.tlog{grid-template-columns:minmax(0,1fr)}}
+
+/* on compile-once */
+.plates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.plates.l7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.dp{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px;position:relative;min-width:0}
+.dp::before,.dp::after{content:"";position:absolute;top:7px;width:5px;height:5px;border-radius:50%;background:var(--line)}
+.dp::before{left:7px}.dp::after{right:7px}
+.dp .id{font:600 .95rem var(--f-mono);color:var(--sph);display:block;margin:4px 0 2px}
+.dp b{font-family:var(--f-disp);font-size:1.08rem;display:block}
+.dp p{margin:6px 0 0;font-size:.84rem;color:var(--muted);line-height:1.42}
+.dp .ow{font:500 .72rem var(--f-mono);color:var(--faint);margin-top:6px;display:block}
+.dp.g{border-top:3px solid var(--sph)}
+.subh{display:flex;align-items:baseline;gap:12px;margin:28px 0 12px;flex-wrap:wrap}
+.subh h3{font-size:1.25rem}
+.subh span{color:var(--muted);font-size:.92rem}
+@media (max-width:1180px){.plates,.plates.l7{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.plates,.plates.l7{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mx{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mx table{width:100%;border-collapse:collapse;font-size:.92rem}
+.mx th,.mx td{padding:7px 10px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:middle}
+.mx thead th{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);position:sticky;top:0}
+.mx th.c,.mx td.c{text-align:center;width:46px;padding:7px 2px}
+.mx .grp td{background:var(--surface-2);font:600 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:9px 12px}
+.mx .nm{font:600 .86rem var(--f-mono);color:var(--ink);line-height:1.3;display:inline-block}
+.mx .kd{color:var(--muted);font-size:.86rem;white-space:nowrap}
+.mx .ki{display:none}
+.mx .u{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--grn)}
+.mx .u.o{background:transparent;border:2px solid var(--grn)}
+.mx .x{color:var(--line)}
+@media (max-width:760px){.mx .hide{display:none}.mx .ki{display:block;font:500 .74rem var(--f-mono);color:var(--muted);margin-top:2px}.mx th.c,.mx td.c{width:26px;padding:6px 0}.mx thead th.c{font-size:.6rem;letter-spacing:0}.mx .nm{font-size:.76rem;word-break:break-word}.mx th,.mx td{padding:6px 6px}.mx .u{width:10px;height:10px}}
+.qrh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ck{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.ck-h{background:var(--ink);color:var(--bg);padding:12px 16px}
+.ck-h small{font:600 .7rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;display:block}
+.ck-h b{font:700 1.12rem var(--f-disp);display:block;margin-top:2px}
+.ck ol{list-style:none;margin:0;padding:10px 16px 14px;counter-reset:s}
+.ck li{display:flex;gap:6px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line-2);font-size:.86rem;line-height:1.35;flex-wrap:wrap}
+.ck li:last-child{border-bottom:0}
+.ck li .c{font:600 .8rem var(--f-mono);color:var(--ink);white-space:nowrap}
+.ck li .c::before{counter-increment:s;content:counter(s) "  ";color:var(--mag)}
+.ck li .dl{flex:1 1 20px;border-bottom:1px dotted var(--faint);transform:translateY(-4px);min-width:16px}
+.ck li .r{color:var(--muted);text-align:right;flex:1 1 auto}
+.ck li.dp2 .c{color:var(--mag)}
+.ck li.dp2 .c::before{content:"\25C6  ";counter-increment:none}
+@media (max-width:1000px){.qrh{grid-template-columns:minmax(0,1fr)}}
+
+/* people */
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.roster > div{padding:20px 22px;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);min-width:0}
+.roster > div:nth-child(3n){border-right:0}
+.roster h3{font-size:1.15rem;margin-bottom:6px}
+.roster p{margin:0;font-size:.94rem;color:var(--ink-2);line-height:1.55}
+.roster .rk{font:600 .7rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grn);display:block;margin-bottom:6px}
+@media (max-width:980px){.roster{grid-template-columns:minmax(0,1fr)}.roster > div{border-right:0}}
+
+/* edges */
+.edges{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.edges li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.4fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.edges .cau{font:700 .74rem var(--f-mono);letter-spacing:.12em;color:var(--amb);border:1.5px solid var(--amb);border-radius:4px;padding:3px 7px;justify-self:start}
+.edges h3{font-size:1.2rem}
+.edges p{margin:0;color:var(--ink-2);font-size:.97rem}
+@media (max-width:860px){.edges li{grid-template-columns:minmax(0,1fr)}}
+
+/* cta */
+.cta{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,4vw,48px);box-shadow:var(--shadow)}
+.cta h2{max-width:22ch}
+.cta .sub{color:var(--muted);margin:14px 0 30px;max-width:60ch}
+.fp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin:0 0 34px}
+.fp::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:3px;background:var(--mag);border-radius:2px}
+.fp > div{position:relative;padding:30px 18px 0 0;min-width:0}
+.fp > div::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;transform:rotate(45deg);background:var(--surface);border:3px solid var(--mag)}
+.fp b{font:600 .78rem var(--f-mono);letter-spacing:.1em;color:var(--mag);display:block;margin-bottom:6px}
+.fp h3{font-size:1.1rem;margin-bottom:6px}
+.fp p{margin:0;font-size:.93rem;color:var(--ink-2)}
+@media (max-width:860px){.fp{grid-template-columns:minmax(0,1fr)}.fp::before{left:7px;right:auto;top:10px;bottom:10px;width:3px;height:auto}.fp > div{padding:0 0 22px 34px}.fp > div::before{top:3px}}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--btn);color:var(--btn-ink);text-decoration:none;font:700 1.05rem var(--f-body);padding:15px 22px;border-radius:9px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.cta .small{font-size:.88rem;color:var(--muted);margin:14px 0 0}
+
+/* sources & footer */
+.src{columns:2;column-gap:40px;font-size:.86rem;padding-left:22px;margin:0;color:var(--ink-2)}
+.src li{break-inside:avoid;margin-bottom:8px;line-height:1.45}
+.src a{color:var(--sph);word-break:break-word}
+.src .w{color:var(--muted)}
+@media (max-width:860px){.src{columns:1}}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;font-size:.86rem;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer b{color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.ro [data-at]{transition:none}}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><b>The Compile-Once Enterprise</b> <span>· Airline groups</span></div>
+  <div class="r">
+    <div class="fict">Oriande Air Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+    <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h1">
+  <div>
+    <p class="eyebrow">Airline groups · enterprise-wide · planning for 2027</p>
+    <h1 id="h1">$4.50 a passenger. Then one cancellation asks <span class="hl">seven systems <em>what it owes.</em></span></h1>
+    <p class="lead">In June 2026 IATA cut the industry's expected profit for the year to $4.50 a passenger, half of 2025's, as jet fuel rose almost 70%.<sup><a href="#s1">1</a></sup> At that margin, every rule a group applies twice is a cost. A cancellation shows it plainly. What the passenger is owed sits in the reservations system. Whether the crew can fly tomorrow sits in rostering, the delay code in ops control, the hotels in procurement, goodwill points in the loyalty platform, the accrual in finance and the message to the passenger in yet another tool. Seven systems, and in most groups a different set for each carrier.</p>
+    <p class="intro"><b>The Compile-Once Enterprise</b> uses a model once, at build time, to turn each of those answers into a small tested program with a named owner. Every carrier and country installs it from one catalogue, with its local rules as parameters. At run time it is plain code, with zero model calls.</p>
+    <p class="motto">The LLM builds. Code runs.</p>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <p class="fnote">Oriande Air Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <aside class="tape" aria-label="Sourced industry figures">
+    <div class="th"><span>Industry readings</span><span>sourced</span></div>
+    <div class="rd"><i></i><div><div class="v warn">$4.50</div><p>net profit per passenger forecast for 2026, down from $9.10 in 2025<sup><a href="#s1">1</a></sup></p></div></div>
+    <div class="rd"><i></i><div><div class="v">+70<small>%</small></div><p>rise in jet fuel prices, to an average $152 a barrel in 2026<sup><a href="#s1">1</a></sup></p></div></div>
+    <div class="rd"><i></i><div><div class="v">$11<small>bn+</small></div><p>supply-chain cost to airlines in 2025, from extra maintenance, engine leases, spares and delayed fuel savings<sup><a href="#s2">2</a></sup></p></div></div>
+    <div class="rd"><i></i><div><div class="v">33.4<small>m</small></div><p>bags mishandled in 2024, 41% of them at transfer<sup><a href="#s3">3</a></sup></p></div></div>
+  </aside>
+</section>
+
+<section id="group" aria-labelledby="h-group">
+  <div class="sec-head">
+    <div><p class="eyebrow">Meet the group</p><h2 id="h-group">Oriande Air Group: seven businesses, 61 countries, one regional carrier still joining</h2></div>
+    <p>Oriande is a fictional airline group built from what large real ones look like. Three carriers share hubs and a loyalty programme. A cargo division sells the belly space of every flight. An engineering arm maintains the fleet and sells to other airlines, and a ground handler turns aircraft at nine airports. In 2026 it bought Lindhavn Air, a turboprop operator in Norway and Sweden, systems and all.</p>
+  </div>
+  <div class="gm">
+    <div class="gm-map">
+      <svg id="gmap" role="img" aria-labelledby="gmapT"><title id="gmapT">Oriande's network drawn without coastlines: hubs in Lisbon and Toronto, low-cost routes across Europe and North Africa, cargo through Dubai, engineering in Kuala Lumpur, and Lindhavn Air's routes in Norway and Sweden.</title></svg>
+      <p class="cap">The network drawn without coastlines. Selected routes, illustrative.</p>
+      <div class="sf"><h4>Shared functions</h4><div class="chips"><span>Network and revenue management</span><span>Operations control</span><span>Crew</span><span>Finance</span><span>Procurement and fuel</span><span>Safety and compliance</span><span>Customer care</span><span>HR</span><span>Legal</span><span>IT and cyber</span></div></div>
+    </div>
+    <div class="gm-side">
+      <ul class="lines" id="lineList"></ul>
+    </div>
+    <div class="gm-foot">
+            <div><h4>Systems it runs today</h4><p>Three passenger service systems (PSS), two departure control systems (DCS), three crew rostering systems, two maintenance information systems, a cargo management system, a loyalty platform, revenue accounting, two ERPs, fuel management and baggage reconciliation. Counts illustrative.</p></div>
+      <div><h4>Partners and scale</h4><p>Alliance and interline partners, airports, fuel suppliers, lessors, engine shops and hotels. Kestova Group trucks road-feeder cargo; Corvalle Bank Group issues the co-brand card. About $23 billion revenue, 52,000 people and 74 million passengers a year (illustrative).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="story" aria-labelledby="h-story">
+  <div class="sec-head">
+    <div><p class="eyebrow">The cutaway · eight beats</p><h2 id="h-story">One aircraft, drawn as the whole group</h2></div>
+    <p>Seen from above with the skin removed. The cabins are the three carriers, the hold is cargo, the tail carries the loyalty brand, the engines are engineering and the vehicles at the stand are ground handling. The wing bays hold the group spheres every line flies on. Capsules are line-replaceable units: tested on the bench, slotted in, swapped out, never rewired in place.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="fig"><svg id="cut" role="img" aria-labelledby="cutT"></svg></div>
+    <aside class="mfd" aria-live="polite">
+      <div class="mt"><span id="mBeat">Beat 1 / 8</span><b id="mTag">Today</b></div>
+      <h3 id="mTitle"></h3>
+      <p class="nar" id="mText"></p>
+      <div class="ro" id="mRead"></div>
+      <div class="insp" id="insp" hidden>
+        <div class="ih"><span id="iKind">Inspect</span><button type="button" id="iClose">Close</button></div>
+        <h4 id="iTitle"></h4>
+        <div id="iBody"></div>
+      </div>
+    </aside>
+    <div class="ctrl">
+      <button class="pb" id="bPrev" type="button" aria-label="Previous beat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2 4 8l7 6z"/></svg>Prev</button>
+      <button class="pb main" id="bPlay" type="button" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true" id="playIco"><path d="M4 2v12l10-6z"/></svg><span id="playTxt">Play</span></button>
+      <button class="pb" id="bNext" type="button" aria-label="Next beat">Next<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 7 6-7 6z"/></svg></button>
+      <div class="beats" id="beats" role="group" aria-label="Beats"></div>
+      <p class="hint">Click a cabin, a wing bay, the engines or a capsule in the Exchange to inspect it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pains" aria-labelledby="h-pains">
+  <div class="sec-head">
+    <div><p class="eyebrow">Technical log · ten open items</p><h2 id="h-pains">What's hurting airline groups right now</h2></div>
+    <p>Ten pressures across the whole group, from passenger rights to fuel, crews, parts, carbon, settlement, distribution, loyalty, bags and cyber. Each one, and what changes with Compile-Once, or where a person or a model has to stay.</p>
+  </div>
+  <div class="tlog">
+    <article class="tl"><div class="tl-h"><span class="n">TL-01</span><h3>Disruption and passenger rights</h3></div><div class="tl-b"><p>Europe's revised air passenger rules were agreed in June 2026. Compensation still starts at a three-hour delay, €250 to €600 by distance, and airlines must tell passengers their rights within 96 hours. The rules apply 12 months after publication.<sup><a href="#s4">4</a></sup> The UK pays £220 to £520.<sup><a href="#s5">5</a></sup> Since October 2024 the US has required automatic refunds when a flight is cancelled or significantly changed and the passenger declines alternatives, within 7 business days for card payments.<sup><a href="#s6">6</a>,<a href="#s7">7</a></sup> Canada has its own regulations.<sup><a href="#s8">8</a></sup></p></div><p class="tl-w"><b>With Compile-Once</b><code>passenger-entitlement</code> is one capsule with the regime as a parameter, alongside <code>disruption-notice</code>. The 2027 EU rules arrive as a dated parameter set, regenerated and retested before they apply. Whether a fault counts as extraordinary circumstances stays a written policy, and disputed claims go to a person.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-02</span><h3>The fuel shock on thin margins</h3></div><div class="tl-b"><p>IATA expects jet fuel to average $152 a barrel in 2026, almost 70% up, lifting the industry's fuel bill to $350 billion and halving net profit to $23 billion, a 2.0% margin.<sup><a href="#s1">1</a></sup></p></div><p class="tl-w"><b>With Compile-Once</b><code>fuel-invoice-match</code> reconciles every uplift against contract and invoice at every airport, for every carrier. Hedging, pricing and capacity cuts stay with treasury and revenue management. Routine answers cost ordinary compute, with no model call per question.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-03</span><h3>Crew fatigue and legality</h3></div><div class="tl-b"><p>In an October 2026 survey of 7,200 European pilots, over 76% reported at least one microsleep on the flight deck in the previous four weeks, and only 12% trusted their fatigue reporting system.<sup><a href="#s9">9</a></sup> Each carrier checks flight and duty limits under its own regime, such as EASA's ORO.FTL or the FAA's Part 117.<sup><a href="#s10">10</a>,<a href="#s11">11</a></sup></p></div><p class="tl-w"><b>With Compile-Once</b><code>crew-legality</code> is one tested check for every carrier, with each regime's limits as parameters, and <code>fatigue-report-trend</code> shows patterns by base and pairing. Whether a pilot is fit to fly stays with the pilot.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-04</span><h3>Parts shortages and aircraft on ground</h3></div><div class="tl-b"><p>Supply-chain problems were expected to cost airlines more than $11 billion in 2025, including $3.1 billion of extra maintenance and $2.6 billion of engine leasing, while the aircraft order backlog passed 17,000.<sup><a href="#s2">2</a></sup></p></div><p class="tl-w"><b>With Compile-Once</b><code>aog-stock-locator</code> and <code>part-release-check</code> see serviceable stock at every base, Lindhavn's included, in one answer. The aircraft-on-ground constellation plans the swap. A certifying engineer still releases the aircraft.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-05</span><h3>SAF mandates and carbon costs</h3></div><div class="tl-b"><p>ReFuelEU requires 2% sustainable aviation fuel at EU airports from 2025 and 6% in 2030; the UK mandate rises from 2% to 10% in 2030.<sup><a href="#s12">12</a>,<a href="#s13">13</a></sup> Free EU ETS allowances for aviation end in 2026, and CORSIA's first phase runs from 2024 to 2026.<sup><a href="#s14">14</a>,<a href="#s15">15</a></sup></p></div><p class="tl-w"><b>With Compile-Once</b><code>saf-uplift-ledger</code> and <code>emissions-per-flight</code> give one answer per flight for every scheme, with the scheme as a parameter. Buying SAF and allowances stays a treasury decision.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-06</span><h3>Interline settlement and revenue accounting</h3></div><div class="tl-b"><p>The IATA Clearing House processed $66.01 billion of billings between airlines and partners in 2025, and IATA's invoicing platform carried 1.94 million interline and supplier invoices worth more than $89 billion.<sup><a href="#s16">16</a></sup> Every carrier in a group prorates, bills and disputes in its own way.</p></div><p class="tl-w"><b>With Compile-Once</b><code>interline-prorate-check</code> checks each coupon's prorate against the agreement before billing, and <code>compensation-accrual</code> books disruption costs the same day. Disputes about the agreements themselves stay with revenue accounting.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-07</span><h3>From tickets to Offers and Orders</h3></div><div class="tl-b"><p>IATA's NDC standard is moving airlines toward 100% Offers and Orders, with the NDC 24.1 schemas and beyond. IATA lists fewer agency debit memos and less revenue leakage among the reasons.<sup><a href="#s17">17</a></sup> Every rule written against tickets and coupons has to be rewritten against orders.</p></div><p class="tl-w"><b>With Compile-Once</b>A contract change event. When <code>offers.v4</code> moves to orders, the Forge regenerates every capsule bound to it, <code>fare-audit-precheck</code> and <code>reaccommodation-options</code> among them, and reruns their tests before the owners approve.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-08</span><h3>Loyalty under scrutiny</h3></div><div class="tl-b"><p>In September 2024 the US Department of Transportation opened an inquiry into the rewards programmes of the four largest US airlines, covering devaluation and how points are valued.<sup><a href="#s18">18</a></sup> Unredeemed points are also a liability on the balance sheet.</p></div><p class="tl-w"><b>With Compile-Once</b><code>goodwill-points</code> and <code>loyalty-liability</code> make every award and every point valuation a versioned rule with an owner, which is the record a regulator or auditor asks for. Programme design stays a commercial decision.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-09</span><h3>Mishandled baggage</h3></div><div class="tl-b"><p>33.4 million bags were mishandled in 2024, a rate of 6.3 per 1,000 passengers, costing the industry about $5 billion. Transfers caused 41% of them.<sup><a href="#s3">3</a></sup></p></div><p class="tl-w"><b>With Compile-Once</b><code>short-connection-bag-risk</code> flags transfer bags on tight connections at every hub the group handles, from the <code>turns.v3</code> sphere. The ramp team decides what to run for.</p></article>
+    <article class="tl"><div class="tl-h"><span class="n">TL-10</span><h3>Cyber and IT resilience</h3></div><div class="tl-b"><p>A faulty software update on 19 July 2024 led to 4,295 flight cancellations worldwide by 5 p.m. London time, 3.9% of the day's schedule.<sup><a href="#s19">19</a></sup> In September 2025 ransomware at a third-party check-in provider forced manual check-in at several European airports.<sup><a href="#s20">20</a></sup> EASA's Part-IS information security rules became fully applicable on 22 February 2026.<sup><a href="#s21">21</a></sup></p></div><p class="tl-w"><b>With Compile-Once</b>Capsules are small, versioned and can run on premises with no call to an outside model, and the Exchange is an inventory of every automated function for security evidence. It does not make anyone compliant, and a lost check-in platform still needs a manual fallback.</p></article>
+  </div>
+</section>
+
+<section id="onco" aria-labelledby="h-onco">
+  <div class="sec-head">
+    <div><p class="eyebrow">The group on Compile-Once</p><h2 id="h-onco">Oriande on Compile-Once: 13 spheres, 24 capsules, 3 constellations</h2></div>
+    <p>Six group spheres every carrier uses, seven spheres owned by a single business line, and one catalogue of capsules installed across them. Contract ids carry versions, so a change to a contract is an event every bound capsule hears about.</p>
+  </div>
+  <div class="subh"><h3>Group spheres</h3><span>in the wings · shared by every line</span></div>
+  <div class="plates" id="gPlates"></div>
+  <div class="subh"><h3>Business-line spheres</h3><span>in the cabins, hold, tail, engines and stand</span></div>
+  <div class="plates l7" id="lPlates"></div>
+  <div class="subh"><h3>24 capsules, and who has them installed</h3><span>filled dot = owning business line · ring = installed from the Exchange · group-sphere capsules are owned by a group function</span></div>
+  <div class="mx"><table id="mxT"></table></div>
+  <div class="subh"><h3>Three constellations</h3><span>written and tested once by the Forge · every run is plain code · ◆ marks where a person decides</span></div>
+  <div class="qrh" id="qrh"></div>
+</section>
+
+<section id="people" aria-labelledby="h-people">
+  <div class="sec-head">
+    <div><p class="eyebrow">The people side</p><h2 id="h-people">Who owns what once code runs the routine</h2></div>
+    <p>The work moves from coding the same rule once per carrier to owning the contracts, governing what the Forge may build and curating what the group installs.</p>
+  </div>
+  <div class="roster">
+    <div><span class="rk">Per sphere</span><h3>Contract owners</h3><p>One named owner for each sphere. The Head of Crew Planning owns <span class="cid">crew.v5</span>; continuing airworthiness owns <span class="cid">aircraft.v4</span>. A contract change is their decision, and it triggers regeneration of every bound capsule.</p></div>
+    <div><span class="rk">Group</span><h3>The Forge governance board</h3><p>Safety, compliance monitoring, customer care policy, finance and IT security decide which requests may touch safety-relevant data and review the tests for those. The nominated persons regulators require still sign where the rules say they must.</p></div>
+    <div><span class="rk">Group</span><h3>Exchange curators</h3><p>They merge near-duplicates (three carriers once had three hotel-matching rules), retire capsules with no owner or no use, and publish what is installed where.</p></div>
+    <div><span class="rk">Embedded</span><h3>Forward deployed engineers</h3><p>A forward deployed engineer (FDE) works inside a team for weeks instead of taking tickets from a queue. Here they sit in ops control, at a hub or in the Lindhavn integration team, and turn real requests into Forge requests. The title is still settling.</p></div>
+    <div><span class="rk">Operations</span><h3>Duty managers and maintenance controllers</h3><p>They are the decision points in the constellations. Code assembles the facts in seconds; they decide what policy doesn't cover.</p></div>
+    <div><span class="rk">Software teams</span><h3>From five copies to one contract</h3><p>Their work moves from coding each rule once per carrier to owning contracts and adapters for the PSS, DCS, rostering and maintenance systems. Crew representatives can read the legality rules the roster actually runs on.</p></div>
+  </div>
+</section>
+
+<section id="edges" aria-labelledby="h-edges">
+  <div class="sec-head">
+    <div><p class="eyebrow">Edges, honestly</p><h2 id="h-edges">Where code alone isn't enough in an airline</h2></div>
+    <p>Five places where a capsule stops and a licensed person, a solver or a model has to carry the decision.</p>
+  </div>
+  <ul class="edges">
+    <li><span class="cau">CAUTION 1</span><h3>Airworthiness release stays with licensed engineers</h3><p>A capsule can find the part, check its release tag and plan the swap. Releasing the aircraft to service is a certifying engineer's signature, and it stays that way.</p></li>
+    <li><span class="cau">CAUTION 2</span><h3>Extraordinary circumstances are argued</h3><p>Whether a technical fault, a strike or an airport failure excuses compensation is often contested. The capsule applies the group's written policy and routes disputed claims to people; courts and regulators have the last word.</p></li>
+    <li><span class="cau">CAUTION 3</span><h3>A legal roster can still be a tired crew</h3><p><span class="cid">crew-legality</span> proves a roster meets the limits. It cannot measure fatigue. Reporting culture and fatigue risk management do that work, and the survey figures above show how far there is to go.</p></li>
+    <li><span class="cau">CAUTION 4</span><h3>Network recovery is optimisation</h3><p>Rebuilding a day after a storm trades off thousands of passengers, crews and aircraft at once. That is a solver's and an ops controller's job; capsules feed them facts fast. Free-text complaints and claim letters still need a model, used on purpose, with a person accountable.</p></li>
+    <li><span class="cau">CAUTION 5</span><h3>Rules and contracts keep moving</h3><p>The EU rules change in 2027, Canada has consulted on amendments, and reservations move from tickets to orders. Each is a regeneration event. Lindhavn's data will have gaps that only Lindhavn's people can explain.</p></li>
+  </ul>
+</section>
+
+<section id="cta" aria-labelledby="h-cta">
+  <div class="cta">
+    <p class="eyebrow">Next step</p>
+    <h2 id="h-cta">Planning 2027 at airline-group scale? Let's map your first Data Sphere.</h2>
+    <p class="sub">An illustrative first eight weeks, sized for one business line and one sphere, with one reuse across the group to prove the point.</p>
+    <div class="fp">
+      <div><b>WEEKS 1–2</b><h3>One line, one sphere</h3><p>Full-service customer care and <span class="cid">passenger.v6</span>. Write the contract with its owner; the PSS and DCS stay where they are.</p></div>
+      <div><b>WEEKS 3–6</b><h3>Forge 10 to 20 capsules</h3><p>Entitlement, notices, rebooking options, hotel matching and more, each with tests and a named owner.</p></div>
+      <div><b>WEEK 7</b><h3>One cross-line reuse</h3><p>The low-cost carrier installs <span class="cid">passenger-entitlement</span> with its own parameters. No copy, no new ticket.</p></div>
+      <div><b>WEEK 8</b><h3>Measure</h3><p>Runtime cost, latency, change backlog and audit readiness, against today's numbers.</p></div>
+    </div>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.82-2.06 3.75-2.06 4 0 4.74 2.63 4.74 6.06v5.4h-4v-4.8c0-1.14-.02-2.62-1.6-2.62-1.6 0-1.84 1.25-1.84 2.54v4.88h-4z"/></svg>Talk to Muthukumar on LinkedIn</a>
+    <p class="small">A conversation about your group, your spheres and your first contract.</p>
+  </div>
+</section>
+
+<section id="sources" aria-labelledby="h-src">
+  <p class="eyebrow">Sources</p>
+  <h2 id="h-src" style="font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 18px">Behind every figure, rule and date</h2>
+  <ol class="src">
+    <li id="s1">IATA, "Middle East Disruptions and High Fuel Prices Halve Airline Industry Profitability", 7 June 2026. <a href="https://www.iata.org/en/pressroom/2026-releases/06-07-middle-east-disruptions-high-fuel-prices-halve-airline-industry-profitability/" target="_blank" rel="noopener">iata.org</a></li>
+    <li id="s2">IATA, "Supply Chain Challenges Could Cost Airlines More than $11 Billion in 2025", 13 October 2025. <a href="https://www.iata.org/en/pressroom/2025-releases/2025-10-13-01/" target="_blank" rel="noopener">iata.org</a></li>
+    <li id="s3">SITA, "More air passengers than ever with one of the lowest rates of mishandled baggage", 12 June 2025. <a href="https://www.sita.aero/pressroom/news-releases/more-air-passengers-than-ever-with-one-of-the-lowest-rates-of-mishandled-baggage-thanks-to-tech-investments/" target="_blank" rel="noopener">sita.aero</a></li>
+    <li id="s4">European Commission, "Commission welcomes landmark agreement on revised air passenger rights", 15 June 2026. <a href="https://transport.ec.europa.eu/news-events/news/commission-welcomes-landmark-agreement-revised-air-passenger-rights-2026-06-15_en" target="_blank" rel="noopener">transport.ec.europa.eu</a></li>
+    <li id="s5">UK Civil Aviation Authority, "Delays" (compensation amounts). <a href="https://www.caa.co.uk/passengers/resolving-travel-problems/delays-and-cancellations/delays/" target="_blank" rel="noopener">caa.co.uk</a></li>
+    <li id="s6">US Department of Transportation, final rule requiring automatic refunds, April 2024. <a href="https://www.transportation.gov/briefing-room/biden-harris-administration-announces-final-rule-requiring-automatic-refunds-airline" target="_blank" rel="noopener">transportation.gov</a></li>
+    <li id="s7">Federal Register, "Refunds and Other Consumer Protections", 26 April 2024 (2024-07177). <a href="https://www.federalregister.gov/documents/2024/04/26/2024-07177/refunds-and-other-consumer-protections" target="_blank" rel="noopener">federalregister.gov</a></li>
+    <li id="s8">Government of Canada, Air Passenger Protection Regulations (SOR/2019-150), section 19. <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2019-150/section-19.html" target="_blank" rel="noopener">laws-lois.justice.gc.ca</a></li>
+    <li id="s9">Euronews, "More than half of pilots say they flew while tired" (European Cockpit Association survey), 28 October 2026. <a href="https://www.euronews.com/2026/10/28/more-than-half-of-pilots-say-they-flew-while-tired-as-trust-in-reporting-systems-remains-l" target="_blank" rel="noopener">euronews.com</a></li>
+    <li id="s10">Commission Regulation (EU) No 83/2014, flight and duty time limitations (ORO.FTL). <a href="https://eur-lex.europa.eu/eli/reg/2014/83/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s11">14 CFR Part 117, Flight and duty limitations and rest requirements: flightcrew members. <a href="https://www.law.cornell.edu/cfr/text/14/part-117" target="_blank" rel="noopener">law.cornell.edu</a></li>
+    <li id="s12">EASA, "SAF Policy Actions" (ReFuelEU Aviation shares). <a href="https://www.easa.europa.eu/en/domains/environment/eaer/sustainable-aviation-fuels/saf-policy-actions" target="_blank" rel="noopener">easa.europa.eu</a></li>
+    <li id="s13">S&amp;P Global, "UK confirms 10% SAF target for aviation fuels by 2030", April 2024. <a href="https://www.spglobal.com/commodity-insights/en/news-research/latest-news/energy-transition/042524-uk-confirms-10-saf-target-for-aviation-fuels-by-2030" target="_blank" rel="noopener">spglobal.com</a></li>
+    <li id="s14">EASA, "EU Emissions Trading System (EU ETS)" (free allocation phase-out for aviation). <a href="https://www.easa.europa.eu/en/domains/environment/eu-emissions-trading-system" target="_blank" rel="noopener">easa.europa.eu</a></li>
+    <li id="s15">EASA, "ICAO Carbon Offsetting and Reduction Scheme for International Aviation (CORSIA)". <a href="https://www.easa.europa.eu/en/domains/environment/icao-carbon-offsetting-and-reduction-scheme-international-aviation-corsia" target="_blank" rel="noopener">easa.europa.eu</a></li>
+    <li id="s16">IATA, "Fact sheet: IATA Financial Services", December 2026. <a href="https://www.iata.org/en/iata-repository/pressroom/fact-sheets/fact-sheet-iata-financial-services/" target="_blank" rel="noopener">iata.org</a></li>
+    <li id="s17">IATA, "Fact sheet: Distribution with Offers and Orders (NDC)", June 2026. <a href="https://www.iata.org/en/iata-repository/pressroom/fact-sheets/fact-sheet-ndc" target="_blank" rel="noopener">iata.org</a></li>
+    <li id="s18">US Department of Transportation, probe of the four largest US airlines' rewards programmes, 5 September 2024. <a href="https://www.transportation.gov/briefing-room/usdot-seeks-protect-consumers-airline-rewards-probe-four-largest-us-airlines-rewards" target="_blank" rel="noopener">transportation.gov</a></li>
+    <li id="s19">CNBC via NBC New York, "Flights grounded and passengers warned of delays amid global IT outage" (Cirium figures), 19 July 2024. <a href="https://www.nbcnewyork.com/news/business/money-report/flights-grounded-and-passengers-warned-of-delays-amid-unprecedented-it-outage/5612297/" target="_blank" rel="noopener">nbcnewyork.com</a></li>
+    <li id="s20">Al Jazeera, "Cyberattack on European airports caused by ransomware, EU finds", 22 September 2025. <a href="https://www.aljazeera.com/news/2025/9/22/cyberattack-on-european-airports-caused-by-ransomware-eu-finds" target="_blank" rel="noopener">aljazeera.com</a></li>
+    <li id="s21">EASA Community, "Part-IS is now fully applicable", February 2026. <a href="https://www.easa.europa.eu/community/topics/part-now-fully-applicable" target="_blank" rel="noopener">easa.europa.eu</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></p>
+  <p>Figures marked illustrative are examples, not measurements.</p>
+  <p>Oriande Air Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+</footer>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=clamp(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+function el(tag,at,par,txt){const e=document.createElementNS(NS,tag);if(at)for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e;}
+const mqPhone=matchMedia('(max-width: 760px)');
+const mqRM=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- data ---------- */
+const LN={FS:'Full-service',LC:'Low-cost',RG:'Regional',CG:'Cargo',LY:'Loyalty',MR:'Engineering & MRO',GH:'Ground handling',LH:'Lindhavn Air'};
+const LCODES=['FS','LC','RG','CG','LY','MR','GH','LH'];
+const SPH={
+ passenger:{name:'Passenger',cid:'passenger.v6',g:1,owner:'Customer Data Office',holds:'Profiles, bookings and tickets across all carriers, journeys, disruption status, consents.',src:'3 PSS, 2 DCS, web and app'},
+ flight:{name:'Flight',cid:'flight.v9',g:1,owner:'Network and Operations Control',holds:'Schedules, movements, delays and delay codes, slots, tail assignments.',src:'Ops control system, schedule planning, airport feeds'},
+ crew:{name:'Crew',cid:'crew.v5',g:1,owner:'Group Crew Planning',holds:'Qualifications, rosters, duty and rest records, fatigue reports, home bases.',src:'3 rostering systems, crew tracking'},
+ aircraft:{name:'Aircraft',cid:'aircraft.v4',g:1,owner:'Continuing Airworthiness',holds:'Fleet and configuration, tech log, deferred defects, maintenance due.',src:'2 maintenance information systems'},
+ finance:{name:'Finance',cid:'finance.v7',g:1,owner:'Group Finance',holds:'Ledger, revenue accounting, interline billing, loyalty liability, compensation paid.',src:'2 ERPs, revenue accounting'},
+ supplier:{name:'Supplier',cid:'supplier.v3',g:1,owner:'Group Procurement',holds:'Fuel contracts and uplifts, SAF certificates, airport charges, hotels, MRO vendors.',src:'ERP purchasing, fuel management'},
+ offers:{name:'Offers & orders',cid:'offers.v4',line:'FS',owner:'Full-service Revenue Management',holds:'Fares, inventory, offers and orders, reaccommodation rules.',src:'Full-service PSS, NDC gateway'},
+ ancillary:{name:'Ancillaries',cid:'ancillary.v3',line:'LC',owner:'Low-cost Commercial',holds:'Bags, seats, fees and their refund conditions.',src:'Low-cost PSS, web store'},
+ pso:{name:'Route contracts',cid:'pso.v2',line:'RG',owner:'Regional Finance',holds:'Routes flown under government service contracts, subsidy terms, flown data.',src:'Regional PSS, contract register'},
+ awb:{name:'Air waybills',cid:'awb.v5',line:'CG',owner:'Cargo Operations',holds:'Shipments, ULDs, dangerous goods declarations, priorities.',src:'Cargo management system'},
+ points:{name:'Members & points',cid:'points.v6',line:'LY',owner:'Loyalty',holds:'Members, tiers, balances, accrual, redemption, partner earn.',src:'Loyalty platform, co-brand card feed'},
+ parts:{name:'Parts & work orders',cid:'parts.v4',line:'MR',owner:'MRO Logistics',holds:'Stock by base, release tags, shelf life, work packages.',src:'MRO system, pool partners'},
+ turns:{name:'Turns & bags',cid:'turns.v3',line:'GH',owner:'Ground Operations',holds:'Turn events, bag tags and scans, equipment.',src:'Baggage reconciliation, turn apps'}
+};
+// id, short, kind, sphere, owner, users (first = owner line)
+const CAPS=[
+ ['passenger-entitlement','entitlement','rules check','passenger','Customer Care Policy','FS LC RG LH'],
+ ['disruption-notice','notice','lookup','passenger','Customer Care','FS LC RG LH'],
+ ['crew-legality','crew legality','rules check','crew','Group Crew Planning','FS LC RG CG LH'],
+ ['fatigue-report-trend','fatigue trend','monitoring','crew','Safety Office','FS LC RG CG LH'],
+ ['delay-cause-classifier','delay cause','extraction','flight','Operations Control','FS LC RG CG GH LH'],
+ ['tail-swap-impact','tail swap','calculation','flight','Operations Control','FS LC RG'],
+ ['emissions-per-flight','emissions','calculation','flight','Sustainability','FS LC RG CG LH'],
+ ['mel-deferral-clock','MEL clock','monitoring','aircraft','Maintenance Control','FS LC RG MR LH'],
+ ['hotel-allocation','hotels','matching','supplier','Customer Care Operations','FS LC RG'],
+ ['saf-uplift-ledger','SAF ledger','calculation','supplier','Fuel and Sustainability','FS LC RG CG'],
+ ['fuel-invoice-match','fuel invoices','matching','supplier','Procurement, Fuel','FS LC RG CG LH'],
+ ['compensation-accrual','accrual','calculation','finance','Group Finance','FS LC RG LH'],
+ ['interline-prorate-check','prorate','calculation','finance','Revenue Accounting','FS RG CG LH'],
+ ['loyalty-liability','pts liability','calculation','finance','Group Finance','LY'],
+ ['reaccommodation-options','rebooking','matching','offers','Full-service Customer Ops','FS RG LH'],
+ ['fare-audit-precheck','fare audit','rules check','offers','Revenue Integrity','FS RG'],
+ ['ancillary-refund-rule','anc. refund','rules check','ancillary','Low-cost Customer Team','LC FS'],
+ ['pso-subsidy-claim','route subsidy','calculation','pso','Regional Finance','RG LH'],
+ ['dg-acceptance-check','DG check','rules check','awb','Cargo Safety','CG FS'],
+ ['offload-priority','offload','rules check','awb','Cargo Operations','CG FS LC'],
+ ['goodwill-points','goodwill','rules check','points','Loyalty','LY FS LC RG'],
+ ['aog-stock-locator','AOG stock','lookup','parts','MRO Logistics','MR FS LC RG LH'],
+ ['part-release-check','part release','rules check','parts','MRO Quality','MR'],
+ ['short-connection-bag-risk','bag risk','rules check','turns','Ground Operations','GH FS RG']
+].map(a=>({id:a[0],s:a[1],kind:a[2],sph:a[3],owner:a[4],users:a[5].split(' ')}));
+
+const ZONES={
+ ops:{name:'Ops control',sub:'shared',x1:1150,x2:1238,node:[1196,400],desc:'Operations control is a shared function. It reads the Flight sphere and is the decision point in the disruption constellations.'},
+ FS:{name:'Full-service',x1:935,x2:1145,node:[1040,400],sph:'offers',desc:'Long-haul and medium-haul from hubs in Lisbon and Toronto. 142 aircraft (illustrative).'},
+ LC:{name:'Low-cost',x1:725,x2:930,node:[828,400],sph:'ancillary',desc:'14 bases across Europe and North Africa. 171 aircraft (illustrative).'},
+ RG:{name:'Regional',x1:525,x2:720,node:[622,400],sph:'pso',desc:'Feeds both hubs, some routes under government service contracts. 52 aircraft (illustrative).'},
+ CG:{name:'Cargo',x1:338,x2:520,node:[430,400],sph:'awb',desc:'Nine freighters and the belly space of every passenger flight. Hub Lisbon, gateway Dubai.'},
+ LY:{name:'Loyalty',x1:205,x2:333,node:[262,400],sph:'points',desc:'21 million members (illustrative), run as its own business, with a co-brand card issued by Corvalle Bank Group in four countries.'},
+ MR:{name:'Engineering & MRO',node:[808,225],sph:'parts',desc:'Bases in Lisbon, Toronto and Kuala Lumpur. Maintains the group fleet and sells to other airlines.'},
+ GH:{name:'Ground handling',node:[440,512],sph:'turns',desc:'Turns aircraft at nine airports, for Oriande and for other airlines.'}
+};
+
+/* ---------- geometry (base coordinates, nose to the right) ---------- */
+const LE=y=>860-(322-y)/288*260;               // upper wing leading edge x at y
+const TE=y=>y>=215?640-(322-y)/107*55:585-(215-y)/181*45;
+const SECB=[[318,236],[230,150],[144,46]];
+const SECMAP=[['passenger','flight','crew'],['aircraft','finance','supplier']];
+function secPoly(k,side){const[y1,y2]=SECB[k];const f=y=>side?800-y:y;return [[LE(y1),f(y1)],[LE(y2),f(y2)],[TE(y2),f(y2)],[TE(y1),f(y1)]];}
+function secCenter(k,side){const[y1,y2]=SECB[k];const ym=(y1+y2)/2;return [LE(ym)*.42+TE(ym)*.58,side?800-ym:ym];}
+const SECNODE={};SECMAP.forEach((row,side)=>row.forEach((s,k)=>SECNODE[s]=secCenter(k,side)));
+
+const MX={desk:{a:.74,b:0,c:0,d:.74,e:10,f:84,vb:[1120,760]},phone:{a:0,b:-.5,c:.5,d:0,e:10,f:780,vb:[420,1040]}};
+let mode='desk';
+const P=(x,y)=>{const m=MX[mode];return [m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f];};
+const LAY={
+ desk:{forge:[10,10,350,206],exch:[700,8,410,284],slot:(i)=>[700+(i%4)*103,40+Math.floor(i/4)*41,98,36],
+   lind:{tx:800,ty:622,s:.9,lx:932,ly:530,tags:(i)=>[932,604+i*26,178,22]},
+   q:[10,10,350,96],
+   chips:{fsE:[700,16,410,52],fsU:[700,78,410,52],lc:[700,140,410,52],rg:[10,116,350,52],lh:[662,452,262,52]},
+   bl:[10,560,330,128],ops:[1062,352,'middle'],mrl:[607,214],mrp:[607,596],ghl:[332,505],ghp:[332,528],
+   week:[932,734]},
+ phone:{forge:[8,8,404,140],exch:[8,716,404,148],slot:(i)=>[14+(i%6)*66,744+Math.floor(i/6)*29,62,25],
+   lind:{tx:140,ty:955,s:.55,lx:232,ly:900,tags:(i)=>[232,930+i*24,178,20]},
+   q:[8,8,404,140],
+   chips:{fsE:[8,206,150,62],fsU:[8,276,150,62],lc:[262,206,150,62],rg:[262,276,150,62],lh:[232,930,178,62]},
+   bl:[8,594,98,118],ops:[248,182,'start'],mrl:[88,376],mrp:[333,376],ghl:[262,560],ghp:[262,580],
+   week:[232,1034]}
+};
+
+/* ---------- build the cutaway ---------- */
+const svg=$('#cut');
+let R={};
+function rect(par,x,y,w,h,cls,rx){return el('rect',{x,y,width:w,height:h,rx:rx||0,class:cls||''},par);}
+function txt(par,x,y,s,cls,anchor,rot){const a={x,y,class:cls||''};if(anchor)a['text-anchor']=anchor;if(rot)a.transform=`rotate(${rot} ${x} ${y})`;return el('text',a,par,s);}
+function wrapLines(par,x,y,lines,cls,lh,anchor){const t=el('text',{x,y,class:cls,'text-anchor':anchor||'start'},par);lines.forEach((l,i)=>el('tspan',{x,dy:i?lh:0},t,l));return t;}
+const rot=()=>mode==='phone'?-90:0;
+
+function build(){
+ mode=mqPhone.matches?'phone':'desk';
+ const m=MX[mode],L=LAY[mode],ph=mode==='phone';
+ svg.setAttribute('viewBox',`0 0 ${m.vb[0]} ${m.vb[1]}`);
+ while(svg.firstChild)svg.removeChild(svg.firstChild);
+ R={zones:{},secs:{},chips:{},slots:[],plates:{},tags:[],inst:[]};
+ el('title',{id:'cutT'},svg,'Top-down cutaway of one aircraft standing for the Oriande Air Group: cabins are the three carriers, the hold is cargo, the tail is loyalty, the engines are engineering, the stand vehicles are ground handling, and the wing bays are the group data spheres. The animation steps through eight beats.');
+ const air=el('g',{class:'air',transform:`matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`},svg);
+ // stabilisers
+ [[0],[1]].forEach(([s])=>{const f=y=>s?800-y:y;el('polygon',{class:'wing',points:[[330,f(344)],[226,f(196)],[198,f(196)],[250,f(360)]].map(p=>p.join(',')).join(' ')},air);});
+ // wings + sections
+ [0,1].forEach(side=>{const f=y=>side?800-y:y;
+   el('polygon',{class:'wing',points:[[860,f(322)],[600,f(34)],[540,f(34)],[585,f(215)],[640,f(322)]].map(p=>p.join(',')).join(' ')},air);
+   SECMAP[side].forEach((s,k)=>{const poly=el('polygon',{class:'secf',points:secPoly(k,side).map(p=>p.join(',')).join(' ')},air);R.secs[s]={poly};});
+   // engine
+   const ny=side?800-225:225;
+   el('rect',{x:735,y:ny-23,width:145,height:46,rx:16,class:'nac'},air);
+   el('line',{x1:870,y1:ny-18,x2:870,y2:ny+18,class:'blk'},air);
+   R['eng'+side]=el('rect',{x:735,y:ny-23,width:145,height:46,rx:16,class:'zf'},air);
+ });
+ // fuselage
+ el('path',{class:'hull',d:'M1250,400 C1250,358 1214,322 1150,322 L340,322 C282,322 205,368 150,392 L150,408 C205,432 282,478 340,478 L1150,478 C1214,478 1250,442 1250,400 Z'},air);
+ // zone fills
+ ['FS','LC','RG','CG'].forEach(z=>{const Z=ZONES[z];R.zones[z]={fill:rect(air,Z.x1,330,Z.x2-Z.x1,140,'zf',6)};});
+ R.zones.LY={fill:el('path',{class:'zf',d:'M333,330 C285,330 225,368 205,382 L205,418 C225,432 285,470 333,470 Z'},air)};
+ R.zones.ops={fill:el('path',{class:'zf',d:'M1150,330 C1205,330 1238,360 1240,400 C1238,440 1205,470 1150,470 Z'},air)};
+ // seats
+ const sg=el('g',{},air);
+ for(let x=948;x<1132;x+=31){[343,370,430,457].forEach(y=>rect(sg,x,y-10,20,20,'seat2',4));}
+ for(let x=736;x<922;x+=14){[340,353,366,434,447,460].forEach(y=>rect(sg,x,y-5,9,10,'seat',2));}
+ for(let x=536;x<712;x+=17){[346,362,438,454].forEach(y=>rect(sg,x,y-6,11,12,'seat',2));}
+ for(let x=350;x<512;x+=32){rect(sg,x,340,26,48,'seat2',3);rect(sg,x,412,26,48,'seat2',3);}
+ [378,422].forEach(y=>rect(sg,1182,y-8,16,16,'seat2',3));
+ [[935],[725],[525],[338],[1150]].forEach(([x])=>el('line',{x1:x,y1:326,x2:x,y2:474,class:'blk'},air));
+ el('line',{x1:525,y1:400,x2:1145,y2:400,class:'blk'},air);
+ // fin
+ el('polygon',{class:'hull',points:'332,396 165,398 165,402 332,404'},air);
+ // ground support equipment
+ R.zones.GH={fill:el('g',{},air)};
+ const gse=R.zones.GH.fill;
+ el('line',{x1:1250,y1:400,x2:1274,y2:400,class:'blk',style:'opacity:1;stroke-dasharray:none'},air);
+ el('rect',{x:1274,y:382,width:56,height:36,rx:6,class:'gse'},air);
+ el('rect',{x:1096,y:486,width:56,height:34,rx:4,class:'gse'},air);
+ el('polygon',{class:'gse',points:'404,478 418,478 474,540 460,540'},air);
+ el('rect',{x:452,y:540,width:30,height:16,rx:3,class:'gse'},air);
+ const ghf=el('rect',{x:396,y:474,width:92,height:86,rx:8,class:'zf'},air);R.zones.GH.fill=ghf;
+ R.zones.MR={fill:null};
+ // hit areas
+ const hits=el('g',{},air);
+ const addHit=(node,kind,key,label)=>{node.setAttribute('class','hit');node.setAttribute('tabindex','0');node.setAttribute('role','button');node.setAttribute('aria-label',label);node.addEventListener('click',()=>inspect(kind,key));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(kind,key);}});};
+ ['FS','LC','RG','CG'].forEach(z=>{const Z=ZONES[z];addHit(rect(hits,Z.x1+2,326,Z.x2-Z.x1-4,148,'',6),'zone',z,'Inspect '+Z.name);});
+ addHit(el('path',{d:'M333,326 C285,326 222,366 200,380 L200,420 C222,434 285,474 333,474 Z'},hits),'zone','LY','Inspect Loyalty');
+ addHit(el('path',{d:'M1152,326 C1207,326 1242,358 1244,400 C1242,442 1207,474 1152,474 Z'},hits),'zone','ops','Inspect operations control');
+ [225,575].forEach((ny,i)=>addHit(rect(hits,732,ny-26,151,52,'',16),'zone','MR','Inspect Engineering and MRO'));
+ addHit(rect(hits,394,472,96,90,'',8),'zone','GH','Inspect Ground handling');
+ SECMAP.forEach((row,side)=>row.forEach((s,k)=>addHit(el('polygon',{points:secPoly(k,side).map(p=>p.join(',')).join(' ')},hits),'sph',s,'Inspect '+SPH[s].name+' sphere')));
+
+ /* ---- labels in screen space ---- */
+ const lab=el('g',{},svg);R.lab=lab;
+ const r=rot();
+ // zone labels
+ ['FS','LC','RG','CG'].forEach(z=>{const Z=ZONES[z],cx=(Z.x1+Z.x2)/2;const[a,b]=P(cx,ph?362:353);txt(lab,a,b+(ph?0:5),Z.name,'zl halo','middle',r);
+   const[c,d]=P(cx,ph?436:450);R.plates[z]=plate(lab,c,d,SPH[Z.sph].cid,r);});
+ {const[a,b]=P(266,ph?372:386);txt(lab,a,b+(ph?0:5),'Loyalty','zl halo','middle',r);const[c,d]=P(266,ph?430:418);R.plates.LY=plate(lab,c,d,'points.v6',r);}
+ {const[x,y,an]=L.ops;txt(lab,x,y,'Ops control','zl halo',an);txt(lab,x,y+16,'shared function','zs halo',an);}
+ {const[x,y]=L.mrl;txt(lab,x,y,ph?'MRO':'Engineering & MRO','zl halo','middle',ph?-90:0);const[c,d]=L.mrp;R.plates.MR=plate(lab,c,d,'parts.v4',ph?-90:0);}
+ {const[x,y]=L.ghl;txt(lab,x,y,'Ground handling','zl halo',ph?'start':'middle');const[c,d]=L.ghp;R.plates.GH=plate(lab,c,d,'turns.v3',0,ph?'start':'middle');}
+ // section labels
+ SECMAP.forEach((row,side)=>row.forEach((s,k)=>{const[cx,cy]=secCenter(k,side);const[a,b]=P(cx,cy);const g=el('g',{},lab);
+   if(ph){txt(g,a-6,b,SPH[s].name,'secl halo','middle',-90);txt(g,a+9,b,SPH[s].cid,'secc halo','middle',-90);}
+   else{txt(g,a,b-3,SPH[s].name,'secl halo','middle');txt(g,a,b+13,SPH[s].cid,'secc halo','middle');}
+   R.secs[s].lab=g;}));
+ // bus lines from wing root to line plates (beat 2)
+ R.bus=el('g',{style:'opacity:0'},svg);
+ const root=P(760,400);
+ ['FS','LC','RG','CG','LY'].forEach(z=>{const[a,b]=P(ZONES[z].node[0],400);el('line',{x1:root[0],y1:root[1],x2:a,y2:b,stroke:'var(--sph)','stroke-width':2,'stroke-dasharray':'2 4'},R.bus);});
+ el('circle',{cx:root[0],cy:root[1],r:5,fill:'var(--sph)'},R.bus);
+
+ /* ---- Lindhavn turboprop ---- */
+ const LI=L.lind;
+ const lg=el('g',{transform:`translate(${LI.tx} ${LI.ty}) scale(${LI.s})`,class:'air'},svg);
+ el('polygon',{class:'wing',points:'-118,-6 -146,-48 -134,-48 -110,-6'},lg);
+ el('polygon',{class:'wing',points:'-118,6 -146,48 -134,48 -110,6'},lg);
+ el('polygon',{class:'wing',points:'54,-16 46,-122 24,-122 14,-16'},lg);
+ el('polygon',{class:'wing',points:'54,16 46,122 24,122 14,16'},lg);
+ [-50,50].forEach(y=>{el('rect',{x:22,y:y-8,width:52,height:16,rx:6,class:'nac'},lg);el('line',{x1:78,y1:y-26,x2:78,y2:y+26,stroke:'var(--hull-line)','stroke-width':2.2},lg);});
+ el('path',{class:'hull',d:'M132,0 C132,-12 120,-19 100,-19 L-96,-19 C-120,-19 -140,-6 -152,-2 L-152,2 C-140,6 -120,19 -96,19 L100,19 C120,19 132,12 132,0Z'},lg);
+ for(let x=-80;x<92;x+=14){[-11,-3,5].forEach(y=>rect(lg,x,y-1,9,7,'seat',2));}
+ R.lindFill=el('path',{class:'zf',d:'M132,0 C132,-12 120,-19 100,-19 L-96,-19 C-120,-19 -140,-6 -152,-2 L-152,2 C-140,6 -120,19 -96,19 L100,19 C120,19 132,12 132,0Z'},lg);
+ const lh=el('rect',{x:-160,y:-126,width:300,height:252,class:'hit',tabindex:0,role:'button','aria-label':'Inspect Lindhavn Air'},lg);
+ lh.addEventListener('click',()=>inspect('zone','LH'));lh.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect('zone','LH');}});
+ R.lindLab=el('g',{},svg);
+ txt(R.lindLab,LI.lx,LI.ly,'Lindhavn Air','zl halo');
+ txt(R.lindLab,LI.lx,LI.ly+18,ph?'acquired 2026':'Acquired 2026','zs');
+ if(!ph){txt(R.lindLab,LI.lx,LI.ly+34,'34 turboprops','zs');txt(R.lindLab,LI.lx,LI.ly+50,'Norway and Sweden','zs');}
+ R.tagG=el('g',{},svg);
+ [['own PSS','passenger'],['own rostering','crew'],['own MRO system','aircraft'],['own ops system','flight']].forEach((t,i)=>{const[x,y,w,h]=LI.tags(i);const g=el('g',{class:'lhtag'},R.tagG);rect(g,x,y,w,h,'',4);const tx=txt(g,x+8,y+h/2+4,t[0]);R.tags.push({g,tx,base:t[0],sph:t[1],x,y,w,h});});
+ R.week=txt(svg,L.week[0],L.week[1],'','rlab halo');
+
+ /* ---- question, chips, backlog (beat 1) ---- */
+ R.q=el('g',{},svg);
+ {const[x,y,w,h]=L.q;rect(R.q,x,y,w,h,'box',8);
+  if(ph){txt(R.q,x+14,y+28,'OR 512 Lisbon to Toronto','t-h');txt(R.q,x+14,y+50,'Cancelled: technical fault · 268 passengers','t-b');txt(R.q,x+14,y+80,'What is each passenger owed?','t-h t-amb');txt(R.q,x+14,y+104,'Five parts of the group, five answers.','t-b');txt(R.q,x+14,y+126,'Figures illustrative','t-m');}
+  else{txt(R.q,x+16,y+30,'OR 512 Lisbon to Toronto · cancelled','t-h');txt(R.q,x+16,y+52,'Technical fault · 268 passengers','t-b');txt(R.q,x+16,y+80,'What is each passenger owed?','t-h t-amb');}}
+ const CH=[
+  ['fsE','Full-service, Lisbon desk','€600, paid only when claimed',ZONES.FS.node,'Full-service EU'],
+  ['fsU','Full-service, US routes','Refund only if the passenger asks',[1090,400],'Full-service US'],
+  ['lc','Low-cost','Voucher offered first',ZONES.LC.node],
+  ['rg','Regional','Manual review, 9 days',ZONES.RG.node],
+  ['lh','Lindhavn Air','Its own rules, in its own PSS',null]
+ ];
+ R.chipG=el('g',{},svg);
+ CH.forEach(c=>{const[x,y,w,h]=L.chips[c[0]];const g=el('g',{},R.chipG);
+   if(c[3]&&!(ph&&c[0]==='lh')){const[nx,ny]=P(c[3][0],c[3][1]);const sx=(x+w/2>nx)?x:x+w;const sy=y+h/2;el('path',{class:'lead-l',d:`M${sx},${sy} L${nx},${ny}`},g);el('circle',{cx:nx,cy:ny,r:4,fill:'var(--amb)'},g);}
+   else if(c[0]==='lh'&&!ph){el('path',{class:'lead-l',d:`M${x+w/2},${y+h} L${LI.tx-30},${LI.ty-24}`},g);}
+   rect(g,x,y,w,h,'box-a',7);
+   if(ph){wrapLines(g,x+9,y+20,[c[4]||c[1]],'t-m t-amb',14);wrapLines(g,x+9,y+40,splitTo(c[2],19),'t-b',15);}
+   else{txt(g,x+12,y+21,c[1].toUpperCase(),'t-m t-amb');txt(g,x+12,y+42,c[2],'t-h');}
+   if(c[0]==='fsU'&&!ph){txt(g,x+w-12,y+21,'rule changed Oct 2024','t-m t-red','end');}
+   R.chips[c[0]]=g;});
+ R.bl=el('g',{},svg);
+ {const[x,y,w,h]=L.bl;rect(R.bl,x,y,w,h,'box-a',8);
+  if(ph){txt(R.bl,x+10,y+40,'63','t-h t-amb').setAttribute('style','font-size:34px');wrapLines(R.bl,x+10,y+62,['change','tickets on','disruption','rules'],'t-m',13);}
+  else{const n=txt(R.bl,x+16,y+58,'63','t-h t-amb');n.setAttribute('style','font-size:52px');wrapLines(R.bl,x+92,y+34,['open change tickets on','disruption rules, in five','backlogs. One distance table,','coded five times.'],'t-b',18);txt(R.bl,x+16,y+h-12,'illustrative','t-m');}}
+ // run counter (beat 4+)
+ R.cnt=el('g',{},svg);
+ {const[x,y,w,h]=L.bl;rect(R.cnt,x,y,w,h,'box',8);
+  if(ph){txt(R.cnt,x+10,y+22,'calls today','t-m');R.cntN=txt(R.cnt,x+10,y+44,'0','t-h t-grn');txt(R.cnt,x+10,y+72,'model calls','t-m');txt(R.cnt,x+10,y+100,'0','t-h t-grn').setAttribute('style','font-size:26px');}
+  else{txt(R.cnt,x+16,y+26,'CAPSULE CALLS TODAY','t-m');R.cntN=txt(R.cnt,x+16,y+58,'0','t-h t-grn');R.cntN.setAttribute('style','font-size:30px');txt(R.cnt,x+16,y+86,'MODEL CALLS AT RUN TIME','t-m');txt(R.cnt,x+16,y+116,'0','t-h t-grn').setAttribute('style','font-size:30px');txt(R.cnt,x+w-14,y+116,'illustrative','t-m','end');}}
+
+ /* ---- the Forge ---- */
+ R.forge=el('g',{},svg);
+ {const[x,y,w,h]=L.forge;rect(R.forge,x,y,w,h,'forge',10);
+  txt(R.forge,x+14,y+26,'THE FORGE','t-h t-cyn');txt(R.forge,x+(ph?112:14),y+(ph?26:46),'the only place a model runs','t-m');
+  const ly=y+(ph?52:76);R.lamps=[];
+  ['request','code','tests','owner'].forEach((s,i)=>{const lx=x+14+i*(ph?98:84);const c=el('circle',{cx:lx+6,cy:ly,r:6,class:'lamp'},R.forge);txt(R.forge,lx+17,ly+4,s,'t-m');R.lamps.push(c);});
+  const by=y+(ph?70:98),bw=w-28;R.lruR=rect(R.forge,x+14,by,bw,ph?40:48,'lru',6);
+  R.lruT=txt(R.forge,x+26,by+(ph?25:29),'passenger-entitlement','t-h');R.lruT.setAttribute('style','font-family:var(--f-mono);font-size:14px;font-weight:600');
+  R.lruS=txt(R.forge,x+bw+2,by+(ph?25:29),'v1.0.0','t-m','end');
+  rect(R.forge,x+14,by+(ph?46:56),bw,5,'box',2);R.prog=rect(R.forge,x+14,by+(ph?46:56),0,5,'prog',2);R.progW=bw;
+  R.fst=txt(R.forge,x+14,y+h-(ph?10:16),'','t-m');
+  R.forgeAnchor=[x+14+bw/2,by+(ph?20:24)];}
+ R.req=el('circle',{r:7,class:'dot',style:'opacity:0'},svg);
+ R.readL=el('path',{fill:'none',stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'6 5',style:'opacity:0'},svg);
+
+ /* ---- the Exchange ---- */
+ R.ex=el('g',{},svg);
+ {const[x,y,w,h]=L.exch;rect(R.ex,x,y,w,h,'box',10);txt(R.ex,x+12,y+(ph?20:24),'CAPSULE EXCHANGE','t-h');R.exN=txt(R.ex,x+w-12,y+(ph?20:24),'','t-m','end');
+  CAPS.forEach((c,i)=>{const[sx,sy,sw,sh]=L.slot(i);const r2=rect(R.ex,sx,sy,sw,sh,'slot',4);r2.setAttribute('tabindex','0');r2.setAttribute('role','button');r2.setAttribute('aria-label','Inspect capsule '+c.id);
+    r2.addEventListener('click',()=>inspect('cap',i));r2.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect('cap',i);}});
+    if(!ph)txt(R.ex,sx+8,sy+sh/2+4,c.s,'slt');
+    R.slots.push({r:r2,c:[sx+sw/2,sy+sh/2]});});}
+
+ /* ---- tokens for reuse ---- */
+ R.instG=el('g',{},svg);
+ const INST=[['FS',[985,400],'EU261 · UK261'],['FS',[1105,400],'US_DOT · APPR'],['LC',[828,400],'EU261 · UK261'],['RG',[622,400],'EU261']];
+ INST.forEach((d,i)=>{const[nx,ny]=P(d[1][0],d[1][1]);const g=el('g',{style:'opacity:0'},R.instG);const tk=rect(g,-15,-9,30,18,'tok',4);let tg;
+   if(ph){const side=[0,0,1,1][i];const[x,y,w,h]=L.chips[['fsE','fsU','lc','rg'][i]];tg=el('g',{},R.instG);rect(tg,x,y,w,h,'box',7);txt(tg,x+9,y+22,'entitlement','t-m t-grn');txt(tg,x+9,y+44,d[2],'ptag');el('path',{d:`M${side?x:x+w},${y+h/2} L${nx},${ny}`,stroke:'var(--grn)','stroke-width':1.2,'stroke-dasharray':'3 3',fill:'none'},tg);}
+   else{tg=txt(R.instG,nx,ny+(i===1?24:-16),d[2],'ptag halo','middle');}
+   tg.style.opacity=0;R.inst.push({g,tg,to:[nx,ny]});});
+ R.fly=rect(svg,-15,-9,30,18,'tok b',4);R.fly.style.opacity=0;
+ R.lhTok=[];for(let i=0;i<6;i++){const t=rect(svg,-11,-7,22,14,'tok',3);t.style.opacity=0;R.lhTok.push(t);}
+
+ /* ---- constellation routes ---- */
+ R.routes=CONS.map(c=>{const g=el('g',{style:'opacity:0'},svg);const pts=c.nodes.map(n=>P(n.p[0],n.p[1]));
+   const path=el('polyline',{class:'route',points:pts.map(p=>p.join(',')).join(' ')},g);let len=0;const cum=[0];for(let i=1;i<pts.length;i++){len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);cum.push(len);}
+   path.setAttribute('stroke-dasharray',len+' '+len);
+   const nodes=c.nodes.map((n,i)=>{const[x,y]=pts[i];const ng=el('g',{class:'rnode',style:'opacity:0'},g);
+     if(n.d){el('rect',{x:x-9,y:y-9,width:18,height:18,class:'dia',transform:`rotate(45 ${x} ${y})`},ng);}
+     else{el('circle',{cx:x,cy:y,r:10},ng);txt(ng,x,y+4,String(n.n),'','middle');}
+     if(!ph&&n.l){const o=n.o||[14,-12];txt(ng,x+o[0],y+o[1],n.l,'rlab halo',o[2]||'start');}
+     return ng;});
+   return {g,path,len,cum,nodes,pts};});
+ R.mapL=el('g',{style:'opacity:0'},svg);
+ R.tags.forEach(tg=>{const[nx,ny]=P(...SECNODE[tg.sph]);const p=el('path',{class:'map-l',d:`M${tg.x},${tg.y+tg.h/2} C${tg.x-140},${tg.y-60} ${nx+60},${ny+60} ${nx},${ny}`},R.mapL);const L2=p.getTotalLength?0:0;tg.line=p;});
+ render();
+}
+function plate(par,x,y,s,r,anchor){const g=el('g',{class:'plate',style:'opacity:0'},par);const w=s.length*7.6+14,h=19;let x0=anchor==='start'?x:x-w/2;
+ const gg=el('g',{transform:r?`rotate(${r} ${x} ${y})`:''},g);rect(gg,anchor==='start'?x:x-w/2,y-h/2,w,h,'',4);txt(gg,anchor==='start'?x+7:x,y+4.5,s,'',anchor==='start'?'start':'middle');return g;}
+function splitTo(s,n){const w=s.split(' ');const out=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>n){out.push(cur.trim());cur=x;}else cur+=' '+x;});if(cur.trim())out.push(cur.trim());return out;}
+
+/* ---------- constellations ---------- */
+const CONS=[
+ {nodes:[
+  {n:1,p:SECNODE.flight,l:'delay cause',o:[14,-12]},
+  {n:2,p:SECNODE.crew,l:'crew legality',o:[14,-12]},
+  {n:3,p:SECNODE.passenger,l:'entitlement',o:[-14,-14,'end']},
+  {n:4,p:[SECNODE.passenger[0]+70,SECNODE.passenger[1]+40],l:'notice',o:[14,4]},
+  {n:5,p:[1040,400],l:'rebooking',o:[0,-18,'middle']},
+  {n:6,p:SECNODE.supplier,l:'hotels',o:[14,16]},
+  {n:7,p:[262,400],l:'goodwill',o:[0,-18,'middle']},
+  {n:8,p:SECNODE.finance,l:'accrual',o:[14,16]},
+  {d:1,p:[1196,400],l:'duty manager',o:[0,30,'middle']}]},
+ {nodes:[
+  {n:1,p:SECNODE.aircraft,l:'MEL clock',o:[-14,16,'end']},
+  {n:2,p:[808,225],l:'AOG stock',o:[0,-18,'middle']},
+  {n:3,p:[808,575],l:'part release',o:[14,22]},
+  {n:4,p:[430,400],l:'offload: part flies as cargo',o:[0,-18,'middle']},
+  {n:5,p:SECNODE.flight,l:'tail swap',o:[14,-12]},
+  {n:6,p:SECNODE.crew,l:'crew legality',o:[14,-12]},
+  {n:7,p:SECNODE.passenger,l:'entitlement',o:[-14,-14,'end']},
+  {d:1,p:[1196,400],l:'maintenance control',o:[0,30,'middle']}]},
+ {nodes:[]}
+];
+
+/* ---------- beats and the MFD ---------- */
+const BEATS=[
+ {tag:'Today',dur:13000,title:'One cancellation, five answers',text:'OR 512 Lisbon to Toronto is cancelled for a technical fault. Ask each part of the group what a passenger is owed and five systems give five answers. Every change to those rules becomes a ticket in a different backlog.',
+  ro:`<span class="k">What is a passenger owed? · illustrative</span>
+  <div class="row" data-at=".08"><span class="l">FULL-SERVICE · LISBON</span><span class="d"></span><span class="r amb">€600 when claimed</span></div>
+  <div class="row" data-at=".18"><span class="l">FULL-SERVICE · US</span><span class="d"></span><span class="r red">refund if asked</span></div>
+  <div class="row" data-at=".28"><span class="l">LOW-COST</span><span class="d"></span><span class="r amb">voucher first</span></div>
+  <div class="row" data-at=".38"><span class="l">REGIONAL</span><span class="d"></span><span class="r amb">manual, 9 days</span></div>
+  <div class="row" data-at=".48"><span class="l">LINDHAVN AIR</span><span class="d"></span><span class="r amb">own rules, own PSS</span></div>
+  <span class="k">Change backlog</span><div data-at=".6"><span class="big" style="color:var(--mfd-amb)">63</span> <span class="mut">open tickets on disruption rules, across 5 systems</span></div>`},
+ {tag:'Spheres',dur:12000,title:'The group\'s data, bay by bay',text:'Six group spheres sit in the wings because every line flies on them. Each business line keeps its own sphere in its cabin, hold, tail, engines or stand. Every sphere is reached through a versioned contract. The PSS, rostering and maintenance systems stay where they are.',
+  ro:`<span class="k">Group spheres · wings</span>
+  <div class="row" data-at=".08"><span class="l sph">passenger.v6</span><span class="d"></span><span class="r">Passenger</span></div>
+  <div class="row" data-at=".14"><span class="l sph">flight.v9</span><span class="d"></span><span class="r">Flight</span></div>
+  <div class="row" data-at=".2"><span class="l sph">crew.v5</span><span class="d"></span><span class="r">Crew</span></div>
+  <div class="row" data-at=".26"><span class="l sph">aircraft.v4</span><span class="d"></span><span class="r">Aircraft</span></div>
+  <div class="row" data-at=".32"><span class="l sph">finance.v7</span><span class="d"></span><span class="r">Finance</span></div>
+  <div class="row" data-at=".38"><span class="l sph">supplier.v3</span><span class="d"></span><span class="r">Supplier</span></div>
+  <span class="k">Business-line spheres</span>
+  <div data-at=".55" class="sph">offers.v4 · ancillary.v3 · pso.v2 · awb.v5 · points.v6 · parts.v4 · turns.v3</div>
+  <span class="k">Source systems · unchanged</span><div data-at=".7" class="mut">3 PSS · 2 DCS · 3 rostering · 2 maintenance · cargo · loyalty · revenue accounting · 2 ERPs</div>`},
+ {tag:'The Forge',dur:15000,title:'One request becomes a capsule',text:'Customer Care Policy at the full-service carrier asks in plain English. The Forge reads the Passenger contract, writes the program and its tests, runs them in a sandbox and checks data access. A named owner approves.',
+  ro:`<span class="k">Request · Customer Care Policy, full-service</span>
+  <div class="q" data-at=".02">"When a flight is cancelled or arrives three or more hours late, tell me what each passenger is owed and under which rule: EU261, UK261 or the US refund rule. Show the amount and the rule."</div>
+  <span class="k">Contract read</span><div data-at=".2" class="sph">passenger.v6 · journey, disruption, distance, payment</div>
+  <span class="k">Generated code · excerpt</span>
+<pre data-at=".32"><span class="cyn">def</span> owed(j):
+  regime = regime_for(j)  <span class="mut"># EU261|UK261|US_DOT|APPR</span>
+  <span class="cyn">if</span> regime == "US_DOT":
+    <span class="cyn">return</span> refund(j.fare, by=deadline(j.paid_by))
+  <span class="cyn">if</span> j.cause <span class="cyn">in</span> policy.EXTRAORDINARY:
+    <span class="cyn">return</span> care_only(regime)
+  amount = TABLE[regime][band(j.km)]
+  <span class="cyn">if</span> rerouted_within(j): amount *= 0.5
+  <span class="cyn">return</span> Entitlement(amount, cite(regime))</pre>
+  <span class="k">Tests in sandbox</span>
+  <div class="row" data-at=".55"><span class="l">golden</span><span class="d"></span><span class="r grn"><span data-cnt="52" data-a=".55" data-b=".68">0</span>/52</span></div>
+  <div class="row" data-at=".6"><span class="l">edge cases</span><span class="d"></span><span class="r grn"><span data-cnt="21" data-a=".6" data-b=".72">0</span>/21</span></div>
+  <div class="row" data-at=".65"><span class="l">permission</span><span class="d"></span><span class="r grn"><span data-cnt="6" data-a=".65" data-b=".74">0</span>/6</span></div>
+  <span class="k">Release</span><div data-at=".8"><span class="grn">APPROVED</span> · Head of Customer Care Policy · v1.0.0 · llm_calls: none · p95 9 ms</div>`},
+ {tag:'Exchange',dur:13000,title:'Installed across the group, not copied',text:'The low-cost carrier, the regional airline and the US and Canada routes install the same capsule, each with its own regime as a parameter. One fix reaches every install. The rest of the catalogue fills the same way.',
+  ro:`<span class="k">Installs of passenger-entitlement</span>
+  <div class="row" data-at=".1"><span class="l">FULL-SERVICE · EUROPE</span><span class="d"></span><span class="r grn">EU261 · UK261</span></div>
+  <div class="row" data-at=".2"><span class="l">FULL-SERVICE · N. AMERICA</span><span class="d"></span><span class="r grn">US_DOT · APPR</span></div>
+  <div class="row" data-at=".3"><span class="l">LOW-COST</span><span class="d"></span><span class="r grn">EU261 · UK261</span></div>
+  <div class="row" data-at=".4"><span class="l">REGIONAL</span><span class="d"></span><span class="r grn">EU261</span></div>
+  <span class="k">When the revised EU rules apply</span><div data-at=".55">A dated parameter set. The Forge regenerates one capsule and reruns 79 tests; every install moves together.</div>
+  <span class="k">Exchange</span><div data-at=".75"><span class="big"><span data-cnt="24" data-a=".35" data-b=".9">1</span></span> <span class="mut">listed in the Exchange · 0 copies</span></div>`},
+ {tag:'Cancellation',dur:15000,title:'Constellation 1: a cancelled flight',text:'Eight capsules across seven spheres and four business lines, composed once by the Forge. Each run is plain code. The duty manager decides what policy does not cover.',
+  ro:`<span class="k">OR 512 LIS–YYZ · cancelled · 268 passengers</span>
+  <div class="row" data-at=".08"><span class="l">1 delay cause</span><span class="d"></span><span class="r">technical, in control</span></div>
+  <div class="row" data-at=".18"><span class="l">2 crew legality</span><span class="d"></span><span class="r">2 of 11 need rest</span></div>
+  <div class="row" data-at=".28"><span class="l">3 entitlement</span><span class="d"></span><span class="r">231 × €600 · 37 × €300</span></div>
+  <div class="row" data-at=".38"><span class="l">4 notice</span><span class="d"></span><span class="r">268 sent with rights</span></div>
+  <div class="row" data-at=".48"><span class="l">5 rebooking</span><span class="d"></span><span class="r">241 on 09:40 + partners</span></div>
+  <div class="row" data-at=".58"><span class="l">6 hotels</span><span class="d"></span><span class="r">143 rooms · 3 hotels</span></div>
+  <div class="row" data-at=".68"><span class="l">7 goodwill</span><span class="d"></span><span class="r">58 members</span></div>
+  <div class="row" data-at=".78"><span class="l">8 accrual</span><span class="d"></span><span class="r">€149,700 booked</span></div>
+  <div class="row" data-at=".9"><span class="l mag">◆ duty manager</span><span class="d"></span><span class="r mag">approves goodwill over policy</span></div>
+  <div data-at=".95" class="mut">Whole run: 1.4 s, zero model calls. Figures illustrative.</div>`},
+ {tag:'AOG',dur:14000,title:'Constellation 2: aircraft on ground',text:'A low-cost A320neo is stuck in Marrakech with a fault that cannot be deferred. Engineering, cargo, operations and crew answer in one pass, and the part flies in the hold of a full-service flight.',
+  ro:`<span class="k">Low-cost A320neo · Marrakech · AOG</span>
+  <div class="row" data-at=".08"><span class="l">1 MEL clock</span><span class="d"></span><span class="r">not deferrable</span></div>
+  <div class="row" data-at=".2"><span class="l">2 AOG stock</span><span class="d"></span><span class="r">Lisbon 1 · Toronto 2</span></div>
+  <div class="row" data-at=".32"><span class="l">3 part release</span><span class="d"></span><span class="r">tag valid · shelf life ok</span></div>
+  <div class="row" data-at=".44"><span class="l">4 offload</span><span class="d"></span><span class="r">on OR 1402 · 2 shipments moved</span></div>
+  <div class="row" data-at=".56"><span class="l">5 tail swap</span><span class="d"></span><span class="r">3 flights affected, not 7</span></div>
+  <div class="row" data-at=".68"><span class="l">6 crew legality</span><span class="d"></span><span class="r">all crews legal</span></div>
+  <div class="row" data-at=".8"><span class="l">7 entitlement</span><span class="d"></span><span class="r">412 passengers checked</span></div>
+  <div class="row" data-at=".9"><span class="l mag">◆ maintenance control</span><span class="d"></span><span class="r mag">approves swap</span></div>
+  <div data-at=".95" class="mut">A certifying engineer releases the aircraft. Figures illustrative.</div>`},
+ {tag:'Lindhavn',dur:14000,title:'Constellation 3: onboarding Lindhavn Air',text:'The acquired carrier\'s systems get contracts. Existing capsules are tested on its data and installed, while its own systems keep running.',
+  ro:`<span class="k">Acquired 2026 · 34 turboprops · Norway and Sweden</span>
+  <div class="row" data-at=".05"><span class="l">WEEKS 1–2</span><span class="d"></span><span class="r sph">contracts mapped</span></div>
+  <div data-at=".1" class="mut" style="padding-left:12px">PSS → passenger.v6 · rostering → crew.v5 · maintenance → aircraft.v4 · ops → flight.v9</div>
+  <div class="row" data-at=".32"><span class="l">WEEK 3</span><span class="d"></span><span class="r">tests rerun · 4 gaps found</span></div>
+  <div class="row" data-at=".45"><span class="l mag">◆ WEEK 4</span><span class="d"></span><span class="r mag">owners sign mappings</span></div>
+  <div class="row" data-at=".58"><span class="l">WEEKS 5–6</span><span class="d"></span><span class="r grn">13 capsules live</span></div>
+  <div data-at=".72" class="mut" style="padding-left:12px">entitlement · notice · crew legality · fatigue trend · delay cause · MEL clock · AOG stock · fuel invoices · prorate · route subsidy · rebooking · accrual · emissions</div>
+  <div data-at=".9" class="mut">Replatforming can wait for its own business case. Figures illustrative.</div>`},
+ {tag:'Outcome',dur:12000,title:'The outcome across the group',text:'One year in, on illustrative figures. Routine answers are code with owners and tests. Models stay where language or judgement is the work.',
+  ro:`<div class="out" data-at=".05"><b class="big">1 rule</b><span>entitlement coded once, installed by four carriers, five regimes</span></div>
+  <div class="out" data-at=".18"><b class="big">63 → 14</b><span>open change tickets on disruption rules</span></div>
+  <div class="out" data-at=".31"><b class="big">2 d → 9 ms</b><span>to answer "what is this passenger owed?"</span></div>
+  <div class="out" data-at=".44"><b class="big">0</b><span>model calls at run time</span></div>
+  <div class="out" data-at=".57"><b class="big">Week 6</b><span>Lindhavn Air on group capsules</span></div>
+  <div class="out" data-at=".7"><b class="big">24 · 13 · 3</b><span>capsules, spheres and constellations in the Exchange</span></div>
+  <div data-at=".8" class="mut" style="margin-top:8px">All figures illustrative.</div>`}
+];
+
+let beat=0,t=1,playing=false,last=0,userPaused=false,started=false,calls=1284330;
+const beatsEl=$('#beats');
+BEATS.forEach((b,i)=>{const bt=document.createElement('button');bt.type='button';bt.innerHTML=`${i+1} ${b.tag}<span class="bar"></span>`;bt.addEventListener('click',()=>{go(i,true);});beatsEl.appendChild(bt);});
+function setPanel(){const b=BEATS[beat];$('#mBeat').textContent=`Beat ${beat+1} / 8`;$('#mTag').textContent=b.tag;$('#mTitle').textContent=b.title;$('#mText').textContent=b.text;$('#mRead').innerHTML=b.ro;
+ [...beatsEl.children].forEach((c,i)=>{if(i===beat)c.setAttribute('aria-current','step');else c.removeAttribute('aria-current');});}
+function go(i,user){beat=(i+8)%8;t=(mqRM.matches||user&&!playing)?1:0;if(user&&!playing)t=1;setPanel();closeInsp();render();}
+
+function render(){
+ const tt=mqRM.matches?1:t, b=beat, ph=mode==='phone';
+ const vis=(e,a)=>{if(e)e.style.opacity=a;};
+ // beat 1
+ const chipKeys=['fsE','fsU','lc','rg','lh'];
+ chipKeys.forEach((k,i)=>vis(R.chips[k],b===0?ease(seg(tt,.06+i*.1,.16+i*.1)):0));
+ vis(R.q,b===0?1:0);vis(R.bl,b===0?ease(seg(tt,.55,.68)):0);
+ ['FS','LC','RG','LY'].forEach((z,i)=>vis(R.zones[z].fill,b===0?.9*ease(seg(tt,.06+i*.1,.16+i*.1)):0));
+ vis(R.lindFill,b===0?.9*ease(seg(tt,.46,.56)):0);
+ if(ph)vis(R.tagG,b===0?0:1);
+ // spheres
+ Object.keys(R.secs).forEach((s,i)=>{const a=b===1?ease(seg(tt,.05+i*.05,.25+i*.05)):(b>1?1:0);R.secs[s].poly.style.fillOpacity=.08+.92*a;R.secs[s].poly.style.strokeOpacity=.25+.75*a;vis(R.secs[s].lab,a);});
+ Object.keys(R.plates).forEach((z,i)=>vis(R.plates[z],b===1?ease(seg(tt,.45+i*.04,.6+i*.04)):(b>1?1:0)));
+ vis(R.bus,b===1?ease(seg(tt,.5,.65))*(1-ease(seg(tt,.9,1)))*.9:0);
+ // forge
+ vis(R.forge,b>=2?(b===2?ease(seg(tt,0,.08)):(b===4||b===5||b===6?.35:1)):0);
+ if(b===2){R.lamps.forEach((l,i)=>l.classList.toggle('on',tt>=[.05,.32,.55,.8][i]));R.prog.setAttribute('width',R.progW*ease(seg(tt,.3,.78)));
+   const n=Math.round(79*seg(tt,.55,.74));R.fst.textContent=tt<.3?'reading passenger.v6 contract':tt<.55?'writing program and tests':tt<.8?`tests ${n}/79 · sandbox`:'approved · llm_calls: none';R.lruR.style.opacity=1;R.lruT.style.opacity=tt>.3?1:.35;}
+ else if(b>2){R.lamps.forEach(l=>l.classList.add('on'));R.prog.setAttribute('width',R.progW);R.fst.textContent='approved · llm_calls: none';R.lruT.style.opacity=1;}
+ // request dot and contract read
+ if(b===2){const a=seg(tt,.0,.16);const[fx,fy]=P(1040,400);const[gx,gy]=R.forgeAnchor;const e=ease(a);R.req.setAttribute('cx',lerp(fx,gx,e));R.req.setAttribute('cy',lerp(fy,gy,e)-Math.sin(e*Math.PI)*60);vis(R.req,a>0&&a<1?1:0);
+   const[px,py]=P(...SECNODE.passenger);R.readL.setAttribute('d',`M${gx},${gy} Q${(gx+px)/2},${Math.min(gy,py)-30} ${px},${py}`);vis(R.readL,tt>.16&&tt<.42?1:0);}
+ else{vis(R.req,0);vis(R.readL,0);}
+ // exchange
+ vis(R.ex,b>=3?(b===4||b===5?.4:1):(b===2?ease(seg(tt,.82,.9)):0));
+ const filled=b<3?(b===2&&tt>.94?1:0):(b===3?1+Math.floor(23*seg(tt,.35,.9)):24);
+ R.slots.forEach((s,i)=>{s.r.classList.toggle('on',i<filled&&i>0||(i===0&&filled>0));s.r.classList.toggle('hot',i===0&&b>=2&&b<=3);});
+ R.exN.textContent=filled?`${filled} / 24`:'';
+ // flying capsule forge -> exchange
+ if(b===2&&tt>.84&&tt<.97){const e=ease(seg(tt,.84,.96));const[gx,gy]=R.forgeAnchor;const[sx,sy]=R.slots[0].c;R.fly.setAttribute('transform',`translate(${lerp(gx,sx,e)} ${lerp(gy,sy,e)-Math.sin(e*Math.PI)*40})`);vis(R.fly,1);}else vis(R.fly,0);
+ // installs
+ R.inst.forEach((d,i)=>{const[sx,sy]=R.slots[0].c;let a=0,pos=d.to;
+   if(b===3){const s=seg(tt,.08+i*.08,.2+i*.08);a=s>0?1:0;const e=ease(s);pos=[lerp(sx,d.to[0],e),lerp(sy,d.to[1],e)];vis(d.tg,ease(seg(tt,.2+i*.08,.26+i*.08))*(ph?1:1));}
+   else if(b>3){a=1;vis(d.tg,0);}
+   else vis(d.tg,0);
+   d.g.setAttribute('transform',`translate(${pos[0]} ${pos[1]})`);vis(d.g,a);});
+ // counter
+ vis(R.cnt,b>=3?(b===3?ease(seg(tt,.5,.6)):1):0);
+ if(R.cntN)R.cntN.textContent=calls.toLocaleString('en-US');
+ // routes
+ R.routes.forEach((r,ci)=>{const on=b===4+ci&&ci<2;vis(r.g,on?1:0);
+   if(on){const p=ease(seg(tt,.04,.92));r.path.setAttribute('stroke-dashoffset',r.len*(1-p));r.nodes.forEach((n,i)=>vis(n,p*r.len>=r.cum[i]-1?1:0));}
+   else if(b===7&&ci<2){r.path.setAttribute('stroke-dashoffset',0);r.nodes.forEach(n=>vis(n,0));}});
+ // lindhavn onboarding
+ const c3=b===6;
+ vis(R.mapL,c3?1:0);
+ R.tags.forEach((tg,i)=>{const done=b===7||(c3&&tt>.3+i*.02);tg.g.classList.toggle('ok',done);tg.tx.textContent=done?`${tg.base.replace('own ','').replace(' system','')} → ${SPH[tg.sph].cid}`:tg.base;
+   const L2=tg.line.getTotalLength();tg.line.setAttribute('stroke-dasharray',c3&&tt>.3?'none':'5 4');if(c3){const p=ease(seg(tt,.04+i*.05,.24+i*.05));tg.line.style.opacity=p;}});
+ R.week.textContent=c3?(tt<.3?'WEEKS 1–2: contracts':tt<.43?'WEEK 3: tests rerun':tt<.56?'WEEK 4: owners sign':'WEEKS 5–6: 13 live'):(b===7?'live since week 6':'');
+ R.lhTok.forEach((k,i)=>{const LI=LAY[mode].lind;const tx=LI.tx-90+i*34*LI.s/.9,ty=LI.ty;const[sx,sy]=R.slots[[0,1,2,7,21,12][i]].c;
+   if(c3){const s=seg(tt,.58+i*.05,.72+i*.05);const e=ease(s);k.setAttribute('transform',`translate(${lerp(sx,tx,e)} ${lerp(sy,ty,e)})`);vis(k,s>0?1:0);}
+   else if(b===7){k.setAttribute('transform',`translate(${tx} ${ty})`);vis(k,1);}else vis(k,0);});
+ vis(R.lindFill,b===0?R.lindFill.style.opacity:(b===7?.9:0));
+ if(b===7||(c3&&tt>.6))R.lindFill.style.fill='var(--grn-soft)';else R.lindFill.style.fill='';
+ // outcome glow
+ ['FS','LC','RG','CG','LY','ops'].forEach(z=>{const f=R.zones[z].fill;if(b===7){f.style.fill='var(--grn-soft)';vis(f,.9*ease(seg(tt,.05,.3)));}else if(b!==0){f.style.fill='';vis(f,0);}else f.style.fill='';});
+ vis(R.zones.GH.fill,0);
+ [R.eng0,R.eng1].forEach(e=>{e.style.fill=b===7?'var(--grn-soft)':'';vis(e,b===7?.9*ease(seg(tt,.05,.3)):0);});
+ if(b===0)vis(R.zones.ops.fill,0);
+ vis(R.lab,b===4||b===5?.38:1);
+ // MFD readout reveal
+ document.querySelectorAll('#mRead [data-at]').forEach(e=>e.classList.toggle('on',tt>=parseFloat(e.dataset.at)));
+ document.querySelectorAll('#mRead [data-cnt]').forEach(e=>{e.textContent=Math.round(+e.dataset.cnt*seg(tt,+e.dataset.a,+e.dataset.b))||(e.dataset.cnt==='24'?1:0);});
+ // beat progress bars
+ [...beatsEl.children].forEach((c,i)=>{c.querySelector('.bar').style.width=(i<beat?100:i===beat?tt*100:0)+'%';});
+}
+
+function frame(now){
+ if(!playing)return;
+ const dt=Math.min(100,now-last);last=now;
+ t+=dt/BEATS[beat].dur;calls+=Math.round(dt*(mqRM.matches?0:1.9));
+ if(t>=1){if(beat<7){beat++;t=0;setPanel();closeInsp();}else{t=1;setPlaying(false);}}
+ render();
+ if(playing)requestAnimationFrame(frame);
+}
+function setPlaying(p){playing=p;$('#playTxt').textContent=p?'Pause':'Play';$('#bPlay').setAttribute('aria-label',p?'Pause':'Play');$('#playIco').innerHTML=p?'<path d="M3 2h4v12H3zM9 2h4v12H9z"/>':'<path d="M4 2v12l10-6z"/>';
+ if(p){last=performance.now();requestAnimationFrame(frame);}}
+$('#bPlay').addEventListener('click',()=>{if(playing){userPaused=true;setPlaying(false);}else{userPaused=false;started=true;if(beat===7&&t>=1){beat=0;t=0;setPanel();}else if(t>=1){if(beat<7){beat++;t=0;setPanel();}}closeInsp();setPlaying(true);}});
+$('#bPrev').addEventListener('click',()=>{setPlaying(false);userPaused=true;go(beat-1,true);});
+$('#bNext').addEventListener('click',()=>{setPlaying(false);userPaused=true;go(beat+1,true);});
+
+/* ---------- inspect ---------- */
+function usersOf(line){return CAPS.filter(c=>c.users.includes(line)).map(c=>c.id);}
+function inspect(kind,key){
+ setPlaying(false);userPaused=true;
+ const box=$('#insp'),h=$('#iTitle'),bd=$('#iBody'),k=$('#iKind');box.hidden=false;
+ if(kind==='zone'){
+  if(key==='LH'){k.textContent='Acquisition';h.textContent='Lindhavn Air';bd.innerHTML=`<p>Regional turboprop carrier in Norway and Sweden, acquired in 2026. 34 aircraft (illustrative). It keeps its own PSS, rostering, maintenance and ops systems; contracts map them onto the group spheres.</p><p class="kv">Mapped to <b>passenger.v6 · crew.v5 · aircraft.v4 · flight.v9</b></p><p class="kv">Capsules installed <b>${usersOf('LH').length}</b>: ${usersOf('LH').join(', ')}</p>`;return;}
+  const Z=ZONES[key];k.textContent=key==='ops'?'Shared function':'Business line';h.textContent=Z.name;
+  const own=Z.sph?`<p class="kv">Own sphere <b>${SPH[Z.sph].cid}</b> · ${SPH[Z.sph].name}</p>`:'';
+  const us=key==='ops'?CAPS.filter(c=>c.sph==='flight').map(c=>c.id):usersOf(key);
+  bd.innerHTML=`<p>${Z.desc}</p>${own}<p class="kv">Capsules installed <b>${us.length}</b>: ${us.join(', ')}</p>`;
+ }else if(kind==='sph'){
+  const S=SPH[key];k.textContent=S.g?'Group sphere':'Business-line sphere';h.textContent=`${S.name} · ${S.cid}`;
+  const cs=CAPS.filter(c=>c.sph===key).map(c=>c.id);
+  bd.innerHTML=`<p>${S.holds}</p><p class="kv">Owner <b>${S.owner}</b></p><p class="kv">Sources stay in place <b>${S.src}</b></p><p class="kv">Capsules bound <b>${cs.length}</b>: ${cs.join(', ')}</p>`;
+ }else{
+  const c=CAPS[key];k.textContent='Capsule';h.textContent=c.id;
+  bd.innerHTML=`<p class="kv">Kind <b>${c.kind}</b> · sphere <b>${SPH[c.sph].cid}</b></p><p class="kv">Owner <b>${c.owner}</b></p><p class="kv">Installed by <b>${c.users.map(u=>LN[u]).join(', ')}</b></p><p class="kv">Run time <b>plain code · llm_calls: none</b></p>`;
+ }
+}
+function closeInsp(){$('#insp').hidden=true;}
+$('#iClose').addEventListener('click',closeInsp);
+
+/* ---------- autoplay when visible ---------- */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!mqRM.matches&&!userPaused&&!started){started=true;beat=0;t=.62;setPanel();setPlaying(true);}else if(!e.isIntersecting&&playing&&!userPaused){setPlaying(false);started=false;}});},{threshold:.35});
+io.observe($('#stage'));
+
+/* ---------- group map ---------- */
+const CITY={Lisbon:[-9.1,38.7,1],Toronto:[-79.4,43.7,1],Madrid:[-3.7,40.4],London:[-.1,51.5],Paris:[2.35,48.9],Frankfurt:[8.7,50.1],Dublin:[-6.3,53.3],Rome:[12.5,41.9],Marrakech:[-8,31.6],Casablanca:[-7.6,33.6],Seville:[-6,37.4],
+ 'New York':[-74,40.7],Chicago:[-87.6,41.9],Vancouver:[-123.1,49.3],'Mexico City':[-99.1,19.4],Montreal:[-73.6,45.5],Halifax:[-63.6,44.6],'São Paulo':[-46.6,-23.5],Johannesburg:[28,-26.2],Nairobi:[36.8,-1.3],Dubai:[55.3,25.2,1],Mumbai:[72.9,19.1],Singapore:[103.8,1.35],'Kuala Lumpur':[101.7,3.1,1],Tokyo:[139.7,35.7],Sydney:[151.2,-33.9],
+ Oslo:[10.75,59.9,1],Bergen:[5.3,60.4],'Tromsø':[18.96,69.65],Stockholm:[18.07,59.33]};
+const ROUTES=[['FS','Lisbon','New York'],['FS','Lisbon','Toronto'],['FS','Lisbon','São Paulo'],['FS','Lisbon','Johannesburg'],['FS','Lisbon','Nairobi'],['FS','Lisbon','Mumbai'],['FS','Toronto','Vancouver'],['FS','Toronto','Mexico City'],['FS','Toronto','Tokyo'],['FS','Toronto','London'],['FS','Lisbon','Singapore'],['FS','Singapore','Sydney'],
+ ['LC','Lisbon','London'],['LC','Lisbon','Paris'],['LC','Madrid','Frankfurt'],['LC','Madrid','Rome'],['LC','Lisbon','Dublin'],['LC','Madrid','Marrakech'],['LC','Lisbon','Casablanca'],
+ ['RG','Lisbon','Seville'],['RG','Toronto','Montreal'],['RG','Toronto','Halifax'],['RG','Toronto','Chicago'],
+ ['CG','Lisbon','Dubai'],['CG','Dubai','Kuala Lumpur'],['CG','Toronto','Chicago'],['CG','Dubai','Mumbai'],
+ ['LH','Oslo','Bergen'],['LH','Oslo','Tromsø'],['LH','Oslo','Stockholm'],['LH','Bergen','Tromsø']];
+const MSTY={FS:{s:'var(--m-fs)',w:2},LC:{s:'var(--m-lc)',w:1.8},RG:{s:'var(--m-rg)',w:1.5,d:'2 4'},CG:{s:'var(--m-cg)',w:1.8,d:'7 4'},LH:{s:'var(--m-lh)',w:2,d:'5 3'}};
+function buildMap(){
+ const g=$('#gmap');const ph=mqPhone.matches;const W=1000,H=420;g.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ [...g.querySelectorAll(':not(title)')].forEach(n=>n.remove());
+ const X=lon=>(lon+130)*3.35+20,Y=lat=>(75-lat)*3.35+10;
+ const gr=el('g',{stroke:'var(--line)','stroke-width':1,'stroke-dasharray':'2 5',fill:'none'},g);
+ for(let lo=-120;lo<=150;lo+=30)el('line',{x1:X(lo),y1:Y(72),x2:X(lo),y2:Y(-40)},gr);
+ for(let la=-30;la<=60;la+=30)el('line',{x1:X(-130),y1:Y(la),x2:X(160),y2:Y(la)},gr);
+ el('line',{x1:X(-130),y1:Y(0),x2:X(160),y2:Y(0),stroke:'var(--line)','stroke-width':1.2},g);
+ ROUTES.forEach(([l,a,b])=>{const A=CITY[a],B=CITY[b];const x1=X(A[0]),y1=Y(A[1]),x2=X(B[0]),y2=Y(B[1]);const d=Math.hypot(x2-x1,y2-y1);const mx=(x1+x2)/2,my=(y1+y2)/2-d*.16;const st=MSTY[l];
+   el('path',{d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`,fill:'none',stroke:st.s,'stroke-width':ph?st.w*1.8:st.w,'stroke-dasharray':st.d||'','stroke-linecap':'round',opacity:.9},g);});
+ const fs=ph?38:13;
+ Object.entries(CITY).forEach(([n,[lo,la,hub]])=>{const x=X(lo),y=Y(la);el('circle',{cx:x,cy:y,r:hub?(ph?11:6):(ph?6:3),fill:hub?'var(--ink)':'var(--surface)',stroke:'var(--ink)','stroke-width':1.4},g);
+   const LBL=ph?{Lisbon:[-14,34,'end'],Toronto:[0,-18,'middle'],Dubai:[0,-18,'middle'],'Kuala Lumpur':[0,44,'middle'],Oslo:[14,-10]}:{Lisbon:[-9,-7,'end'],Madrid:[9,4],Marrakech:[-8,14,'end'],Toronto:[-9,-8,'end'],Chicago:[-8,14,'end'],'New York':[8,14],Vancouver:[0,-10,'middle'],'Mexico City':[8,4],'São Paulo':[8,4],Johannesburg:[8,4],Nairobi:[8,4],Dubai:[8,-8],Mumbai:[8,4],'Kuala Lumpur':[9,-6],Tokyo:[8,4],Sydney:[-8,4,'end'],Oslo:[9,4],'Tromsø':[8,4]};
+   const o=LBL[n];if(!o)return;
+   el('text',{x:x+o[0],y:y+o[1],'text-anchor':o[2]||'start',style:`font:${hub?700:500} ${fs}px var(--f-body);fill:var(--ink-2);paint-order:stroke;stroke:var(--stage);stroke-width:4px`},g,n);});
+ if(!ph){const lg=el('g',{},g);[['FS','Full-service'],['LC','Low-cost'],['RG','Regional'],['CG','Cargo'],['LH','Lindhavn Air']].forEach(([k,n],i)=>{const x=24,y=300+i*20;const st=MSTY[k];el('line',{x1:x,y1:y,x2:x+30,y2:y,stroke:st.s,'stroke-width':2.4,'stroke-dasharray':st.d||''},lg);el('text',{x:x+38,y:y+4,style:'font:500 12.5px var(--f-body);fill:var(--muted)'},lg,n);});}
+}
+const LL=[['FS','Full-service','Hubs in Lisbon and Toronto · 142 aircraft'],['LC','Low-cost','14 bases in Europe and North Africa · 171 aircraft'],['RG','Regional','Feeds both hubs · 52 aircraft'],['CG','Cargo','9 freighters plus belly space · gateway Dubai'],['LY','Loyalty','21 million members · co-brand card with Corvalle Bank Group'],['MR','Engineering & MRO','Lisbon, Toronto, Kuala Lumpur · third-party customers'],['GH','Ground handling','9 airports, for Oriande and other airlines'],['LH','Lindhavn Air · acquired 2026','34 turboprops · Norway and Sweden · own systems']];
+$('#lineList').innerHTML=LL.map(([k,n,d])=>{const st=MSTY[k];const ic=st?`<svg width="30" height="6" aria-hidden="true"><line x1="0" y1="3" x2="30" y2="3" stroke="${st.s}" stroke-width="3" stroke-dasharray="${st.d||''}"/></svg>`:`<svg width="30" height="6" aria-hidden="true"><rect x="0" y="1" width="30" height="4" rx="2" fill="var(--line)"/></svg>`;return `<li>${ic}<div><b>${n}</b><span>${d}</span></div></li>`;}).join('')+'<li><span></span><div><span class="note">Aircraft counts and members illustrative.</span></div></li>';
+
+/* ---------- section: spheres, matrix, checklists ---------- */
+const plateHTML=(k,g)=>{const S=SPH[k];return `<div class="dp${g?' g':''}"><span class="id">${S.cid}</span><b>${S.name}</b><p>${S.holds}</p><span class="ow">owner · ${S.owner}</span></div>`;};
+$('#gPlates').innerHTML=['passenger','flight','crew','aircraft','finance','supplier'].map(k=>plateHTML(k,1)).join('');
+$('#lPlates').innerHTML=['offers','ancillary','pso','awb','points','parts','turns'].map(k=>plateHTML(k,0)).join('');
+{const groups=[['Bound to group spheres · used across carriers',c=>SPH[c.sph].g],['Owned by one line · installed by others',c=>!SPH[c.sph].g&&c.users.length>1],['One line only',c=>!SPH[c.sph].g&&c.users.length===1]];
+ let h=`<thead><tr><th scope="col">Capsule</th><th scope="col" class="hide">Kind</th><th scope="col" class="hide">Sphere</th><th scope="col" class="hide">Owner</th>${LCODES.map(c=>`<th scope="col" class="c" title="${LN[c]}">${c}</th>`).join('')}</tr></thead><tbody>`;
+ groups.forEach(([gn,f])=>{h+=`<tr class="grp"><td colspan="12">${gn}</td></tr>`;CAPS.filter(f).forEach(c=>{const ownerLine=SPH[c.sph].line||c.users[0];
+   h+=`<tr><td><span class="nm">${c.id}</span><span class="ki">${c.kind} · ${SPH[c.sph].cid}</span></td><td class="kd hide">${c.kind}</td><td class="hide"><span class="cid">${SPH[c.sph].cid}</span></td><td class="kd hide">${c.owner}</td>${LCODES.map(l=>`<td class="c">${c.users.includes(l)?`<span class="u${(!SPH[c.sph].g&&l===ownerLine)?'':' o'}" title="${LN[l]}"></span>`:'<span class="x" aria-hidden="true">·</span>'}</td>`).join('')}</tr>`;});});
+ $('#mxT').innerHTML=h+'</tbody>';}
+{const C=[
+ ['Constellation 1','A cancelled flight',[['delay-cause-classifier','technical, within control'],['crew-legality','standby crew called'],['passenger-entitlement','per passenger, rule cited'],['disruption-notice','rights and claim link'],['reaccommodation-options','next flights and partners'],['hotel-allocation','rooms near the airport'],['goodwill-points','frequent flyers'],['compensation-accrual','booked the same day']],['duty manager','goodwill above policy']],
+ ['Constellation 2','Aircraft on ground, part shortage',[['mel-deferral-clock','can it be deferred?'],['aog-stock-locator','stock at every base'],['part-release-check','release tag, shelf life'],['offload-priority','part flies as cargo'],['tail-swap-impact','flights affected'],['crew-legality','crews stay legal'],['passenger-entitlement','who is owed what']],['maintenance control','approves the swap']],
+ ['Constellation 3','Onboarding Lindhavn Air',[['contract mapping','PSS, rostering, maintenance, ops'],['existing tests rerun','on Lindhavn data'],['passenger-entitlement','EU261 via the EEA'],['crew-legality','Lindhavn crews and bases'],['aog-stock-locator','its parts in group stock'],['interline-prorate-check','its interline partners'],['pso-subsidy-claim','its contracted routes']],['contract owners','sign each mapping']]];
+ $('#qrh').innerHTML=C.map(([s,n,steps,dp])=>`<div class="ck"><div class="ck-h"><small>${s}</small><b>${n}</b></div><ol>${steps.map(([c,r])=>`<li><span class="c">${c}</span><span class="dl"></span><span class="r">${r}</span></li>`).join('')}<li class="dp2"><span class="c">${dp[0]}</span><span class="dl"></span><span class="r">${dp[1]}</span></li></ol></div>`).join('');}
+
+/* ---------- theme, resize ---------- */
+$('#themeBtn').addEventListener('click',()=>{const r=document.documentElement;const cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',cur==='dark'?'light':'dark');});
+mqPhone.addEventListener('change',()=>{build();buildMap();});
+mqRM.addEventListener('change',()=>{if(mqRM.matches){setPlaying(false);}render();});
+build();buildMap();setPanel();render();
+})();
+</script>
+
+</body>
+</html>
