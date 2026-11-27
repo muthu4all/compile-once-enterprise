@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use or refer to this architecture, please cite it as below."
+title: "The Compile-Once Enterprise: an architecture for the agent era"
+version: "0.1"
+date-released: 2026-11-27
+authors:
+  - family-names: Subramanian
+    given-names: Muthukumar
+url: "https://muthu4all.github.io/compile-once-enterprise/"
+repository-code: "https://github.com/muthu4all/compile-once-enterprise"
+license: CC-BY-4.0

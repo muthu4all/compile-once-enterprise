@@ -1,0 +1,18 @@
+{
+  "spec": "compile-once/capsule-manifest/v0.1",
+  "capsule": "open-claims-no-notes",
+  "version": "1.0.0",
+  "kind": "query",
+  "sphere": "claims",
+  "contract": "claims.v9",
+  "request": "Show open claims over $50,000 with no adjuster notes.",
+  "inputs": { "min_amount": { "type": "number", "default": 50000, "description": "Minimum claim amount" } },
+  "outputs": ["claim_id", "policy_id", "amount", "adjuster"],
+  "access": "read-only",
+  "tests": { "passed": 31, "total": 31, "suites": ["golden", "edge", "permission"] },
+  "owner": { "team": "Claims Operations", "approver": "Head of Claims Operations", "approved_at": "2026-11-20T10:30:00Z" },
+  "build": { "by": "forge", "model_use": "build-time-only", "source_ref": "capsules/open-claims-no-notes@a1b2c3d" },
+  "runtime": { "llm_calls": "none", "local_model": null, "p95_latency_ms": 38, "deploy_targets": ["cloud", "on-premises"] },
+  "rollback": { "previous_version": null, "retain_days": 90 },
+  "status": "published"
+}

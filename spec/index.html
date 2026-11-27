@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Specification</title>
+<meta name="description" content="The open Compile-Once specification, draft v0.1: JSON Schemas and examples for sphere contracts, capsule manifests and constellations. MIT licensed.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/spec/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Specification · draft v0.1">
+<meta property="og:description" content="Sphere contracts, capsule manifests and constellations as open JSON Schemas with worked examples.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/spec/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/assets/og/spec.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../">Compile<span>-</span>Once Enterprise</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../architecture/">Architecture</a></li>
+    <li><a class="link" href="./" aria-current="page">Spec</a></li>
+    <li><a class="link" href="../industries/">Industries</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:20px">
+  <div class="eyebrow">Specification · draft v0.1 · MIT licence</div>
+  <h1>Three documents make it real</h1>
+  <p class="lede">A <strong>sphere contract</strong> says what data a domain holds and who owns it. A <strong>capsule manifest</strong> says what a function does, what it may read, how it was proven and that it makes <em>no model calls at run time</em>. A <strong>constellation</strong> says how capsules combine into a bigger job and where a person decides. The drafts below are JSON Schemas with worked examples from the insurance walkthrough.</p>
+  <p class="credit">Specification by <b>Muthukumar Subramanian</b>. Feedback and proposals are welcome as GitHub issues.</p>
+</section>
+
+<section class="block" aria-labelledby="docs-h">
+  <div class="head"><h2 id="docs-h">The documents</h2><p>Each schema follows JSON Schema 2020-12. Version strings in the <code>spec</code> field let tools check which draft a document follows.</p></div>
+  <div class="scroll-x">
+  <table>
+    <thead><tr><th>Document</th><th>Answers</th><th>Key fields</th><th>Schema</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sphere contract</b></td><td>What data is in this domain, where it comes from, what rules it guarantees, who owns it</td><td><code>sphere</code>, <code>version</code>, <code>sources[].connection_ref</code>, <code>entities</code>, <code>rules</code>, <code>access</code></td><td><a href="schemas/sphere-contract.schema.json">sphere-contract.schema.json</a></td><td><a href="examples/claims.v9.contract.json">claims.v9</a></td></tr>
+      <tr><td><b>Capsule manifest</b></td><td>What this function does, what it may read, how it was tested, who approved it, how it runs</td><td><code>kind</code>, <code>sphere</code>, <code>contract</code>, <code>tests</code>, <code>owner</code>, <code>build.model_use</code>, <code>runtime.llm_calls</code></td><td><a href="schemas/capsule-manifest.schema.json">capsule-manifest.schema.json</a></td><td><a href="examples/open-claims-no-notes.capsule.json">open-claims-no-notes</a></td></tr>
+      <tr><td><b>Constellation</b></td><td>Which capsules run in which order, and where a person decides</td><td><code>steps[].type</code> (capsule or decision-point), <code>on_failure</code>, <code>decided_by</code></td><td><a href="schemas/constellation.schema.json">constellation.schema.json</a></td><td><a href="examples/fnol-triage.constellation.json">fnol-triage</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="inv-h">
+  <div class="head"><h2 id="inv-h">Invariants</h2><p>Rules every conforming implementation keeps, whatever its technology.</p></div>
+  <ol class="steps">
+    <li><div><b>No model calls at run time</b><span><code>runtime.llm_calls</code> is always <code>none</code>. A small local model for perception must be declared in <code>runtime.local_model</code> and tested.</span></div></li>
+    <li><div><b>One sphere per capsule</b><span>A capsule reads only the sphere named in its manifest, through the contract version it was tested against.</span></div></li>
+    <li><div><b>Owned and approved</b><span>Every capsule and constellation names a team and an approver. No owner, no deployment.</span></div></li>
+    <li><div><b>Tests before every deploy</b><span><code>tests.passed</code> equals <code>tests.total</code> for a published capsule, including after regeneration.</span></div></li>
+    <li><div><b>Contract changes are events</b><span>A new contract version triggers regeneration and the full test suite for every bound capsule.</span></div></li>
+    <li><div><b>People decide where judgement is needed</b><span>Constellations mark decision points explicitly; failures route to a person by default.</span></div></li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="ex-h">
+  <div class="head"><h2 id="ex-h">Example: a capsule manifest</h2><p>From the insurance walkthrough. All names and figures are illustrative.</p></div>
+<pre class="code">{
+  <span class="k">"spec"</span>: "compile-once/capsule-manifest/v0.1",
+  <span class="k">"capsule"</span>: "open-claims-no-notes",
+  <span class="k">"version"</span>: "1.0.0",
+  <span class="k">"kind"</span>: "query",
+  <span class="k">"sphere"</span>: "claims",
+  <span class="k">"contract"</span>: "claims.v9",
+  <span class="k">"request"</span>: "Show open claims over $50,000 with no adjuster notes.",
+  <span class="k">"tests"</span>: { "passed": <span class="s">31</span>, "total": 31, "suites": ["golden", "edge", "permission"] },
+  <span class="k">"owner"</span>: { "team": "Claims Operations", "approver": "Head of Claims Operations" },
+  <span class="k">"build"</span>: { "by": "forge", "model_use": <span class="a">"build-time-only"</span> },
+  <span class="k">"runtime"</span>: { "llm_calls": <span class="s">"none"</span>, "p95_latency_ms": 38 }
+}</pre>
+  <p class="credit">Status: draft v0.1. Fields may change before v1.0. Schemas and examples are MIT licensed; the text on this page is CC BY 4.0.</p>
+</section>
+</main>
+
+<footer class="site">
+  <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://github.com/muthu4all/compile-once-enterprise" target="_blank" rel="noopener">Source and issues on GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

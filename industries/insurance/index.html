@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Insurance</title>
+<meta name="description" content="Interactive walkthrough of the Compile-Once Enterprise architecture inside an insurer: legacy systems, data spheres, the Forge, capsules, the Capsule Exchange and constellations. Concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/insurance/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The Compile-Once Enterprise · inside an insurer">
+<meta property="og:description" content="Eight chapters: from a change backlog to a living catalogue of tested functions, with zero model calls at run time.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/insurance/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/assets/og/insurance.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px 0;border-bottom:1px solid var(--line);font:500 .9rem var(--f-body)}
+.sitebar a{color:var(--muted);text-decoration:none}.sitebar a:hover{color:var(--ink)}.sitebar .home{font-weight:700;color:var(--ink)}</style>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="An architecture concept by Muthukumar Subramanian: use the large language model to build software once, then run every business function as small, tested code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: an operations-room console. One living map of the insurer (the stage) with a
+   chapter rail and narration beneath it, then a reference sheet that reads like an architecture spec.
+   Colour carries meaning: amber = build time (the only place an LLM runs), blue = run time (plain code). */
+:root{
+  --bg:#0A1220; --stage:#0C1628; --surface:#121F35; --surface-2:#18273F; --line:#253756;
+  --ink:#E9EEF6; --muted:#94A4BE; --faint:#5F7190;
+  --amber:#F2A93B; --amber-ink:#1A1204; --run:#62B6F0; --ok:#4CC38A; --warn:#E8705F;
+  --glow:rgba(98,182,240,.18);
+  --f-disp:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F3F5F9; --stage:#FBFCFE; --surface:#FFFFFF; --surface-2:#EDF1F7; --line:#D3DCE8;
+    --ink:#0D1A2D; --muted:#55657E; --faint:#8A99AF;
+    --amber:#B86E05; --amber-ink:#FFFFFF; --run:#1C6DB0; --ok:#178052; --warn:#C0412B;
+    --glow:rgba(28,109,176,.10); color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F3F5F9; --stage:#FBFCFE; --surface:#FFFFFF; --surface-2:#EDF1F7; --line:#D3DCE8;
+  --ink:#0D1A2D; --muted:#55657E; --faint:#8A99AF;
+  --amber:#B86E05; --amber-ink:#FFFFFF; --run:#1C6DB0; --ok:#178052; --warn:#C0412B;
+  --glow:rgba(28,109,176,.10); color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1480px;margin:0 auto}
+a{color:var(--run)}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0}
+header.top{padding-block:clamp(28px,5vw,56px) 20px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+header.top h1{font-size:clamp(2.3rem,5.6vw,4.6rem);line-height:.95;font-weight:780;font-stretch:118%;letter-spacing:-.01em;margin-top:12px}
+header.top h1 .b{color:var(--amber)}
+header.top h1 .r{color:var(--run)}
+.lede{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--ink);max-width:60ch;margin:0}
+.lede strong{color:var(--amber);font-weight:600}
+.lede em{color:var(--run);font-style:normal;font-weight:600}
+.credit{margin-top:14px;font-size:.92rem;color:var(--muted)}
+.credit b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.stage-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--stage)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;max-height:84vh;min-height:300px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:default}
+@media (max-width:760px){.stage{aspect-ratio:10/17;max-height:none}}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.8rem;line-height:1.35;max-width:240px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:2}
+.tip b{display:block;font-family:var(--f-disp);font-size:.92rem}
+.tip span{color:var(--muted);font-family:var(--f-mono);font-size:.72rem}
+.console{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);background:var(--surface)}
+.transport{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.btn{font:600 .85rem var(--f-body);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--run)}
+.btn:focus-visible,.pill:focus-visible{outline:2px solid var(--run);outline-offset:2px}
+.btn.primary{background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 320px;min-width:0}
+.pill{font:500 .78rem var(--f-mono);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;position:relative;overflow:hidden}
+.pill[aria-current="true"]{color:var(--ink);border-color:var(--run)}
+.pill .fill{position:absolute;left:0;bottom:0;height:2px;background:var(--run);width:0}
+.pill.explore{border-style:dashed}
+.narr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;padding:18px 20px 20px}
+.narr .num{font-family:var(--f-disp);font-weight:800;font-stretch:120%;font-size:2.6rem;line-height:1;color:var(--faint);font-variant-numeric:tabular-nums}
+.narr h2{font-size:clamp(1.25rem,2.2vw,1.7rem);font-weight:700;font-stretch:108%;line-height:1.15}
+.narr p{margin:6px 0 0;max-width:78ch;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:500 .78rem var(--f-mono);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--muted);background:var(--surface-2)}
+.chip.a{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+.chip.r{color:var(--run);border-color:color-mix(in srgb,var(--run) 45%,var(--line))}
+.detail{padding:18px 20px 20px;border-top:1px solid var(--line)}
+.detail h3{font-size:1.35rem;font-weight:700;font-stretch:108%}
+.detail .meta{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin-top:4px}
+.captable{width:100%;border-collapse:collapse;margin-top:12px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.captable th{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+.captable td{padding:7px 10px;border-bottom:1px solid var(--line)}
+.captable td.z{color:var(--ok);font-family:var(--f-mono)}
+.scroll-x{overflow-x:auto}
+section.ref{margin-top:clamp(40px,6vw,72px)}
+section.ref > .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin-bottom:22px}
+section.ref h2{font-size:clamp(1.6rem,3.2vw,2.5rem);font-weight:760;font-stretch:114%;line-height:1.02}
+section.ref .head p{margin:0;color:var(--muted);max-width:62ch}
+.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.part{background:var(--surface);padding:18px 18px 20px;min-width:0}
+.part .k{font:500 .72rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.part h3{font-size:1.25rem;font-weight:720;font-stretch:110%;margin-top:8px}
+.part p{margin:8px 0 0;font-size:.92rem}
+.part .ex{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--muted)}
+.part .ex b{color:var(--ink);font-weight:600}
+.k.a{color:var(--amber)} .k.r{color:var(--run)} .k.m{color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.manifest{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-family:var(--f-mono);font-size:.86rem;line-height:1.65;overflow-x:auto;margin:0;white-space:pre}
+.manifest .c{color:var(--faint)} .manifest .key{color:var(--run)} .manifest .val{color:var(--ink)} .manifest .hl{color:var(--ok)} .manifest .am{color:var(--amber)}
+.notes p{margin:0 0 12px;max-width:62ch}
+.notes h3{font-size:1.1rem;font-weight:700;margin-bottom:8px;font-stretch:108%}
+table.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:.94rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp thead th{font:600 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+table.cmp thead th.a{color:var(--amber)} table.cmp thead th.r{color:var(--run)}
+table.cmp td:first-child{color:var(--muted);font-weight:500;width:22%}
+table.cmp tr:last-child td{border-bottom:none}
+.edges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+@media (max-width:980px){.edges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.edges{grid-template-columns:minmax(0,1fr)}}
+.edge{border-left:2px solid var(--warn);padding:2px 0 2px 16px}
+.edge h3{font-size:1.05rem;font-weight:700;font-stretch:106%}
+.edge p{margin:6px 0 0;font-size:.92rem;color:var(--muted)}
+.edge p b{color:var(--ink);font-weight:600}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.88rem;color:var(--muted)}
+footer b{color:var(--ink)}
+@media (max-width:1100px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.parts .part:last-child{grid-column:1/-1}}
+@media (max-width:860px){header.top,section.ref > .head,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.parts{grid-template-columns:minmax(0,1fr)}.narr{grid-template-columns:minmax(0,1fr)}.narr .num{font-size:1.6rem}}
+
+.statbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 18px}
+.stat{background:var(--surface);padding:14px 16px;min-width:0}
+.stat b{display:block;font:780 1.6rem/1.1 var(--f-disp);font-stretch:112%;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:.84rem;color:var(--muted);margin-top:4px}
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.pain{border-top:1px solid var(--line);padding-top:14px;min-width:0}
+.pain h3{font-size:1.12rem;font-weight:720;font-stretch:108%}
+.pain h3 .tag{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--warn);display:block;margin-bottom:4px}
+.pain p{margin:6px 0 0;font-size:.94rem}
+.pain .fix{margin-top:8px;font-size:.9rem;color:var(--muted)}
+.pain .fix b{color:var(--run);font-weight:600}
+.cta{margin-top:clamp(48px,7vw,88px);border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px}
+.cta h2{font-size:clamp(1.7rem,3.4vw,2.7rem);font-weight:780;font-stretch:114%;line-height:1.02}
+.cta h2 .b{color:var(--amber)}
+.cta p{color:var(--muted);max-width:56ch}
+.weeks{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.weeks li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;border-top:1px dashed var(--line);padding-top:10px}
+.weeks li b{font:600 .8rem var(--f-mono);color:var(--amber);letter-spacing:.06em}
+.weeks li span{font-size:.94rem}
+.cta .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--amber);color:var(--amber-ink);text-decoration:none;font:700 1rem var(--f-body);padding:12px 20px;border-radius:10px}
+.cta .go:focus-visible{outline:2px solid var(--run);outline-offset:3px}
+.cta .small{font-size:.82rem;color:var(--faint);margin-top:12px}
+.sources{margin-top:40px;font-size:.84rem;color:var(--muted)}
+.sources ol{padding-left:20px;margin:8px 0 0;display:grid;gap:4px}
+.sources a{color:var(--muted)}
+@media (max-width:860px){.statbar{grid-template-columns:repeat(2,minmax(0,1fr))}.pains,.cta{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">An architecture concept · Insurance edition</div>
+    <h1>The <span class="b">Compile</span>&#8209;Once <span class="r">Enterprise</span></h1>
+  </div>
+  <div>
+    <p class="lede">Use the large language model to <strong>build</strong> software, then let <em>plain code run it</em>. Every business function becomes a small, tested program bound to one domain of data. Departments install them like apps and combine them into bigger jobs. The model is called when something changes, never when someone asks a routine question.</p>
+    <div class="credit">Concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect · linkedin.com/in/muthu4all</div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--amber)"></i>build time · LLM</span>
+      <span><i style="background:var(--run)"></i>run time · code</span>
+      <span><i style="background:var(--warn)"></i>today's friction</span>
+    </div>
+  </div>
+</header>
+
+<div class="statbar" aria-label="Pressures on insurers">
+  <div class="stat"><b>$137B</b><span>insured natural catastrophe losses in 2024</span></div>
+  <div class="stat"><b>135</b><span>US corporate verdicts over $10M in 2024, a record</span></div>
+  <div class="stat"><b>100+</b><span>systems typically wired around one policy admin system</span></div>
+  <div class="stat"><b>High-risk</b><span>life and health pricing AI under the EU AI Act</span></div>
+</div>
+<section class="stage-wrap" aria-label="Animated architecture map">
+  <div class="stage" id="stage">
+    <canvas id="cv" role="img" aria-label="Animated map of an insurer: legacy systems feed eight data spheres; a forge builds small programs called capsules; departments install and combine them."></canvas>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <div class="console">
+    <div class="transport">
+      <button class="btn" id="prev" aria-label="Previous chapter">&#9664;</button>
+      <button class="btn primary" id="play" aria-label="Pause">Pause</button>
+      <button class="btn" id="next" aria-label="Next chapter">&#9654;</button>
+      <div class="pills" id="pills" role="tablist" aria-label="Chapters"></div>
+    </div>
+    <div class="narr" id="narr" aria-live="polite">
+      <div class="num" id="nnum">01</div>
+      <div><h2 id="ntitle"></h2><p id="ntext"></p><div class="chips" id="nchips"></div></div>
+    </div>
+    <div class="detail" id="detail" hidden></div>
+  </div>
+</section>
+
+
+<section class="ref" aria-labelledby="pain-h">
+  <div class="head">
+    <h2 id="pain-h">What's hurting insurers right now</h2>
+    <p>These are the pressures we hear about in claims, underwriting and IT. Each one is a volume problem, a data problem or a proof problem, and capsules are built for all three.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><h3><span class="tag">Catastrophe volume</span>Surges after every storm</h3><p>Swiss Re put insured natural catastrophe losses at <b>$137 billion in 2024</b>, with losses trending towards $145 billion in 2025. Claims volumes arrive in waves, not in averages.</p><p class="fix"><b>With Compile-Once:</b> triage, coverage and exposure capsules scale with the surge at near-zero cost per call, so adjusters spend their time on the complex losses.</p></article>
+    <article class="pain"><h3><span class="tag">Social inflation</span>Nuclear verdicts</h3><p>Marathon Strategies counted <b>135 US corporate verdicts over $10 million in 2024</b>, totalling $31.3 billion. Liability reserves set early can be wrong by multiples.</p><p class="fix"><b>With Compile-Once:</b> litigation-signal and reserve-adequacy capsules flag claims for early senior review. The reserve decision stays with a person.</p></article>
+    <article class="pain"><h3><span class="tag">Fraud</span>Organised and repeat claims</h3><p>The Coalition Against Insurance Fraud estimates fraud costs <b>$308.6 billion a year in the US</b> (2022 study; the method is debated). Rings reuse identities, addresses, repairers and photos.</p><p class="fix"><b>With Compile-Once:</b> duplicate-claim and network-link capsules run on every claim, every time, with the evidence attached for the special investigations unit.</p></article>
+    <article class="pain"><h3><span class="tag">Legacy core</span>The policy admin bottleneck</h3><p>Infosys estimates a policy administration system has <b>more than 100 surrounding systems</b>, and Majesco's 2026 research found most carriers, leaders included, still run legacy policy admin.</p><p class="fix"><b>With Compile-Once:</b> the core stays put. Data Spheres read it through contracts, and new functions arrive as capsules instead of core change requests.</p></article>
+    <article class="pain"><h3><span class="tag">Regulation</span>Explain every automated decision</h3><p>The <b>EU AI Act</b> lists AI for risk assessment and pricing in <b>life and health insurance</b> as high-risk (Annex III, 5(c)). Supervisors want documentation, testing and human oversight.</p><p class="fix"><b>With Compile-Once:</b> each capsule ships with a manifest, tests, an owner and version history. Rules are readable code, which is easier to explain than a prompt.</p></article>
+    <article class="pain"><h3><span class="tag">Reporting</span>IFRS 17 granularity</h3><p><b>IFRS 17</b>, effective from 1 January 2023, pushed insurers to report contract groups at a level of detail many source systems were never designed for.</p><p class="fix"><b>With Compile-Once:</b> reconciliation and data-quality capsules run continuously against the Policy and Billing spheres, not in a quarter-end scramble.</p></article>
+  </div>
+</section>
+
+<section class="ref" aria-labelledby="parts-h">
+  <div class="head">
+    <h2 id="parts-h">Five parts, one rule</h2>
+    <p>The rule: the large language model works at build time only. Everything a user touches at run time is ordinary software that can be tested, versioned, audited and switched off.</p>
+  </div>
+  <div class="parts">
+    <article class="part"><div class="k r">Data · bounded</div><h3>Data Sphere</h3><p>One domain of the company's data, reached through a contract: a connection reference, a schema and the rules for that data. Data keeps flowing in from the systems that already exist.</p><div class="ex"><b>Insurer:</b> Policy, Claims, Customer, Billing, Documents, Underwriting, Risk signals, Partners.</div></article>
+    <article class="part"><div class="k a">Build · LLM</div><h3>The Forge</h3><p>The only place a model runs. It reads a sphere's contract and a request in plain words, writes a program and its tests, runs them in a sandbox and checks what data the program may touch. A named owner approves.</p><div class="ex"><b>Insurer:</b> "Show open claims over $50,000 with no adjuster notes" becomes a tested program in an afternoon.</div></article>
+    <article class="part"><div class="k r">Run · code</div><h3>Capsule</h3><p>One business function as a small, sealed program bound to one sphere. Search, query, rules, calculation, matching or a recommendation. Same input, same answer, every time, in milliseconds.</p><div class="ex"><b>Insurer:</b> Coverage Check, Reserve Estimator, Duplicate Claim Finder, Repairer Match.</div></article>
+    <article class="part"><div class="k m">Share</div><h3>Capsule Exchange</h3><p>An app store inside the company. Every capsule is listed with its sphere, owner, tests, version and usage. Teams install what they need instead of raising a ticket.</p><div class="ex"><b>Insurer:</b> a capsule built for Claims serves Finance and Compliance the next morning.</div></article>
+    <article class="part"><div class="k r">Compose</div><h3>Constellation</h3><p>Several capsules across spheres combined into a bigger job. The Forge writes the composition and its tests once; each run is plain code.</p><div class="ex"><b>Insurer:</b> first notice of loss triaged in seconds: policy, cover, documents, fraud, reserve, repairer.</div></article>
+  </div>
+</section>
+
+<section class="ref" aria-labelledby="man-h">
+  <div class="head">
+    <h2 id="man-h">What a capsule looks like</h2>
+    <p>Every capsule ships with a manifest. It says what the program does, which sphere it may read, how it was tested and who owns it. Notice the line that says the model is not called at run time.</p>
+  </div>
+  <div class="two">
+<pre class="manifest" aria-label="Example capsule manifest"><span class="c"># capsule.yaml · generated by the Forge, approved by a person</span>
+<span class="key">capsule:</span>      <span class="val">open-claims-no-notes</span>
+<span class="key">version:</span>      <span class="val">1.0.0</span>
+<span class="key">sphere:</span>       <span class="val">claims</span>            <span class="c"># may read only this sphere</span>
+<span class="key">contract:</span>     <span class="val">claims.v9</span>
+<span class="key">kind:</span>         <span class="val">query</span>
+<span class="key">request:</span>      <span class="val">"Open claims over $50,000 with no adjuster notes"</span>
+<span class="key">inputs:</span>       <span class="val">{ min_amount: number = 50000 }</span>
+<span class="key">outputs:</span>      <span class="val">[claim_id, policy_id, amount, adjuster]</span>
+<span class="key">access:</span>       <span class="val">read-only</span>
+<span class="key">tests:</span>        <span class="hl">31 passed</span>         <span class="c"># golden, edge and permission cases</span>
+<span class="key">owner:</span>        <span class="val">Claims Operations</span>
+<span class="key">built_by:</span>     <span class="am">forge · model call at build time</span>
+<span class="key">runtime_llm:</span>  <span class="hl">none</span>
+<span class="key">p95_latency:</span>  <span class="val">38 ms</span>
+<span class="key">rollback:</span>     <span class="val">previous version kept for 90 days</span></pre>
+    <div class="notes">
+      <h3>Why a manifest matters</h3>
+      <p>Auditors and regulators ask the same questions about any automated decision: what does it do, what data does it use, who approved it and can you reproduce it. A capsule answers all four from one file.</p>
+      <p>When a rule changes, nobody edits the program by hand. The owner asks the Forge for version 1.1. The Forge rewrites it, reruns all the old tests plus new ones and keeps 1.0 ready to roll back.</p>
+      <p>When the claims system changes its schema, the contract version moves from v9 to v10. Every capsule bound to that sphere is regenerated and retested before the new contract goes live.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ref" aria-labelledby="cmp-h">
+  <div class="head">
+    <h2 id="cmp-h">Build time vs run time</h2>
+    <p>Most enterprise AI today calls a model on every request. This design spends model calls once per change and runs everything else as code. Figures are illustrative.</p>
+  </div>
+  <div class="scroll-x">
+  <table class="cmp">
+    <thead><tr><th></th><th class="a">A model on every request</th><th class="r">Compile once, run as code</th></tr></thead>
+    <tbody>
+      <tr><td>Model calls</td><td>One or more per question, every time</td><td>One burst per new function or change</td></tr>
+      <tr><td>Same question twice</td><td>Answers can differ</td><td>Same input, same answer</td></tr>
+      <tr><td>Speed</td><td>Seconds</td><td>Milliseconds</td></tr>
+      <tr><td>Cost at volume</td><td>Grows with every user and every call</td><td>Near zero per call after the build</td></tr>
+      <tr><td>Audit</td><td>Prompts, outputs and model versions to keep</td><td>A versioned program, its tests and its owner</td></tr>
+      <tr><td>Data exposure</td><td>Records sent to a model at run time</td><td>Program reads its own sphere; no records leave for a model</td></tr>
+      <tr><td>Offline or on a phone</td><td>Usually not</td><td>Yes, for many capsules</td></tr>
+      <tr><td>Change</td><td>Edit the prompt and hope</td><td>Request a new version; tests decide</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="ref" aria-labelledby="edge-h">
+  <div class="head">
+    <h2 id="edge-h">Edges to design for</h2>
+    <p>The idea is strong because its limits are clear. These are the parts a real programme would have to get right.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Some questions are open</h3><p>"Explain this complaint to me" has no fixed answer. <b>Route open questions to a model on purpose</b> and keep routine ones on capsules. Most volume in an insurer is routine.</p></div>
+    <div class="edge"><h3>Some capsules carry a small model</h3><p>Reading a scanned claim form needs character recognition. <b>The Forge writes the code around a small, local, versioned model</b>; it is bounded and tested like everything else.</p></div>
+    <div class="edge"><h3>Generated code still needs owners</h3><p>Tests, security review and a named person per capsule. <b>A capsule without an owner is retired</b>, however useful it looks.</p></div>
+    <div class="edge"><h3>Contracts drift</h3><p>Schemas change, rules change, regulations change. <b>Every contract change triggers regeneration and retesting</b> of the capsules bound to it.</p></div>
+    <div class="edge"><h3>Catalogue sprawl</h3><p>Thousands of capsules can become a new kind of mess. <b>The Exchange needs curation</b>: usage data, duplicates merged, unused capsules retired.</p></div>
+    <div class="edge"><h3>The software team changes shape</h3><p>Fewer people hand-writing functions, more people <b>owning contracts, governing the Forge and curating the Exchange</b>. That shift needs planning and reskilling.</p></div>
+  </div>
+</section>
+
+
+<section class="cta" aria-labelledby="cta-h">
+  <div>
+    <div class="eyebrow">For insurance leaders</div>
+    <h2 id="cta-h">Planning 2027 in insurance? <span class="b">Let's map your first Data Sphere.</span></h2>
+    <p>Start with one sphere, usually Claims or Policy, and one backlog that hurts. In eight weeks you can see what changes when routine functions become tested capsules and the model only builds.</p>
+    <a class="go" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8594;</a>
+    <div class="small">Muthukumar Subramanian · Agentic AI Architect · 25 years across legacy systems and agentic AI</div>
+  </div>
+  <ol class="weeks" aria-label="An illustrative first eight weeks">
+    <li><b>WEEKS 1–2</b><span>Pick one sphere and one painful backlog. Write the contract: connection, schema, rules, owners.</span></li>
+    <li><b>WEEKS 3–6</b><span>Forge 10 to 20 capsules from real requests, each with tests, an owner and a manifest.</span></li>
+    <li><b>WEEKS 7–8</b><span>Measure runtime cost, latency, backlog movement and audit readiness. Decide the next sphere.</span></li>
+    <li><b>ILLUSTRATIVE</b><span>The plan is an example, not a quote or a promise of results.</span></li>
+  </ol>
+</section>
+<section class="sources" aria-labelledby="src-h">
+  <h3 id="src-h" class="eyebrow">Sources</h3>
+  <ol>
+    <li><a href="https://www.swissre.com/institute/research/sigma-research/sigma-2025-01-natural-catastrophes-trend.html" target="_blank" rel="noopener">Swiss Re Institute, sigma 1/2025: natural catastrophes, insured losses 2024 and 2025 trend</a></li>
+    <li><a href="https://marathonstrategies.com/corporate-verdicts-go-thermonuclear-2024/" target="_blank" rel="noopener">Marathon Strategies, Corporate Verdicts Go Thermonuclear, 2025 edition</a></li>
+    <li><a href="https://insurancefraud.org/wp-content/uploads/The-Impact-of-Insurance-Fraud-on-the-U.S.-Economy-Report-2022-8.26.2022.pdf" target="_blank" rel="noopener">Coalition Against Insurance Fraud, The Impact of Insurance Fraud on the U.S. Economy (2022)</a> · critique: <a href="https://crr.rutgers.edu/wp-content/uploads/sites/22/Misinformation-About-Insurance-Fraud-11-2024.pdf" target="_blank" rel="noopener">Rutgers Center for Risk and Responsibility (2024)</a></li>
+    <li><a href="https://www.infosys.com/iki/perspectives/core-modernization-insurance.html" target="_blank" rel="noopener">Infosys, The pros and cons of core modernization in insurance</a> · <a href="https://www.carriermanagement.com/features/2026/08/14/293334.htm" target="_blank" rel="noopener">Carrier Management on Majesco 2026 research</a></li>
+    <li><a href="https://artificialintelligenceact.eu/annex/3/" target="_blank" rel="noopener">EU AI Act, Annex III (high-risk AI systems), point 5(c)</a></li>
+    <li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/" target="_blank" rel="noopener">IFRS Foundation, IFRS 17 Insurance Contracts</a></li>
+  </ol>
+</section>
+
+<footer>
+  <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · linkedin.com/in/muthu4all</div>
+  <div>All figures, systems and names on this page are illustrative.</div>
+</footer>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const cv = $("#cv"), ctx = cv.getContext("2d"), stage = $("#stage"), tip = $("#tip");
+const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- content ---------- */
+const SYS = [
+  {id:"pas", n:"Policy admin", s:"mainframe · since 1989", sh:"Policy"},
+  {id:"clm", n:"Claims platform", s:"since 2011", sh:"Claims"},
+  {id:"bil", n:"Billing & payments", s:"since 2004", sh:"Billing"},
+  {id:"crm", n:"CRM", s:"cloud", sh:"CRM"},
+  {id:"dms", n:"Document archive", s:"40M files", sh:"Docs"},
+  {id:"rat", n:"Rating engine", s:"actuarial tables", sh:"Rating"},
+  {id:"por", n:"Broker & partner portal", s:"web", sh:"Portal"},
+  {id:"dw",  n:"Data warehouse", s:"nightly batch", sh:"Warehouse"},
+  {id:"ext", n:"Third-party data", s:"credit · weather · sanctions", sh:"3rd party"},
+  {id:"tel", n:"Telematics feed", s:"live", sh:"Telematics"}
+];
+const SPH = [
+  {id:"policy", n:"Policy", src:["pas","por"], v:"policy.v12", rows:"18.2M policies", fresh:"every 15 min",
+   caps:[["Policy Lookup","Query"],["Coverage Check","Rules"],["Renewals Due","Query"],["Endorsement History","Search"]]},
+  {id:"claims", n:"Claims", src:["clm","tel"], v:"claims.v9", rows:"6.4M claims", fresh:"streaming",
+   caps:[["Open Claims, No Notes","Query"],["Reserve Estimator","Calculate"],["Missing Documents","Rules"],["Cycle-Time Monitor","Monitor"]]},
+  {id:"customer", n:"Customer", src:["crm","dw"], v:"customer.v7", rows:"9.1M customers", fresh:"hourly",
+   caps:[["Customer 360","Query"],["Household Linker","Match"],["Lapse-Risk Score","Score"],["Contact Preferences","Query"]]},
+  {id:"billing", n:"Billing", src:["bil","pas"], v:"billing.v5", rows:"212M transactions", fresh:"hourly",
+   caps:[["Arrears Watch","Monitor"],["Refund Validator","Rules"],["Instalment Planner","Calculate"],["Premium Reconciler","Match"]]},
+  {id:"docs", n:"Documents", src:["dms","clm"], v:"documents.v4", rows:"40M files", fresh:"on arrival",
+   caps:[["Document Search","Search"],["Form Extractor","Extract"],["Clause Finder","Search"],["Retention Checker","Rules"]]},
+  {id:"uw", n:"Underwriting", src:["rat","pas"], v:"underwriting.v8", rows:"3.3M quotes", fresh:"every 15 min",
+   caps:[["Appetite Check","Rules"],["Quote Validator","Rules"],["Referral Router","Route"],["Exposure Map","Calculate"]]},
+  {id:"risk", n:"Risk signals", src:["ext","tel","clm"], v:"risk.v6", rows:"1.2B events", fresh:"streaming",
+   caps:[["Duplicate Claim Finder","Match"],["Fraud Rules Score","Score"],["Sanctions Screen","Match"],["Weather Event Lookup","Query"]]},
+  {id:"partners", n:"Partners", src:["por","dw"], v:"partners.v3", rows:"48K partners", fresh:"daily",
+   caps:[["Repairer Match","Recommend"],["Treaty Lookup","Query"],["Recovery Tracker","Monitor"],["SLA Monitor","Monitor"]]}
+];
+const DEP = ["Claims Ops","Underwriting","Customer Service","Finance","Compliance","Actuarial"];
+const RUNS = [[12400,9800,3100,2200],[2900,8770,4100,15600],[61200,7300,5400,9900],[3800,1900,2600,4400],[23450,11200,1700,900],[6600,5200,3900,1500],[4980,7700,3300,2100],[2700,800,1200,3500]];
+const VERS = [["2.3","1.4","1.1","3.0"],["1.0","2.2","1.6","1.2"],["4.1","1.3","2.0","1.1"],["1.7","1.2","1.0","2.4"],["3.2","1.9","1.1","1.0"],["2.6","1.8","1.0","1.3"],["1.5","3.1","2.2","1.0"],["1.4","1.0","1.2","1.1"]];
+const TANGLE = [[0,1],[0,2],[1,4],[1,7],[2,3],[3,6],[0,7],[5,0],[8,1],[9,1],[4,7],[6,0],[3,7],[2,7],[5,6]];
+const CONST = [[0,0,"Policy HO-4471 found"],[0,1,"Water damage: covered"],[4,1,"Form + 6 photos read"],[6,0,"No duplicate claim"],[1,1,"Reserve set: $4,200"],[7,0,"Repairer booked: Thu 9 AM"]];
+const XCH = [["Duplicate Claim Finder","Risk signals","4,980 runs/day","4 teams",6,0],["Customer 360","Customer","61,200 runs/day","5 teams",2,0],["Document Search","Documents","23,450 runs/day","6 teams",4,0],["Renewals Due","Policy","3,100 runs/day","2 teams",0,2],["Reserve Estimator","Claims","8,770 runs/day","3 teams",1,1]];
+const CODE = [
+  ["def ","open_claims_without_notes","(conn, min_amount=50_000):"],
+  ["    ","\"\"\"Open claims >= min_amount with no adjuster notes.\"\"\"",""],
+  ["    sql = ","\"\"\"",""],
+  ["      ","SELECT"," claim_id, policy_id, amount, adjuster"],
+  ["      ","FROM"," claims"],
+  ["      ","WHERE"," status = 'OPEN'"],
+  ["        ","AND"," amount >= :min_amount"],
+  ["        ","AND"," adjuster_notes IS NULL"],
+  ["      ","ORDER BY"," amount DESC\"\"\""],
+  ["    ","return"," conn.execute(sql, {...}).fetchall()"]
+];
+const STEPS = [["Read the contract","claims.v9 · schema, rules, samples"],["Write the program","10 lines · SQL over one sphere"],["Write the tests","31 cases · golden, edge, permission"],["Run in a sandbox","31 / 31 passed"],["Check data access","read-only · claims sphere only"],["Owner approves","Claims Operations"]];
+
+const CH = [
+  {t:"Today, every new question is a project.", d:10,
+   p:"A large insurer runs on systems built over four decades, wired to each other point to point. When Claims wants a new report or Underwriting wants a new check, the request joins the change backlog, and developers write code for months.",
+   c:[["214 requests waiting",""],["7-month average wait",""],["illustrative",""]]},
+  {t:"Draw a sphere around each domain of data.", d:11,
+   p:"Policy, Claims, Customer, Billing, Documents, Underwriting, Risk signals and Partners. Each Data Sphere reads its own systems through a contract: a connection reference, a schema and the rules for that data. Data keeps flowing in, so every sphere is enriched every day. Nothing is copied across spheres.",
+   c:[["8 data spheres","r"],["1 contract per sphere","r"],["systems stay where they are",""]]},
+  {t:"The Forge: the model builds a program, once.", d:17,
+   p:"A claims manager types the question in plain English. The Forge, the only place a large language model runs, reads the sphere's contract, writes a small program, writes its tests, runs them in a sandbox and checks what data it may touch. A named owner approves. Out comes a Capsule.",
+   c:[["LLM used here only","a"],["31 tests passed",""],["read-only access",""],["owner: Claims Ops",""]]},
+  {t:"Run on code. Millions of calls, no model.", d:12,
+   p:"From now on the Capsule is ordinary software. It answers in milliseconds, gives the same answer to the same question and leaves an audit trail. The Forge goes quiet until someone asks for a change.",
+   c:[["runtime LLM calls: 0","r"],["p95 latency 38 ms","r"],["illustrative",""]]},
+  {t:"The Capsule Exchange: an app store inside the company.", d:12,
+   p:"Every Capsule is listed with its sphere, owner, tests and usage. Departments browse and install what they need instead of raising a ticket. A Capsule built for Claims serves Finance the next morning.",
+   c:[["install, don't request","r"],["usage visible to everyone",""]]},
+  {t:"Constellations: combine Capsules into bigger jobs.", d:15,
+   p:"A first notice of loss arrives. Six Capsules across five spheres find the policy, confirm cover, read the form and photos, look for duplicate claims, set a reserve and book a repairer. The Forge wrote the composition and its tests once. Each run is plain code.",
+   c:[["6 capsules · 5 spheres","r"],["triaged in 3.8 s","r"],["0 model calls","r"],["illustrative",""]]},
+  {t:"It grows every day.", d:13,
+   p:"New requests become new Capsules. Changed rules become new versions, tested before they replace the old ones. Unused Capsules are retired. After a year the insurer has a living catalogue of functions instead of a backlog.",
+   c:[["1,140 capsules","r"],["86 constellations","r"],["backlog: 9 requests",""],["illustrative",""]]},
+  {t:"Where the model lives now.", d:12,
+   p:"The model sits on the build plane and works when something changes. Everything on the run plane is code: small, tested, owned and cheap to run. The software team's job moves from writing every function by hand to owning contracts, governing the Forge and curating the Exchange.",
+   c:[["The LLM builds.","a"],["Code runs.","r"]]},
+];
+const EXPLORE = {t:"Explore the insurer.", p:"Select a sphere to see its contract, sources and capsules. Hover a capsule to see what it does and how often it runs. Runtime model calls stay at zero.", c:[["select a sphere","r"],["hover a capsule",""]]};
+
+/* ---------- state ---------- */
+let W=0,H=0,DPR=1,U=1,WIDE=true,C={};
+let ch=0, cT=0, T=0, orbitT=0, playing=!REDUCED, last=0, sel=null, hover=null;
+const L = {sys:[],sph:[],dep:[],forge:null,count:null,xch:null};
+const hits = {sph:[],cap:[]};
+
+/* ---------- utils ---------- */
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+const easeOut=t=>1-Math.pow(1-clamp(t),3);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const DISP='"Archivo","Arial Narrow",sans-serif', BODY='"Inter",system-ui,sans-serif', MONO='"IBM Plex Mono",ui-monospace,monospace';
+function F(w,size,fam,min=9){return `${w} ${Math.max(min,size*U).toFixed(1)}px ${fam}`}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function txt(s,x,y,font,col,align="left",base="alphabetic",a=1){ctx.globalAlpha=a;ctx.font=font;ctx.fillStyle=col;ctx.textAlign=align;ctx.textBaseline=base;ctx.fillText(s,x,y);ctx.globalAlpha=1}
+function fitFont(s,w,size,fam,weight,min=8){let sz=size*U;ctx.font=`${weight} ${sz}px ${fam}`;while(ctx.measureText(s).width>w&&sz>min){sz-=.5;ctx.font=`${weight} ${sz}px ${fam}`}return ctx.font}
+function qb(a,b,c,t){const u=1-t;return {x:u*u*a.x+2*u*t*b.x+t*t*c.x,y:u*u*a.y+2*u*t*b.y+t*t*c.y}}
+function cb(a,b,c,d,t){const u=1-t;return {x:u*u*u*a.x+3*u*u*t*b.x+3*u*t*t*c.x+t*t*t*d.x,y:u*u*u*a.y+3*u*u*t*b.y+3*u*t*t*c.y+t*t*t*d.y}}
+function hash(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+function readColors(){
+  const cs=getComputedStyle(document.documentElement), g=n=>cs.getPropertyValue(n).trim();
+  C={bg:g("--stage"),surface:g("--surface"),surface2:g("--surface-2"),line:g("--line"),ink:g("--ink"),muted:g("--muted"),faint:g("--faint"),
+     amber:g("--amber"),amberInk:g("--amber-ink"),run:g("--run"),ok:g("--ok"),warn:g("--warn"),glow:g("--glow")};
+  C.dark = document.documentElement.getAttribute("data-theme")==="dark" || (document.documentElement.getAttribute("data-theme")!=="light" && matchMedia("(prefers-color-scheme: dark)").matches);
+}
+
+/* ---------- layout ---------- */
+function layout(){
+  const r=stage.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+  WIDE = W/H >= 1.15;
+  L.sys=[];L.sph=[];L.dep=[];
+  if(WIDE){
+    U=Math.min(W/1500,H/840);
+    const sx=W*.022, sw=W*.148, sh=H*.064, top=H*.1, step=H*.0865;
+    L.gov={x:W*.79,y:H*.56,w:W*.19};
+    SYS.forEach((s,i)=>L.sys.push({x:sx,y:top+i*step,w:sw,h:sh,ax:sx+sw,ay:top+i*step+sh/2,horiz:true}));
+    const xs=[.285,.425,.565,.705], ys=[.53,.8], R=Math.min(W*.038,H*.071);
+    SPH.forEach((s,i)=>L.sph.push({x:W*xs[i%4],y:H*ys[Math.floor(i/4)],r:R,ph:i*.7}));
+    const dx=W*.79, dw=W*.19, dh=H*.054, dtop=H*.1, dstep=H*.068;
+    DEP.forEach((d,i)=>L.dep.push({x:dx,y:dtop+i*dstep,w:dw,h:dh,ax:dx,ay:dtop+i*dstep+dh/2}));
+    L.forge={x:W*.365,y:H*.085,w:W*.26,h:H*.135};
+    L.count={x:W*.215,y:H*.27,w:W*.56,h:H*.085};
+    L.xch={x:W*.79,y:H*.53,w:W*.19,h:H*.42};
+    L.panel={x:W*.2,y:H*.06,w:W*.575,h:H*.6};
+    L.zone=[["LEGACY SYSTEMS",W*.022,H*.06],["DATA SPHERES · RUN TIME",W*.215,H*.405],["THE BUSINESS",W*.79,H*.06]];
+  } else {
+    U=Math.min(W/430,H/740);
+    const cols=5, pad=W*.04, gap=W*.015, cw=(W-2*pad-(cols-1)*gap)/cols, chh=H*.036;
+    SYS.forEach((s,i)=>{const c=i%cols, rw=Math.floor(i/cols); const x=pad+c*(cw+gap), y=H*.042+rw*(chh+H*.009); L.sys.push({x,y,w:cw,h:chh,ax:x+cw/2,ay:y+chh,horiz:false})});
+    const xs=[.27,.73], ys=[.41,.525,.64,.755], R=Math.min(W*.095,H*.04);
+    SPH.forEach((s,i)=>L.sph.push({x:W*xs[i%2],y:H*ys[Math.floor(i/2)],r:R,ph:i*.7}));
+    const dw=(W-2*pad-2*gap)/3, dh=H*.034;
+    DEP.forEach((d,i)=>{const c=i%3, rw=Math.floor(i/3); const x=pad+c*(dw+gap), y=H*.83+rw*(dh+H*.008); L.dep.push({x,y,w:dw,h:dh,ax:x+dw/2,ay:y,horiz:false})});
+    L.forge={x:W*.2,y:H*.135,w:W*.6,h:H*.065};
+    L.count={x:pad,y:H*.215,w:W-2*pad,h:H*.05};
+    L.xch={x:pad,y:H*.915,w:W-2*pad,h:H*.06};
+    L.panel={x:W*.03,y:H*.12,w:W*.94,h:H*.6};
+    L.gov=null;
+    L.zone=[["LEGACY SYSTEMS",pad,H*.03],["DATA SPHERES",pad,H*.338],["THE BUSINESS",pad,H*.82]];
+  }
+}
+
+/* ---------- primitives ---------- */
+function sysBox(i,alpha,glow=0){
+  const b=L.sys[i], s=SYS[i]; ctx.globalAlpha=alpha;
+  rr(b.x,b.y,b.w,b.h,6*U); ctx.fillStyle=C.surface; ctx.fill(); ctx.strokeStyle=glow?C.run:C.line; ctx.lineWidth=1; ctx.stroke();
+  ctx.globalAlpha=1;
+  if(WIDE){
+    txt(s.n,b.x+10*U,b.y+b.h*.45,fitFont(s.n,b.w-20*U,14.5,BODY,600),C.ink,"left","alphabetic",alpha);
+    txt(s.s,b.x+10*U,b.y+b.h*.8,fitFont(s.s,b.w-20*U,11,MONO,400),C.muted,"left","alphabetic",alpha);
+  } else txt(s.sh,b.x+b.w/2,b.y+b.h/2+1,fitFont(s.sh,b.w-6,10.5,BODY,600,7),C.ink,"center","middle",alpha);
+}
+function depBox(i,alpha,active=0){
+  const b=L.dep[i]; ctx.globalAlpha=alpha;
+  rr(b.x,b.y,b.w,b.h,b.h/2); ctx.fillStyle=active?C.surface2:C.surface; ctx.fill(); ctx.strokeStyle=active?C.run:C.line; ctx.lineWidth=active?1.5:1; ctx.stroke(); ctx.globalAlpha=1;
+  if(WIDE){ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(b.x+b.h*.5,b.y+b.h/2,3.2*U,0,7);ctx.fillStyle=active?C.run:C.faint;ctx.fill();ctx.globalAlpha=1;
+    txt(DEP[i],b.x+b.h*.5+10*U,b.y+b.h/2+1,fitFont(DEP[i],b.w-b.h-14*U,14,BODY,600),C.ink,"left","middle",alpha);}
+  else txt(DEP[i],b.x+b.w/2,b.y+b.h/2+1,fitFont(DEP[i],b.w-8,10.5,BODY,600,7),C.ink,"center","middle",alpha);
+}
+function zoneLabels(a,skipSph=false){L.zone.forEach((z,k)=>{if(skipSph&&k===1)return;txt(z[0],z[1],z[2],F(500,11.5,MONO,8.5),C.muted,"left","alphabetic",a)})}
+
+function sphere(i,grow,a=1,emph=0){
+  const s=L.sph[i], d=SPH[i]; if(grow<=0)return; const r=s.r*easeOut(grow);
+  ctx.globalAlpha=a;
+  const g=ctx.createRadialGradient(s.x-r*.35,s.y-r*.4,r*.1,s.x,s.y,r*1.05);
+  g.addColorStop(0,C.surface2); g.addColorStop(1,C.surface);
+  ctx.beginPath();ctx.arc(s.x,s.y,r,0,7);ctx.fillStyle=g;ctx.fill();
+  ctx.lineWidth=emph?2.2:1.4; ctx.strokeStyle=C.run; ctx.globalAlpha=a*(emph?1:.8); ctx.stroke();
+  // halo
+  ctx.globalAlpha=a*.5; ctx.beginPath();ctx.arc(s.x,s.y,r+5*U,0,7);ctx.strokeStyle=C.glow;ctx.lineWidth=6*U;ctx.stroke();
+  // rotating data ring (dashes)
+  ctx.globalAlpha=a*.55; ctx.setLineDash([2*U,7*U]); ctx.lineDashOffset=-T*14; ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.arc(s.x,s.y,r*.82,0,7);ctx.strokeStyle=C.run;ctx.stroke(); ctx.setLineDash([]);
+  ctx.globalAlpha=1;
+  if(grow>.6){
+    const ta=a*seg(grow,.6,1);
+    txt(d.n,s.x,s.y-(WIDE?3*U:1*U),fitFont(d.n,r*1.55,WIDE?18:14,DISP,700,8),C.ink,"center","middle",ta);
+    if(WIDE){
+      txt(d.v,s.x,s.y+r*.36,fitFont(d.v,r*1.4,10.5,MONO,500,7.5),C.run,"center","middle",ta);
+    }
+  }
+  hits.sph.push({i,x:s.x,y:s.y,r:r*1.05});
+}
+function capPos(i,k,n){
+  const s=L.sph[i]; const per=WIDE?14:10; const ring=Math.floor(k/per), idx=k%per, cnt=Math.min(per,n-ring*per);
+  const rad=s.r*(WIDE?1.32+ring*.155:1.33+ring*.2); const dir=ring%2?-1:1;
+  const a=s.ph+(idx/cnt)*Math.PI*2+dir*orbitT*.16;
+  return {x:s.x+Math.cos(a)*rad,y:s.y+Math.sin(a)*rad*.94};
+}
+function capsule(x,y,a=1,col,big=0,fresh=0){
+  const w=(big?17:12)*U, h=(big?8:6)*U; ctx.globalAlpha=a;
+  if(fresh){ctx.beginPath();ctx.arc(x,y,(10+fresh*10)*U,0,7);ctx.strokeStyle=C.amber;ctx.globalAlpha=a*(1-fresh)*.8;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=a}
+  rr(x-w/2,y-h/2,w,h,h/2);ctx.fillStyle=col||C.run;ctx.fill();
+  ctx.globalAlpha=a*.9; rr(x-w/2+1.2,y-h/2+1.2,w*.42,h-2.4,(h-2.4)/2); ctx.fillStyle=C.bg; ctx.globalAlpha=a*.35; ctx.fill(); ctx.globalAlpha=1;
+}
+function caps(n,a=1,opts={}){
+  SPH.forEach((d,i)=>{
+    const cnt=typeof n==="function"?n(i):n;
+    for(let k=0;k<cnt;k++){
+      const p=capPos(i,k,cnt); const named=k<4;
+      const isSel=opts.hl&&opts.hl.some(h=>h[0]===i&&h[1]===k);
+      const isHover=hover&&hover.type==="cap"&&hover.i===i&&hover.k===k;
+      capsule(p.x,p.y,a*(opts.dim&&!isSel?.35:1),isSel?C.ink:C.run,isSel||isHover,0);
+      hits.cap.push({i,k,x:p.x,y:p.y,named});
+    }
+  });
+}
+function forgeBox(a,state){ // state: 0 idle,1 active
+  const f=L.forge; if(a<=0)return; ctx.globalAlpha=a;
+  if(state){ctx.shadowColor=C.amber;ctx.shadowBlur=24*U*(.6+.4*Math.sin(T*4));}
+  rr(f.x,f.y,f.w,f.h,10*U);ctx.fillStyle=C.surface;ctx.fill();ctx.shadowBlur=0;
+  ctx.lineWidth=state?2:1.4;ctx.strokeStyle=C.amber;ctx.stroke();
+  // anvil-like inner chevrons
+  ctx.globalAlpha=a*.25; for(let k=0;k<3;k++){ctx.beginPath();const y=f.y+f.h*(.3+k*.2);ctx.moveTo(f.x+f.w*.06,y);ctx.lineTo(f.x+f.w*.1,y+f.h*.08);ctx.lineTo(f.x+f.w*.06,y+f.h*.16);ctx.strokeStyle=C.amber;ctx.lineWidth=1.4;ctx.stroke();}
+  ctx.globalAlpha=1;
+  if(WIDE){
+    txt("THE FORGE",f.x+f.w*.15,f.y+f.h*.38,F(800,22,DISP),C.amber,"left","middle",a);
+    txt("LLM · build time only",f.x+f.w*.15,f.y+f.h*.66,F(500,12,MONO),C.muted,"left","middle",a);
+    const st=state?"building":"idle"; txt(st.toUpperCase(),f.x+f.w-14*U,f.y+f.h*.38,F(600,11,MONO),state?C.amber:C.faint,"right","middle",a);
+  } else {
+    txt("THE FORGE",f.x+f.w*.15,f.y+f.h*.42,F(800,17,DISP),C.amber,"left","middle",a);
+    txt("LLM · build time only",f.x+f.w*.15,f.y+f.h*.75,F(500,9.5,MONO,7.5),C.muted,"left","middle",a);
+  }
+}
+function flows(a,density=1){
+  if(a<=0)return;
+  SPH.forEach((d,i)=>{const s=L.sph[i];
+    d.src.forEach((id,j)=>{const si=SYS.findIndex(x=>x.id===id), b=L.sys[si];
+      const p0={x:b.ax,y:b.ay}, p3={x:s.x+(WIDE?-s.r:0),y:s.y+(WIDE?0:-s.r)};
+      const p1=WIDE?{x:lerp(p0.x,p3.x,.45),y:p0.y}:{x:p0.x,y:lerp(p0.y,p3.y,.5)};
+      const p2=WIDE?{x:lerp(p0.x,p3.x,.6),y:p3.y}:{x:p3.x,y:lerp(p0.y,p3.y,.55)};
+      ctx.globalAlpha=a*.22;ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.bezierCurveTo(p1.x,p1.y,p2.x,p2.y,p3.x,p3.y);ctx.strokeStyle=C.run;ctx.lineWidth=1;ctx.stroke();
+      const n=Math.round(5*density);
+      for(let k=0;k<n;k++){const ph=(T*.16+k/n+hash(i*7+j)*.5)%1; const q=cb(p0,p1,p2,p3,ph);
+        ctx.globalAlpha=a*(.35+.65*Math.sin(ph*Math.PI));ctx.beginPath();ctx.arc(q.x,q.y,1.7*U+.4,0,7);ctx.fillStyle=C.run;ctx.fill();}
+    });
+  });ctx.globalAlpha=1;
+}
+function tangle(a){
+  if(a<=0)return;
+  TANGLE.forEach(([i,j],k)=>{const A=L.sys[i],B=L.sys[j];
+    const p0=WIDE?{x:A.ax,y:A.ay}:{x:A.ax,y:A.ay}, p3=WIDE?{x:B.ax,y:B.ay}:{x:B.ax,y:B.ay};
+    const bulge=WIDE?(40+Math.abs(i-j)*22)*U:(14+Math.abs(i-j)*5)*U;
+    const c=WIDE?{x:Math.max(p0.x,p3.x)+bulge,y:(p0.y+p3.y)/2}:{x:(p0.x+p3.x)/2,y:Math.max(p0.y,p3.y)+bulge};
+    ctx.globalAlpha=a*.42;ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.quadraticCurveTo(c.x,c.y,p3.x,p3.y);ctx.strokeStyle=C.warn;ctx.lineWidth=1.1;ctx.stroke();
+    const ph=(T*.22+hash(k)*1)%1, q=qb(p0,c,p3,ph);ctx.globalAlpha=a*.9;ctx.beginPath();ctx.arc(q.x,q.y,2*U,0,7);ctx.fillStyle=C.warn;ctx.fill();
+  });ctx.globalAlpha=1;
+}
+function counters(items,a){
+  if(a<=0)return; const b=L.count, n=items.length, gap=WIDE?10*U:6*U;
+  const cols=WIDE?n:2, rows=Math.ceil(n/cols), w=(b.w-gap*(cols-1))/cols, h=WIDE?b.h:(b.h*2-gap)/2;
+  items.forEach((it,k)=>{const c=k%cols, r=Math.floor(k/cols), x=b.x+c*(w+gap), y=b.y+r*(h+gap);
+    ctx.globalAlpha=a;rr(x,y,w,h,8*U);ctx.fillStyle=C.surface;ctx.fill();ctx.strokeStyle=it[2]||C.line;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha=1;
+    txt(it[0],x+10*U,y+(WIDE?h*.34:h*.36),fitFont(it[0],w-20*U,WIDE?11:9.5,MONO,500,7),C.muted,"left","middle",a);
+    txt(it[1],x+10*U,y+(WIDE?h*.7:h*.74),fitFont(it[1],w-20*U,WIDE?24:15,DISP,750,9),it[3]||C.ink,"left","middle",a);
+  });
+}
+function card(x,y,w,h,a,stroke){ctx.globalAlpha=a;rr(x,y,w,h,10*U);ctx.fillStyle=C.surface;ctx.fill();ctx.strokeStyle=stroke||C.line;ctx.lineWidth=1.2;ctx.stroke();ctx.globalAlpha=1}
+
+/* ---------- traffic ---------- */
+const LANES=[...Array(30)].map((_,k)=>({d:k%6,s:Math.floor(hash(k+3)*8),c:Math.floor(hash(k+11)*4),sp:.16+hash(k+5)*.16,ph:hash(k+17)}));
+function traffic(a,dens=1,capCount=4){
+  if(a<=0)return; const n=Math.round(LANES.length*dens);
+  for(let k=0;k<n;k++){const ln=LANES[k], dp=L.dep[ln.d], cp=capPos(ln.s,ln.c%capCount,capCount);
+    const t=(T*ln.sp+ln.ph)%1, out=t<.5, u=out?t*2:(t-.5)*2;
+    const A={x:dp.ax,y:dp.ay}, B={x:cp.x,y:cp.y}, M={x:(A.x+B.x)/2+(WIDE?0:(hash(k)-.5)*40*U),y:(A.y+B.y)/2+(WIDE?(hash(k)-.5)*90*U:0)};
+    const q=out?qb(A,M,B,u):qb(B,M,A,u);
+    ctx.globalAlpha=a*.9;ctx.beginPath();ctx.arc(q.x,q.y,(out?2.1:1.6)*U+.3,0,7);ctx.fillStyle=out?C.run:C.ok;ctx.fill();
+    if(!out&&u<.12){ctx.globalAlpha=a*(1-u/.12)*.7;ctx.beginPath();ctx.arc(B.x,B.y,9*U*(u/.12+.4),0,7);ctx.strokeStyle=C.run;ctx.lineWidth=1;ctx.stroke();}
+  }ctx.globalAlpha=1;
+}
+
+/* ---------- chapter scenes ---------- */
+function base(p,{sysA=1,depA=1,zoneA=1,skipSph=false}={}){zoneLabels(zoneA,skipSph);SYS.forEach((_,i)=>sysBox(i,sysA));DEP.forEach((_,i)=>depBox(i,depA))}
+
+function sc0(p){ // today
+  base(p,{skipSph:true}); tangle(1);
+  const f=L.forge, cnt=Math.round(lerp(168,214,ease(seg(p,.05,.85))));
+  card(f.x,f.y,f.w,f.h,1,C.warn);
+  txt("CHANGE BACKLOG",f.x+16*U,f.y+f.h*(WIDE?.34:.4),F(700,WIDE?17:13,DISP),C.warn,"left","middle");
+  txt(WIDE?"average wait · 7 months":"wait · 7 months",f.x+16*U,f.y+f.h*(WIDE?.66:.75),F(500,WIDE?12:9.5,MONO,7.5),C.muted,"left","middle");
+  txt(fmt(cnt),f.x+f.w-16*U,f.y+f.h/2,F(800,WIDE?34:22,DISP),C.ink,"right","middle");
+  // tickets flying from departments to backlog
+  const tk=["New claims report","Duplicate policy check","Broker renewal list","Docs before payout","Arrears by region","Fraud rule change"];
+  for(let k=0;k<6;k++){const st=.04+k*.12, u=ease(seg(p,st,st+.22)); if(u<=0||u>=1)continue;
+    const d=L.dep[k%6], A={x:d.ax,y:d.ay}, B={x:f.x+f.w*.5,y:f.y+f.h*.5}, M={x:(A.x+B.x)/2,y:Math.min(A.y,B.y)-(WIDE?60:20)*U};
+    const q=qb(A,M,B,u), w=(WIDE?150:96)*U, h=(WIDE?28:20)*U, al=u<.85?1:1-(u-.85)/.15;
+    ctx.globalAlpha=al;rr(q.x-w/2,q.y-h/2,w,h,5*U);ctx.fillStyle=C.surface2;ctx.fill();ctx.strokeStyle=C.warn;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha=1;
+    txt(tk[k],q.x,q.y+1,fitFont(tk[k],w-12*U,WIDE?11.5:9,BODY,600,7),C.ink,"center","middle",al);
+  }
+  // sphere placeholders: none. Show "point-to-point integrations" label
+  const lx=WIDE?L.sys[0].x+L.sys[0].w+18*U:W*.5, ly=WIDE?H*.95:f.y+f.h+16*U;
+  txt(WIDE?"point-to-point integrations, built one project at a time":"point-to-point integrations",lx,ly,F(500,11.5,MONO,8),C.warn,WIDE?"left":"center","middle",.85);
+  // center message
+  const cx=WIDE?W*.5:W*.5, cy=WIDE?H*.64:H*.56;
+  txt("Every new question",cx,cy-(WIDE?24:14)*U,F(750,WIDE?40:22,DISP),C.ink,"center","middle",ease(seg(p,.15,.35)));
+  txt("waits for a project.",cx,cy+(WIDE?24:14)*U,F(750,WIDE?40:22,DISP),C.warn,"center","middle",ease(seg(p,.25,.45)));
+}
+function sc1(p){ // spheres
+  base(p); tangle(1-ease(seg(p,0,.3)));
+  flows(ease(seg(p,.12,.45)));
+  SPH.forEach((_,i)=>sphere(i,seg(p,.2+i*.045,.55+i*.045)));
+  if(WIDE){const a=ease(seg(p,.7,.9)); SPH.forEach((d,i)=>{const s=L.sph[i]; txt(d.rows,s.x,s.y+s.r+16*U,F(500,10.5,MONO,8),C.muted,"center","middle",a)});}
+  const cx=WIDE?W*.5:W*.5;
+  counters([["DATA SPHERES","8"],["CONTRACTS","8 · versioned"],["SOURCE SYSTEMS","10 · untouched"],["DATA COPIED ACROSS","none"]],ease(seg(p,.65,.85)));
+}
+function forgePanel(p){
+  const P=L.panel, a=ease(seg(p,.14,.22))*(1-ease(seg(p,.84,.9)));
+  if(a<=0)return;
+  ctx.globalAlpha=a*.55;ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+  ctx.shadowColor=C.amber;ctx.shadowBlur=30*U;card(P.x,P.y,P.w,P.h,a,C.amber);ctx.shadowBlur=0;
+  const pad=18*U, req="Show open claims over $50,000 with no adjuster notes.";
+  txt("THE FORGE · building a capsule",P.x+pad,P.y+pad+6*U,F(700,WIDE?15:11.5,DISP),C.amber,"left","middle",a);
+  txt("requested by Claims Ops",P.x+P.w-pad,P.y+pad+6*U,F(500,WIDE?11:8.5,MONO,7),C.muted,"right","middle",a);
+  // request
+  const ry=P.y+pad+26*U; ctx.globalAlpha=a;rr(P.x+pad,ry,P.w-2*pad,(WIDE?36:30)*U,6*U);ctx.fillStyle=C.surface2;ctx.fill();ctx.globalAlpha=1;
+  const typed=req.slice(0,Math.floor(req.length*ease(seg(p,.2,.3))));
+  txt("“"+typed+(typed.length<req.length?"▌":"”"),P.x+pad+12*U,ry+(WIDE?18:15)*U,fitFont(req+"“”",P.w-2*pad-24*U,WIDE?15:11,BODY,500,7),C.ink,"left","middle",a);
+  const top=ry+(WIDE?50:42)*U;
+  if(WIDE){
+    // steps left, code right
+    const sw=P.w*.4, sx=P.x+pad, rowH=(P.h-(top-P.y)-pad-30*U)/6;
+    STEPS.forEach((s,k)=>{const st=.3+k*.085, on=seg(p,st,st+.04), done=seg(p,st+.06,st+.08); const y=top+k*rowH+rowH*.45;
+      ctx.globalAlpha=a*(.35+.65*on);ctx.beginPath();ctx.arc(sx+9*U,y,8*U,0,7);ctx.fillStyle=done>0?C.ok:(on>0?C.amber:C.surface2);ctx.fill();ctx.globalAlpha=1;
+      if(done>0)txt("✓",sx+9*U,y+1,F(700,10,BODY),C.bg,"center","middle",a*done);
+      txt(s[0],sx+26*U,y-7*U,F(600,13.5,BODY),C.ink,"left","middle",a*(.4+.6*on));
+      txt(s[1],sx+26*U,y+10*U,F(400,11,MONO,8),C.muted,"left","middle",a*(.4+.6*on));
+    });
+    const cx=P.x+sw+pad, cw=P.w-sw-2*pad, ch_=P.h-(top-P.y)-pad-30*U;
+    ctx.globalAlpha=a;rr(cx,top,cw,ch_,8*U);ctx.fillStyle=C.dark?"#08101D":"#F3F6FA";ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();ctx.globalAlpha=1;
+    txt("capsule.py",cx+12*U,top+16*U,F(500,10.5,MONO,8),C.muted,"left","middle",a);
+    const lines=Math.floor(CODE.length*ease(seg(p,.38,.62))+.0001); const lh=Math.min(21*U,(ch_-34*U)/CODE.length);
+    for(let k=0;k<lines;k++){const y=top+36*U+k*lh, parts=CODE[k]; ctx.font=F(500,12,MONO,8); let x=cx+14*U;
+      parts.forEach((t,m)=>{ctx.globalAlpha=a;ctx.fillStyle=m===1?(k===0?C.amber:C.run):(k===1?C.faint:C.ink);ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(t,x,y);x+=ctx.measureText(t).width;});
+    } ctx.globalAlpha=1;
+    // tests bar
+    const tb=seg(p,.58,.7), by=P.y+P.h-pad-12*U;
+    txt("tests",P.x+pad,by,F(500,11,MONO,8),C.muted,"left","middle",a);
+    ctx.globalAlpha=a;rr(P.x+pad+48*U,by-5*U,P.w-2*pad-200*U,10*U,5*U);ctx.fillStyle=C.surface2;ctx.fill();
+    rr(P.x+pad+48*U,by-5*U,(P.w-2*pad-200*U)*tb,10*U,5*U);ctx.fillStyle=C.ok;ctx.fill();ctx.globalAlpha=1;
+    txt(`${Math.round(31*tb)} / 31 passed`,P.x+P.w-pad,by,F(600,12,MONO,8),tb>=1?C.ok:C.ink,"right","middle",a);
+  } else {
+    const rowH=(P.h-(top-P.y)-pad)/9;
+    STEPS.forEach((s,k)=>{const st=.3+k*.085, on=seg(p,st,st+.04), done=seg(p,st+.06,st+.08); const y=top+k*rowH+rowH*.5;
+      ctx.globalAlpha=a*(.35+.65*on);ctx.beginPath();ctx.arc(P.x+pad+7*U,y,6*U,0,7);ctx.fillStyle=done>0?C.ok:(on>0?C.amber:C.surface2);ctx.fill();ctx.globalAlpha=1;
+      txt(s[0]+" · "+s[1],P.x+pad+18*U,y,fitFont(s[0]+" · "+s[1],P.w-2*pad-22*U,10.5,BODY,500,7),C.ink,"left","middle",a*(.4+.6*on));
+    });
+    const y0=top+6*rowH+rowH*.2, cw=P.w-2*pad;
+    ctx.globalAlpha=a;rr(P.x+pad,y0,cw,rowH*2.6,6*U);ctx.fillStyle=C.dark?"#08101D":"#F3F6FA";ctx.fill();ctx.globalAlpha=1;
+    const lines=Math.floor(4*ease(seg(p,.38,.62))); const sl=[CODE[0].join(""),"  SELECT claim_id, amount ...","  WHERE status='OPEN' AND notes IS NULL","  return rows"];
+    for(let k=0;k<lines;k++)txt(sl[k],P.x+pad+8*U,y0+12*U+k*rowH*.55,fitFont(sl[k],cw-16*U,9.5,MONO,500,6.5),k===0?C.amber:C.ink,"left","middle",a);
+  }
+}
+function sc2(p){ // forge
+  base(p,{depA:1});flows(.5,.6);SPH.forEach((_,i)=>sphere(i,1,1,i===1&&p>.85?1:0));
+  forgeBox(ease(seg(p,0,.1)),p>.1&&p<.88?1:0);
+  // request card from Claims Ops to forge
+  const u=ease(seg(p,.04,.15));
+  if(u>0&&u<1){const d=L.dep[0], f=L.forge, A={x:d.ax,y:d.ay}, B={x:f.x+f.w/2,y:f.y+f.h/2}, M={x:(A.x+B.x)/2,y:Math.min(A.y,B.y)-30*U}; const q=qb(A,M,B,u);
+    const w=(WIDE?190:120)*U, h=(WIDE?30:22)*U; ctx.globalAlpha=1;rr(q.x-w/2,q.y-h/2,w,h,6*U);ctx.fillStyle=C.surface2;ctx.fill();ctx.strokeStyle=C.amber;ctx.stroke();
+    txt("New request · Claims Ops",q.x,q.y+1,fitFont("New request · Claims Ops",w-12*U,WIDE?12:9,BODY,600,7),C.ink,"center","middle");}
+  forgePanel(p);
+  // capsule flight
+  const v=ease(seg(p,.88,.98)); const f=L.forge, dst=capPos(1,0,1);
+  if(p>=.88){const A={x:f.x+f.w/2,y:f.y+f.h},B=dst,M={x:(A.x+B.x)/2+40*U,y:(A.y+B.y)/2}; const q=v<1?qb(A,M,B,v):B;
+    if(v<1){ctx.globalAlpha=.4;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.quadraticCurveTo(M.x,M.y,q.x,q.y);ctx.strokeStyle=C.amber;ctx.setLineDash([3*U,4*U]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
+    capsule(q.x,q.y,1,v<1?C.amber:C.run,1,v>=1?seg(p,.98,1):0);
+    if(v>=.98){const s=L.sph[1];txt("v1.0 deployed",q.x+14*U,q.y-14*U,F(600,WIDE?12:9.5,MONO,7.5),C.ok,"left","middle",seg(p,.97,1));}
+    hits.cap.push({i:1,k:0,x:q.x,y:q.y,named:true});
+  }
+}
+function sc3(p){ // run
+  base(p);flows(.45,.6);SPH.forEach((_,i)=>sphere(i,1));forgeBox(1,0);
+  const n=i=>i===1?4:Math.round(4*ease(seg(p,.02+i*.02,.14+i*.02)));
+  caps(n,1); traffic(ease(seg(p,.12,.3)),1,4);
+  const calls=lerp(1180000,2418560,ease(seg(p,.1,1)));
+  counters([["RUNTIME CALLS TODAY",fmt(calls),C.line,C.run],["LLM CALLS AT RUNTIME","0",C.ok,C.ok],["P95 LATENCY","38 ms"],["CAPSULES LIVE","32"]],ease(seg(p,.05,.2)));
+}
+function exchange(a,p,cyc=true){
+  if(a<=0)return; const X=L.xch, slide=WIDE?(1-easeOut(a))*X.w*.6:0;
+  card(X.x+slide,X.y,X.w,X.h,a,C.line);
+  const pad=12*U;
+  txt("CAPSULE EXCHANGE",X.x+slide+pad,X.y+pad+6*U,F(700,WIDE?13:10,DISP,7.5),C.ink,"left","middle",a);
+  const hi=cyc?Math.floor((T*.45)%XCH.length):-1;
+  if(WIDE){
+    const ch_=(X.h-pad*2-22*U)/XCH.length;
+    XCH.forEach((c,k)=>{const y=X.y+pad+22*U+k*ch_, on=k===hi;
+      ctx.globalAlpha=a;rr(X.x+slide+pad,y,X.w-2*pad,ch_-6*U,6*U);ctx.fillStyle=on?C.surface2:C.surface;ctx.fill();ctx.strokeStyle=on?C.run:C.line;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha=1;
+      capsule(X.x+slide+pad+14*U,y+(ch_-6*U)/2,a,C.run,0,0);
+      txt(c[0],X.x+slide+pad+28*U,y+(ch_-6*U)*.36,fitFont(c[0],X.w-2*pad-90*U,12.5,BODY,600,8),C.ink,"left","middle",a);
+      txt(c[1]+" · "+c[2],X.x+slide+pad+28*U,y+(ch_-6*U)*.72,fitFont(c[1]+" · "+c[2],X.w-2*pad-40*U,10,MONO,400,7),C.muted,"left","middle",a);
+      txt(on?"INSTALL":c[3],X.x+slide+X.w-pad-8*U,y+(ch_-6*U)*.36,F(600,10,MONO,7),on?C.run:C.faint,"right","middle",a);
+    });
+    if(hi>=0){const k=hi, y=X.y+pad+22*U+k*ch_+(ch_-6*U)/2, d=L.dep[(k*2+1)%6]; const ph=(T*.45)%1;
+      ctx.globalAlpha=a*Math.sin(ph*Math.PI);ctx.beginPath();ctx.moveTo(X.x+slide+pad,y);ctx.bezierCurveTo(X.x-40*U,y,d.x-40*U,d.ay,d.x,d.ay);ctx.strokeStyle=C.run;ctx.lineWidth=1.4;ctx.setLineDash([4*U,4*U]);ctx.lineDashOffset=-T*30;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
+  } else {
+    const cw=(X.w-pad*2-8*U)/2;
+    [0,1].forEach(m=>{const c=XCH[(Math.floor(T*.45)+m)%XCH.length], x=X.x+pad+m*(cw+8*U), y=X.y+20*U;
+      ctx.globalAlpha=a;rr(x,y,cw,X.h-26*U,5*U);ctx.fillStyle=C.surface2;ctx.fill();ctx.globalAlpha=1;
+      txt(c[0],x+6*U,y+(X.h-26*U)/2,fitFont(c[0],cw-12*U,9.5,BODY,600,7),C.ink,"left","middle",a);});
+  }
+}
+function sc4(p){ // exchange
+  base(p);flows(.35,.5);SPH.forEach((_,i)=>sphere(i,1));forgeBox(1,0);caps(4,1);traffic(.8,.8,4);
+  exchange(ease(seg(p,0,.18)),p);
+  counters([["CAPSULES LISTED","32"],["INSTALLS THIS WEEK",fmt(lerp(40,126,ease(seg(p,.1,1))))],["TEAMS USING","6 of 6"],["TICKETS RAISED","0",C.ok,C.ok]],ease(seg(p,.05,.2)));
+}
+function constNodes(){ // node points on each sphere's ring, facing the neighbouring step
+  return CONST.map((c,k)=>{const s=L.sph[c[0]];
+    const nb=[CONST[k-1],CONST[k+1]].filter(x=>x&&x[0]!==c[0]).map(x=>L.sph[x[0]]);
+    let ang; if(nb.length){const tx=nb.reduce((a,b)=>a+b.x,0)/nb.length, ty=nb.reduce((a,b)=>a+b.y,0)/nb.length; ang=Math.atan2(ty-s.y,tx-s.x);} else ang=0;
+    const same=CONST.findIndex(x=>x[0]===c[0]); if(CONST.filter(x=>x[0]===c[0]).length>1) ang+= (k===same?-1:1)*0.9;
+    const rad=s.r*1.3; const x=s.x+Math.cos(ang)*rad, y=s.y+Math.sin(ang)*rad;
+    return {x,y,lx:Math.cos(ang)*16,ly:Math.sin(ang)*16-4};});
+}
+function sc5(p){ // constellation
+  base(p);flows(.3,.5);SPH.forEach((_,i)=>sphere(i,1,1,CONST.some(c=>c[0]===i)?1:0));forgeBox(1,0);
+  caps(4,.3);exchange(.6,p,false);
+  const pts=constNodes(); const tot=pts.length-1;
+  const segs=[]; for(let k=0;k<tot;k++){const a=pts[k],b=pts[k+1],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+    const bend=(k%2?-1:1)*Math.min(.22*len,70*U); segs.push([a,{x:mx-dy/len*bend,y:my+dx/len*bend},b]);}
+  const draw=ease(seg(p,.06,.4)), upto=draw*tot;
+  segs.forEach((s,k)=>{const f=clamp(upto-k); if(f<=0)return; const n=24;
+    ctx.beginPath(); for(let m=0;m<=n*f;m++){const q=qb(s[0],s[1],s[2],m/n); m?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}
+    ctx.strokeStyle=C.glow;ctx.lineWidth=9*U;ctx.globalAlpha=1;ctx.stroke();
+    ctx.strokeStyle=C.ink;ctx.lineWidth=2*U;ctx.globalAlpha=.9;ctx.stroke();ctx.globalAlpha=1;});
+  const tp=seg(p,.42,.85);
+  pts.forEach((q,k)=>{const reached=tp>0&&tp*tot>=k-.05, shown=upto>=k-.05; if(!shown)return;
+    capsule(q.x,q.y,1,reached?C.ok:C.ink,1,0);
+    const bx=q.x+(q.lx||14)*U, by=q.y+(q.ly||-14)*U; ctx.beginPath();ctx.arc(bx,by,8.5*U,0,7);ctx.fillStyle=reached?C.ok:C.surface2;ctx.fill();ctx.strokeStyle=reached?C.ok:C.line;ctx.lineWidth=1;ctx.stroke();
+    txt(String(k+1),bx,by+.5,F(700,10.5,BODY,7),reached?C.bg:C.ink,"center","middle");});
+  if(tp>0){const pos=Math.min(tot-1e-6,tp*tot), k=Math.floor(pos), f=ease(pos-k); const q=qb(segs[k][0],segs[k][1],segs[k][2],f);
+    ctx.shadowColor=C.ok;ctx.shadowBlur=18*U;ctx.beginPath();ctx.arc(q.x,q.y,6*U,0,7);ctx.fillStyle=C.ok;ctx.fill();ctx.shadowBlur=0;}
+  // step strip
+  const b=L.count, n=CONST.length, gap=WIDE?8*U:4*U;
+  if(WIDE){const w=(b.w-gap*(n-1))/n;
+    CONST.forEach((c,k)=>{const reached=tp*tot>=k-.05&&tp>0, x=b.x+k*(w+gap), y=b.y;
+      card(x,y,w,b.h,1,reached?C.ok:C.line);
+      txt(SPH[c[0]].caps[c[1]][0],x+8*U,y+b.h*.34,fitFont(SPH[c[0]].caps[c[1]][0],w-16*U,11.5,BODY,600,7.5),C.ink,"left","middle");
+      txt(reached?c[2]:"waiting",x+8*U,y+b.h*.7,fitFont(c[2],w-16*U,10.5,MONO,500,7),reached?C.ok:C.faint,"left","middle");
+    });
+  } else {const w=(b.w-gap*2)/3, h=(b.h*2-gap)/2;
+    CONST.forEach((c,k)=>{const reached=tp*tot>=k-.05&&tp>0, x=b.x+(k%3)*(w+gap), y=b.y+Math.floor(k/3)*(h+gap);
+      card(x,y,w,h,1,reached?C.ok:C.line);
+      txt(reached?c[2]:SPH[c[0]].caps[c[1]][0],x+4*U,y+h/2,fitFont(c[2],w-8*U,8.5,MONO,500,6.5),reached?C.ok:C.muted,"left","middle");});
+  }
+  const fin=ease(seg(p,.86,.96));
+  if(fin>0){const f=L.forge; const msg="Claim CL-88214 triaged in 3.8 s · 0 model calls";
+    ctx.fillStyle=C.bg;ctx.globalAlpha=fin;ctx.fillRect(f.x-4,f.y-4,f.w+8,f.h+8);ctx.globalAlpha=1;
+    card(f.x,f.y,f.w,f.h,fin,C.ok);
+    txt("FNOL TRIAGE · CONSTELLATION",f.x+14*U,f.y+f.h*.34,F(700,WIDE?13:9.5,DISP,7.5),C.ok,"left","middle",fin);
+    txt(msg,f.x+14*U,f.y+f.h*.68,fitFont(msg,f.w-28*U,WIDE?13:9,BODY,600,7),C.ink,"left","middle",fin);}
+}
+function sc6(p){ // growth
+  base(p);flows(.45,.9);
+  const g=ease(seg(p,.05,.9)); const maxN=WIDE?40:10;
+  SPH.forEach((_,i)=>{L.sph[i]._r=L.sph[i].r;sphere(i,1)});
+  const n=i=>Math.max(4,Math.round(4+(maxN-4)*clamp(g*(1.1-hash(i)*.25))));
+  caps(n,1);
+  forgeBox(1,1);
+  // sparks forge -> spheres
+  for(let k=0;k<6;k++){const ph=(T*.5+k/6)%1; const i=Math.floor(hash(k*13+Math.floor(T*.5+k/6))*8); const f=L.forge, s=L.sph[i];
+    const A={x:f.x+f.w/2,y:f.y+f.h},B={x:s.x,y:s.y-s.r*1.3},M={x:(A.x+B.x)/2,y:(A.y+B.y)/2-20*U}; const q=qb(A,M,B,ph);
+    ctx.globalAlpha=Math.sin(ph*Math.PI)*g;ctx.beginPath();ctx.arc(q.x,q.y,2.4*U,0,7);ctx.fillStyle=C.amber;ctx.fill();ctx.globalAlpha=1;}
+  traffic(.6,.7,4);
+  const day=Math.round(lerp(1,365,g));
+  counters([["DAY",fmt(day)],["CAPSULES",fmt(lerp(32,1140,g)),C.line,C.run],["CONSTELLATIONS",fmt(lerp(1,86,g))],["BACKLOG",fmt(lerp(214,9,g)),C.line,C.ok]],1);
+}
+function sc7(p){ // planes
+  base(p,{sysA:.7,skipSph:true});flows(.35,.6);SPH.forEach((_,i)=>sphere(i,1));caps(WIDE?14:8,1);traffic(.5,.6,4);forgeBox(1,0);
+  const a=ease(seg(p,.05,.3));
+  // build plane band around forge
+  const f=L.forge, bx=WIDE?W*.2:W*.03, bw=WIDE?W*.575:W*.94;
+  ctx.globalAlpha=a*.06;rr(bx,f.y-10*U,bw,f.h+20*U,12*U);ctx.fillStyle=C.amber;ctx.fill();ctx.globalAlpha=a;ctx.setLineDash([5*U,5*U]);ctx.strokeStyle=C.amber;ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  txt("BUILD PLANE · model · runs when something changes",bx+12*U,f.y-18*U,F(600,WIDE?11.5:8.5,MONO,7),C.amber,"left","middle",a);
+  const s0=L.sph[0], s7=L.sph[7]; const top=Math.min(s0.y,L.sph[1].y)-s0.r*1.75, bot=s7.y+s7.r*1.75;
+  const rx=WIDE?W*.2:W*.03, rw=WIDE?W*.575:W*.94;
+  ctx.globalAlpha=a*.07;rr(rx,top,rw,bot-top,12*U);ctx.fillStyle=C.run;ctx.fill();ctx.globalAlpha=a;ctx.setLineDash([5*U,5*U]);ctx.strokeStyle=C.run;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  txt("RUN PLANE · code · runs every second",rx+12*U,top-10*U,F(600,WIDE?11.5:8.5,MONO,7),C.run,"left","middle",a);
+  // governance tags
+  const gv=["owner per capsule","tests before every deploy","versioned · reversible","data stays in its sphere","audit trail","kill switch"];
+  const ga=ease(seg(p,.35,.6));
+  if(WIDE&&L.gov){const G=L.gov; txt("GOVERNANCE ON EVERY CAPSULE",G.x,G.y,F(500,11.5,MONO,8.5),C.muted,"left","alphabetic",ga);
+    gv.forEach((t,k)=>{const y=G.y+16*U+k*36*U, h=28*U; ctx.globalAlpha=ga;rr(G.x,y,G.w,h,h/2);ctx.fillStyle=C.surface;ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha=1;
+      ctx.globalAlpha=ga;ctx.beginPath();ctx.arc(G.x+h/2,y+h/2,3.2*U,0,7);ctx.fillStyle=C.ok;ctx.fill();ctx.globalAlpha=1;
+      txt(t,G.x+h/2+12*U,y+h/2+1,fitFont(t,G.w-h-20*U,12,BODY,500,8),C.ink,"left","middle",ga);});}
+  const b=L.count, ta=ease(seg(p,.5,.75));
+  card(b.x,b.y,b.w,WIDE?b.h:b.h,ta,C.line);
+  const s1="The LLM builds.", s2="Code runs."; ctx.font=F(800,WIDE?30:17,DISP); const w1=ctx.measureText(s1+" ").width, w2=ctx.measureText(s2).width; const sx=b.x+b.w/2-(w1+w2)/2, sy=b.y+(WIDE?b.h:b.h)/2+1;
+  txt(s1,sx,sy,F(800,WIDE?30:17,DISP),C.amber,"left","middle",ta); txt(s2,sx+w1,sy,F(800,WIDE?30:17,DISP),C.run,"left","middle",ta);
+}
+function scX(){ // explore
+  base(1);flows(.4,.7);SPH.forEach((_,i)=>sphere(i,1,1,(sel===i||(hover&&hover.type==="sph"&&hover.i===i))?1:0));
+  caps(i=>sel===i?12:(WIDE?10:6),1);traffic(.5,.6,4);forgeBox(1,0);exchange(1,1);
+  counters([["RUNTIME CALLS TODAY",fmt(2418560+((T*913)%100000)),C.line,C.run],["LLM CALLS AT RUNTIME","0",C.ok,C.ok],["CAPSULES","1,140"],["CONSTELLATIONS","86"]],1);
+}
+const SCENES=[sc0,sc1,sc2,sc3,sc4,sc5,sc6,sc7];
+
+/* ---------- frame ---------- */
+function frame(ts){
+  const dt=last?Math.min(.05,(ts-last)/1000):0; last=ts;
+  if(!REDUCED){T+=dt; if(!(ch===5&&playing))orbitT+=dt;}
+  if(playing&&ch<CH.length){cT+=dt; if(cT>=CH[ch].d){ if(ch<CH.length-1)go(ch+1); else go(CH.length);} }
+  draw(); updateFill(); requestAnimationFrame(frame);
+}
+function draw(){
+  hits.sph.length=0;hits.cap.length=0;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  const g=ctx.createRadialGradient(W*.5,H*.55,0,W*.5,H*.55,Math.max(W,H)*.6);g.addColorStop(0,C.glow);g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const p=REDUCED&&ch<CH.length?1:(ch<CH.length?clamp(cT/CH[ch].d):1);
+  if(ch<CH.length)SCENES[ch](p); else scX();
+  // watermark-free signature line
+  txt("Muthukumar Subramanian · Agentic AI Architect · linkedin.com/in/muthu4all",W-14*U,H-10*U,F(500,WIDE?11:8.5,BODY,7),C.faint,"right","alphabetic",.9);
+}
+
+/* ---------- UI ---------- */
+const pills=$("#pills"); const pillEls=[];
+CH.forEach((c,k)=>{const b=document.createElement("button");b.className="pill";b.type="button";b.setAttribute("role","tab");b.innerHTML=`<span>${String(k+1).padStart(2,"0")}</span><span class="fill"></span>`;b.title=c.t;b.addEventListener("click",()=>{go(k);});pills.appendChild(b);pillEls.push(b)});
+const ex=document.createElement("button");ex.className="pill explore";ex.type="button";ex.textContent="Explore";ex.addEventListener("click",()=>go(CH.length));pills.appendChild(ex);pillEls.push(ex);
+const playBtn=$("#play");
+function setPlay(v){playing=v;playBtn.textContent=v?"Pause":"Play";playBtn.setAttribute("aria-label",v?"Pause":"Play")}
+playBtn.addEventListener("click",()=>{ if(ch>=CH.length){go(0);setPlay(true);return} setPlay(!playing)});
+$("#prev").addEventListener("click",()=>go(Math.max(0,ch-1)));
+$("#next").addEventListener("click",()=>go(Math.min(CH.length,ch+1)));
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight")go(Math.min(CH.length,ch+1)); else if(e.key==="ArrowLeft")go(Math.max(0,ch-1)); else if(e.key===" "&&document.activeElement===document.body){e.preventDefault();playBtn.click();}});
+function go(k){
+  ch=k;cT=0; if(k>=CH.length){setPlay(false)}
+  pillEls.forEach((b,i)=>b.setAttribute("aria-current",i===k?"true":"false"));
+  const c=k<CH.length?CH[k]:EXPLORE;
+  $("#nnum").textContent=k<CH.length?String(k+1).padStart(2,"0"):"··";
+  $("#ntitle").textContent=c.t;$("#ntext").textContent=c.p;
+  const nc=$("#nchips");nc.innerHTML="";c.c.forEach(([t,cl])=>{const s=document.createElement("span");s.className="chip"+(cl?" "+cl:"");s.textContent=t;nc.appendChild(s)});
+  if(k<CH.length){sel=null;$("#detail").hidden=true;}
+  cv.style.cursor=k>=CH.length?"pointer":"default";
+}
+function updateFill(){pillEls.forEach((b,i)=>{const f=b.querySelector(".fill");if(!f)return;f.style.width=(i<ch?100:i===ch&&ch<CH.length?clamp(cT/CH[ch].d)*100:0)+"%"})}
+
+function pick(mx,my){
+  for(const c of hits.cap){if(Math.hypot(c.x-mx,c.y-my)<10*U+4)return {type:"cap",i:c.i,k:c.k,x:c.x,y:c.y}}
+  for(const s of hits.sph){if(Math.hypot(s.x-mx,s.y-my)<s.r)return {type:"sph",i:s.i}}
+  return null;
+}
+cv.addEventListener("mousemove",e=>{const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top; hover=pick(mx,my);
+  if(hover&&hover.type==="cap"){const d=SPH[hover.i], named=hover.k<4, nm=named?d.caps[hover.k][0]:`${d.n} capsule #${hover.k+1}`, kind=named?d.caps[hover.k][1]:"generated";
+    const runs=named?fmt(RUNS[hover.i][hover.k])+" runs/day":"versioned · tested", ver=named?"v"+VERS[hover.i][hover.k]:"";
+    tip.innerHTML=`<b>${nm}</b><span>${kind.toLowerCase()} · ${d.n} sphere ${ver?"· "+ver:""}<br>${runs} · 0 model calls</span>`;
+    tip.hidden=false; const tx=Math.min(W-250,hover.x+14), ty=Math.max(8,hover.y-58); tip.style.left=tx+"px"; tip.style.top=ty+"px";}
+  else if(hover&&hover.type==="sph"){const d=SPH[hover.i];tip.innerHTML=`<b>${d.n} sphere</b><span>${d.v} · ${d.rows}<br>fresh: ${d.fresh}${ch>=CH.length?" · select for detail":""}</span>`;tip.hidden=false;
+    const s=L.sph[hover.i];tip.style.left=Math.min(W-250,s.x+s.r+8)+"px";tip.style.top=Math.max(8,s.y-s.r)+"px";}
+  else tip.hidden=true;
+  cv.style.cursor=hover?"pointer":(ch>=CH.length?"default":"default");
+});
+cv.addEventListener("mouseleave",()=>{hover=null;tip.hidden=true});
+cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect(); const h=pick(e.clientX-r.left,e.clientY-r.top);
+  if(!h)return; if(ch<CH.length){go(CH.length);} showDetail(h.i);});
+function showDetail(i){
+  sel=i; const d=SPH[i], el=$("#detail"); const srcs=d.src.map(id=>SYS.find(s=>s.id===id).n).join(", ");
+  el.innerHTML=`<div class="eyebrow">Data sphere</div><h3>${d.n}</h3><div class="meta">contract ${d.v} · ${d.rows} · fresh ${d.fresh} · sources: ${srcs}</div>
+  <div class="scroll-x"><table class="captable"><thead><tr><th>Capsule</th><th>Kind</th><th>Version</th><th>Runs per day</th><th>Model calls</th></tr></thead><tbody>
+  ${d.caps.map((c,k)=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>v${VERS[i][k]}</td><td>${fmt(RUNS[i][k])}</td><td class="z">0</td></tr>`).join("")}
+  </tbody></table></div><p class="meta" style="margin-top:10px">Plus ${8+i*3} more generated capsules on this sphere · figures illustrative</p>`;
+  el.hidden=false;
+}
+
+/* ---------- boot ---------- */
+function boot(){readColors();layout();go(0);requestAnimationFrame(frame)}
+new ResizeObserver(()=>{layout()}).observe(stage);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
+if(REDUCED)setPlay(false);
+})();
+</script>
+
+</body>
+</html>

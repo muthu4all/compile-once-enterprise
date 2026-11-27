@@ -1,0 +1,20 @@
+{
+  "spec": "compile-once/constellation/v0.1",
+  "constellation": "fnol-triage",
+  "version": "1.2.0",
+  "purpose": "Triage a first notice of loss: find the policy, confirm cover, read the form and photos, check for duplicates, set a reserve and book a repairer.",
+  "owner": { "team": "Claims Operations", "approver": "Head of Claims Operations" },
+  "trigger": "event: claim.fnol.received",
+  "steps": [
+    { "id": "s1", "type": "capsule", "capsule": "policy-lookup@2.3.0" },
+    { "id": "s2", "type": "capsule", "capsule": "coverage-check@1.4.0", "inputs_from": ["s1"] },
+    { "id": "s3", "type": "capsule", "capsule": "form-extractor@1.9.0", "on_failure": "route-to-person" },
+    { "id": "s4", "type": "capsule", "capsule": "duplicate-claim-finder@1.5.0", "inputs_from": ["s1", "s3"] },
+    { "id": "s5", "type": "capsule", "capsule": "reserve-estimator@2.2.0", "inputs_from": ["s2", "s3"] },
+    { "id": "s6", "type": "decision-point", "decided_by": "Claims handler", "inputs_from": ["s4", "s5"] },
+    { "id": "s7", "type": "capsule", "capsule": "repairer-match@1.4.0", "inputs_from": ["s6"] }
+  ],
+  "tests": { "passed": 44, "total": 44 },
+  "build": { "by": "forge", "model_use": "build-time-only" },
+  "runtime": { "llm_calls": "none", "audit_log": true }
+}

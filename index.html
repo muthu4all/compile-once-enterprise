@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Compile-Once Enterprise</title>
+<meta name="description" content="An open architecture for the agent era by Muthukumar Subramanian: use the large language model to build tested programs once, then let plain code run every business function.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The Compile-Once Enterprise · The LLM builds. Code runs.">
+<meta property="og:description" content="An open architecture for the agent era: Data Spheres, the Forge, Capsules, the Capsule Exchange and Constellations. Concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="./">Compile<span>-</span>Once Enterprise</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="./" aria-current="page">Overview</a></li>
+    <li><a class="link" href="architecture/">Architecture</a></li>
+    <li><a class="link" href="spec/">Spec</a></li>
+    <li><a class="link" href="industries/">Industries</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">An open architecture for the agent era · v0.1</div>
+  <h1><span class="b">The LLM builds.</span><br><span class="r">Code runs.</span></h1>
+  <p class="lede">The Compile-Once Enterprise uses a large language model to <strong>build</strong> small, tested programs, one business function at a time, and then lets <em>plain code run them</em>. The model works when something changes, never when someone asks a routine question. Every function is owned, versioned, auditable and cheap to run.</p>
+  <p class="credit">Concept and architecture by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="actions">
+    <a class="btn primary" href="#film">Watch the 2-minute film</a>
+    <a class="btn" href="architecture/">Read the architecture</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+
+<section class="block" id="film" aria-labelledby="film-h">
+  <div class="head">
+    <h2 id="film-h">See it run inside an insurer</h2>
+    <p>A two-minute walk through one company: legacy systems, eight Data Spheres, the Forge building a capsule, millions of calls with zero model calls, a claim triaged across five spheres in seconds. All figures are illustrative.</p>
+  </div>
+  <div class="video">
+    <video controls preload="metadata" playsinline poster="media/compile-once-insurance-poster.jpg" width="1920" height="1080">
+      <source src="media/compile-once-insurance.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="media/compile-once-insurance.mp4">Download the MP4</a>.
+    </video>
+  </div>
+  <p class="credit" style="margin-top:12px">Prefer to explore it yourself? <a href="industries/insurance/">Open the interactive insurance map</a>.</p>
+</section>
+
+<section class="block" aria-labelledby="parts-h">
+  <div class="head">
+    <h2 id="parts-h">Five parts, one rule</h2>
+    <p>The rule: the model runs at build time only. Everything a person or system touches at run time is ordinary software that can be tested, versioned, audited and switched off.</p>
+  </div>
+  <div class="grid g5">
+    <article class="card"><div class="k r">Data · bounded</div><h3>Data Sphere</h3><p>One domain of the company's data, reached through a contract: a connection reference, a schema and the rules. Source systems stay where they are.</p></article>
+    <article class="card"><div class="k a">Build · LLM</div><h3>The Forge</h3><p>The only place a model runs. It turns a plain-English request into a small program and its tests, checks data access, and waits for a named owner to approve.</p></article>
+    <article class="card"><div class="k r">Run · code</div><h3>Capsule</h3><p>One business function as a sealed program bound to one sphere. Same input, same answer, in milliseconds, with no model calls.</p></article>
+    <article class="card"><div class="k m">Share</div><h3>Capsule Exchange</h3><p>An internal app store. Teams install tested capsules instead of raising tickets, and everyone sees owners, versions and usage.</p></article>
+    <article class="card"><div class="k r">Compose</div><h3>Constellation</h3><p>Several capsules across spheres composed into a bigger job. The Forge writes the composition and its tests once; each run is plain code.</p></article>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="life-h">
+  <div class="head">
+    <h2 id="life-h">From a request to a running function</h2>
+    <p>The same loop handles a new feature, a changed rule and a changed data source. People decide; the model drafts; code runs.</p>
+  </div>
+  <ol class="steps">
+    <li><div><b>Ask in plain words</b><span>"Show open claims over $50,000 with no adjuster notes." A department states the need against one sphere.</span></div></li>
+    <li><div><b>The Forge drafts</b><span>The model reads the sphere's contract and writes a small program plus golden, edge and permission tests.</span></div></li>
+    <li><div><b>Prove it</b><span>Tests run in a sandbox; data access is checked against the contract; a named owner approves.</span></div></li>
+    <li><div><b>Publish</b><span>The capsule ships with a manifest (owner, version, tests, access, runtime model calls: none) and appears in the Exchange.</span></div></li>
+    <li><div><b>Run as code</b><span>Millions of calls, milliseconds each, the same answer every time, with an audit trail.</span></div></li>
+    <li><div><b>Change safely</b><span>A new rule or schema triggers regeneration and retesting; the previous version stays ready to roll back.</span></div></li>
+  </ol>
+</section>
+
+<section class="block" aria-labelledby="ind-h">
+  <div class="head">
+    <h2 id="ind-h">Industries</h2>
+    <p>Each industry gets its own enterprise-wide walkthrough: a fictional company built from real problems, its spheres, capsules and constellations, and what changes.</p>
+  </div>
+  <div class="card feature">
+    <div>
+      <span class="tag live">Live</span>
+      <h3 style="font-size:1.6rem;margin-top:12px">Insurance</h3>
+      <p>Catastrophe surges, nuclear verdicts, fraud rings, a policy admin core with a hundred systems around it, and the EU AI Act. An interactive map with eight chapters.</p>
+      <div class="actions"><a class="btn primary" href="industries/insurance/">Open the insurance map</a></div>
+    </div>
+    <div>
+      <span class="tag soon">In development</span>
+      <p style="margin-top:12px">Hospital networks, pharma, telecom, banking, capital markets, payments, retail, consumer goods, logistics, airlines, automotive, industrial manufacturing, energy, public services, higher education, hospitality, real estate, media and medical devices.</p>
+      <p style="margin-top:10px"><a href="industries/">See the plan</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="spec-h">
+  <div class="head">
+    <h2 id="spec-h">An open specification</h2>
+    <p>Three small documents make the architecture concrete: a sphere contract, a capsule manifest and a constellation. Draft JSON Schemas and worked examples are free to use and adapt.</p>
+  </div>
+<pre class="code" aria-label="Capsule manifest excerpt"><span class="c"># capsule manifest (excerpt)</span>
+<span class="k">capsule</span>:      open-claims-no-notes
+<span class="k">version</span>:      1.0.0
+<span class="k">sphere</span>:       claims            <span class="c"># may read only this sphere</span>
+<span class="k">tests</span>:        <span class="s">31 passed</span>
+<span class="k">owner</span>:        Claims Operations
+<span class="k">built_by</span>:     <span class="a">forge · model call at build time</span>
+<span class="k">runtime_llm</span>:  <span class="s">none</span></pre>
+  <div class="actions"><a class="btn" href="spec/">Read the spec</a></div>
+</section>
+
+<section class="block" aria-labelledby="cta-h">
+  <div class="cta">
+    <div>
+      <div class="eyebrow">For CIOs, CTOs and heads of operations</div>
+      <h2 id="cta-h">Planning 2027? <span class="b">Let's map your first Data Sphere.</span></h2>
+      <p>Start with one sphere and one backlog that hurts. In about eight weeks you can see what changes when routine functions become tested capsules and the model only builds. The plan is illustrative, not a quote.</p>
+      <div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a></div>
+    </div>
+    <ol class="steps">
+      <li><div><b>Weeks 1–2</b><span>Pick one sphere; write its contract: connection, schema, rules, owners.</span></div></li>
+      <li><div><b>Weeks 3–6</b><span>Forge 10 to 20 capsules from real requests, each with tests, an owner and a manifest.</span></div></li>
+      <li><div><b>Weeks 7–8</b><span>Measure runtime cost, latency, backlog movement and audit readiness. Choose the next sphere.</span></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and pages: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Code and schemas: MIT · <a href="https://github.com/muthu4all/compile-once-enterprise" target="_blank" rel="noopener">Source on GitHub</a> · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a></div>
+</footer>
+</div>
+</body>
+</html>

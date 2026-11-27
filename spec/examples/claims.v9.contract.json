@@ -1,0 +1,37 @@
+{
+  "spec": "compile-once/sphere-contract/v0.1",
+  "sphere": "claims",
+  "version": "v9",
+  "title": "Claims",
+  "description": "Open and closed claims for all lines of business. Illustrative example.",
+  "owners": [
+    { "role": "data-owner", "name": "Head of Claims Operations" },
+    { "role": "steward", "name": "Claims Data Steward" },
+    { "role": "technical-owner", "name": "Claims Platform Lead" }
+  ],
+  "sources": [
+    { "system": "Claims platform", "connection_ref": "secret://spheres/claims/claims-platform", "freshness": "streaming" },
+    { "system": "Telematics feed", "connection_ref": "secret://spheres/claims/telematics", "freshness": "every 5 min" }
+  ],
+  "entities": [
+    {
+      "name": "claims",
+      "key": ["claim_id"],
+      "fields": [
+        { "name": "claim_id", "type": "string" },
+        { "name": "policy_id", "type": "reference" },
+        { "name": "status", "type": "enum", "description": "OPEN, CLOSED, REOPENED" },
+        { "name": "amount", "type": "money" },
+        { "name": "adjuster", "type": "string", "sensitivity": "personal" },
+        { "name": "adjuster_notes", "type": "string", "nullable": true, "sensitivity": "confidential" },
+        { "name": "opened_at", "type": "datetime" }
+      ]
+    }
+  ],
+  "rules": [
+    { "id": "CLM-R1", "statement": "Every claim references exactly one policy." },
+    { "id": "CLM-R2", "statement": "Amounts are stored in the policy currency with two decimals." }
+  ],
+  "access": { "default": "read-only", "personal_data": "Policy reference DP-CLM-04", "jurisdiction_parameters": { "retention_years": 7 } },
+  "changelog": [ { "version": "v9", "date": "2026-10-01", "change": "Added telematics source." } ]
+}
