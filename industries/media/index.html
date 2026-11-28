@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Media Group</title>
+<meta name="description" content="A whole media group on the Compile-Once Enterprise: streaming, TV networks, studios, news, sports rights, ad sales, music and games in 40 countries, drawn as one editing timeline. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/media/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Media Group">
+<meta property="og:description" content="A whole media group on the Compile-Once Enterprise: streaming, TV networks, studios, news, sports rights, ad sales, music and games in 40 countries, drawn as one editing timeline. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/media/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/media/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=Onest:wght@400;500;600;700&family=Chivo+Mono:wght@400;500;600&display=swap">
+<style>
+/* Type: Big Shoulders Display (slate and title cards), Onest (body), Chivo Mono (timecode, contract ids).
+   Visual world: a non-linear editing suite. Project bins = business lines, tracks = Data Spheres,
+   clips = capsules, the playhead = a constellation scrubbing one title across every track.
+   Iris = group spheres. Teal = a business line's own sphere. Mango = capsules. Rose and red stripes = today's duplicates
+   and "media offline". Green = a person decides / rendered and approved. Blue = the playhead. */
+:root{
+  --bg:#e9eaee; --panel:#f8f8fa; --panel2:#eff0f3; --screen:#fdfdfe; --screenline:#d2d5dc;
+  --ink:#15161a; --ink2:#3b3f49; --ink3:#5c616d; --line:#d0d3da; --line2:#e1e3e8;
+  --lane:#f3f4f6; --lane2:#eaecf0; --rulbg:#e2e4e9;
+  --grp:#4743ad; --grpfill:#dddbf7; --grpbar:#6e6ad0;
+  --teal:#0b6f67; --tealfill:#d2ebe7; --tealbar:#2a978d;
+  --capfill:#f1bb5e; --capink:#2a1900; --capdim:#f5e0bb; --capdimink:#6b4b12; --mango:#c98a1f;
+  --dupfill:#f0d2cd; --dupink:#6a231c; --dupline:#c9837b;
+  --red:#b2352d; --offbg:#f7dfdb;
+  --ok:#1b7646; --okfill:#d3eee0;
+  --ph:#1f6ad0; --phsoft:rgba(31,106,208,.12);
+  --plum:#7c4aa6; --plumfill:#ecdff5;
+  --acc:#9a5c00; --accbar:#f1bb5e;
+  --cta-bg:#191a1f; --cta-ink:#f2f3f6; --cta-mut:#c3c6cf; --cta-dim:#9599a4; --cta-line:#30323a;
+  --shadow:rgba(20,22,30,.07);
+  --mon-bg:#101114; --mon-bar:#18191d; --mon-ink:#f3f4f7; --mon-dim:#9a9fab; --mon-line:#2c2e35; --mon-ph:#6eaaff;
+  --f-disp:"Big Shoulders Display","Bahnschrift","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  --f-body:"Onest","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Chivo Mono",ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111215; --panel:#1a1b1f; --panel2:#202126; --screen:#0b0c0f; --screenline:#2b2d34;
+    --ink:#eceef2; --ink2:#bdc1ca; --ink3:#8f949f; --line:#2d2f36; --line2:#23252b;
+    --lane:#16171b; --lane2:#1b1c21; --rulbg:#1e1f24;
+    --grp:#aeaaf6; --grpfill:#2e2c5c; --grpbar:#7672d8;
+    --teal:#63d1c5; --tealfill:#163b38; --tealbar:#2f9a90;
+    --capfill:#dc9d3c; --capink:#1d1200; --capdim:#3f321d; --capdimink:#e6c58c; --mango:#e8ab4c;
+    --dupfill:#47292a; --dupink:#f3cdc8; --dupline:#b8736c;
+    --red:#f2806f; --offbg:#2c1b1c;
+    --ok:#70d49d; --okfill:#173a28;
+    --ph:#6eaaff; --phsoft:rgba(110,170,255,.14);
+    --plum:#cfa3f0; --plumfill:#352544;
+    --acc:#f0b457; --accbar:#dc9d3c;
+    --cta-bg:#1c1d23; --cta-ink:#f2f3f6; --cta-mut:#c3c6cf; --cta-dim:#9599a4; --cta-line:#33353d;
+    --shadow:rgba(0,0,0,.35);
+    --mon-bg:#08090b; --mon-bar:#141518; --mon-ink:#f3f4f7; --mon-dim:#9a9fab; --mon-line:#2a2c33; --mon-ph:#6eaaff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111215; --panel:#1a1b1f; --panel2:#202126; --screen:#0b0c0f; --screenline:#2b2d34;
+  --ink:#eceef2; --ink2:#bdc1ca; --ink3:#8f949f; --line:#2d2f36; --line2:#23252b;
+  --lane:#16171b; --lane2:#1b1c21; --rulbg:#1e1f24;
+  --grp:#aeaaf6; --grpfill:#2e2c5c; --grpbar:#7672d8;
+  --teal:#63d1c5; --tealfill:#163b38; --tealbar:#2f9a90;
+  --capfill:#dc9d3c; --capink:#1d1200; --capdim:#3f321d; --capdimink:#e6c58c; --mango:#e8ab4c;
+  --dupfill:#47292a; --dupink:#f3cdc8; --dupline:#b8736c;
+  --red:#f2806f; --offbg:#2c1b1c;
+  --ok:#70d49d; --okfill:#173a28;
+  --ph:#6eaaff; --phsoft:rgba(110,170,255,.14);
+  --plum:#cfa3f0; --plumfill:#352544;
+  --acc:#f0b457; --accbar:#dc9d3c;
+  --cta-bg:#1c1d23; --cta-ink:#f2f3f6; --cta-mut:#c3c6cf; --cta-dim:#9599a4; --cta-line:#33353d;
+  --shadow:rgba(0,0,0,.35);
+  --mon-bg:#08090b; --mon-bar:#141518; --mon-ink:#f3f4f7; --mon-dim:#9a9fab; --mon-line:#2a2c33; --mon-ph:#6eaaff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1320px;margin:0 auto;padding-block:0 40px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ph);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--f-mono);font-stretch:87.5%}
+code,.cid{font-family:var(--f-mono);font-size:.84em;letter-spacing:-.01em}
+.cid{color:var(--grp);font-weight:500}
+.cid.t{color:var(--teal)}
+.capn{font-family:var(--f-mono);font-size:.84em;color:var(--acc);font-weight:600}
+sup{font-size:.62em;line-height:0}
+sup a{text-decoration:none;color:var(--acc);font-weight:600;padding:0 1px}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 12px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;letter-spacing:0;margin:0}
+h2{font-size:clamp(36px,4.4vw,58px);line-height:1}
+h3{font-size:23px;line-height:1.2}
+p{margin:0 0 14px}
+.ill{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--ink3);padding:1px 6px;border-radius:3px;vertical-align:2px;white-space:nowrap}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:15px}
+.brand span{font-weight:400;color:var(--ink3)}
+.top .r{display:flex;align-items:center;gap:16px;min-width:0}
+.top .note{font-size:13px;color:var(--ink3)}
+.themebtn{font:500 12.5px var(--f-mono);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.themebtn:hover{border-color:var(--ink3)}
+
+/* hero */
+.hero{padding:44px 0 30px}
+.slate{background:var(--mon-bg);color:var(--mon-ink);border-radius:12px;overflow:hidden;box-shadow:0 22px 60px var(--shadow);border:1px solid var(--mon-line)}
+.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:38px;padding:0 16px;background:var(--mon-bar);border-bottom:1px solid var(--mon-line);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mon-dim);white-space:nowrap;overflow:hidden}
+.sl-bar b{color:var(--mon-ink);font-weight:500}
+.sl-bar .sl-tc{color:var(--mon-ph);font-size:13px;letter-spacing:.04em}
+.sl-screen{position:relative;padding:58px 64px 54px}
+.sl-screen:before{content:"";position:absolute;inset:16px;border:1px dashed var(--mon-line);border-radius:3px;pointer-events:none}
+.hero h1{position:relative;font-size:clamp(54px,7.6vw,118px);line-height:1.02;font-weight:800;letter-spacing:.003em;max-width:1100px;color:var(--mon-ink)}
+.hero .sub{position:relative;margin:30px 0 0;max-width:860px}
+.clipbar{display:block;background:var(--capfill);color:var(--capink);border-radius:6px;padding:12px 18px 14px;font-weight:600;font-size:clamp(19px,2vw,26px);line-height:1.3;border-top:5px solid var(--ok)}
+.clipbar .ctag{display:block;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.strip{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px 16px}
+.strip .sh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px;color:var(--ink3)}
+.strip .sh b{font-family:var(--f-mono);font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.gruler{position:relative;height:22px;margin-left:190px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:11px;color:var(--ink3)}
+.gruler span{position:absolute;bottom:4px;transform:translateX(-50%)}
+.gruler span:first-child{transform:none}
+.gruler span:last-child{transform:translateX(-100%)}
+.gtrack{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line2);height:50px}
+.gtrack:last-child{border-bottom:0}
+.gtrack .h{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;line-height:1.2;padding-right:10px}
+.gtrack .h small{font-family:var(--f-mono);font-weight:600;font-size:10.5px;color:var(--grp);background:var(--grpfill);border-radius:3px;padding:1px 5px}
+.glane{position:relative;height:36px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line2) calc(20% - 1px) 20%)}
+.gclip{position:absolute;top:3px;bottom:3px;border-radius:4px;display:flex;align-items:center;padding:0 12px;font-family:var(--f-disp);font-weight:700;font-size:22px;white-space:nowrap;overflow:hidden;border-top:3px solid var(--ok)}
+.gclip.s{left:0;width:89.6%;background:var(--capfill);color:var(--capink)}
+.gclip.b{left:0;width:40.2%;background:var(--grpfill);color:var(--grp)}
+.gclip.c{left:40.2%;width:48.2%;background:var(--tealfill);color:var(--teal);border-left:2px solid var(--panel)}
+.gclip small{font-family:var(--f-body);font-weight:500;font-size:13px;margin-left:8px;opacity:.9}
+.gph{position:absolute;top:-30px;bottom:-56px;left:89.6%;width:2px;background:var(--ph)}
+.gph:before{content:"";position:absolute;top:-2px;left:-5px;border:6px solid transparent;border-top:8px solid var(--ph)}
+.hero-txt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;margin-top:30px;align-items:start}
+.hero-txt>*{min-width:0}
+.hero .lead{font-size:18px;color:var(--ink2);margin:0}
+.credit{font-size:15px;color:var(--ink3);margin:0 0 10px}
+.credit b{color:var(--ink)}
+.fict{font-size:13px;color:var(--ink3);margin:0}
+.hero-txt .by{border-left:3px solid var(--grpbar);padding-left:16px}
+
+.answer{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,auto);gap:26px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:10px 0 8px}
+.answer>*{min-width:0}
+.answer .k{display:flex;flex-direction:column;gap:6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.answer .k .chip{align-self:flex-start;background:var(--ink);color:var(--bg);padding:3px 8px;border-radius:3px;font-weight:600}
+.answer p{margin:0;font-size:16.5px;color:var(--ink2)}
+.answer p b{color:var(--ink)}
+.answer .line{display:flex;align-items:stretch;gap:3px;font-family:var(--f-disp);font-weight:700;font-size:30px;line-height:1;white-space:nowrap;position:relative;padding-top:6px}
+.answer .line span{padding:10px 14px;border-radius:4px;border-top:3px solid var(--ok)}
+.answer .line .c1{background:var(--grpfill);color:var(--grp)}
+.answer .line .c2{background:var(--capfill);color:var(--capink)}
+.answer .line:after{content:"";position:absolute;top:0;bottom:-6px;right:-7px;width:2px;background:var(--ph)}
+
+/* sections */
+.block{padding:84px 0 0}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:34px}
+.sechead>*{min-width:0}
+.lede{font-size:17px;color:var(--ink2);margin:0}
+
+/* group map: a broadcast multiviewer wall */
+.mv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"str lin stu new" "spo core core ads" "mus core core gam";gap:6px;background:var(--cta-bg);padding:6px;border-radius:10px}
+.tile{position:relative;background:var(--panel);border-radius:4px;padding:16px 16px 44px;min-width:0;min-height:206px}
+.tile .tally{position:absolute;top:12px;right:12px;width:28px;height:8px;border-radius:2px;background:var(--tealbar)}
+.tile h3{font-size:25px;margin:0 0 4px;padding-right:34px}
+.tile .st{font-size:14px;color:var(--ink2);margin:0 0 10px;line-height:1.4}
+.tile .lg{font-size:13px;color:var(--ink3);line-height:1.45;margin:0}
+.tile .lg b{color:var(--ink2);font-weight:600}
+.tile .umd{position:absolute;left:0;right:0;bottom:0;height:30px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:var(--panel2);border-top:1px solid var(--line);border-radius:0 0 4px 4px;font-family:var(--f-mono);font-size:11.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.tile .umd .cid{text-transform:none;letter-spacing:0;font-size:11.5px;color:var(--teal)}
+.tile.core{grid-area:core;background:var(--panel2);padding:22px 24px 48px}
+.tile.core .tally{background:var(--grpbar)}
+.tile.core h3{font-size:32px}
+.fnlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;margin:14px 0 18px;padding:0;list-style:none;font-size:14.5px}
+.fnlist li{border-left:2px solid var(--grpbar);padding-left:10px;line-height:1.35}
+.gsph{display:flex;flex-wrap:wrap;gap:6px}
+.gsph span{font-family:var(--f-mono);font-size:12.5px;background:var(--grpfill);color:var(--grp);padding:4px 8px;border-radius:3px;font-weight:500}
+.tile.core .umd .cid{color:var(--grp)}
+.mvx{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:6px}
+.mvx>div{background:var(--panel);border-radius:10px;padding:16px 18px;min-width:0;border:1px solid var(--line)}
+.mvx h4{margin:0 0 6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:500}
+.mvx p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.mvx .acq{border:1.5px dashed var(--plum);background:var(--plumfill)}
+.mvx .acq h4{color:var(--plum)}
+.mvx .acq b{color:var(--ink)}
+
+/* ---------- the edit suite (signature animation) ---------- */
+.suite{padding-top:84px}
+.stage{--hw:250px;margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px var(--shadow)}
+.ph-h{display:flex;align-items:center;justify-content:space-between;gap:10px;height:34px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--panel2);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;overflow:hidden}
+.ph-h b{color:var(--ink2);font-weight:500}
+.ph-h .tc{color:var(--ph);font-size:13px;letter-spacing:.04em;font-weight:500}
+.st-top{display:grid;grid-template-columns:var(--hw) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.st-top>*{min-width:0}
+.bins{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.binlist{display:flex;flex-direction:column;padding:6px 0;flex:1}
+.bin{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start;text-align:left;background:none;border:0;border-left:3px solid transparent;color:var(--ink);padding:7px 12px 7px 11px;cursor:pointer;font:inherit}
+.bin .sw{width:14px;height:11px;border-radius:2px;background:var(--tealbar);margin-top:5px;position:relative}
+.bin .sw:after{content:"";position:absolute;left:2px;right:2px;top:-3px;height:3px;border-radius:2px 2px 0 0;background:inherit}
+.bin .n{font-weight:600;font-size:14.5px;line-height:1.25;display:block}
+.bin .s{font-size:12px;color:var(--ink3);line-height:1.3;display:block}
+.bin:hover{background:var(--panel2)}
+.bin.on{background:var(--phsoft);border-left-color:var(--ph)}
+.bin.sel{background:var(--panel2);border-left-color:var(--ink)}
+.bin.brk .sw{background:var(--plum)}
+.bin.brk.pend{opacity:.45}
+.bin.brk.pend .n:after{content:" · signed";font-weight:400;color:var(--ink3)}
+.monitor{display:flex;flex-direction:column;background:var(--panel)}
+.screen{position:relative;flex:1;margin:10px;background:var(--screen);border:1px solid var(--screenline);border-radius:4px;height:470px;flex:none;padding:26px 30px;overflow:hidden}
+.screen:before{content:"";position:absolute;inset:12px;border:1px dashed var(--screenline);border-radius:2px;pointer-events:none;opacity:.8}
+.scr{position:relative;height:100%}
+.transport{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.transport>*{min-width:0}
+.bc{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ph);margin:0 0 4px}
+.bt{font-family:var(--f-disp);font-size:30px;font-weight:700;line-height:1.15;margin:0 0 4px}
+.bcap{font-size:15px;color:var(--ink2);margin:0;line-height:1.45;max-width:900px;min-height:2.9em}
+.ctl{display:flex;gap:8px}
+.ctl button{display:inline-flex;align-items:center;gap:8px;height:42px;min-width:46px;justify-content:center;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 14px var(--f-body);cursor:pointer}
+.ctl button:hover{border-color:var(--ink3)}
+.ctl button svg{width:16px;height:16px;fill:currentColor}
+.ctl #play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:104px}
+.navr{display:grid;grid-template-columns:var(--hw) minmax(0,1fr);border-bottom:1px solid var(--line);background:var(--panel2)}
+.navr .lbl{display:flex;align-items:center;padding:0 14px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);border-right:1px solid var(--line)}
+.beats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:6px}
+.beats button{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:4px;padding:5px 8px;font:500 12.5px var(--f-body);cursor:pointer;white-space:nowrap;line-height:1.3}
+.beats button b{font-family:var(--f-mono);font-weight:500;margin-right:5px;color:var(--ink3)}
+.beats button .fill{position:absolute;left:0;bottom:0;height:3px;background:var(--ph);width:0}
+.beats button.done .fill{width:100%;opacity:.35}
+.beats button.on{border-color:var(--ph);color:var(--ink);background:var(--phsoft)}
+.beats button.on b{color:var(--ph)}
+.tl{display:grid;grid-template-columns:var(--hw) minmax(0,1fr)}
+.tl>*{min-width:0}
+.heads{border-right:1px solid var(--line);background:var(--panel)}
+.heads .rs{height:var(--rul);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.hd{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:6px;width:100%;height:var(--row);border:0;border-bottom:1px solid var(--line2);background:none;color:var(--ink);text-align:left;padding:0 10px 0 8px;cursor:pointer;font:inherit}
+.hd .tk{font-family:var(--f-mono);font-size:10.5px;font-weight:600;color:var(--grp);background:var(--grpfill);border-radius:3px;text-align:center;line-height:18px}
+.hd.ln .tk{color:var(--teal);background:var(--tealfill)}
+.hd .nm{font-weight:600;font-size:13.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .nm .sh{display:none}
+.hd .nm small{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--grp)}
+.hd.ln .nm small{color:var(--teal)}
+.hd .lk{width:12px;height:12px;fill:var(--ink3);opacity:.7}
+.hd:hover{background:var(--panel2)}
+.hd.act{background:var(--phsoft)}
+.hd.sel{background:var(--panel2);box-shadow:inset 3px 0 0 var(--ink)}
+.hd.sep{border-top:2px solid var(--line)}
+.lanes{position:relative;overflow:hidden;background:var(--lane)}
+#tlsvg{display:block;width:100%;user-select:none;-webkit-user-select:none}
+#tlsvg text{font-family:var(--f-body)}
+#tlsvg .rbg{fill:var(--rulbg)}
+#tlsvg .tick{stroke:var(--ink3);stroke-width:1;opacity:.55}
+#tlsvg .tlab{fill:var(--ink3);font-family:var(--f-mono);font-size:10.5px}
+#tlsvg .wlab{fill:var(--plum);font-family:var(--f-mono);font-size:11px;font-weight:600}
+#tlsvg .seg{stroke:var(--ink3);stroke-width:1;stroke-dasharray:2 3;opacity:.6}
+#tlsvg .segl{fill:var(--ink2);font-family:var(--f-mono);font-size:10.5px;font-weight:600}
+#tlsvg .ln1{fill:var(--lane)}
+#tlsvg .ln2{fill:var(--lane2)}
+#tlsvg .rowline{stroke:var(--line2);stroke-width:1}
+#tlsvg .grpsep{stroke:var(--line);stroke-width:2}
+#tlsvg .clip{cursor:pointer}
+#tlsvg .clip .b{stroke-width:1}
+#tlsvg .clip .l{font-size:12.5px;font-weight:600;pointer-events:none}
+#tlsvg .clip .rb{pointer-events:none}
+#tlsvg .k-cap .b{fill:var(--capdim);stroke:var(--mango)}
+#tlsvg .k-cap .l{fill:var(--capdimink)}
+#tlsvg .k-cap.lit .b{fill:var(--capfill);stroke:var(--capfill)}
+#tlsvg .k-cap.lit .l{fill:var(--capink)}
+#tlsvg .k-inst .b{fill:var(--capdim);stroke:var(--mango);stroke-dasharray:4 2}
+#tlsvg .k-inst .l{fill:var(--capdimink)}
+#tlsvg .k-inst.lit .b{fill:var(--capfill);stroke:var(--capink);stroke-opacity:.35}
+#tlsvg .k-inst.lit .l{fill:var(--capink)}
+#tlsvg .k-dup .b{fill:var(--dupfill);stroke:var(--dupline)}
+#tlsvg .k-dup .l{fill:var(--dupink)}
+#tlsvg .k-off .b{fill:url(#offpat);stroke:var(--red)}
+#tlsvg .k-off .l{fill:var(--red);paint-order:stroke;stroke:var(--offbg);stroke-width:4px;stroke-linejoin:round}
+#tlsvg .k-con .b{fill:var(--grpfill);stroke:var(--grpbar)}
+#tlsvg .k-con .l{fill:var(--grp);font-family:var(--f-mono);font-weight:500;font-size:11.5px}
+#tlsvg .k-con.t .b{fill:var(--tealfill);stroke:var(--tealbar)}
+#tlsvg .k-con.t .l{fill:var(--teal)}
+#tlsvg .k-con.p .b{fill:var(--plumfill);stroke:var(--plum)}
+#tlsvg .k-con.p .l{fill:var(--plum)}
+#tlsvg .clip.pulse .b{stroke-width:2.5}
+#tlsvg .clip.sel .b{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:none}
+#tlsvg .clip:focus{outline:none}
+#tlsvg .clip:focus-visible .b{stroke:var(--ph);stroke-width:3}
+#tlsvg .offbg{fill:var(--offbg)}
+#tlsvg .offst{stroke:var(--red);stroke-width:1.4;opacity:.55}
+#tlsvg .rb-ok{fill:var(--ok)}
+#tlsvg .rb-red{fill:var(--red)}
+#tlsvg .rb-amb{fill:var(--mango)}
+#tlsvg .link{fill:none;stroke:var(--mango);stroke-width:1.6;stroke-dasharray:3 3;opacity:.9}
+#tlsvg .thread{fill:none;stroke:var(--ph);stroke-width:2;opacity:.85}
+#tlsvg .mk{fill:var(--ok)}
+#tlsvg .mkl{stroke:var(--ok);stroke-width:1.5;stroke-dasharray:4 3}
+#tlsvg .mkt{fill:var(--ok);font-size:11.5px;font-weight:700}
+#tlsvg .mkbg{fill:var(--rulbg)}
+#tlsvg .phl{stroke:var(--ph);stroke-width:2}
+#tlsvg .phh{fill:var(--ph)}
+#tlsvg .vbadge{fill:var(--ink);font-size:10px;font-weight:700;font-family:var(--f-mono)}
+.insp{display:grid;grid-template-columns:var(--hw) minmax(0,1fr);border-top:1px solid var(--line);background:var(--panel2);min-height:92px}
+.insp .k{padding:14px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);border-right:1px solid var(--line)}
+.insp .v{padding:12px 18px;font-size:14.5px;color:var(--ink2);line-height:1.5;min-width:0}
+.insp .v b{color:var(--ink)}
+.insp .v .row{margin:0 0 3px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 2px 0;font-size:13px;color:var(--ink3)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:22px;height:11px;border-radius:2px}
+.legend .lg1{background:var(--grpfill);border:1px solid var(--grpbar)}
+.legend .lg2{background:var(--tealfill);border:1px solid var(--tealbar)}
+.legend .lg3{background:var(--capfill)}
+.legend .lg4{background:var(--dupfill);border:1px solid var(--dupline)}
+.legend .lg5{background:repeating-linear-gradient(135deg,var(--offbg) 0 4px,var(--red) 4px 5px);border:1px solid var(--red)}
+.legend .lg6{width:3px;height:16px;background:var(--ph)}
+.legend .lg7{width:10px;height:10px;transform:rotate(45deg);background:var(--ok);border-radius:1px}
+
+/* monitor beat contents */
+.m-k{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
+.fx{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.fx.on{opacity:1;transform:none}
+.m-q{font-family:var(--f-disp);font-weight:600;font-size:36px;line-height:1.1;margin:0 0 18px;max-width:760px}
+.m-q i{font-style:normal;color:var(--acc)}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.an{border:1px solid var(--line);border-left:4px solid var(--dupline);border-radius:4px;padding:10px 14px;background:var(--panel);min-width:0}
+.an .w{font-size:12.5px;color:var(--ink3);margin:0 0 3px;font-family:var(--f-mono);font-stretch:87.5%}
+.an .a{font-size:17px;font-weight:600;line-height:1.35;margin:0}
+.an .s{font-size:12.5px;color:var(--ink3);margin:3px 0 0}
+.an.y{border-left-color:var(--ok)}
+.an.n{border-left-color:var(--red)}
+.an.m{border-left-color:var(--mango)}
+.m-foot{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;font-size:14px;color:var(--ink2)}
+.m-foot b{font-family:var(--f-mono);color:var(--red);font-size:16px;margin-right:4px}
+.m-foot.g b{color:var(--ok)}
+.ccard{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px}
+.ccard>*{min-width:0}
+.ch{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.ch .cid{font-size:24px}
+.ch span{font-size:13.5px;color:var(--ink3)}
+.crow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line2);font-size:14px;color:var(--ink2);line-height:1.45}
+.crow>b{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:500;padding-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-family:var(--f-mono);font-size:11.5px;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--ink2);background:var(--panel)}
+.sph2 h5{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--ink)}
+.sph2 .chips{margin-bottom:14px}
+.sph2 .g span{background:var(--grpfill);color:var(--grp);border-color:transparent}
+.sph2 .t span{background:var(--tealfill);color:var(--teal);border-color:transparent}
+.sph2 p{font-size:13.5px;color:var(--ink3);margin:0}
+.forge{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) minmax(0,.9fr);gap:20px;height:100%}
+.forge>*{min-width:0}
+.req{font-family:var(--f-body);font-weight:500;font-size:18px;line-height:1.45;margin:0}
+.req .cur{display:inline-block;width:2px;height:1em;background:var(--ph);vertical-align:-2px;margin-left:1px}
+.who{font-size:13px;color:var(--ink3);margin:10px 0 0}
+pre.code{margin:0;font-family:var(--f-mono);font-size:11.8px;line-height:1.62;color:var(--ink2);white-space:pre-wrap;word-break:break-word;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+pre.code .ln{display:block;opacity:0;transition:opacity .3s}
+pre.code .ln.on{opacity:1}
+pre.code .kw{color:var(--grp)}
+pre.code .cm{color:var(--ink3)}
+pre.code .fn{color:var(--acc)}
+.tests{list-style:none;margin:0;padding:0;font-size:13px}
+.tests li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;padding:5px 0;border-bottom:1px solid var(--line2);color:var(--ink2);line-height:1.35}
+.tests li i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);margin-top:2px}
+.tests li.on i{background:var(--ok);border-color:var(--ok)}
+.tcount{font-family:var(--f-mono);font-size:22px;font-weight:600;color:var(--ok);margin:10px 0 2px}
+.tcount small{font-size:12px;color:var(--ink3);font-weight:400}
+.stamp{margin-top:12px;border:2px solid var(--ok);color:var(--ok);border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.35;transform:rotate(-1.5deg)}
+.stamp b{display:block;font-size:15px}
+.fxtbl{width:100%;border-collapse:collapse;font-size:14px}
+.fxtbl th{text-align:left;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:500;padding:0 8px 6px 0;border-bottom:1px solid var(--line)}
+.fxtbl td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line2);color:var(--ink2);vertical-align:top}
+.fxtbl td:first-child{font-weight:600;color:var(--ink)}
+.fxtbl td.pm{font-family:var(--f-mono);font-size:12px;color:var(--acc)}
+.fxtbl tr{opacity:0;transition:opacity .35s}
+.fxtbl tr.on,.fxtbl thead tr{opacity:1}
+.cons{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px}
+.cons>*{min-width:0}
+.trig{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.trig b{color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:26px minmax(0,170px) minmax(0,1fr);gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line2);font-size:14px;color:var(--ink3);transition:color .3s}
+.steps li .no{font-family:var(--f-mono);font-size:11px;font-weight:600;width:22px;height:20px;border-radius:3px;background:var(--capdim);color:var(--capdimink);text-align:center;line-height:20px}
+.steps li .cn{font-family:var(--f-mono);font-size:12px;font-weight:600}
+.steps li .cn small{display:block;font-weight:400;color:var(--ink3);font-size:11px}
+.steps li.on{color:var(--ink2)}
+.steps li.on .no{background:var(--capfill);color:var(--capink)}
+.steps li.on .cn{color:var(--ink)}
+.steps li.pd .no{background:var(--okfill);color:var(--ok)}
+.steps li.pd.on .no{background:var(--ok);color:var(--screen)}
+.steps li.pd .cn{color:var(--ok)}
+.res{border:1px solid var(--line);border-radius:4px;padding:14px;background:var(--panel)}
+.res .big{font-family:var(--f-disp);font-weight:700;font-size:48px;line-height:1;margin:4px 0 6px;color:var(--ink)}
+.res p{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.res .z{font-family:var(--f-mono);font-size:12px;color:var(--ok)}
+.relink{width:100%;border-collapse:collapse;font-size:14px}
+.relink td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line2);vertical-align:middle;color:var(--ink2)}
+.relink td:first-child{font-weight:600;color:var(--ink)}
+.relink .stt{font-family:var(--f-mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;white-space:nowrap;background:var(--offbg);color:var(--red)}
+.relink tr.on .stt{background:var(--okfill);color:var(--ok)}
+.relink .o2{display:none}
+.relink tr.on .o1{display:none}
+.relink tr.on .o2{display:inline}
+.cons.c3{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.steps.s3 li{grid-template-columns:26px minmax(0,150px) minmax(0,1fr)}
+.cb-r .pc{display:none}
+#tlsvg.narrow .clip .l{font-size:11.5px}
+#tlsvg.narrow .k-con .l{font-size:10.5px}
+#tlsvg.narrow .mkt{font-size:10.5px}
+.relink .arrow{color:var(--ink3)}
+.outc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px}
+.oc{border-top:1px solid var(--line);padding-top:10px}
+.oc .w{font-size:13.5px;color:var(--ink3);margin:0}
+.oc .v{font-family:var(--f-disp);font-weight:600;font-size:40px;line-height:1.15;margin:2px 0 0}
+.oc .v s{color:var(--ink3);font-size:.7em;text-decoration-thickness:1px}
+.oc .v em{font-style:normal;color:var(--acc)}
+.tagl{font-family:var(--f-disp);font-weight:700;font-size:36px;margin-top:18px}
+.tagl i{font-style:normal;color:var(--acc)}
+
+/* pains: a shot log */
+.log{border-top:2px solid var(--ink)}
+.pr{display:grid;grid-template-columns:72px minmax(0,190px) minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.pr>*{min-width:0}
+.pr .no{font-family:var(--f-mono);font-size:12.5px;color:var(--ink3);padding-top:6px}
+.pr .no span{display:block;color:var(--ph);font-size:11px}
+.pr .fig{font-family:var(--f-disp);font-size:44px;line-height:1;font-weight:800}
+.pr .fig small{display:block;font-family:var(--f-body);font-size:13px;font-weight:400;color:var(--ink3);line-height:1.4;margin-top:8px}
+.pr h3{font-family:var(--f-body);font-size:19px;font-weight:700;margin:0 0 6px;letter-spacing:0}
+.pr .tx{font-size:15.5px;color:var(--ink2);margin:0}
+.pr .co{font-size:15px;color:var(--ink2);border-left:3px solid var(--capfill);padding:2px 0 2px 14px;margin:0}
+.pr .co b{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+/* platform */
+.plat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.plat>*{min-width:0}
+.trk{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.trk .th{padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);background:var(--panel2);display:flex;justify-content:space-between;gap:10px}
+.tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line2);align-items:start}
+.tr:last-child{border-bottom:0}
+.tr .tk{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--grp);background:var(--grpfill);border-radius:3px;text-align:center;line-height:20px;margin-top:2px}
+.tr.ln .tk{color:var(--teal);background:var(--tealfill)}
+.tr .nm{font-weight:600;font-size:15px;line-height:1.3}
+.tr .nm small{display:block;font-weight:400;font-size:13px;color:var(--ink3);line-height:1.4;margin-top:2px}
+.tr .cid{font-size:12.5px;white-space:nowrap;padding-top:2px}
+.capbin{margin-top:40px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.cb-h,.cb-r{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.7fr) minmax(0,.62fr) minmax(0,2fr) 264px;gap:14px;padding:9px 16px;align-items:center}
+.cb-h{background:var(--panel2);border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.cb-h>*,.cb-r>*{min-width:0}
+.cb-g{padding:12px 16px 6px;font-weight:700;font-size:14px;color:var(--ink);border-top:1px solid var(--line);background:var(--panel)}
+.cb-g:first-of-type{border-top:0}
+.cb-r{border-top:1px solid var(--line2);font-size:14px;color:var(--ink2)}
+.cb-r .cn{font-family:var(--f-mono);font-weight:600;font-size:12.5px;color:var(--ink);word-break:break-word}
+.cb-r .kd{font-size:13px}
+.cb-r .ds{font-size:13.5px;line-height:1.4}
+.useby{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.useby i{display:block;height:22px;border-radius:2px;background:var(--lane2);font-style:normal;font-family:var(--f-mono);font-size:9.5px;line-height:22px;text-align:center;color:var(--ink3)}
+.useby i.u{background:var(--capfill);color:var(--capink);font-weight:600}
+.useby i.u.b{background:var(--plum);color:var(--screen)}
+.cb-h .useby i{background:none;height:auto;line-height:1.2;font-size:9.5px;letter-spacing:0}
+.reuse{display:inline-block;font-family:var(--f-mono);font-size:10px;font-weight:600;color:var(--ok);border:1px solid var(--ok);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.edls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.edl{background:var(--screen);border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px;min-width:0;font-family:var(--f-mono);font-size:12px;line-height:1.55;color:var(--ink2)}
+.edl .tt{color:var(--ink);font-weight:600;font-size:12.5px;margin:0 0 2px}
+.edl .fcm{color:var(--ink3);margin:0 0 10px;font-size:11px}
+.edl ol{list-style:none;margin:0;padding:0}
+.edl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;padding:6px 0;border-top:1px dashed var(--line)}
+.edl li .e{color:var(--ink3)}
+.edl li .c{color:var(--acc);font-weight:600}
+.edl li .s{color:var(--grp)}
+.edl li .s.t{color:var(--teal)}
+.edl li .d{display:block;font-family:var(--f-body);font-size:13.5px;color:var(--ink2);line-height:1.45;margin-top:2px}
+.edl li.pd .c{color:var(--ok)}
+.edl .tot{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line);color:var(--ok);font-size:11.5px}
+
+/* people: end credits */
+.credits{max-width:980px;margin:0 auto;padding:10px 0}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px;padding:16px 0;border-bottom:1px solid var(--line2)}
+.cr .role{text-align:right;font-family:var(--f-disp);font-size:28px;line-height:1.1;font-weight:700}
+.cr .role small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:400;margin-top:6px}
+.cr p{margin:0;font-size:16px;color:var(--ink2)}
+
+/* edges */
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.edge{padding:20px 20px 10px 0;border-right:1px solid var(--line);min-width:0}
+.edge+.edge{padding-left:20px}
+.edge:last-child{border-right:0}
+.edge .n{font-family:var(--f-mono);font-size:12px;color:var(--red);margin-bottom:10px}
+.edge h3{font-family:var(--f-body);font-size:17.5px;font-weight:700;margin:0 0 8px;letter-spacing:0;line-height:1.3}
+.edge p{font-size:14.5px;color:var(--ink2);margin:0}
+
+/* CTA */
+.cta{margin-top:90px;background:var(--cta-bg);color:var(--cta-ink);border-radius:14px;padding:56px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px}
+.cta>*{min-width:0}
+.cta .eyebrow{color:var(--cta-dim);font-size:12.5px}
+.cta h2{color:var(--cta-ink)}
+.cta p{color:var(--cta-mut);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--capfill);color:var(--capink);font-weight:700;font-size:17px;text-decoration:none;padding:14px 22px;border-radius:8px;margin-top:10px}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible{outline-color:var(--cta-ink)}
+.pilot{border:1px solid var(--cta-line);border-radius:10px;padding:18px;background:rgba(255,255,255,.02)}
+.pilot .ph2{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cta-dim);margin-bottom:12px}
+.wk{display:grid;grid-template-columns:96px repeat(8,minmax(0,1fr));gap:3px;align-items:center;margin-bottom:5px}
+.wk>*{min-width:0}
+.wk .h{font-size:12.5px;color:var(--cta-mut);line-height:1.25}
+.wk .wn{font-family:var(--f-mono);font-size:10.5px;color:var(--cta-dim);text-align:center}
+.wk .c{height:30px;border-radius:3px;font-size:12px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;color:var(--cta-ink)}
+.wk .c.a{background:#4a4794}
+.wk .c.b{background:#d99a3a;color:#1d1200}
+.wk .c.d{background:#2b8a5b}
+.pil{list-style:none;margin:16px 0 0;padding:0;font-size:14.5px;color:var(--cta-mut)}
+.pil li{padding:8px 0;border-top:1px solid var(--cta-line);line-height:1.5}
+.pil b{color:var(--cta-ink)}
+
+/* sources, footer */
+.src{margin:0;padding-left:22px;font-size:14px;color:var(--ink2);columns:2;column-gap:44px}
+.src li{margin:0 0 10px;break-inside:avoid;line-height:1.5}
+.src a{color:var(--acc)}
+footer{margin-top:60px;padding:26px 0 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink3)}
+footer p{margin:0 0 6px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .hero-txt{grid-template-columns:minmax(0,1fr);gap:20px}
+  .answer{grid-template-columns:minmax(0,1fr);gap:12px}
+  .answer .k{flex-direction:row;align-items:center;gap:10px}
+  .answer .line{justify-self:start}
+  .pr{grid-template-columns:56px minmax(0,1fr);gap:8px 18px}
+  .pr .fig{grid-column:2}
+  .pr>div.txt,.pr .co{grid-column:2}
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edge,.edge+.edge{padding:18px 18px 14px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .edls{grid-template-columns:minmax(0,1fr)}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .cb-h,.cb-r{grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,.6fr) minmax(0,1.4fr) 230px}
+  .forge{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+  .forge .tcol{grid-column:1 / -1}
+}
+@media (max-width:900px){
+  .mv{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"core core" "str lin" "stu new" "spo ads" "mus gam"}
+  .mvx{grid-template-columns:minmax(0,1fr)}
+  .plat{grid-template-columns:minmax(0,1fr)}
+  .sechead{grid-template-columns:minmax(0,1fr);gap:14px}
+  .src{columns:1}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top .note,.brand span{display:none}
+  .hero{padding:24px 0 22px}
+  .sl-bar{height:34px;padding:0 12px;font-size:10.5px}
+  .sl-bar .sl-mid{display:none}
+  .sl-screen{padding:34px 24px 30px}
+  .sl-screen:before{inset:10px}
+  .hero h1{font-size:clamp(44px,13vw,58px)}
+  .hero .sub{margin-top:20px}
+  .clipbar{font-size:17px;padding:10px 13px 11px}
+  .strip{padding:12px 12px 14px}
+  .hero .lead{font-size:16.5px}
+  .gruler{margin-left:84px}
+  .gtrack{grid-template-columns:84px minmax(0,1fr);height:46px}
+  .gtrack .h{font-size:12.5px;flex-wrap:wrap;gap:2px 6px}
+  .gclip{font-size:17px;padding:0 7px}
+  .gclip small{display:none}
+  .answer{padding:16px}
+  .answer .line{font-size:24px}
+  .answer .line span{padding:8px 10px}
+  .block,.suite{padding-top:64px}
+  .mv{grid-template-columns:minmax(0,1fr);grid-template-areas:"core" "str" "lin" "stu" "new" "spo" "ads" "mus" "gam"}
+  .tile{min-height:0}
+  .fnlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage{--hw:104px;margin-left:-6px;margin-right:-6px}
+  .st-top{grid-template-columns:minmax(0,1fr)}
+  .monitor{order:1}
+  .bins{order:2;border-right:0;border-top:1px solid var(--line)}
+  .binlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px}
+  .bin{grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:4px;padding:6px 7px;gap:2px;border-left-width:1px}
+  .bin .sw{width:100%;height:4px;margin:0 0 3px}
+  .bin .sw:after{display:none}
+  .bin .n{font-size:12.5px}
+  .bin .s{display:none}
+  .bin.on{border-color:var(--ph)}
+  .bin.sel{border-color:var(--ink)}
+  .screen{margin:8px;height:648px;padding:18px 16px}
+  .bin.brk.pend .n:after{content:none}
+  .sph2,.crow.ac{display:none}
+  .steps.s3 .cn small{display:none}
+  .relink{font-size:12.5px}
+  .m-q{font-size:21px!important;margin-bottom:12px}
+  .an .w{font-size:11.5px}
+  .who{display:none}
+  .steps li:not(.pd) .tx{display:none}
+  .steps li{padding:3px 0}
+  .trig{font-size:14px}
+  .res{padding:10px 12px}
+  .res p:not(.z):not(.big):not(.m-k){display:none}
+  .res .big{margin:0 0 4px}
+  .fxtbl td{padding:5px 6px 5px 0}
+  .fxtbl td.pm{font-size:11px}
+  .relink td{padding:5px 6px 5px 0}
+  .relink .arrow{display:none}
+  .m-foot{margin-top:10px;gap:4px 16px}
+  .hd .nm .f{display:none}
+  .hd .nm .sh{display:inline}
+  .screen:before{inset:7px}
+  .transport{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 12px}
+  .bt{font-size:21px}
+  .bcap{font-size:14px;min-height:5.8em}
+  .bt{min-height:2.3em}
+  .ctl button{flex:1}
+  .navr{grid-template-columns:minmax(0,1fr)}
+  .navr .lbl{display:none}
+  .beats{padding:5px}
+  .beats button{padding:5px 0;text-align:center;font-size:12px}
+  .beats button span{display:none}
+  .beats button b{margin:0;color:inherit}
+  .hd{grid-template-columns:minmax(0,1fr);padding:0 6px}
+  .hd .tk,.hd .lk{display:none}
+  .hd .nm{font-size:12px}
+  .hd .nm small{font-size:9.5px}
+  .insp{grid-template-columns:minmax(0,1fr)}
+  .insp .k{border-right:0;padding:10px 12px 0}
+  .insp .v{padding:6px 12px 12px;font-size:14px}
+  .m-q{font-size:22px}
+  .ans{grid-template-columns:minmax(0,1fr);gap:7px}
+  .an{padding:8px 12px}
+  .an .a{font-size:14.5px}
+  .an .s{display:none}
+  .ccard{grid-template-columns:minmax(0,1fr);gap:14px}
+  .crow{grid-template-columns:minmax(0,1fr);gap:3px;font-size:13.5px}
+  .forge{grid-template-columns:minmax(0,1fr);gap:12px}
+  .req{font-size:17px}
+  pre.code{font-size:10.6px;padding:8px 9px}
+  .tests{display:none}
+  .cons{grid-template-columns:minmax(0,1fr);gap:10px}
+  .steps li{grid-template-columns:24px minmax(0,1fr);gap:4px 8px;font-size:13px;padding:5px 0}
+  .steps li .tx{grid-column:2}
+  .res .big{font-size:30px}
+  .fxtbl{font-size:13px}
+  .fxtbl th:nth-child(2),.fxtbl td:nth-child(2){display:none}
+  .relink{font-size:13px}
+  .outc{grid-template-columns:minmax(0,1fr);gap:8px}
+  .oc .v{font-size:24px}
+  .tagl{font-size:24px}
+  .pr{grid-template-columns:minmax(0,1fr);padding:20px 0}
+  .pr .fig,.pr>div.txt,.pr .co{grid-column:1}
+  .pr .no{padding:0}
+  .cb-h{display:none}
+  .cb-r{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 14px}
+  .cb-r .ds{grid-column:1 / -1}
+  .cb-r .useby{grid-column:1 / -1}
+  .cb-r .kd{text-align:right}
+  .cb-r .sp{display:none}
+  .cb-r .pc{display:block;margin-top:2px}
+  .cons.c3{grid-template-columns:minmax(0,1fr)}
+  .steps.s3 li{grid-template-columns:24px minmax(0,1fr)}
+  .useby i{font-size:9px}
+  .cr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .cr .role{text-align:left;font-size:21px}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .cta{padding:34px 20px;margin-top:64px}
+  .wk{grid-template-columns:62px repeat(8,minmax(0,1fr))}
+  .wk .c{font-size:10.5px;padding:0 4px;height:26px}
+  .wk .h{font-size:11.5px}
+}
+@media (max-width:420px){
+  .ctl button span{display:none}
+  .ctl #play span{display:inline}
+}
+@media (prefers-reduced-motion: reduce){
+  *{scroll-behavior:auto!important}
+  .fx,pre.code .ln,.fxtbl tr,.steps li{transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<div class="top">
+  <div class="brand">The Compile-Once Enterprise <span>· Media and streaming · enterprise-wide concept</span></div>
+  <div class="r"><span class="note">Tavenor Media Group is a fictional composite.</span>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="Switch colour theme">Light / dark</button></div>
+</div>
+
+<header class="hero">
+  <div class="slate">
+    <div class="sl-bar"><span>Program · <b>Tavenor Media Group</b></span><span class="sl-mid">Architecture concept · whole media group · planning for 2027</span><span class="sl-tc" aria-hidden="true">01:00:00:00</span></div>
+    <div class="sl-screen">
+      <h1>Streaming passed broadcast and cable combined in May 2025.</h1>
+      <p class="sub"><span class="clipbar"><span class="ctag">Clip 001 · the problem</span>Most media groups still check every title's rights, ads and royalties twice.</span></p>
+    </div>
+  </div>
+  <div class="strip" role="figure" aria-label="Share of US TV viewing in May 2025, drawn as two timeline tracks: streaming 44.8%, broadcast 20.1% plus cable 24.1%">
+    <div class="sh"><b>Share of US TV viewing · May 2025</b><span>Nielsen, The Gauge: the first month streaming passed broadcast and cable combined.<sup><a href="#s1">1</a></sup> Two audiences now overlap; most rights, ad and finance systems still split them.</span></div>
+    <div class="gruler" aria-hidden="true"><span style="left:0">0%</span><span style="left:20%">10</span><span style="left:40%">20</span><span style="left:60%">30</span><span style="left:80%">40</span><span style="left:100%">50%</span></div>
+    <div class="gtrack"><div class="h"><small>V1</small>Streaming</div><div class="glane"><div class="gclip s">44.8%</div><div class="gph"></div></div></div>
+    <div class="gtrack"><div class="h"><small>V2</small>Broadcast + cable</div><div class="glane"><div class="gclip b">20.1%<small>broadcast</small></div><div class="gclip c">24.1%<small>cable</small></div></div></div>
+  </div>
+  <div class="hero-txt">
+    <p class="lead">Nielsen measured streaming at 44.8% of US TV viewing that month, against 44.2% for broadcast and cable together.<sup><a href="#s1">1</a></sup> Inside a media group, the networks, the streamer, the studio and the sports arm each answer the same rights question in their own system, with their own code and their own backlog. One wrong window means a takedown, a refund or a breach of contract.</p>
+    <div class="by"><p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <p class="fict">Tavenor Media Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p></div>
+  </div>
+</header>
+
+<div class="answer">
+  <div class="k"><span class="chip">The answer</span><span>Export · whole group</span></div>
+  <p><b>The Compile-Once Enterprise</b> uses a large language model to build each business check once, as a small tested program with a named owner. Every business line and country installs it from one catalogue, with local rules as parameters. At run time it is plain code, with zero model calls.</p>
+  <div class="line"><span class="c1">The LLM builds.</span><span class="c2">Code runs.</span></div>
+</div>
+
+<section class="block" id="group" aria-labelledby="h-group">
+  <div class="sechead">
+    <div><p class="eyebrow">Meet the group</p>
+    <h2 id="h-group">Tavenor Media Group: eight businesses, 40 countries, one streamer joining</h2></div>
+    <p class="lede">A fictional group built from what the largest real ones look like. A streaming service, TV networks, a studio, a newsroom, sports rights, an ad sales house, music publishing and games, each with its own systems. The shared functions in the middle hold it together, and a niche streamer has just signed to join. <span class="ill">Figures illustrative</span></p>
+  </div>
+  <div class="mv" role="list" aria-label="Business lines and shared functions, laid out as a broadcast multiviewer">
+    <div class="tile" role="listitem" style="grid-area:str"><span class="tally"></span><h3>Streaming</h3><p class="st">Tavenor+ · 38M subscribers in 40 countries · ad tier and premium tier</p><p class="lg"><b>Runs on:</b> subscriber billing, CRM, catalogue feed, player analytics</p><div class="umd"><span>STR · 01</span><span class="cid">subscription.v5</span></div></div>
+    <div class="tile" role="listitem" style="grid-area:lin"><span class="tally"></span><h3>Linear networks</h3><p class="st">22 channels in 14 countries · news, drama, kids, factual</p><p class="lg"><b>Runs on:</b> scheduling and traffic per network, playout, programme guides</p><div class="umd"><span>LIN · 02</span><span class="cid">schedule.v7</span></div></div>
+    <div class="tile" role="listitem" style="grid-area:stu"><span class="tally"></span><h3>Studios</h3><p class="st">Film and series production · distribution sales to buyers in 120 territories</p><p class="lg"><b>Runs on:</b> rights management (3 instances), media asset management, production accounting</p><div class="umd"><span>STU · 03</span><span class="cid">production.v3</span></div></div>
+    <div class="tile" role="listitem" style="grid-area:new"><span class="tally"></span><h3>News</h3><p class="st">Newsrooms in 9 cities · 24-hour channel and digital</p><p class="lg"><b>Runs on:</b> newsroom system, wire feeds, footage archive</p><div class="umd"><span>NEW · 04</span><span class="cid">newsroom.v2</span></div></div>
+    <div class="tile" role="listitem" style="grid-area:spo"><span class="tally"></span><h3>Sports</h3><p class="st">Live rights in 11 markets · highlights and clips</p><p class="lg"><b>Runs on:</b> event operations, live production, blackout lists</p><div class="umd"><span>SPO · 05</span><span class="cid">event.v4</span></div></div>
+    <div class="tile core" role="listitem"><span class="tally"></span><h3>Shared functions and group spheres</h3>
+      <ul class="fnlist"><li>Rights and licensing</li><li>Content operations and localisation</li><li>Audience data and identity</li><li>Finance: royalties, residuals, participations</li><li>Legal and business affairs</li><li>Standards and compliance</li><li>Procurement</li><li>HR, 21,000 people</li><li>Cyber security</li></ul>
+      <div class="gsph" aria-label="Group spheres"><span>title.v6</span><span>rights.v4</span><span>talent.v3</span><span>viewer.v3</span><span>royalty.v2</span><span>ledger.v5</span><span>vendor.v2</span></div>
+      <div class="umd"><span>GROUP · LONDON, LA</span><span class="cid">7 group spheres</span></div></div>
+    <div class="tile" role="listitem" style="grid-area:ads"><span class="tally"></span><h3>Ad sales house</h3><p class="st">Sells linear and streaming inventory together, in 30 markets</p><p class="lg"><b>Runs on:</b> order management, ad server, audience measurement feeds</p><div class="umd"><span>ADS · 06</span><span class="cid">campaign.v4</span></div></div>
+    <div class="tile" role="listitem" style="grid-area:mus"><span class="tally"></span><h3>Music publishing</h3><p class="st">180,000 works · sync licences for film, TV and games</p><p class="lg"><b>Runs on:</b> copyright administration, royalty processing</p><div class="umd"><span>MUS · 07</span><span class="cid">works.v3</span></div></div>
+    <div class="tile" role="listitem" style="grid-area:gam"><span class="tally"></span><h3>Games</h3><p class="st">3 studios · 2 live-service titles with player communities</p><p class="lg"><b>Runs on:</b> player accounts, store, community moderation</p><div class="umd"><span>GAM · 08</span><span class="cid">player.v2</span></div></div>
+  </div>
+  <div class="mvx">
+    <div class="acq"><h4>Joining the group · acquisition signed</h4><p><b>Brackenreel</b>, a niche streamer for cult and world cinema with 1.2 million devoted subscribers. Its own catalogue database, licence spreadsheets, billing and filmmaker revenue-share statements.</p></div>
+    <div><h4>Hubs</h4><p>Los Angeles, London, Madrid, Mexico City, São Paulo, Warsaw, Johannesburg, Dubai, Mumbai, Seoul, Singapore, Sydney.</p></div>
+    <div><h4>Partners</h4><p>Dubbing and captioning vendors, ad exchanges and measurement firms, sports leagues, TV platforms and telcos that bundle Tavenor+, guilds and collecting societies.</p></div>
+  </div>
+</section>
+
+<section class="suite" id="suite" aria-labelledby="h-suite">
+  <div class="sechead">
+    <div><p class="eyebrow">The group's edit suite · eight beats</p>
+    <h2 id="h-suite">One question, edited once for the whole group</h2></div>
+    <p class="lede">Read it like an editing timeline. The project bins are the business lines. Each track is a Data Sphere behind a contract. Clips are capsules. The playhead is one job moving across every track in sync. Play it, step through it, or click a bin, a track or a clip.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="st-top">
+      <div class="bins">
+        <div class="ph-h"><span>Project · <b>Tavenor</b></span><span>9 bins</span></div>
+        <div class="binlist" id="bins" aria-label="Business lines"></div>
+      </div>
+      <div class="monitor">
+        <div class="ph-h"><span>Program · <b id="seqn">Today</b></span><span class="tc" id="tc" aria-hidden="true">01:00:00:00</span></div>
+        <div class="screen"><div class="scr" id="scr" aria-live="polite"></div></div>
+      </div>
+    </div>
+    <div class="transport">
+      <div><p class="bc" id="bc">Beat 1 of 8</p><p class="bt" id="bt"></p><p class="bcap" id="bcap"></p></div>
+      <div class="ctl">
+        <button type="button" id="prev" aria-label="Previous beat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg><span>Back</span></button>
+        <button type="button" id="play" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true" id="pico"><path d="M4 2l10 6-10 6z"/></svg><span id="ptxt">Play</span></button>
+        <button type="button" id="next" aria-label="Next beat"><span>Next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l8 6-8 6zM11 2h2v12h-2z"/></svg></button>
+      </div>
+    </div>
+    <div class="navr"><div class="lbl">Sequence</div><div class="beats" id="beats" role="group" aria-label="Beats"></div></div>
+    <div class="tl">
+      <div class="heads" id="heads"><div class="rs">Tracks</div></div>
+      <div class="lanes" id="lanes"><svg id="tlsvg" role="img" aria-label="Timeline: Data Sphere tracks with capsule clips and a moving playhead"></svg></div>
+    </div>
+    <div class="insp"><div class="k">Inspector</div><div class="v" id="insp">Click a business line, a track (a Data Sphere) or a clip (a capsule) to see its details.</div></div>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="lg1"></i>Group sphere contract</span><span><i class="lg2"></i>Line sphere contract</span><span><i class="lg3"></i>Capsule</span><span><i class="lg4"></i>Duplicate logic today</span><span><i class="lg5"></i>Media offline: untested or unmapped</span><span><i class="lg6"></i>Playhead</span><span><i class="lg7"></i>A person decides</span>
+  </div>
+</section>
+
+<section class="block" id="pains" aria-labelledby="h-pains">
+  <div class="sechead">
+    <div><p class="eyebrow">The shot log</p>
+    <h2 id="h-pains">What's hurting media and streaming right now</h2></div>
+    <p class="lede">Ten pains a media group's leaders carry into 2027, across audience, rights, talent, finance, regulation, ads and live sport. Each one, and what Compile-Once does about it, or where a person has to stay.</p>
+  </div>
+  <div class="log">
+    <div class="pr"><div class="no">P01<span>AUDIENCE</span></div><div class="fig">44.8%<small>streaming's share of US TV viewing, May 2025</small></div><div class="txt"><h3>Two businesses, one audience</h3><p class="tx">Streaming passed broadcast and cable combined for the first time in May 2025, at 44.8% against 44.2%.<sup><a href="#s1">1</a></sup> Most groups still run rights, ad sales and finance twice: once for linear, once for streaming.</p></div><p class="co"><b>With Compile-Once</b><span class="capn">window-clearance</span> and <span class="capn">delivery-reconcile</span> read one <span class="cid">rights.v4</span> and one <span class="cid t">campaign.v4</span> for both worlds.</p></div>
+    <div class="pr"><div class="no">P02<span>SUBSCRIBERS</span></div><div class="fig">4.6%<small>average monthly churn, US premium streaming, 2025</small></div><div class="txt"><h3>Churn and win-back</h3><p class="tx">Antenna puts the 2025 weighted average monthly churn rate for US premium streaming at 4.6%.<sup><a href="#s2">2</a></sup> Every cancellation becomes a win-back offer, a bundle rule and a billing change in some country.</p></div><p class="co"><b>With Compile-Once</b><span class="capn">churn-signal</span> on <span class="cid t">subscription.v5</span> flags at-risk accounts by plan and country every night. The offer itself stays a marketing decision.</p></div>
+    <div class="pr"><div class="no">P03<span>RIGHTS</span></div><div class="fig">2017/1128<small>EU regulation on cross-border portability</small></div><div class="txt"><h3>Windows, holdbacks and territories</h3><p class="tx">A title can be clear for streaming and blocked for pay-TV in the same country on the same day. In the EU, paying subscribers keep their home catalogue while temporarily in another member state.<sup><a href="#s3">3</a></sup> One error means a takedown, a refund or a claim from a licensor.</p></div><p class="co"><b>With Compile-Once</b><span class="capn">window-clearance</span>, <span class="capn">avails-calendar</span> and <span class="capn">portability-check</span> answer from <span class="cid">rights.v4</span> and <span class="cid">viewer.v3</span>, the same way in every line.</p></div>
+    <div class="pr"><div class="no">P04<span>TALENT</span></div><div class="fig">2023<small>SAG-AFTRA digital replica terms</small></div><div class="txt"><h3>Digital replicas and consent</h3><p class="tx">The 2023 SAG-AFTRA TV/Theatrical agreement requires informed, project-specific consent and compensation before a performer's digital replica is used.<sup><a href="#s4">4</a></sup> One performer can appear in hundreds of titles, promos and dubs across a group.</p></div><p class="co"><b>With Compile-Once</b>Constellation 2 finds every affected asset and blocks generative tools on them. Granting consent stays with business affairs and the performer.</p></div>
+    <div class="pr"><div class="no">P05<span>FINANCE</span></div><div class="fig">20% · 90 days<small>WGA streaming success bonus threshold</small></div><div class="txt"><h3>Residuals and success bonuses</h3><p class="tx">Under the 2023 WGA agreement, a made-for-streaming title watched by 20% of a service's domestic subscribers in its first 90 days earns writers a bonus, for releases from 1 January 2024.<sup><a href="#s5">5</a></sup> Participations and residuals are still often run from spreadsheets.</p></div><p class="co"><b>With Compile-Once</b><span class="capn">residual-bonus-test</span> and <span class="capn">participation-recalc</span> run on <span class="cid">royalty.v2</span>. When an agreement changes, the Forge regenerates and retests them.</p></div>
+    <div class="pr"><div class="no">P06<span>AI AND COPYRIGHT</span></div><div class="fig">2 Aug 2025<small>EU general-purpose AI obligations apply</small></div><div class="txt"><h3>Generative AI and the catalogue</h3><p class="tx">EU obligations for general-purpose AI model providers apply from 2 August 2025, including a public summary of training content and a copyright policy.<sup><a href="#s6">6</a></sup> Media groups sit on both sides: licensing their catalogues and using AI tools in production.</p></div><p class="co"><b>With Compile-Once</b><span class="cid">rights.v4</span> records which titles may be used to train or tune a model; <span class="capn">genai-guard</span> enforces it in the asset library. The licensing decision stays with legal.</p></div>
+    <div class="pr"><div class="no">P07<span>ACCESSIBILITY</span></div><div class="fig">28 Jun 2025<small>European Accessibility Act applies</small></div><div class="txt"><h3>Captions, audio description, programme guides</h3><p class="tx">The European Accessibility Act applies from 28 June 2025. It covers services that give access to audiovisual media, including programme guides, subtitles and audio description.<sup><a href="#s7">7</a></sup></p></div><p class="co"><b>With Compile-Once</b><span class="capn">caption-coverage</span> checks every title and market against <span class="cid">title.v6</span> each night. Caption quality review stays with people.</p></div>
+    <div class="pr"><div class="no">P08<span>LIVE SPORT</span></div><div class="fig">€522m<small>illegal sports streaming revenue, 2019, EU estimate</small></div><div class="txt"><h3>Live piracy</h3><p class="tx">The European Commission's 2023 recommendation on live-event piracy cites EUR 522 million of 2019 revenue from illegal subscription services for sport, and asks for takedown notices to be handled promptly during the event.<sup><a href="#s8">8</a></sup></p></div><p class="co"><b>With Compile-Once</b><span class="capn">piracy-notice</span> on <span class="cid t">event.v4</span> assembles notice data per match and rights holder in seconds. Detection stays with specialist vendors; takedown calls stay with the rights team.</p></div>
+    <div class="pr"><div class="no">P09<span>ADVERTISING</span></div><div class="fig">$26.6bn<small>projected US connected-TV ad spend, 2025</small></div><div class="txt"><h3>Ads move to streaming</h3><p class="tx">IAB projected US connected-TV ad spend at $26.6 billion for 2025, up 13% on 2024.<sup><a href="#s9">9</a></sup> Linear and streaming campaigns are sold together, then delivered and measured in different systems.</p></div><p class="co"><b>With Compile-Once</b><span class="capn">delivery-reconcile</span> on <span class="cid t">campaign.v4</span> matches ordered and delivered impressions across both. Make-good decisions stay with ad sales.</p></div>
+    <div class="pr"><div class="no">P10<span>ONLINE SAFETY</span></div><div class="fig">25 Jul 2025<small>UK child-safety codes in force</small></div><div class="txt"><h3>Age assurance in games and communities</h3><p class="tx">Ofcom's Protection of Children Codes under the UK Online Safety Act came into force on 25 July 2025, with highly effective age checks expected where the risk requires them.<sup><a href="#s10">10</a></sup> In a media group that means games, fan communities and video sharing.</p></div><p class="co"><b>With Compile-Once</b><span class="capn">age-gate-check</span> on <span class="cid t">player.v2</span> tests each service's settings against the group's rules. Risk assessments stay with the trust and safety team.</p></div>
+  </div>
+</section>
+
+<section class="block" id="platform" aria-labelledby="h-plat">
+  <div class="sechead">
+    <div><p class="eyebrow">The group on Compile-Once</p>
+    <h2 id="h-plat">Seven group tracks, eight line tracks, one bin of capsules</h2></div>
+    <p class="lede">Group spheres are shared by every business line; each line also keeps its own. A capsule reads one sphere through one contract. Capsules on group spheres are written once and installed across the group. Owners, versions and counts are <span class="ill">illustrative</span></p>
+  </div>
+  <div class="plat">
+    <div class="trk"><div class="th"><span>Group spheres · every line</span><span>contract</span></div>
+      <div class="tr"><span class="tk">G1</span><div class="nm">Title and metadata<small>Catalogue, versions, ratings, languages, credits · owner: Group Content Operations</small></div><span class="cid">title.v6</span></div>
+      <div class="tr"><span class="tk">G2</span><div class="nm">Rights and windows<small>Deals, territories, media rights, holdbacks, AI-use terms · owner: Group Head of Rights</small></div><span class="cid">rights.v4</span></div>
+      <div class="tr"><span class="tk">G3</span><div class="nm">Talent and contracts<small>Performers, creators, riders, consent terms · owner: Business Affairs</small></div><span class="cid">talent.v3</span></div>
+      <div class="tr"><span class="tk">G4</span><div class="nm">Audience and identity<small>One viewer ID, consent, residency, age signals · owner: Group Data Protection</small></div><span class="cid">viewer.v3</span></div>
+      <div class="tr"><span class="tk">G5</span><div class="nm">Royalties and participations<small>Residuals, bonuses, participations, revenue shares · owner: Participations Accounting</small></div><span class="cid">royalty.v2</span></div>
+      <div class="tr"><span class="tk">G6</span><div class="nm">Finance<small>Ledgers, licence revenue, entities, currencies · owner: Group Controller</small></div><span class="cid">ledger.v5</span></div>
+      <div class="tr"><span class="tk">G7</span><div class="nm">Suppliers and localisation<small>Dubbing, captioning and post vendors, orders, rates · owner: Group Procurement</small></div><span class="cid">vendor.v2</span></div>
+    </div>
+    <div class="trk"><div class="th"><span>Line spheres · one owner each</span><span>contract</span></div>
+      <div class="tr ln"><span class="tk">L1</span><div class="nm">Subscriptions<small>Streaming: plans, bundles, billing, churn</small></div><span class="cid t">subscription.v5</span></div>
+      <div class="tr ln"><span class="tk">L2</span><div class="nm">Schedules and traffic<small>Linear networks: slots, breaks, as-run logs</small></div><span class="cid t">schedule.v7</span></div>
+      <div class="tr ln"><span class="tk">L3</span><div class="nm">Production<small>Studios: budgets, shoots, deliverables</small></div><span class="cid t">production.v3</span></div>
+      <div class="tr ln"><span class="tk">L4</span><div class="nm">Newsroom<small>News: stories, wires, archive clips, embargoes</small></div><span class="cid t">newsroom.v2</span></div>
+      <div class="tr ln"><span class="tk">L5</span><div class="nm">Live events<small>Sports: fixtures, feeds, blackout areas</small></div><span class="cid t">event.v4</span></div>
+      <div class="tr ln"><span class="tk">L6</span><div class="nm">Ad orders and delivery<small>Ad sales: orders, impressions, make-goods</small></div><span class="cid t">campaign.v4</span></div>
+      <div class="tr ln"><span class="tk">L7</span><div class="nm">Musical works<small>Music publishing: works, splits, sync licences</small></div><span class="cid t">works.v3</span></div>
+      <div class="tr ln"><span class="tk">L8</span><div class="nm">Players<small>Games: accounts, purchases, community reports</small></div><span class="cid t">player.v2</span></div>
+    </div>
+  </div>
+
+  <div class="capbin" id="capbin" aria-label="Capsule bin"></div>
+
+  <div class="edls">
+    <div class="edl"><p class="tt">TITLE: C1 · THE NINTH HARBOUR S2 TO POLAND</p><p class="fcm">TRIGGER: STUDIOS DISTRIBUTION CLOSES A FREE-TV DEAL</p><ol>
+      <li><span class="e">001</span><span><span class="c">window-clearance</span> <span class="s">rights.v4</span><span class="d">Free-TV window 1 Apr to 30 Sep 2027 is clear; Tavenor+ keeps a 30-day holdback.</span></span></li>
+      <li><span class="e">002</span><span><span class="c">rating-map</span> <span class="s">title.v6</span><span class="d">Series rating mapped to the local age classification.</span></span></li>
+      <li><span class="e">003</span><span><span class="c">localisation-order</span> <span class="s">vendor.v2</span><span class="d">Polish subtitles, voice-over and audio description ordered from an approved vendor.</span></span></li>
+      <li><span class="e">004</span><span><span class="c">ad-rules</span> <span class="s t">campaign.v4</span><span class="d">Local ad restrictions applied to promo breaks around the show.</span></span></li>
+      <li><span class="e">005</span><span><span class="c">participation-recalc</span> <span class="s">royalty.v2</span><span class="d">Creator and cast participations recalculated on the licence fee.</span></span></li>
+      <li><span class="e">006</span><span><span class="c">revenue-schedule</span> <span class="s">ledger.v5</span><span class="d">Licence revenue scheduled by window and entity.</span></span></li>
+      <li class="pd"><span class="e">*</span><span><span class="c">PERSON DECIDES</span><span class="d">The Head of Distribution signs the deal.</span></span></li></ol>
+      <p class="tot">6 CAPSULES · 4 GROUP SPHERES · 1 LINE SPHERE · 0 MODEL CALLS</p></div>
+    <div class="edl"><p class="tt">TITLE: C2 · VOICE AND LIKENESS RESTRICTION</p><p class="fcm">TRIGGER: A LEAD PERFORMER'S RENEWED CONTRACT</p><ol>
+      <li><span class="e">001</span><span><span class="c">consent-terms</span> <span class="s">talent.v3</span><span class="d">Clause read from the signed PDF by a small local model inside the capsule; a paralegal confirms it.</span></span></li>
+      <li><span class="e">002</span><span><span class="c">asset-scope</span> <span class="s">title.v6</span><span class="d">Every title, promo and dub featuring the performer.</span></span></li>
+      <li><span class="e">003</span><span><span class="c">genai-guard</span> <span class="s">title.v6</span><span class="d">Generative voice and image tools blocked on those assets.</span></span></li>
+      <li><span class="e">004</span><span><span class="c">dub-voice-check</span> <span class="s">vendor.v2</span><span class="d">Open localisation orders marked human voice only.</span></span></li>
+      <li><span class="e">005</span><span><span class="c">promo-check</span> <span class="s t">campaign.v4</span><span class="d">Ad creatives using the likeness need a consent record.</span></span></li>
+      <li><span class="e">006</span><span><span class="c">residual-check</span> <span class="s">royalty.v2</span><span class="d">Any approved replica use is routed to residuals.</span></span></li>
+      <li class="pd"><span class="e">*</span><span><span class="c">PERSON DECIDES</span><span class="d">Business affairs counsel handles exceptions and new consents.</span></span></li></ol>
+      <p class="tot">6 CAPSULES · 4 GROUP SPHERES · 1 LINE SPHERE · 0 MODEL CALLS AT RUN TIME</p></div>
+    <div class="edl"><p class="tt">TITLE: C3 · BRACKENREEL JOINS</p><p class="fcm">TRIGGER: ACQUISITION CLOSES · WEEKS, NOT YEARS</p><ol>
+      <li><span class="e">WK1</span><span><span class="c">contracts mapped</span> <span class="s">title.v6</span> <span class="s">rights.v4</span><span class="d">Its catalogue and licence spreadsheets reached through group contracts. Nothing is copied.</span></span></li>
+      <li><span class="e">WK2</span><span><span class="c">contracts mapped</span> <span class="s">viewer.v3</span> <span class="s t">subscription.v5</span><span class="d">Its subscriber base and billing join the group identity.</span></span></li>
+      <li><span class="e">WK3</span><span><span class="c">metadata-quality</span> <span class="s">title.v6</span><span class="d">Finds titles missing territory codes before anything is sold.</span></span></li>
+      <li><span class="e">WK4</span><span><span class="c">window-clearance</span> <span class="s">rights.v4</span><span class="d">The same capsule, now answering for its licences too.</span></span></li>
+      <li><span class="e">WK5</span><span><span class="c">churn-signal</span> <span class="s t">subscription.v5</span><span class="d">Its subscribers join the nightly churn view.</span></span></li>
+      <li><span class="e">WK6</span><span><span class="c">royalty-statement</span> <span class="s">royalty.v2</span><span class="d">Filmmaker revenue-share statements produced by group code.</span></span></li>
+      <li class="pd"><span class="e">*</span><span><span class="c">PERSON DECIDES</span><span class="d">The integration lead decides which Brackenreel systems retire, and when.</span></span></li></ol>
+      <p class="tot">4 CONTRACTS MAPPED · 4 EXISTING CAPSULES REUSED · 0 REWRITES</p></div>
+  </div>
+</section>
+
+<section class="block" id="people" aria-labelledby="h-people">
+  <div class="sechead">
+    <div><p class="eyebrow">The people side · end credits</p>
+    <h2 id="h-people">Who does what when the code is compiled once</h2></div>
+    <p class="lede">The software teams stop rewriting the same check per line. Their work moves to owning contracts, governing the Forge and curating the Exchange, next to the people who already own rights, talent and money.</p>
+  </div>
+  <div class="credits">
+    <div class="cr"><div class="role">Contract owners<small>One per sphere</small></div><p>A named owner for every sphere. The Group Head of Rights owns <span class="cid">rights.v4</span>; Participations Accounting owns <span class="cid">royalty.v2</span>. They approve every capsule bound to their contract and every contract change.</p></div>
+    <div class="cr"><div class="role">Forge governance board<small>Rights, legal, standards, finance, cyber</small></div><p>Decides what the Forge may build, which spheres it may read, and which capsules may wrap a small local model. Meets weekly, not per request.</p></div>
+    <div class="cr"><div class="role">Exchange curators<small>In content operations</small></div><p>Keep one capsule per job, retire duplicates, pin versions per country and publish in plain words what each capsule does.</p></div>
+    <div class="cr"><div class="role">Talent consent desk<small>Business affairs</small></div><p>Paralegals who confirm each clause the consent capsule extracts before any rule acts on it, and keep the consent record per project.</p></div>
+    <div class="cr"><div class="role">Forward deployed engineer<small>Title still settling</small></div><p>An engineer who sits with one team, say distribution sales in London or a newsroom in Seoul, and turns what they ask for into a clear Forge request with test cases. The title is new and still settling across the industry.</p></div>
+    <div class="cr"><div class="role">Standards editors<small>News and broadcast compliance</small></div><p>Keep every editorial call. Capsules only check facts around those calls: rights to a clip, an embargo, an archive licence.</p></div>
+  </div>
+</section>
+
+<section class="block" id="edges" aria-labelledby="h-edges">
+  <div class="sechead">
+    <div><p class="eyebrow">Edges, honestly</p>
+    <h2 id="h-edges">Where a model or a person must stay</h2></div>
+    <p class="lede">Compile-Once removes repeated logic. It doesn't remove judgement, and in media some of the most valuable work is judgement.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><div class="n">EDGE 01</div><h3>Creative and editorial calls stay human</h3><p>What airs, what's newsworthy, how a trailer should feel. Capsules check rights and rules around those calls and never make them.</p></div>
+    <div class="edge"><div class="n">EDGE 02</div><h3>Deals are written in prose</h3><p>Deal memos and riders arrive as PDFs and emails. <span class="capn">consent-terms</span> wraps a small local model to read them, and a person confirms every clause before it binds anything.</p></div>
+    <div class="edge"><div class="n">EDGE 03</div><h3>Live runs in seconds</h3><p>During a match, takedowns and blackout switches run in live-operations tools with people on shift. Capsules prepare the data; latency budgets decide what can run inline.</p></div>
+    <div class="edge"><div class="n">EDGE 04</div><h3>Guild formulas change by agreement</h3><p>When a new agreement is ratified, formula capsules are regenerated and retested, and payroll and participations accounting sign off before the first payment run.</p></div>
+    <div class="edge"><div class="n">EDGE 05</div><h3>Forty privacy regimes</h3><p><span class="cid">viewer.v3</span> carries consent and residency. Where data must stay in country, the same capsule code runs in that region.</p></div>
+  </div>
+</section>
+
+<section class="cta" id="talk" aria-labelledby="h-cta">
+  <div>
+    <p class="eyebrow">For media and streaming leaders</p>
+    <h2 id="h-cta">Planning 2027 at media-group scale? Let's map your first Data Sphere.</h2>
+    <p style="margin-top:18px">Start with one business line, one sphere and its contract. In eight weeks you can see whether one tested check, installed across the group, beats the same check coded six times.</p>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8h-2V6.4l-7.3 7.3-1.4-1.4L9.6 5H5z" fill="currentColor"/></svg></a>
+  </div>
+  <div class="pilot" aria-label="Illustrative first eight weeks">
+    <div class="ph2"><span>First 8 weeks · a pilot</span><span>Illustrative</span></div>
+    <div class="wk" aria-hidden="true"><span></span><span class="wn">W1</span><span class="wn">W2</span><span class="wn">W3</span><span class="wn">W4</span><span class="wn">W5</span><span class="wn">W6</span><span class="wn">W7</span><span class="wn">W8</span></div>
+    <div class="wk"><span class="h">Contract</span><span class="c a" style="grid-column:span 2">rights.v4</span></div>
+    <div class="wk"><span class="h">Capsules</span><span></span><span></span><span class="c b" style="grid-column:span 4">10–20 capsules</span></div>
+    <div class="wk"><span class="h">Reuse + measure</span><span></span><span></span><span></span><span></span><span></span><span></span><span class="c d" style="grid-column:span 2">reuse</span></div>
+    <ul class="pil">
+      <li><b>Weeks 1–2.</b> Studios distribution sales: write the <span class="mono">rights.v4</span> contract with the Group Head of Rights. Sources stay where they are.</li>
+      <li><b>Weeks 3–6.</b> Forge 10–20 capsules such as window-clearance, avails-calendar and holdback-monitor, each with tests and a named owner.</li>
+      <li><b>Weeks 7–8.</b> One cross-line reuse: Tavenor+ installs window-clearance in two countries. Measure runtime cost, latency, change backlog and audit readiness.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="sources" aria-labelledby="h-src">
+  <p class="eyebrow">Sources</p>
+  <h2 id="h-src" style="margin-bottom:22px">Where the figures come from</h2>
+  <ol class="src">
+    <li id="s1">Nielsen, "Streaming reaches historic TV milestone, eclipses combined broadcast and cable viewing for first time" (17 June 2025; The Gauge, May 2025). <a href="https://www.nielsen.com/news-center/2025/streaming-reaches-historic-tv-milestone-eclipses-combined-broadcast-and-cable-viewing-for-first-time/" target="_blank" rel="noopener">nielsen.com</a></li>
+    <li id="s2">Antenna, Q1'26 State of Subscriptions report: Premium SVOD 2025 year in review (weighted average churn 4.6%). <a href="https://www.antenna.live/insights/antenna-q126-state-of-subscriptions-report-premium-svod-2025-year-in-review" target="_blank" rel="noopener">antenna.live</a></li>
+    <li id="s3">Regulation (EU) 2017/1128 on cross-border portability of online content services in the internal market. <a href="https://eur-lex.europa.eu/eli/reg/2017/1128/oj/eng" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s4">SAG-AFTRA, 2023 TV/Theatrical contracts: digital replica provisions and AI resources. <a href="https://sagaftra.org/files/sa_documents/DigitalReplicas.pdf" target="_blank" rel="noopener">sagaftra.org (PDF)</a>; <a href="https://sagaftra.org/contracts-industry-resources/contracts/2023-tvtheatrical-contracts/artificial-intelligence-resources" target="_blank" rel="noopener">sagaftra.org</a></li>
+    <li id="s5">Writers Guild of America, Summary of the 2023 WGA MBA (viewership-based streaming bonus). <a href="https://www.wgacontract2023.org/the-campaign/summary-of-the-2023-wga-mba" target="_blank" rel="noopener">wgacontract2023.org</a></li>
+    <li id="s6">European Commission, General-purpose AI obligations under the AI Act (apply from 2 August 2025), and the template for the public summary of training content (24 July 2025). <a href="https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a>; <a href="https://digital-strategy.ec.europa.eu/en/news/commission-presents-template-general-purpose-ai-model-providers-summarise-data-used-train-their" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a></li>
+    <li id="s7">Council of the EU, Accessibility of products and services (European Accessibility Act applies from 28 June 2025); Directive (EU) 2019/882. <a href="https://www.consilium.europa.eu/en/policies/accessibility-goods-services/" target="_blank" rel="noopener">consilium.europa.eu</a>; <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s8">Commission Recommendation (EU) 2023/1018 of 4 May 2023 on combating online piracy of sports and other live events. <a href="https://eur-lex.europa.eu/eli/reco/2023/1018/oj/eng" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s9">IAB, Digital Video Ad Spend and Strategy Report 2025, Part One (April 2025). <a href="https://www.iab.com/insights/video-ad-spend-report-2025-part-one/" target="_blank" rel="noopener">iab.com</a></li>
+    <li id="s10">Ofcom, "Online age checks must be in force from tomorrow" (24 July 2025); UK Government, "What's changing for children on social media from 25 July 2025". <a href="https://www.ofcom.org.uk/online-safety/protecting-children/online-age-checks-must-be-in-force-from-tomorrow" target="_blank" rel="noopener">ofcom.org.uk</a>; <a href="https://www.gov.uk/government/news/whats-changing-for-children-on-social-media-from-25-july-2025" target="_blank" rel="noopener">gov.uk</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>The Compile-Once Enterprise · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · linkedin.com/in/muthu4all</p>
+  <p>Figures marked illustrative are examples, not measurements. Tavenor Media Group, Tavenor+ and Brackenreel are fictional composites, and The Ninth Harbour is a fictional title. Industry facts are sourced; company figures are illustrative.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function pad(n){return(n<10?"0":"")+n;}
+
+/* ---------- data ---------- */
+var LINES=[
+ {id:"str",ab:"STR",nm:"Streaming",s:"Tavenor+ · 38M subs",desc:"Tavenor+, with an ad tier and a premium tier, in 40 countries.",legacy:"subscriber billing, CRM, catalogue feed, player analytics",cid:"subscription.v5",tr:"sub"},
+ {id:"lin",ab:"LIN",nm:"Linear networks",s:"22 channels · 14 countries",desc:"News, drama, kids and factual channels, each scheduled by its own network team.",legacy:"scheduling and traffic per network, playout, programme guides",cid:"schedule.v7",tr:"sched"},
+ {id:"stu",ab:"STU",nm:"Studios",s:"Film, series, distribution",desc:"Produces film and series and sells them to buyers in 120 territories.",legacy:"rights management in three instances, media asset management, production accounting",cid:"production.v3"},
+ {id:"new",ab:"NEW",nm:"News",s:"Newsrooms in 9 cities",desc:"A 24-hour channel and digital news, with a footage archive licensed to others.",legacy:"newsroom system, wire feeds, footage archive",cid:"newsroom.v2"},
+ {id:"spo",ab:"SPO",nm:"Sports",s:"Live rights · 11 markets",desc:"Live matches, highlights and clips under league contracts.",legacy:"event operations, live production, blackout lists",cid:"event.v4",tr:"event"},
+ {id:"ads",ab:"ADS",nm:"Ad sales house",s:"Linear + streaming",desc:"Sells linear and streaming inventory together in 30 markets.",legacy:"order management, ad server, measurement feeds",cid:"campaign.v4",tr:"camp"},
+ {id:"mus",ab:"MUS",nm:"Music publishing",s:"180,000 works",desc:"Publishes songs and licenses them for film, TV, ads and games.",legacy:"copyright administration, royalty processing",cid:"works.v3"},
+ {id:"gam",ab:"GAM",nm:"Games",s:"3 studios · 2 live titles",desc:"Two live-service games with large player communities.",legacy:"player accounts, store, community moderation",cid:"player.v2"},
+ {id:"brk",ab:"BRK",nm:"Brackenreel",s:"Acquired · 1.2M subs",desc:"A niche streamer for cult and world cinema, just acquired. Its systems join group contracts in weeks one and two.",legacy:"its own catalogue database, licence spreadsheets, billing, filmmaker revenue-share statements",cid:null}
+];
+var LBY={};LINES.forEach(function(l){LBY[l.id]=l;});
+var TR=[
+ {id:"title",g:1,k:"G1",nm:"Title & metadata",sn:"Title",cid:"title.v6",ow:"Group Content Operations",holds:"the catalogue, versions, ratings, languages and credits",src:"catalogue databases per line, the media asset library, ratings sheets"},
+ {id:"rights",g:1,k:"G2",nm:"Rights & windows",sn:"Rights",cid:"rights.v4",ow:"Group Head of Rights",holds:"deals, territories, media rights, windows, holdbacks, language and AI-use terms",src:"three rights-management instances, the deal-memo repository, sports avails sheets"},
+ {id:"talent",g:1,k:"G3",nm:"Talent & contracts",sn:"Talent",cid:"talent.v3",ow:"Business Affairs",holds:"performers, creators, riders and consent terms",src:"the contract repository and signed PDFs"},
+ {id:"viewer",g:1,k:"G4",nm:"Audience & identity",sn:"Audience",cid:"viewer.v3",ow:"Group Data Protection",holds:"one viewer ID, consent, residency and age signals",src:"identity services of Tavenor+, the games and the news apps"},
+ {id:"royalty",g:1,k:"G5",nm:"Royalties & participations",sn:"Royalties",cid:"royalty.v2",ow:"Participations Accounting",holds:"residuals, bonuses, participations and revenue shares",src:"royalty and participation accounting, payroll, aggregated viewing counts"},
+ {id:"ledger",g:1,k:"G6",nm:"Finance",sn:"Finance",cid:"ledger.v5",ow:"Group Controller",holds:"ledgers, licence revenue, entities and currencies",src:"the ERP in each region and group consolidation"},
+ {id:"vendor",g:1,k:"G7",nm:"Suppliers & localisation",sn:"Suppliers",cid:"vendor.v2",ow:"Group Procurement",holds:"dubbing, captioning and post-production vendors, orders and rates",src:"the procurement system and the localisation order desk"},
+ {id:"sub",g:0,k:"L1",ln:"str",nm:"Subscriptions",sn:"Subscriptions",cid:"subscription.v5",ow:"Head of Subscriber Operations, Streaming",holds:"plans, bundles, billing and churn",src:"subscriber billing and CRM"},
+ {id:"sched",g:0,k:"L2",ln:"lin",nm:"Schedules & traffic",sn:"Schedules",cid:"schedule.v7",ow:"Head of Scheduling, Linear networks",holds:"slots, breaks and as-run logs",src:"the scheduling and traffic system of each network"},
+ {id:"camp",g:0,k:"L6",ln:"ads",nm:"Ad orders & delivery",sn:"Ad orders",cid:"campaign.v4",ow:"Head of Ad Operations, Ad sales house",holds:"orders, impressions and make-goods",src:"order management, the ad server and measurement feeds"},
+ {id:"event",g:0,k:"L5",ln:"spo",nm:"Live events",sn:"Live events",cid:"event.v4",ow:"Head of Event Operations, Sports",holds:"fixtures, feeds and blackout areas",src:"event operations and live production"}
+];
+var TBY={},TIX={};TR.forEach(function(t,i){TBY[t.id]=t;TIX[t.id]=i;});
+var OWN={"title.v6":"Group Content Operations","rights.v4":"Group Head of Rights","talent.v3":"Business Affairs","viewer.v3":"Group Data Protection","royalty.v2":"Participations Accounting","ledger.v5":"Group Controller","vendor.v2":"Group Procurement","subscription.v5":"Subscriber Operations","campaign.v4":"Ad Operations","event.v4":"Event Operations","player.v2":"Games Trust and Safety"};
+var CAPG=[
+ ["Rights and distribution",[
+  {id:"window-clearance",k:"Rules check",cid:"rights.v4",t:24,u:["str","lin","stu","new","spo","mus","brk"],d:"Says whether a territory, media right and dates are clear for a title, which holdbacks apply, and why."},
+  {id:"avails-calendar",k:"Lookup",cid:"rights.v4",t:16,u:["str","lin","stu","spo"],d:"Shows what can be sold or scheduled per title, territory and media right, month by month."},
+  {id:"holdback-monitor",k:"Monitoring",cid:"rights.v4",t:14,u:["str","lin","stu"],d:"Warns 60 days before a holdback or window ends anywhere in the group."},
+  {id:"portability-check",k:"Rules check",cid:"viewer.v3",t:12,u:["str","brk"],d:"Confirms a subscriber's member state of residence so the home catalogue travels within the EU."}]],
+ ["Content and localisation",[
+  {id:"rating-map",k:"Lookup",cid:"title.v6",t:18,u:["str","lin","stu","brk"],d:"Maps a title's rating to each market's age classification."},
+  {id:"metadata-quality",k:"Rules check",cid:"title.v6",t:22,u:["str","lin","stu","new","brk"],d:"Finds titles missing territory codes, languages or credits before they are sold or scheduled."},
+  {id:"localisation-order",k:"Calculation",cid:"vendor.v2",t:17,u:["str","lin","stu"],d:"Builds dubbing, subtitle and audio-description orders from approved vendors, with due dates and rates."},
+  {id:"caption-coverage",k:"Monitoring",cid:"title.v6",t:15,u:["str","lin","new","brk"],d:"Checks every title in every market for captions, audio description and programme-guide information."}]],
+ ["Talent and AI use",[
+  {id:"consent-terms",k:"Extraction",cid:"talent.v3",t:30,u:["stu","mus","gam"],m:1,d:"Reads consent and AI-use clauses from signed contracts. It wraps a small local model, and a paralegal confirms each clause."},
+  {id:"asset-scope",k:"Lookup",cid:"title.v6",t:13,u:["str","lin","stu","ads"],d:"Lists every title, promo and dub that features a given person."},
+  {id:"genai-guard",k:"Rules check",cid:"title.v6",t:20,u:["stu","new","ads","gam"],d:"Blocks generative voice and image tools on assets whose rights or consent terms do not allow them."},
+  {id:"dub-voice-check",k:"Rules check",cid:"vendor.v2",t:11,u:["str","stu"],d:"Marks localisation orders human voice only where a performer has not consented to a synthetic voice."},
+  {id:"promo-check",k:"Rules check",cid:"campaign.v4",t:10,u:["ads","str","lin"],d:"Holds ad creatives that use a person's likeness until a consent record exists."}]],
+ ["Finance",[
+  {id:"participation-recalc",k:"Calculation",cid:"royalty.v2",t:26,u:["stu","str"],d:"Recalculates creator and cast participations when a licence fee or revenue changes."},
+  {id:"residual-bonus-test",k:"Calculation",cid:"royalty.v2",t:19,u:["str","stu"],d:"Tests made-for-streaming titles against the 20%-in-90-days bonus threshold, from aggregated viewing counts."},
+  {id:"residual-check",k:"Rules check",cid:"royalty.v2",t:12,u:["stu","str","lin"],d:"Routes any approved digital-replica use to residuals and payment."},
+  {id:"royalty-statement",k:"Calculation",cid:"royalty.v2",t:21,u:["mus","stu","brk"],d:"Produces royalty and revenue-share statements per writer, filmmaker or rights holder."},
+  {id:"revenue-schedule",k:"Calculation",cid:"ledger.v5",t:18,u:["str","lin","stu","new","spo","ads","mus","gam","brk"],d:"Schedules licence revenue by window, entity and currency."}]],
+ ["Audience, ads and live",[
+  {id:"churn-signal",k:"Monitoring",cid:"subscription.v5",t:14,u:["str","brk"],d:"Flags at-risk subscribers by plan and country every night."},
+  {id:"age-gate-check",k:"Rules check",cid:"player.v2",t:16,u:["gam","str"],d:"Tests each service's age-assurance settings against the group's online-safety rules."},
+  {id:"ad-rules",k:"Rules check",cid:"campaign.v4",t:15,u:["ads","lin","str","spo"],d:"Applies each market's ad restrictions to breaks around a programme."},
+  {id:"delivery-reconcile",k:"Matching",cid:"campaign.v4",t:17,u:["ads","lin","str"],d:"Matches ordered and delivered impressions across linear and streaming."},
+  {id:"piracy-notice",k:"Extraction",cid:"event.v4",t:12,u:["spo"],d:"Assembles takedown-notice data per live event and rights holder from vendor detections."},
+  {id:"blackout-check",k:"Rules check",cid:"event.v4",t:13,u:["spo","lin","str"],d:"Checks a viewer's area against blackout rules before a live feed starts."}]]
+];
+var CAPS={},CAPL=[];CAPG.forEach(function(g){g[1].forEach(function(c){c.ow=OWN[c.cid]||"";CAPS[c.id]=c;CAPL.push(c);});});
+var CIDG={"production.v3":0,"newsroom.v2":0,"works.v3":0,"player.v2":0};TR.forEach(function(t){CIDG[t.cid]=t.g;});
+
+var BEATS=[
+ {nm:"Today",t:"One title, one question, four answers",c:"Each business line checks rights in its own system. The same window check is coded six times, and the change backlog keeps growing.",dur:10,bins:["str","lin","stu","spo"]},
+ {nm:"Spheres",t:"Group tracks and line tracks, each behind a contract",c:"Seven group spheres serve every line; each line keeps its own. A contract names the source, the schema and the rules. Source systems stay where they are and keep flowing in.",dur:10,bins:[]},
+ {nm:"Forge",t:"Distribution sales asks once. The Forge builds a capsule.",c:"The Forge is the only place a model runs. It reads rights.v4, writes the code and its tests, runs them in a sandbox and checks data access. The Group Head of Rights approves.",dur:13,bins:["stu"]},
+ {nm:"Exchange",t:"Installed across the group, with local rules as parameters",c:"Lines and countries install window-clearance from the Capsule Exchange. Local rules are parameters, so there is one capsule and no copies.",dur:11,bins:["stu","str","lin","spo","new","mus"]},
+ {nm:"New territory",t:"Constellation 1: a hit series sold to a new territory",c:"Season 2 of The Ninth Harbour is sold to a free-TV broadcaster in Poland. Six capsules across five spheres run in order as plain code.",dur:12,bins:["stu","str","ads"]},
+ {nm:"Likeness",t:"Constellation 2: a performer restricts AI use",c:"A lead performer's renewed contract allows no synthetic voice or digital replica without consent for each project. The playhead finds every asset it touches.",dur:12,bins:["stu","str","lin","ads"]},
+ {nm:"Brackenreel",t:"Constellation 3: Brackenreel joins the group",c:"The acquired streamer's systems arrive offline. Contracts relink them in two weeks, and existing capsules run on its data from week three.",dur:12,bins:["brk"]},
+ {nm:"Outcome",t:"The same edit, rendered for the whole group",c:"Every track rendered and tested. Illustrative figures for one group after two quarters.",dur:9,bins:[]}
+];
+
+function C(tr,x,w,l,n,k,o){var c={tr:tr,x:x,w:w,l:l,n:n,k:k};if(o)for(var q in o)c[q]=o[q];return c;}
+var CL={"title":"catalogue, ratings, versions","rights":"deals, windows, holdbacks","talent":"riders, consent terms","viewer":"one viewer ID, consent","royalty":"residuals, participations","ledger":"licence revenue, entities","vendor":"localisation vendors, orders","sub":"plans, billing, churn","sched":"slots, breaks, as-run","camp":"orders, impressions","event":"fixtures, blackouts"};
+var SEG=[
+ [C("rights",.03,.22,"window check · Studios","check","dup",{hot:1}),C("rights",.29,.2,"window check · Legal","check","dup",{hot:1}),C("rights",.53,.26,"avails sheet · Sports","sheet","off"),
+  C("title",.05,.24,"metadata · Streaming","meta","dup"),C("title",.33,.22,"metadata · Linear","meta","dup"),C("title",.6,.24,"ratings sheet","ratings","off"),
+  C("talent",.1,.34,"deal memo PDFs","PDFs","off"),C("viewer",.2,.3,"3 subscriber IDs","3 IDs","dup"),
+  C("royalty",.06,.32,"participations spreadsheet","sheet","off"),C("royalty",.44,.22,"residuals batch","batch","dup"),
+  C("ledger",.3,.32,"revenue per line","revenue","dup"),C("vendor",.48,.3,"dub orders by email","email","off"),
+  C("sub",.08,.24,"window check · Streaming","check","dup",{hot:1}),C("sub",.5,.22,"BR launch ticket","ticket","dup"),
+  C("sched",.18,.24,"window check · Linear","check","dup",{hot:1}),C("sched",.56,.22,"holdback list","list","off"),
+  C("camp",.14,.32,"ad rules per market","rules","dup"),C("event",.3,.26,"window check · Sports","check","dup",{hot:1})],
+ TR.map(function(t,i){return C(t.id,.03,.9,t.cid+" · "+CL[t.id],t.cid,"con",{a:.04+i*.065});}),
+ [C("rights",.22,.56,"window-clearance v1.0","window-clearance","cap",{c:"window-clearance",a:.46,lit:.86})],
+ [C("rights",.03,.2,"window-clearance v1.0","master","cap",{c:"window-clearance",a:0,lit:0,master:1}),
+  C("rights",.3,.2,"Studios · UK, ES","UK ES","inst",{c:"window-clearance",a:.1}),
+  C("sub",.36,.17,"Tavenor+ · BR","BR","inst",{c:"window-clearance",a:.2}),C("sub",.58,.17,"Tavenor+ · DE","DE","inst",{c:"window-clearance",a:.3}),
+  C("sched",.44,.17,"Networks · PL","PL","inst",{c:"window-clearance",a:.4}),C("sched",.66,.17,"Networks · MX","MX","inst",{c:"window-clearance",a:.5}),
+  C("event",.52,.17,"Sports · AE","AE","inst",{c:"window-clearance",a:.6})],
+ [C("rights",.04,.13,"window-clearance","1","cap",{c:"window-clearance",a:0,th:1}),C("title",.19,.12,"rating-map","2","cap",{c:"rating-map",a:0,th:1}),
+  C("vendor",.33,.15,"localisation-order","3","cap",{c:"localisation-order",a:0,th:1}),C("camp",.5,.11,"ad-rules","4","cap",{c:"ad-rules",a:0,th:1}),
+  C("royalty",.63,.15,"participation-recalc","5","cap",{c:"participation-recalc",a:0,th:1}),C("ledger",.79,.135,"revenue-schedule","6","cap",{c:"revenue-schedule",a:0,th:1})],
+ [C("talent",.04,.15,"consent-terms","1","cap",{c:"consent-terms",a:0,th:1}),C("title",.21,.13,"asset-scope","2","cap",{c:"asset-scope",a:0,th:1}),
+  C("title",.36,.12,"genai-guard","3","cap",{c:"genai-guard",a:0,th:1}),C("vendor",.5,.15,"dub-voice-check","4","cap",{c:"dub-voice-check",a:0,th:1}),
+  C("camp",.67,.12,"promo-check","5","cap",{c:"promo-check",a:0,th:1}),C("royalty",.81,.12,"residual-check","6","cap",{c:"residual-check",a:0,th:1})],
+ [C("title",.02,.22,"Brackenreel catalogue","titles","off",{rl:.1,a:0}),C("rights",.02,.22,"licence spreadsheets","lic.","off",{rl:.14,a:0}),
+  C("viewer",.12,.2,"subscriber database","subs","off",{rl:.22,a:0}),C("sub",.12,.2,"Brackenreel billing","bill","off",{rl:.26,a:0}),
+  C("royalty",.2,.2,"revenue-share statements","stmts","off",{rl:.34,a:0}),
+  C("title",.3,.14,"metadata-quality","1","cap",{c:"metadata-quality",a:0,th:1}),C("rights",.46,.13,"window-clearance","2","cap",{c:"window-clearance",a:0,th:1}),
+  C("sub",.61,.1,"churn-signal","3","cap",{c:"churn-signal",a:0,th:1}),C("royalty",.73,.14,"royalty-statement","4","cap",{c:"royalty-statement",a:0,th:1}),
+  C("title",.62,.17,"caption-coverage","5","cap",{c:"caption-coverage",a:0})],
+ [C("title",.03,.2,"rating-map","rating","cap",{c:"rating-map"}),C("title",.26,.22,"metadata-quality","meta","cap",{c:"metadata-quality"}),C("title",.51,.2,"caption-coverage","cc","cap",{c:"caption-coverage"}),C("title",.74,.18,"genai-guard","genai","cap",{c:"genai-guard"}),
+  C("rights",.03,.26,"window-clearance","window","cap",{c:"window-clearance"}),C("rights",.32,.22,"avails-calendar","avails","cap",{c:"avails-calendar"}),C("rights",.57,.22,"holdback-monitor","hold","cap",{c:"holdback-monitor"}),
+  C("talent",.03,.24,"consent-terms","consent","cap",{c:"consent-terms"}),C("viewer",.03,.24,"portability-check","portab.","cap",{c:"portability-check"}),
+  C("royalty",.03,.26,"participation-recalc","particip.","cap",{c:"participation-recalc"}),C("royalty",.32,.26,"residual-bonus-test","bonus","cap",{c:"residual-bonus-test"}),C("royalty",.61,.24,"royalty-statement","royalty","cap",{c:"royalty-statement"}),
+  C("ledger",.03,.26,"revenue-schedule","revenue","cap",{c:"revenue-schedule"}),
+  C("vendor",.03,.24,"localisation-order","local.","cap",{c:"localisation-order"}),C("vendor",.3,.22,"dub-voice-check","dub","cap",{c:"dub-voice-check"}),
+  C("sub",.03,.2,"churn-signal","churn","cap",{c:"churn-signal"}),C("sched",.03,.34,"window-clearance · 2 installs","window","inst",{c:"window-clearance"}),
+  C("camp",.03,.17,"ad-rules","ads","cap",{c:"ad-rules"}),C("camp",.23,.25,"delivery-reconcile","delivery","cap",{c:"delivery-reconcile"}),C("camp",.51,.18,"promo-check","promo","cap",{c:"promo-check"}),
+  C("event",.03,.2,"blackout-check","blk","cap",{c:"blackout-check"}),C("event",.26,.2,"piracy-notice","piracy","cap",{c:"piracy-notice"})]
+];
+SEG[7].forEach(function(c){c.a=0;c.lit=0;});
+var MKS=[{s:2,x:.86,l:"Head of Rights approves",n:"Approved"},{s:4,x:.94,l:"Head of Distribution signs",n:"Person decides"},{s:5,x:.95,l:"Business affairs decides",n:"Person decides"},{s:6,x:.92,l:"Integration lead decides",n:"Person decides"}];
+var NOTE={dup:"Duplicate logic. The same check, coded again in this line's own system, with its own backlog.",off:"Media offline. Logic that lives in a spreadsheet, an email or a PDF: untested, unowned and unmapped to any contract.",con:"A contract on this track: connection, schema and rules for the sphere. Source systems stay where they are; data keeps flowing in."};
+
+/* ---------- monitor contents ---------- */
+var CHK='<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 6.2l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function stepRow(n,c,sp,tx,at,pd){return '<li class="'+(pd?"pd":"")+'" data-at="'+at+'"><span class="no">'+(pd?CHK:n)+'</span><span class="cn">'+c+(sp?'<small>'+sp+'</small>':'')+'</span><span class="tx">'+tx+'</span></li>';}
+var MON=[
+function(){return '<p class="m-k">Asked on Monday, in four offices</p>'+
+ '<p class="m-q">“Can we stream <i>The Ninth Harbour</i> season 1 in Brazil from 1 March 2027?”</p>'+
+ '<div class="ans"><div class="an y"><p class="w">Streaming · São Paulo</p><p class="a">Yes. It’s in our catalogue feed from 1 March.</p><p class="s">from the subscriber platform’s catalogue</p></div>'+
+ '<div class="an n"><p class="w">Linear networks · Miami</p><p class="a">No. Pay-TV holds the window until 30 June.</p><p class="s">from the traffic system’s holdback list</p></div>'+
+ '<div class="an m"><p class="w">Studios distribution · London</p><p class="a">Yes for streaming, but the Portuguese dub isn’t cleared.</p><p class="s">from the London rights instance</p></div>'+
+ '<div class="an m"><p class="w">Legal and business affairs · Los Angeles</p><p class="a">Raise a ticket. About nine working days.</p><p class="s">from deal memos, read by hand</p></div></div>'+
+ '<div class="m-foot"><span><b>6</b>systems with their own window check</span><span><b data-count="0,1,1712,1860">1,712</b>tickets in the change backlog</span><span class="ill">illustrative</span></div>';},
+function(){return '<div class="ccard"><div><div class="ch"><span class="cid">rights.v4</span><span>Group sphere contract · owner: Group Head of Rights</span></div>'+
+ '<div class="crow fx" data-at=".08"><b>Connection</b><span>Three rights-management instances (Los Angeles, London, Madrid), the deal-memo repository and the sports avails sheets. Data stays where it is and flows in daily.</span></div>'+
+ '<div class="crow fx" data-at=".2"><b>Schema</b><div class="chips"><span>title_id</span><span>territory · ISO 3166</span><span>media right</span><span>window start, end</span><span>exclusivity</span><span>holdbacks</span><span>language rights</span><span>AI-use terms</span></div></div>'+
+ '<div class="crow fx" data-at=".32"><b>Rules</b><span>No window without a signed deal reference. Holdbacks outrank later windows. Language rights are separate from media rights.</span></div>'+
+ '<div class="crow ac fx" data-at=".44"><b>Access</b><span>Capsules read through the contract only. Nothing is copied into another sphere.</span></div></div>'+
+ '<div class="sph2 fx" data-at=".55"><h5>7 group spheres · shared by every line</h5><div class="chips g"><span>title.v6</span><span>rights.v4</span><span>talent.v3</span><span>viewer.v3</span><span>royalty.v2</span><span>ledger.v5</span><span>vendor.v2</span></div>'+
+ '<h5>8 line spheres · one owner each</h5><div class="chips t"><span>subscription.v5</span><span>schedule.v7</span><span>production.v3</span><span>newsroom.v2</span><span>event.v4</span><span>campaign.v4</span><span>works.v3</span><span>player.v2</span></div>'+
+ '<p>When a contract changes, every capsule bound to it is regenerated and retested.</p></div></div>';},
+function(){var code=[
+ '<span class="cm"># window-clearance v1.0 · reads rights.v4 only</span>',
+ '<span class="kw">def</span> <span class="fn">clear</span>(title, where, right, start, end):',
+ '    deals = rights.windows(title, where)',
+ '    <span class="kw">for</span> hold <span class="kw">in</span> deals.holdbacks(right):',
+ '        <span class="kw">if</span> hold.overlaps(start, end):',
+ '            <span class="kw">return</span> Blocked(hold.reason, until=hold.end)',
+ '    <span class="kw">if not</span> deals.language_cleared(right):',
+ '        <span class="kw">return</span> Blocked(<span class="fn">"language rights"</span>)',
+ '    <span class="kw">return</span> Clear(deal=deals.reference)'];
+ var tests=["BR · pay-TV holdback to 30 Jun → blocked","PL · free TV from 1 Apr 2027 → clear","DE · streaming, dub not licensed → blocked","MX · window ends mid-run → blocked","Unknown territory code → error, never a guess"];
+ return '<div class="forge"><div><p class="m-k">Request · Studios distribution sales, London</p><p class="req" data-type="0,.3" data-full="Before we offer a title to a buyer, tell me whether the territory, media right and dates are clear, which holdbacks apply, and why."></p>'+
+ '<p class="who fx" data-at=".3">The Forge reads it with the <span class="cid">rights.v4</span> contract. This is the only place a model runs.</p></div>'+
+ '<div><p class="m-k">Generated · Python</p><pre class="code">'+code.map(function(l,i){return '<span class="ln" data-at="'+(.32+i*.03).toFixed(2)+'">'+l+'</span>';}).join("")+'</pre></div>'+
+ '<div class="tcol"><p class="m-k">Sandbox tests</p><ul class="tests">'+tests.map(function(t,i){return '<li data-at="'+(.58+i*.04).toFixed(2)+'"><i></i><span>'+t+'</span></li>';}).join("")+'</ul>'+
+ '<p class="tcount"><span data-count=".56,.8,0,24">0</span>/24 <small>tests passing</small></p>'+
+ '<p class="fx" data-at=".8" style="font-size:13px;color:var(--ink2);margin:0">Data access: reads <span class="cid">rights.v4</span> only.</p>'+
+ '<div class="stamp fx" data-at=".86"><b>Approved · Group Head of Rights</b>window-clearance v1.0, published to the Capsule Exchange</div></div></div>';},
+function(){var rows=[["Studios distribution","London, Madrid","buyer offers · all media rights"],["Tavenor+","Brazil","streaming · pay-TV holdback 90 days"],["Tavenor+","Germany","streaming · EU portability on"],["Linear networks","Poland","free TV · 3 runs max"],["Linear networks","Mexico","pay-TV · Spanish dub required"],["Sports","UAE","highlights · 48-hour embargo"],["News","Seoul","archive clips · editorial use only"],["Music publishing","Sydney","sync licences · territory list"]];
+ return '<p class="m-k">Effect controls · window-clearance v1.0 · from the Capsule Exchange</p><table class="fxtbl"><thead><tr><th>Installed by</th><th>Where</th><th>Parameters</th></tr></thead><tbody>'+
+ rows.map(function(r,i){return '<tr data-at="'+(.06+i*.08).toFixed(2)+'"><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="pm">'+(narrow?r[1]+' · ':'')+r[2]+'</td></tr>';}).join("")+'</tbody></table>'+
+ '<div class="m-foot g fx" data-at=".7"><span><b>1</b>capsule</span><span><b>9</b>installs</span><span><b>0</b>copies</span><span>every install pins v1.0</span></div>';},
+function(){return '<div class="cons"><div><p class="m-k">Constellation 1 · composed once by the Forge, run as plain code</p><p class="trig"><b>Trigger:</b> Studios distribution closes a free-TV deal for <i>The Ninth Harbour</i> season 2 in Poland.</p><ol class="steps">'+
+ stepRow(1,"window-clearance","rights.v4","Free-TV window 1 Apr to 30 Sep 2027 is clear; Tavenor+ keeps a 30-day holdback.",.04)+
+ stepRow(2,"rating-map","title.v6","Series rating mapped to the local age classification.",.19)+
+ stepRow(3,"localisation-order","vendor.v2","Polish subtitles, voice-over and audio description ordered.",.33)+
+ stepRow(4,"ad-rules","campaign.v4","Local ad restrictions applied to promo breaks.",.5)+
+ stepRow(5,"participation-recalc","royalty.v2","Creator and cast participations recalculated.",.63)+
+ stepRow(6,"revenue-schedule","ledger.v5","Licence revenue scheduled by window and entity.",.8)+
+ stepRow(0,"Person decides","","The Head of Distribution signs the deal.",.94,1)+'</ol></div>'+
+ '<div class="res"><p class="m-k">Deal pack</p><p class="big"><span data-count=".04,.92,0,41">0</span> s</p><p>Rights, rating, localisation, ads, participations and revenue, assembled for the signature.</p><p class="z">6 capsules · 0 model calls · illustrative</p></div></div>';},
+function(){return '<div class="cons"><div><p class="m-k">Constellation 2 · same bin, a new job</p><p class="trig"><b>Trigger:</b> a lead performer’s renewed contract allows no synthetic voice or digital replica without consent for each project.</p><ol class="steps">'+
+ stepRow(1,"consent-terms","talent.v3","Clause read from the signed PDF by a small local model inside the capsule; a paralegal confirms it.",.04)+
+ stepRow(2,"asset-scope","title.v6","Every title, promo and dub featuring the performer.",.21)+
+ stepRow(3,"genai-guard","title.v6","Generative voice and image tools blocked on those assets.",.36)+
+ stepRow(4,"dub-voice-check","vendor.v2","Open localisation orders marked human voice only.",.5)+
+ stepRow(5,"promo-check","campaign.v4","Ad creatives using the likeness need a consent record.",.67)+
+ stepRow(6,"residual-check","royalty.v2","Any approved replica use is routed to residuals.",.81)+
+ stepRow(0,"Person decides","","Business affairs counsel handles exceptions and new consents.",.95,1)+'</ol></div>'+
+ '<div class="res"><p class="m-k">Assets protected</p><p class="big"><span data-count=".21,.4,0,73">0</span></p><p>14 titles, 37 promos and 22 dubs, across Studios, Tavenor+, the networks and ad sales.</p><p class="z">no large model at run time · illustrative</p></div></div>';},
+function(){var rel=[["Catalogue, 4,100 titles","title.v6","wk 1",.1],["Licence spreadsheets","rights.v4","wk 1",.14],["Subscriber database, 1.2M","viewer.v3","wk 2",.22],["Billing","subscription.v5","wk 2",.26],["Revenue-share statements","royalty.v2","wk 3",.34]];
+ return '<div class="cons c3"><div><p class="m-k">Relink media · Brackenreel to group contracts · week <span data-count="0,1,1,8">1</span> of 8</p><table class="relink"><tbody>'+
+ rel.map(function(r){return '<tr data-at="'+r[3]+'"><td>'+r[0]+'</td><td class="arrow">→</td><td><span class="cid'+(CIDG[r[1]]?'':' t')+'">'+r[1]+'</span></td><td><span class="stt"><span class="o1">offline</span><span class="o2">linked · '+r[2]+'</span></span></td></tr>';}).join("")+'</tbody></table></div>'+
+ '<div><p class="m-k">Then existing capsules run on its data</p><ol class="steps s3">'+
+ stepRow(1,"metadata-quality","wk 3","11% of titles missing territory codes.",.3)+
+ stepRow(2,"window-clearance","wk 4","Its licences answered like everyone else’s.",.46)+
+ stepRow(3,"churn-signal","wk 5","Its subscribers join the nightly churn view.",.61)+
+ stepRow(4,"royalty-statement","wk 6","Filmmaker statements from group code.",.73)+
+ stepRow(0,"Person decides","","The integration lead decides which systems retire.",.92,1)+'</ol></div></div>';},
+function(){return '<p class="m-k">Two quarters later · illustrative</p><div class="outc">'+
+ '<div class="oc fx" data-at=".04"><p class="w">“Can we show it there?”</p><p class="v"><s>9 working days</s> → <em>40 ms</em></p></div>'+
+ '<div class="oc fx" data-at=".14"><p class="w">The window check</p><p class="v"><s>6 systems</s> → <em>1 capsule, 9 installs</em></p></div>'+
+ '<div class="oc fx" data-at=".24"><p class="w">Change backlog</p><p class="v"><s>1,860</s> → <em>640 tickets</em></p></div>'+
+ '<div class="oc fx" data-at=".34"><p class="w">Brackenreel on group capsules</p><p class="v"><em>6 weeks</em> after closing</p></div></div>'+
+ '<div class="m-foot g fx" data-at=".44"><span><b>24</b>capsules</span><span><b>15</b>spheres behind contracts</span><span><b>9</b>business lines installing</span><span>every capsule tested, owned and versioned</span></div>'+
+ '<p class="tagl fx" data-at=".5">The LLM builds. <i>Code runs.</i> <span class="ill">0 model calls at run time</span></p>';}
+];
+
+/* ---------- DOM ---------- */
+var scr=$("scr"),svg=$("tlsvg"),lanes=$("lanes"),heads=$("heads"),binsEl=$("bins"),beatsEl=$("beats"),insp=$("insp"),stage=$("stage");
+var NS="http://www.w3.org/2000/svg";
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+var touched=false;
+
+/* bins */
+LINES.forEach(function(l){var b=document.createElement("button");b.type="button";b.className="bin"+(l.id==="brk"?" brk":"");b.setAttribute("data-l",l.id);
+ b.innerHTML='<span class="sw"></span><span><span class="n">'+esc(l.nm)+'</span><span class="s">'+esc(l.s)+'</span></span>';
+ b.addEventListener("click",function(){touched=true;select({t:"line",id:l.id});});binsEl.appendChild(b);});
+/* heads */
+TR.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="hd"+(t.g?"":" ln")+(i===7?" sep":"");b.setAttribute("data-t",t.id);
+ b.setAttribute("aria-label",t.nm+", contract "+t.cid);
+ b.innerHTML='<span class="tk">'+t.k+'</span><span class="nm"><span class="f">'+esc(t.nm)+'</span><span class="sh">'+esc(t.sn)+'</span><small>'+t.cid+'</small></span>'+(t.g?'<svg class="lk" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5V3.6a2.5 2.5 0 015 0V5h.8v5.5H2.7V5zm1.2 0h2.6V3.6a1.3 1.3 0 00-2.6 0z"/></svg>':'');
+ b.addEventListener("click",function(){touched=true;select({t:"trk",id:t.id});});heads.appendChild(b);});
+/* beats */
+BEATS.forEach(function(B,i){var b=document.createElement("button");b.type="button";b.innerHTML='<b>'+pad(i+1)+'</b><span>'+esc(B.nm)+'</span><i class="fill"></i>';
+ b.setAttribute("aria-label","Beat "+(i+1)+": "+B.nm);b.addEventListener("click",function(){touched=true;go(i);});beatsEl.appendChild(b);});
+var beatBtns=[].slice.call(beatsEl.querySelectorAll("button")),binBtns=[].slice.call(binsEl.querySelectorAll(".bin")),headBtns=[].slice.call(heads.querySelectorAll(".hd"));
+
+/* capsule bin (platform section) */
+(function(){var h='<div class="cb-h"><span>Capsule</span><span>Kind</span><span class="sp">Contract</span><span>What it does</span><span class="useby">'+LINES.map(function(l){return '<i>'+l.ab+'</i>';}).join("")+'</span></div>';
+ CAPG.forEach(function(g){h+='<div class="cb-g">'+esc(g[0])+'</div>';g[1].forEach(function(c){var ro=c.u.length>=3;
+  h+='<div class="cb-r"><span class="cn">'+c.id+(ro?'<span class="reuse" title="installed by '+c.u.length+' business lines">×'+c.u.length+'</span>':'')+'<small class="pc"><span class="cid'+(CIDG[c.cid]===1?'':' t')+'">'+c.cid+'</span></small></span><span class="kd">'+c.k+(c.m?' · local model':'')+'</span><span class="sp"><span class="cid'+(CIDG[c.cid]===1?'':' t')+'">'+c.cid+'</span></span><span class="ds">'+esc(c.d)+'</span><span class="useby" role="img" aria-label="Used by '+c.u.map(function(u){return LBY[u].nm;}).join(", ")+'">'+LINES.map(function(l){var u=c.u.indexOf(l.id)>=0;return '<i class="'+(u?"u"+(l.id==="brk"?" b":""):"")+'">'+l.ab+'</i>';}).join("")+'</span></div>';});});
+ $("capbin").innerHTML=h;})();
+
+/* ---------- state ---------- */
+var beat=0,p=0,view=0,playing=false,started=false,sel=null;
+var narrow=false,W=0,H=0,ROW=36,RUL=30,VW=1.08;
+var clipEls=[],gRul,gTop,gSeg,measCap,measCon,mcache={};
+var atEls=[],typeEls=[],countEls=[];
+
+function measure(str,con){var k=(con?"c|":"p|")+(narrow?"n|":"")+str;if(mcache[k]!=null)return mcache[k];var m=con?measCon:measCap;m.textContent=str;var w=0;try{w=m.getComputedTextLength();}catch(e){w=0;}if(!w)w=str.length*7.2;mcache[k]=w;return w;}
+
+function layout(){
+ W=Math.max(200,Math.floor(lanes.clientWidth));narrow=W<520;ROW=narrow?34:36;RUL=narrow?26:34;
+ stage.style.setProperty("--row",ROW+"px");stage.style.setProperty("--rul",RUL+"px");
+ H=RUL+TR.length*ROW;mcache={};
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("height",H);svg.setAttribute("class",narrow?"narrow":"");
+ while(svg.firstChild)svg.removeChild(svg.firstChild);
+ var defs=el("defs",{},svg);var pat=el("pattern",{id:"offpat",width:"8",height:"8",patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+ el("rect",{"class":"offbg",width:"8",height:"8"},pat);el("line",{"class":"offst",x1:"0",y1:"0",x2:"0",y2:"8"},pat);
+ TR.forEach(function(t,i){var y=RUL+i*ROW;el("rect",{"class":i%2?"ln2":"ln1",x:0,y:y,width:W,height:ROW},svg);el("line",{"class":"rowline",x1:0,x2:W,y1:y+ROW-.5,y2:y+ROW-.5},svg);});
+ el("line",{"class":"grpsep",x1:0,x2:W,y1:RUL+7*ROW,y2:RUL+7*ROW},svg);
+ gSeg=el("g",{},svg);
+ var gm=el("g",{style:"visibility:hidden"},svg);
+ var g1=el("g",{"class":"clip k-cap"},gm);measCap=el("text",{"class":"l",x:0,y:-50},g1);
+ var g2=el("g",{"class":"clip k-con"},gm);measCon=el("text",{"class":"l",x:0,y:-50},g2);
+ var gc=el("g",{},svg);clipEls=[];
+ SEG.forEach(function(arr,s){arr.forEach(function(c,j){var y=RUL+TIX[c.tr]*ROW+5,h=ROW-10;
+  var g=el("g",{"class":"clip","data-s":s,"data-j":j},gc);var b=el("rect",{"class":"b",x:0,y:y,width:0,height:h,rx:3},g);var rb=el("rect",{"class":"rb",x:0,y:y+.5,width:0,height:3,rx:1},g);var tx=el("text",{"class":"l",x:0,y:y+h/2+4.3},g);
+  if(c.c){g.setAttribute("role","button");g.setAttribute("aria-label","Capsule "+c.c);}
+  var pick=function(){touched=true;select(c.c?{t:"cap",id:c.c,s:s,j:j}:{t:"clip",s:s,j:j});};
+  g.addEventListener("click",pick);
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
+  clipEls.push({c:c,s:s,j:j,g:g,b:b,rb:rb,tx:tx,y:y,h:h,cls:"",lab:null});});});
+ gTop=el("g",{style:"pointer-events:none"},svg);gRul=el("g",{style:"pointer-events:none"},svg);
+ tabUpdate();
+}
+
+function X(g){return (g-(view-.04))*(W/VW);}
+function tcStr(seg,sec){return "01:"+pad(seg)+":"+pad(sec)+":00";}
+function shownOf(c,s){if(s<beat)return 1;if(s>beat)return 0;var a=c.a||0;if(a<=0)return 1;return clamp((p-a)/.05,0,1);}
+function litOf(c,s){if(s<beat)return true;if(s>beat)return false;var la=c.lit!=null?c.lit:(c.k==="inst"?(c.a||0):c.x);return p>=la;}
+
+function draw(){
+ if(!W)return;
+ var v0=view-.04,s="",i,x;
+ var centers={};
+ clipEls.forEach(function(o){var c=o.c,S=o.s,sh=shownOf(c,S),x1=X(S+c.x),x2=X(S+c.x+c.w);
+  var vis=sh>0&&x2>-2&&x1<W+2;
+  if(!vis){if(o.cls!=="hide"){o.g.setAttribute("display","none");o.cls="hide";}return;}
+  var k=c.k,lit=litOf(c,S);
+  if(c.rl!=null&&(S<beat||(S===beat&&p>=c.rl)))k="conp";
+  var cls="clip "+(k==="conp"?"k-con p":"k-"+k)+(k==="con"&&!TBY[c.tr].g?" t":"")+(lit?" lit":"")+(c.hot&&beat===0?" pulse":"")+(sel&&sel.s===S&&sel.j===o.j?" sel":"");
+  if(o.cls==="hide")o.g.removeAttribute("display");
+  if(o.cls!==cls){o.g.setAttribute("class",cls);o.cls=cls;}
+  var w=Math.max(0,(x2-x1)*sh);
+  o.b.setAttribute("x",x1.toFixed(1));o.b.setAttribute("width",w.toFixed(1));
+  var rbc=(k==="cap"||k==="inst")?(lit?"rb-ok":"rb-amb"):(k==="off"?"rb-red":"");
+  if(rbc){o.rb.setAttribute("class","rb "+rbc);o.rb.setAttribute("x",(x1+1).toFixed(1));o.rb.setAttribute("width",Math.max(0,w-2).toFixed(1));}else o.rb.setAttribute("width",0);
+  var avail=w-(narrow?9:14),con=(k==="con"||k==="conp"),lab="";
+  if(sh>=1){if(measure(c.l,con)<=avail)lab=c.l;else if(c.n&&measure(c.n,con)<=avail)lab=c.n;}
+  if(o.lab!==lab){o.tx.textContent=lab;o.lab=lab;}
+  o.tx.setAttribute("x",(x1+(narrow?5:8)).toFixed(1));
+  if(c.th&&S===beat&&lit)(centers[S]=centers[S]||[]).push({x1:x1,x2:x1+w,y:o.y+o.h/2,o:c.x});
+  if(S===3&&(c.k==="inst"||c.master))(centers.m3=centers.m3||[]).push({x1:x1,x2:x1+w,y:o.y+o.h/2,m:c.master});
+ });
+ var t="";
+ var ms=centers.m3;
+ if(ms){var m=null;ms.forEach(function(q){if(q.m)m=q;});if(m)ms.forEach(function(q){if(q.m)return;var sx=m.x2,sy=m.y,ex=q.x1,ey=q.y,mx=(sx+ex)/2;t+='<path class="link" d="M'+sx.toFixed(1)+' '+sy+' C'+mx.toFixed(1)+' '+sy+' '+mx.toFixed(1)+' '+ey+' '+ex.toFixed(1)+' '+ey+'"/>';});}
+ var th=centers[beat];
+ if(th&&th.length>1){th.sort(function(a,b){return a.o-b.o;});for(i=0;i<th.length-1;i++){var A=th[i],B=th[i+1],mx2=(A.x2+B.x1)/2;t+='<path class="thread" d="M'+A.x2.toFixed(1)+' '+A.y+' L'+mx2.toFixed(1)+' '+A.y+' L'+mx2.toFixed(1)+' '+B.y+' L'+B.x1.toFixed(1)+' '+B.y+'"/>';}}
+ MKS.forEach(function(mk){var lit=mk.s===beat&&p>=mk.x;if(!lit)return;x=X(mk.s+mk.x);if(x<-4||x>W+4)return;
+  t+='<line class="mkl" x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+RUL+'" y2="'+H+'"/>';
+  var lab=narrow?mk.n:mk.l,tw=lab.length*(narrow?6:6.5)+16,ly=H-ROW+6,lx=x-tw-6;if(lx<4)lx=x+8;
+  t+='<rect class="mkbg" x="'+lx.toFixed(1)+'" y="'+ly+'" width="'+tw.toFixed(1)+'" height="'+(ROW-12)+'" rx="3"/><text class="mkt" x="'+(lx+8).toFixed(1)+'" y="'+(ly+(ROW-12)/2+4)+'">'+esc(lab)+'</text>';
+  t+='<path class="mk" d="M'+x.toFixed(1)+' '+(RUL-14)+' l6 6 -6 6 -6 -6z"/>';});
+ var px=X(beat+p);
+ t+='<line class="phl" x1="'+px.toFixed(1)+'" x2="'+px.toFixed(1)+'" y1="0" y2="'+H+'"/>';
+ gTop.innerHTML=t;
+ var r='<rect class="rbg" x="0" y="0" width="'+W+'" height="'+RUL+'"/>';
+ var st=1/12,t0=Math.floor(v0/st),t1=Math.ceil((v0+VW)/st);
+ for(var q=t0;q<=t1;q++){var seg=Math.floor(q/12),kk=q-seg*12;if(seg<0||seg>7)continue;x=X(q*st);var major=kk%3===0;
+  r+='<line class="tick" x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(RUL-(major?9:5))+'" y2="'+RUL+'"/>';
+  if(!narrow&&major&&kk!==0&&seg!==6&&x+90<W)r+='<text class="tlab" x="'+(x+3).toFixed(1)+'" y="'+(RUL-10)+'">'+tcStr(seg,kk*5)+'</text>';}
+ for(i=0;i<8;i++){x=X(6+i/8);if(narrow&&i===0)continue;if(x>-2&&x+44<W)r+='<text class="wlab" x="'+(x+3).toFixed(1)+'" y="'+(narrow?RUL-9:RUL-10)+'">'+(narrow?"W":"WK ")+(i+1)+'</text>';}
+ for(i=0;i<=8;i++){x=X(i);if(x<-200||x>W+2)continue;s+='<line class="seg" x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+RUL+'" y2="'+H+'"/>';
+  if(i<8){var sl=narrow?pad(i+1):pad(i+1)+' '+BEATS[i].nm.toUpperCase();if(x>=-2&&x+10+sl.length*7.4<=W-4&&!(narrow&&i===6))r+='<text class="segl" x="'+(x+10).toFixed(1)+'" y="'+(narrow?11:12)+'">'+sl+'</text>';}}
+ r+='<path class="phh" d="M'+(px-6).toFixed(1)+' 0 h12 v8 l-6 6 l-6 -6z"/>';
+ gRul.innerHTML=r;gSeg.innerHTML=s;
+}
+
+/* monitor */
+function monBuild(){scr.innerHTML=MON[beat]();atEls=[].slice.call(scr.querySelectorAll("[data-at]"));typeEls=[].slice.call(scr.querySelectorAll("[data-type]"));countEls=[].slice.call(scr.querySelectorAll("[data-count]"));typeEls.forEach(function(e){e._n=-1;});countEls.forEach(function(e){e._v=null;});}
+function monUpdate(){
+ atEls.forEach(function(e){var on=p>=+e.getAttribute("data-at");if(e._on!==on){e._on=on;e.classList.toggle("on",on);}});
+ typeEls.forEach(function(e){var r=e.getAttribute("data-type").split(","),full=e.getAttribute("data-full"),f=clamp((p-r[0])/(r[1]-r[0]),0,1),n=Math.round(full.length*f);if(n!==e._n){e._n=n;e.innerHTML=esc(full.slice(0,n))+(n<full.length?'<span class="cur"></span>':'');}});
+ countEls.forEach(function(e){var r=e.getAttribute("data-count").split(",").map(Number),f=clamp((p-r[0])/(r[1]-r[0]),0,1),v=Math.round(r[2]+(r[3]-r[2])*f);if(v!==e._v){e._v=v;e.textContent=v.toLocaleString("en-US");}});
+}
+function render(){draw();monUpdate();
+ $("tc").textContent="01:"+pad(beat)+":"+pad(Math.floor(p*60))+":"+pad(Math.floor((p*60%1)*25));
+ beatBtns[beat].querySelector(".fill").style.width=(p*100).toFixed(1)+"%";}
+function onBeat(){
+ monBuild();var B=BEATS[beat];
+ $("bc").textContent="Beat "+(beat+1)+" of 8";$("bt").textContent=B.t;$("bcap").textContent=B.c;$("seqn").textContent=B.nm;
+ beatBtns.forEach(function(b,i){b.classList.toggle("on",i===beat);b.classList.toggle("done",i<beat);if(i===beat)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");if(i!==beat)b.querySelector(".fill").style.width="";});
+ binBtns.forEach(function(b){var id=b.getAttribute("data-l");b.classList.toggle("on",B.bins.indexOf(id)>=0);if(id==="brk")b.classList.toggle("pend",beat<6);});
+ var used={};SEG[beat].forEach(function(c){used[c.tr]=1;});headBtns.forEach(function(h){h.classList.toggle("act",!!used[h.getAttribute("data-t")]&&beat!==7&&beat!==1);});
+ tabUpdate();
+}
+function tabUpdate(){clipEls.forEach(function(o){if(o.c.c&&o.s===beat)o.g.setAttribute("tabindex","0");else o.g.removeAttribute("tabindex");});}
+
+/* inspector */
+function capsFor(fn){return CAPL.filter(fn).map(function(c){return '<code>'+c.id+'</code>';});}
+function select(o){sel=o;
+ binBtns.forEach(function(b){b.classList.toggle("sel",o.t==="line"&&b.getAttribute("data-l")===o.id);});
+ headBtns.forEach(function(b){b.classList.toggle("sel",o.t==="trk"&&b.getAttribute("data-t")===o.id);});
+ var h="";
+ if(o.t==="line"){var l=LBY[o.id],cs=capsFor(function(c){return c.u.indexOf(l.id)>=0;});
+  h='<div class="row"><b>'+esc(l.nm)+'</b> · '+esc(l.s)+(l.cid?' · owns <span class="cid t">'+l.cid+'</span>':' · no sphere of its own yet')+'</div><div class="row">'+esc(l.desc)+' Runs on '+esc(l.legacy)+'.</div><div class="row">Installs '+cs.length+' capsules: '+cs.join(" ")+'</div>';}
+ else if(o.t==="trk"){var t=TBY[o.id],cs2=capsFor(function(c){return c.cid===t.cid;});
+  h='<div class="row"><b>'+esc(t.nm)+'</b> · '+(t.g?'group sphere, shared by every line':'line sphere of '+esc(LBY[t.ln].nm))+' · contract <span class="cid'+(t.g?'':' t')+'">'+t.cid+'</span> · owner: '+esc(t.ow)+'</div><div class="row">Holds '+esc(t.holds)+'. Sources stay in place: '+esc(t.src)+'.</div><div class="row">Capsules bound to it: '+(cs2.join(" ")||"none yet")+'</div>';}
+ else if(o.t==="cap"){var c=CAPS[o.id];
+  h='<div class="row"><b><code>'+c.id+'</code></b> · '+c.k+' · reads <span class="cid'+(CIDG[c.cid]===1?'':' t')+'">'+c.cid+'</span> · '+c.t+' tests · owner: '+esc(c.ow)+' · run-time model calls: '+(c.m?'one small local model inside, no large model':'none')+'</div><div class="row">'+esc(c.d)+'</div><div class="row">Installed by '+c.u.map(function(u){return esc(LBY[u].nm);}).join(", ")+'.</div>';}
+ else{var cc=SEG[o.s][o.j],relinked=cc.rl!=null&&(o.s<beat||(o.s===beat&&p>=cc.rl));h='<div class="row"><b>'+esc(cc.l)+'</b> on <span class="cid'+(TBY[cc.tr].g?'':' t')+'">'+TBY[cc.tr].cid+'</span></div><div class="row">'+(relinked?"Brackenreel source, now reached through the group contract. Nothing was copied.":NOTE[cc.k])+'</div>';}
+ insp.innerHTML=h;draw();
+}
+
+/* playback */
+var raf=0,lastTs=0,rmTimer=0;
+function loop(ts){raf=0;var dt=lastTs?Math.min(.05,(ts-lastTs)/1000):0;lastTs=ts;
+ if(playing){p+=dt/BEATS[beat].dur;if(p>=1){if(beat<7){beat++;p=0;onBeat();}else{p=.999;setPlay(false);}}}
+ var d=beat-view;if(Math.abs(d)<.0008)view=beat;else view+=d*Math.min(1,dt*5);
+ render();
+ if(playing||view!==beat)raf=requestAnimationFrame(loop);else lastTs=0;}
+function kick(){if(RM){view=beat;render();return;}if(!raf){lastTs=0;raf=requestAnimationFrame(loop);}}
+var playBtn=$("play");
+function showPlay(v){$("pico").innerHTML=v?'<path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>':'<path d="M4 2l10 6-10 6z"/>';$("ptxt").textContent=v?"Pause":"Play";playBtn.setAttribute("aria-label",v?"Pause":"Play");}
+function setPlay(v){
+ if(RM){clearInterval(rmTimer);rmTimer=0;playing=false;showPlay(v);
+  if(v){if(beat===7){beat=0;onBeat();render();}rmTimer=setInterval(function(){if(beat>=7){clearInterval(rmTimer);rmTimer=0;showPlay(false);return;}beat++;p=.999;view=beat;onBeat();render();},4500);}
+  return;}
+ playing=v;showPlay(v);
+ if(v){if(p>=.99){if(beat===7)beat=0;p=0;onBeat();}kick();}}
+function go(b){b=clamp(b,0,7);if(RM&&rmTimer){clearInterval(rmTimer);rmTimer=0;showPlay(false);}beat=b;p=playing?0:.999;onBeat();if(RM)view=beat;render();kick();}
+playBtn.addEventListener("click",function(){touched=true;started=true;setPlay(!(playing||rmTimer));});
+$("prev").addEventListener("click",function(){touched=true;go(beat-1);});
+$("next").addEventListener("click",function(){touched=true;go(beat+1);});
+stage.addEventListener("keydown",function(e){var tg=e.target;if(tg&&tg.closest&&tg.closest("button,[role=button],a"))return;if(e.key==="ArrowRight"){touched=true;go(beat+1);}else if(e.key==="ArrowLeft"){touched=true;go(beat-1);}});
+
+/* theme */
+$("themeBtn").addEventListener("click",function(){var cur=root.getAttribute("data-theme");var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;root.setAttribute("data-theme",dark?"light":"dark");});
+function retheme(){render();}
+new MutationObserver(retheme).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",retheme);else if(mq.addListener)mq.addListener(retheme);
+
+/* sizing */
+var lastW=0,lastNarrow=null;
+function resize(){var w=Math.floor(lanes.clientWidth);if(w===lastW||w<10)return;lastW=w;layout();if(lastNarrow!==narrow){lastNarrow=narrow;monBuild();}render();}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(lanes);else window.addEventListener("resize",resize);
+
+/* init */
+layout();lastW=Math.floor(lanes.clientWidth);lastNarrow=narrow;
+if(RM)p=.999;
+onBeat();render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){mcache={};clipEls.forEach(function(o){o.lab=null;});render();});
+if(!RM&&window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;setTimeout(function(){if(!touched&&!playing)setPlay(true);},700);}});},{threshold:.3});io.observe(stage);}
+})();
+</script>
+
+</body>
+</html>

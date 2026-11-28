@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Hotel Group</title>
+<meta name="description" content="A whole hotel group on the Compile-Once Enterprise: luxury to extended stay, resorts, vacation ownership and loyalty across owned, managed and franchised hotels in 90 countries, drawn as a banquet floor plan. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/hospitality/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Hotel Group">
+<meta property="og:description" content="A whole hotel group on the Compile-Once Enterprise: luxury to extended stay, resorts, vacation ownership and loyalty across owned, managed and franchised hotels in 90 countries, drawn as a banquet floor plan. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/hospitality/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/hospitality/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sometype+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* Visual world: a grand hotel's banquet floor plan seen from above.
+   Round tables = business lines. Chairs = properties (owned, managed, franchised).
+   Kitchen pantry stations = group spheres. Side stations by each table = a line's own sphere.
+   Brass place cards = capsules. The pass = the Forge. Dashed brass service paths = constellations.
+   Navy = group spheres. Wine = a line's own sphere. Brass = capsules. Red = today's pain. Green = a person decides. */
+:root{
+  --bg:#ECEEF0; --paper:#FBFBF9; --paper2:#F3F4F2; --ink:#131B2E; --ink2:#363F55; --ink3:#5A6276;
+  --line:#C9CED6; --line2:#DFE2E7;
+  --grp:#24417C; --grpsoft:rgba(36,65,124,.09); --grpfill:#DCE3F1;
+  --own:#7A2C59; --ownsoft:rgba(122,44,89,.09); --ownfill:#F2E2EB;
+  --brass:#835E1B; --brassfill:#C99D4F; --brasssoft:rgba(201,157,79,.24); --onbrass:#251803;
+  --red:#B2352B; --redsoft:rgba(178,53,43,.09); --redfill:#F8E3E0;
+  --ok:#21704A; --oksoft:rgba(33,112,74,.11);
+  --floor:#F6F6F2; --cloth:#FFFFFF; --corr:#E2E6EA; --kitchen:#E6E9EC; --steel:#D2D7DE; --wall:#27304A;
+  --code:#141C2E; --codeink:#E6E9F2; --codek:#E7C27A; --codec:#93A0BC;
+  --cta-bg:#141C2F; --cta-ink:#F3F2EE; --cta-mut:#C9CCD8; --cta-dim:#9CA2B6;
+  --shadow:rgba(19,27,46,.08);
+  --f-disp:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --f-body:"Jost","Futura","Century Gothic","Segoe UI",system-ui,sans-serif;
+  --f-mono:"Sometype Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A101B; --paper:#111A29; --paper2:#162032; --ink:#ECEEF3; --ink2:#C2C8D5; --ink3:#9098AB;
+    --line:#2A3448; --line2:#1D2638;
+    --grp:#9FB7EE; --grpsoft:rgba(159,183,238,.12); --grpfill:#1B2946;
+    --own:#E6A6CB; --ownsoft:rgba(230,166,203,.12); --ownfill:#3A1E31;
+    --brass:#E5C27B; --brassfill:#D2A75A; --brasssoft:rgba(210,167,90,.17); --onbrass:#231703;
+    --red:#FF8B7C; --redsoft:rgba(255,139,124,.12); --redfill:#3B1C1D;
+    --ok:#7FD9A8; --oksoft:rgba(127,217,168,.12);
+    --floor:#0F1726; --cloth:#192336; --corr:#151E2D; --kitchen:#121A28; --steel:#2B364B; --wall:#8A95AC;
+    --code:#070C16; --codeink:#E3E7F1; --codek:#E9C77F; --codec:#8792AD;
+    --cta-bg:#16213A; --cta-ink:#F2F1EC; --cta-mut:#C4C8D6; --cta-dim:#979DB2;
+    --shadow:rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A101B; --paper:#111A29; --paper2:#162032; --ink:#ECEEF3; --ink2:#C2C8D5; --ink3:#9098AB;
+  --line:#2A3448; --line2:#1D2638;
+  --grp:#9FB7EE; --grpsoft:rgba(159,183,238,.12); --grpfill:#1B2946;
+  --own:#E6A6CB; --ownsoft:rgba(230,166,203,.12); --ownfill:#3A1E31;
+  --brass:#E5C27B; --brassfill:#D2A75A; --brasssoft:rgba(210,167,90,.17); --onbrass:#231703;
+  --red:#FF8B7C; --redsoft:rgba(255,139,124,.12); --redfill:#3B1C1D;
+  --ok:#7FD9A8; --oksoft:rgba(127,217,168,.12);
+  --floor:#0F1726; --cloth:#192336; --corr:#151E2D; --kitchen:#121A28; --steel:#2B364B; --wall:#8A95AC;
+  --code:#070C16; --codeink:#E3E7F1; --codek:#E9C77F; --codec:#8792AD;
+  --cta-bg:#16213A; --cta-ink:#F2F1EC; --cta-mut:#C4C8D6; --cta-dim:#979DB2;
+  --shadow:rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17.5px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 8px}
+.wrap{max-width:1260px;margin:0 auto}
+a{color:var(--grp)}
+:focus-visible{outline:3px solid var(--brassfill);outline-offset:3px;border-radius:4px}
+code,.cid{font-family:var(--f-mono);font-size:.84em;background:var(--grpsoft);color:var(--grp);padding:.06em .42em;border-radius:4px;white-space:nowrap}
+.cid.o{background:var(--ownsoft);color:var(--own)}
+code.k{background:var(--brasssoft);color:var(--brass)}
+sup{font-size:.62em;line-height:0;font-family:var(--f-mono);color:var(--ink3)}
+sup a{color:inherit;text-decoration:none}
+.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 14px}
+h1,h2{font-family:var(--f-disp);font-weight:600;letter-spacing:-.005em;margin:0}
+h3{font-family:var(--f-body);font-weight:600;letter-spacing:0;margin:0}
+.fr h3,.core h3,.cap h3,.course h3,.cta h3{font-family:var(--f-disp)}
+h2{font-size:clamp(29px,3.5vw,44px);line-height:1.12;max-width:21ch}
+.lede{font-size:18.5px;color:var(--ink2);max-width:62ch;margin:0}
+section.block{padding:76px 0 8px}
+.sechead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px 56px;align-items:end;margin-bottom:32px}
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:16px;letter-spacing:.01em}
+.brand span{font-weight:400;color:var(--ink3)}
+.themebtn{font:500 13.5px var(--f-mono);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;flex:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:52px;padding:62px 0 34px;align-items:start}
+.hero h1{font-size:clamp(35px,4.7vw,62px);line-height:1.07;margin-bottom:26px;font-weight:600}
+.hero h1 .mark{font-style:italic;font-weight:500;box-shadow:inset 0 -.34em 0 var(--brasssoft)}
+.hero p{color:var(--ink2);margin:0 0 16px;max-width:62ch}
+.credit{font-size:16px}
+.credit b{color:var(--ink)}
+.fict{font-size:14.5px;color:var(--ink3);border-left:3px solid var(--brassfill);padding:2px 0 2px 12px}
+/* folio aside */
+.folio{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 16px 40px var(--shadow);padding:22px 24px 18px;position:relative}
+.folio::before{content:"";position:absolute;left:0;right:0;top:-1px;height:6px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,var(--brassfill) 0 14px,transparent 14px 20px)}
+.folio .fh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding:6px 0 10px;margin-bottom:6px}
+.folio .fh b{font-family:var(--f-disp);font-size:22px;font-weight:600}
+.folio .fh span{font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.fl .d{font-size:15.5px;color:var(--ink2);line-height:1.4}
+.fl .d small{display:block;font:500 12px var(--f-mono);color:var(--ink3);letter-spacing:.04em;margin-top:2px}
+.fl .a{font:600 14.5px var(--f-mono);color:var(--ink);text-align:right;white-space:nowrap}
+.fl .a s{color:var(--ink3);font-weight:400}
+.ftot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px}
+.ftot span{font-size:15px;color:var(--ink2)}
+.ftot b{white-space:nowrap;font-family:var(--f-disp);font-style:italic;font-size:22px;font-weight:600;color:var(--red)}
+.answer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 34px;align-items:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 4px;margin:8px 0 0}
+.answer .k{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.14em;color:var(--brass);text-transform:uppercase}
+.answer p{margin:0;color:var(--ink2)}
+.answer .line{font-family:var(--f-disp);font-size:27px;font-weight:600;white-space:nowrap}
+.answer .line em{font-style:italic;color:var(--grp)}
+.answer .line i{font-style:normal;color:var(--brass)}
+/* group directory board */
+.board{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 12px 34px var(--shadow)}
+.floors{min-width:0}
+.fr{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.05fr);gap:6px 20px;padding:16px 20px 16px 0;border-bottom:1px solid var(--line2);align-items:start}
+.fr:last-child{border-bottom:0}
+.fr .no{font-family:var(--f-disp);font-size:34px;line-height:1;font-weight:500;color:var(--brass);text-align:center;padding-top:2px}
+.fr h3{font-size:21px;line-height:1.2;margin:0 0 3px}
+.fr .meta{font:500 13px var(--f-mono);color:var(--ink3);letter-spacing:.02em}
+.fr p{margin:0 0 8px;font-size:15px;color:var(--ink2);line-height:1.5}
+.mix{display:flex;height:9px;border-radius:2px;overflow:hidden;margin:9px 0 5px;background:var(--line2)}
+.mix i{display:block;height:100%}
+.mix .ow{background:var(--ink)} .mix .mg{background:var(--grp)} .mix .fz{background:var(--brassfill)}
+.mixk{font:500 12px var(--f-mono);color:var(--ink3)}
+.tags{display:flex;flex-wrap:wrap;gap:5px 6px}
+.tags span{font:500 12.5px var(--f-mono);color:var(--ink2);background:var(--paper2);border:1px solid var(--line);border-radius:3px;padding:2px 7px}
+.fr.join{background:repeating-linear-gradient(135deg,transparent 0 10px,var(--brasssoft) 10px 11px)}
+.fr.join .no{color:var(--ink3)}
+.fr.lobby .no{font-size:24px;padding-top:6px}
+.core{background:var(--grpsoft);border-left:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.core .k{font:600 12.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grp)}
+.core h3{font-size:23px;line-height:1.2}
+.core ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.core li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--ink2);display:flex;justify-content:space-between;gap:10px}
+.core li b{color:var(--ink);font-weight:600}
+.core li span{font:500 12.5px var(--f-mono);color:var(--ink3);text-align:right}
+.core .q{font-family:var(--f-disp);font-style:italic;font-size:19px;line-height:1.4;margin:0}
+.core .q small{display:block;font:400 14px var(--f-body);font-style:normal;color:var(--ink2);margin-top:8px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.nums div{padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.nums b{display:block;font-family:var(--f-disp);font-size:30px;font-weight:600;line-height:1.05;color:var(--grp)}
+.nums span{font:500 12.5px var(--f-mono);color:var(--ink3)}
+.numk{margin:-6px 0 0;font:500 12px var(--f-mono);color:var(--ink3)}
+.legend-mix{display:flex;gap:14px;flex-wrap:wrap;font:500 12.5px var(--f-mono);color:var(--ink3);margin-top:12px}
+.legend-mix i{display:inline-block;width:12px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+/* stage */
+.stagebox{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 44px var(--shadow);padding:18px 18px 16px}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start;margin-bottom:14px}
+.cap .n{font:600 12.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cap h3{font-size:25px;line-height:1.2;margin:4px 0 6px}
+.cap p{margin:0;color:var(--ink2);font-size:16.5px;max-width:80ch;min-height:3.2em}
+.ctrl{display:flex;gap:8px;align-items:center}
+.ctrl button{font:600 14px var(--f-body);background:var(--paper2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;min-width:44px;min-height:42px}
+.ctrl button.play{background:var(--ink);color:var(--paper);border-color:var(--ink);min-width:96px}
+.canvaswrap{position:relative;outline:none;border-radius:8px}
+canvas#stage{display:block;width:100%;touch-action:manipulation}
+.beats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 6px;margin-top:14px}
+.beats button{font:500 13.5px var(--f-body);text-align:left;background:transparent;color:var(--ink3);border:0;border-top:3px solid var(--line);padding:8px 2px 2px;cursor:pointer;line-height:1.3;min-width:0}
+.beats button b{display:block;font:600 12px var(--f-mono);color:inherit}
+.beats button[aria-current="step"]{color:var(--ink);border-top-color:var(--brassfill)}
+.beats button.done{border-top-color:var(--brasssoft)}
+.detail{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 22px;font-size:15.5px;min-height:78px}
+.detail .dk{font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.detail .dv{color:var(--ink2)}
+.detail .dv b{color:var(--ink)}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pain{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px 24px 20px;min-width:0;display:flex;flex-direction:column}
+.pain .top2{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.pain .fig{font-family:var(--f-disp);font-weight:600;font-size:36px;line-height:1;color:var(--ink)}
+.pain .area{font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);text-align:right}
+.pain h3{font-size:22px;line-height:1.25;margin:0 0 8px}
+.pain p{margin:0 0 12px;font-size:16px;color:var(--ink2)}
+.pain .with{margin:auto 0 0;background:var(--brasssoft);border-radius:4px;padding:10px 14px;font-size:15.5px;color:var(--ink)}
+.pain .with b{color:var(--brass);font-weight:600}
+/* menu */
+.pantry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-bottom:36px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:8px;min-width:0;overflow:hidden}
+.pcard .ph{padding:14px 20px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;border-bottom:3px double var(--grp)}
+.pcard.o .ph{border-bottom-color:var(--own)}
+.pcard .ph b{font-family:var(--f-disp);font-size:21px;font-weight:600}
+.pcard .ph span{font:500 12.5px var(--f-mono);color:var(--ink3)}
+.sp{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px;padding:11px 20px;border-bottom:1px solid var(--line2)}
+.sp:last-child{border-bottom:0}
+.sp .nm{font-weight:600;font-size:15.5px}
+.sp .nm .cid{display:inline-block;margin-top:4px;font-size:12.5px}
+.sp .ds{font-size:14.5px;color:var(--ink2);line-height:1.5}
+.sp .ds i{font-style:normal;color:var(--ink3)}
+.menu{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:34px 40px 18px;margin-bottom:36px;position:relative}
+.menu::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:4px;pointer-events:none}
+.menu .mh{text-align:center;margin-bottom:22px}
+.menu .mh b{display:block;font-family:var(--f-disp);font-size:30px;font-weight:600;font-style:italic}
+.menu .mh span{font:500 12.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.mcols{columns:2;column-gap:56px}
+.course{break-inside:avoid;margin:0 0 22px;display:inline-block;width:100%}
+.course h3{font-size:20px;font-style:italic;font-weight:600;text-align:center;margin:0 0 6px;color:var(--brass)}
+.mi{padding:9px 0;border-bottom:1px dotted var(--line)}
+.mi .r{display:flex;align-items:baseline;gap:8px}
+.mi .r b{font:600 14.5px var(--f-mono);color:var(--ink);white-space:nowrap}
+.mi .r .dots{flex:1;border-bottom:1px dotted var(--ink3);transform:translateY(-4px);min-width:12px;opacity:.6}
+.mi .r .kind{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--brass);white-space:nowrap}
+.mi p{margin:4px 0 3px;font-size:14.5px;color:var(--ink2);line-height:1.45}
+.mi .use{font-size:13.5px;color:var(--ink3)}
+.mi .use .re{white-space:nowrap;font:600 11.5px var(--f-mono);color:var(--ok);background:var(--oksoft);border-radius:3px;padding:1px 6px;margin-left:4px}
+.orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.order{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--brassfill);border-radius:6px;padding:18px 20px 12px;min-width:0}
+.order .ck{font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.order h3{font-size:21px;margin:6px 0 4px;line-height:1.25}
+.order .who{font-size:14px;color:var(--ink3);margin:0 0 10px}
+.order ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.order li{position:relative;padding:8px 0 8px 36px;border-top:1px solid var(--line2);font-size:14.5px;color:var(--ink2);line-height:1.45}
+.order li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--brassfill);color:var(--onbrass);font:600 12px/24px var(--f-mono);text-align:center}
+.order li b{font-family:var(--f-mono);font-size:13.5px;color:var(--ink)}
+.order li.dec::before{content:"";background:var(--oksoft);border:2px solid var(--ok);border-radius:3px;transform:rotate(45deg) scale(.78)}
+.order li.dec{color:var(--ink)}
+.order li.dec b{font-family:var(--f-body);color:var(--ok)}
+.order li .wk{font:600 11.5px var(--f-mono);color:var(--brass);margin-right:4px}
+/* people & edges */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;border-top:2px solid var(--ink)}
+.role{padding:20px 0;border-bottom:1px solid var(--line);min-width:0}
+.role h3{font-size:20px;margin-bottom:6px}
+.role p{margin:0;font-size:15.5px;color:var(--ink2)}
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.edge{border-top:3px solid var(--red);padding:16px 4px 6px;min-width:0}
+.edge h3{font-size:18.5px;line-height:1.3;margin-bottom:8px}
+.edge p{margin:0;font-size:15px;color:var(--ink2);line-height:1.5}
+/* CTA */
+.cta{background:var(--cta-bg);color:var(--cta-ink);border-radius:12px;padding:50px 46px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;margin-top:8px}
+.cta h2{color:var(--cta-ink);max-width:18ch}
+.cta p{color:var(--cta-mut)}
+.cta .btn{display:inline-block;margin-top:10px;background:#D2A75A;color:#231703;font-weight:600;font-size:17px;text-decoration:none;border-radius:6px;padding:14px 22px}
+.cta .btn:focus-visible{outline-color:#D2A75A}
+.cta .note{font-size:14px;color:var(--cta-dim);margin-top:14px}
+.cta .eyebrow{color:var(--cta-dim)}
+.weeks{list-style:none;margin:0;padding:0;border-left:1px solid rgba(255,255,255,.25)}
+.weeks li{position:relative;padding:0 0 18px 24px}
+.weeks li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;transform:rotate(45deg);background:#D2A75A}
+.weeks b{display:block;font:600 13px var(--f-mono);color:#E5C27B;letter-spacing:.08em;text-transform:uppercase}
+.weeks span{color:var(--cta-ink);font-size:16.5px}
+.il{font-size:13.5px;color:var(--cta-dim);padding-left:24px}
+/* sources & footer */
+.src{columns:2;column-gap:44px;font-size:14px;color:var(--ink2);padding-left:24px;margin:0}
+.src li{break-inside:avoid;margin:0 0 9px}
+.src a{word-break:break-word}
+footer{margin-top:56px;padding:22px 0 28px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+footer p{margin:4px 0}
+@media (max-width:1100px){
+  .edges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .orders{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:40px}
+  .sechead{grid-template-columns:minmax(0,1fr);gap:14px}
+  .answer{grid-template-columns:minmax(0,1fr)}
+  .answer .line{white-space:normal}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .core{order:-1;border-left:0;border-bottom:1px solid var(--line)}
+  .pains{grid-template-columns:minmax(0,1fr)}
+  .pantry{grid-template-columns:minmax(0,1fr)}
+  .mcols{columns:1}
+  .menu{padding:28px 22px 12px}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{grid-template-columns:minmax(0,1fr);padding:34px 24px}
+  .beats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .src{columns:1}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  section.block{padding-top:58px}
+  .fr{grid-template-columns:44px minmax(0,1fr);padding:14px 14px 14px 0}
+  .fr .no{font-size:26px}
+  .fr .side{grid-column:2}
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .pain{padding:18px 16px 16px}
+  .pain .fig{font-size:30px}
+  .stagebox{padding:14px 10px 12px;border-radius:10px}
+  .cap{grid-template-columns:minmax(0,1fr)}
+  .cap h3{font-size:22px}
+  .cap p{font-size:15.5px;min-height:0}
+  .detail{grid-template-columns:minmax(0,1fr)}
+  .sp{grid-template-columns:minmax(0,1fr)}
+  .menu{padding:24px 16px 10px}
+  .menu::before{inset:5px}
+  .folio{padding:18px 16px 14px}
+  .top .brand span{display:none}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+<div class="top">
+  <div class="brand">The Compile-Once Enterprise <span>· Hospitality · enterprise-wide concept</span></div>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="Switch colour theme">Light / dark</button>
+</div>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">Hotel groups · 90 countries · planning for 2027</p>
+    <h1>Amsterdam's hotel tax rises from 12.5% to 16% in January 2027. <span class="mark">Every property system in the group will price it its own way.</span></h1>
+    <p>Amsterdam's council approved the rise on 12 November 2026.<sup><a href="#s3">3</a></sup> In the US, hotels have had to show the total price, mandatory fees included, since 12 May 2025.<sup><a href="#s1">1</a></sup> The UK banned drip pricing from 6 April 2025.<sup><a href="#s2">2</a></sup> Edinburgh added a 5% levy in July 2026, Kyoto charges up to ¥10,000 per person per night, and Cardiff starts its levy in April 2027.<sup><a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s6">6</a></sup> A group with 5,000 hotels, owned, managed and franchised on many property systems, has to get every one of these right, in every channel, on the same day.</p>
+    <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <p class="fict">Tessaline Hotel Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+  </div>
+  <aside class="folio" aria-label="Pricing rules a hotel group must apply, set out as a guest folio">
+    <div class="fh"><b>Folio · one night, 2027</b><span>Sourced</span></div>
+    <div class="fl"><div class="d">Total price, mandatory fees included, shown up front<small>United States · FTC fees rule</small></div><div class="a">since 12 May 2025<sup><a href="#s1">1</a></sup></div></div>
+    <div class="fl"><div class="d">Hidden mandatory charges banned<small>United Kingdom · DMCC Act</small></div><div class="a">since 6 Apr 2025<sup><a href="#s2">2</a></sup></div></div>
+    <div class="fl"><div class="d">Tourist tax on the room price<small>Amsterdam · from January 2027</small></div><div class="a"><s>12.5%</s> 16%<sup><a href="#s3">3</a></sup></div></div>
+    <div class="fl"><div class="d">Visitor levy, first five nights<small>Edinburgh · since 24 July 2026</small></div><div class="a">5%<sup><a href="#s4">4</a></sup></div></div>
+    <div class="fl"><div class="d">Accommodation tax by price band<small>Kyoto · per person, per night</small></div><div class="a">¥200–¥10,000<sup><a href="#s5">5</a></sup></div></div>
+    <div class="fl"><div class="d">Visitor levy, per person, per night<small>Cardiff · from 1 April 2027</small></div><div class="a">£1.30<sup><a href="#s6">6</a></sup></div></div>
+    <div class="ftot"><span>Rules to apply, per property, per channel</span><b>all of them</b></div>
+  </aside>
+</header>
+
+<div class="answer">
+  <div class="k">The answer</div>
+  <p><b>The Compile-Once Enterprise</b> uses a large language model to build each routine rule once, as a small tested program that a named owner approves. Every brand, country and property installs it from one catalogue, with local rules as parameters. At run time it is plain code, with zero model calls.</p>
+  <div class="line"><em>The LLM builds.</em> <i>Code runs.</i></div>
+</div>
+
+<section class="block" id="group" aria-labelledby="h-group">
+  <div class="sechead">
+    <div><p class="eyebrow">Meet the group</p>
+    <h2 id="h-group">Tessaline Hotel Group: 5,000 hotels, 90 countries, one boutique brand joining</h2></div>
+    <p class="lede">A fictional hotel group built from what the largest real ones look like. Seven business lines, from luxury to extended stay, a vacation-ownership arm and a loyalty programme run as its own business. Most hotels belong to owners: the group manages some and franchises most. A service core of shared functions runs through every floor.</p>
+  </div>
+  <div class="board" role="list" aria-label="Tessaline Hotel Group directory">
+    <div class="floors">
+      <div class="fr join" role="listitem"><div class="no">8</div><div><h3>Sabledown</h3><div class="meta">Joining in 2027 · 64 hotels · 14 cities</div><p>A boutique lifestyle brand the group has agreed to buy. Its own cloud property system, booking engine and guest CRM.</p></div><div class="side"><div class="mix" aria-label="Ownership mix: 20% owned, 80% managed"><i class="ow" style="width:20%"></i><i class="mg" style="width:80%"></i></div><div class="mixk">20 owned · 80 managed</div><div class="tags" style="margin-top:8px"><span>Cloud PMS</span><span>Own booking engine</span><span>Guest CRM</span></div></div></div>
+      <div class="fr" role="listitem"><div class="no">7</div><div><h3>Luxury</h3><div class="meta">3 brands · 210 hotels</div><p>City palaces and landmark hotels. Butlers, spas, fine dining and long guest memories.</p></div><div class="side"><div class="mix" aria-label="Ownership mix: 30% owned, 62% managed, 8% franchised"><i class="ow" style="width:30%"></i><i class="mg" style="width:62%"></i><i class="fz" style="width:8%"></i></div><div class="mixk">30 owned · 62 managed · 8 franchised</div><div class="tags" style="margin-top:8px"><span>PMS ×2</span><span>Spa and dining POS</span><span>Preference notes</span></div></div></div>
+      <div class="fr" role="listitem"><div class="no">6</div><div><h3>Premium full-service</h3><div class="meta">4 brands · 940 hotels</div><p>Business and convention hotels with ballrooms, group blocks and banquets.</p></div><div class="side"><div class="mix" aria-label="Ownership mix: 4% owned, 56% managed, 40% franchised"><i class="ow" style="width:4%"></i><i class="mg" style="width:56%"></i><i class="fz" style="width:40%"></i></div><div class="mixk">4 owned · 56 managed · 40 franchised</div><div class="tags" style="margin-top:8px"><span>PMS ×4</span><span>Sales and catering</span><span>Banquet POS</span></div></div></div>
+      <div class="fr" role="listitem"><div class="no">5</div><div><h3>Select-service</h3><div class="meta">3 brands · 2,880 hotels</div><p>The volume engine. Almost all franchised, run by hundreds of owner companies.</p></div><div class="side"><div class="mix" aria-label="Ownership mix: 8% managed, 92% franchised"><i class="mg" style="width:8%"></i><i class="fz" style="width:92%"></i></div><div class="mixk">8 managed · 92 franchised</div><div class="tags" style="margin-top:8px"><span>PMS ×9 products</span><span>Improvement plans</span></div></div></div>
+      <div class="fr" role="listitem"><div class="no">4</div><div><h3>Extended stay</h3><div class="meta">2 brands · 620 hotels</div><p>Studios with kitchens for project crews, relocations and airline crews, including Oriande Air's.</p></div><div class="side"><div class="mix" aria-label="Ownership mix: 2% owned, 14% managed, 84% franchised"><i class="ow" style="width:2%"></i><i class="mg" style="width:14%"></i><i class="fz" style="width:84%"></i></div><div class="mixk">2 owned · 14 managed · 84 franchised</div><div class="tags" style="margin-top:8px"><span>PMS ×3</span><span>Long-stay billing</span></div></div></div>
+      <div class="fr" role="listitem"><div class="no">3</div><div><h3>Resorts</h3><div class="meta">2 brands · 250 resorts</div><p>Beach, ski and all-inclusive resorts, with activities sold as packages.</p></div><div class="side"><div class="mix" aria-label="Ownership mix: 22% owned, 64% managed, 14% franchised"><i class="ow" style="width:22%"></i><i class="mg" style="width:64%"></i><i class="fz" style="width:14%"></i></div><div class="mixk">22 owned · 64 managed · 14 franchised</div><div class="tags" style="margin-top:8px"><span>PMS ×2</span><span>Activity booking</span><span>All-inclusive POS</span></div></div></div>
+      <div class="fr" role="listitem"><div class="no">2</div><div><h3>Tessaline Vacation Club</h3><div class="meta">100 resorts · 410,000 owner families</div><p>Vacation ownership with points, maintenance fees and a rental desk for unused weeks.</p></div><div class="side"><div class="mix" aria-label="Ownership mix: 70% owned, 30% managed"><i class="ow" style="width:70%"></i><i class="mg" style="width:30%"></i></div><div class="mixk">70 owned · 30 managed</div><div class="tags" style="margin-top:8px"><span>Contract servicing</span><span>Points reservations</span></div></div></div>
+      <div class="fr" role="listitem"><div class="no">1</div><div><h3>Tessaline Circle</h3><div class="meta">Loyalty business · 118 million members</div><p>Run as its own business: it sells points to partners, including a co-branded card with Corvalle Bank, and pays hotels for award nights.</p></div><div class="side"><div class="tags"><span>Loyalty platform</span><span>Partner earn files</span><span>Co-brand card feed</span></div></div></div>
+      <div class="fr lobby" role="listitem"><div class="no">L</div><div><h3>The lobby: partners</h3><p>Hotel owners and franchisees, online travel agencies, corporate travel buyers, airline partners, tax authorities in 90 countries, card schemes and payment processors.</p></div><div class="side"><div class="tags"><span>Owner reporting</span><span>Channel manager</span><span>Payment gateway</span></div></div></div>
+    </div>
+    <div class="core">
+      <div class="k">Service core · shared functions</div>
+      <h3>Every floor uses them</h3>
+      <ul>
+        <li><b>Revenue management and distribution</b><span>CRS · RMS · channels</span></li>
+        <li><b>Brand standards and quality</b><span>audits</span></li>
+        <li><b>Owner relations and franchise development</b><span>owner reporting</span></li>
+        <li><b>Procurement</b><span>sourcing platform</span></li>
+        <li><b>Finance and tax</b><span>ERP</span></li>
+        <li><b>HR</b><span>380,000 people</span></li>
+        <li><b>Legal and privacy</b><span>90 countries</span></li>
+        <li><b>Cyber and payments</b><span>PCI scope</span></li>
+      </ul>
+      <p class="q">"What does a guest pay, all in, for one night in Amsterdam?"<small>Seven business lines give seven answers. Group legacy: a property system per hotel (many products, because franchisees choose), a central reservation system, a channel manager, a revenue system, F&amp;B point of sale, the loyalty platform, sales and catering, owner reporting.</small></p>
+      <div class="nums" aria-label="The group in numbers, illustrative"><div><b>5,000</b><span>hotels</span></div><div><b>90</b><span>countries</span></div><div><b>380k</b><span>people</span></div><div><b>118M</b><span>members</span></div><div><b>21</b><span>property-system products</span></div><div><b>1</b><span>brand joining</span></div></div>
+      <p class="numk">Company figures are illustrative.</p>
+      <div class="legend-mix" aria-hidden="true"><span><i style="background:var(--ink)"></i>owned</span><span><i style="background:var(--grp)"></i>managed</span><span><i style="background:var(--brassfill)"></i>franchised</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="plan" aria-labelledby="h-plan">
+  <div class="sechead">
+    <div><p class="eyebrow">The signature view</p>
+    <h2 id="h-plan">The group as one banquet floor plan</h2></div>
+    <p class="lede">Each round table is a business line and each chair a hotel. The kitchen behind the service corridor holds the shared data. Press play, or step through the eight beats. Click a table, a station or the pass to see what it holds.</p>
+  </div>
+  <div class="stagebox">
+    <div class="cap">
+      <div aria-live="polite"><div class="n" id="capN">Beat 1 of 8</div><h3 id="capT">Today: one question, seven answers</h3><p id="capD"></p></div>
+      <div class="ctrl"><button type="button" id="prevB" aria-label="Previous beat">&#8592;</button><button type="button" class="play" id="playB">Play</button><button type="button" id="nextB" aria-label="Next beat">&#8594;</button></div>
+    </div>
+    <div class="canvaswrap" id="cwrap" tabindex="0" aria-label="Animated floor plan. Left and right arrow keys step through beats, space plays or pauses.">
+      <canvas id="stage" role="img" aria-label="Tessaline Hotel Group drawn as a banquet floor plan: tables for business lines, chairs for hotels, a kitchen of shared data spheres, the pass where the Forge builds capsules, and service paths for constellations."></canvas>
+    </div>
+    <div class="beats" id="beats"></div>
+    <div class="detail" id="detail" aria-live="polite"><div class="dk">Explore</div><div class="dv">Click a table, a kitchen station, a side station, the pass or the Capsule Exchange.</div></div>
+  </div>
+</section>
+
+<section class="block" id="pains" aria-labelledby="h-pains">
+  <div class="sechead">
+    <div><p class="eyebrow">Across the whole group</p>
+    <h2 id="h-pains">What's hurting hotel groups right now</h2></div>
+    <p class="lede">Ten pressures a chief executive, CFO, chief commercial officer or general counsel will recognise. Each lands on more than one brand, more than one country and more than one shared function.</p>
+  </div>
+  <div class="pains">
+    <article class="pain"><div class="top2"><div class="fig">12 May 2025</div><div class="area">Pricing law</div></div><h3>Total price and junk fees</h3><p>The US FTC rule requires anyone advertising short-term lodging to show the total price, mandatory fees included, more prominently than other prices; government taxes may be shown separately.<sup><a href="#s1">1</a></sup> The UK banned drip pricing from 6 April 2025.<sup><a href="#s2">2</a></sup> A resort or amenity fee coded in one property system and missed in another is now a legal exposure.</p><p class="with"><b>With Compile-Once:</b> <code class="k">total-price-quote</code> on <code>rate.v4</code> returns the same all-in price to the website, app, call centre and every channel, with each country's display rule as a parameter.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">16%</div><div class="area">Tax</div></div><h3>Tourist taxes that differ by city</h3><p>Amsterdam goes from 12.5% to 16% of the room price in January 2027.<sup><a href="#s3">3</a></sup> Edinburgh charges 5% on the first five nights,<sup><a href="#s4">4</a></sup> Kyoto ¥200 to ¥10,000 per person per night by price band,<sup><a href="#s5">5</a></sup> Cardiff £1.30 per person per night from April 2027.<sup><a href="#s6">6</a></sup> Four cities, four formulas.</p><p class="with"><b>With Compile-Once:</b> <code class="k">city-levy</code> holds every formula as a parameter set with an effective date. Group Tax approves each change; the Forge retests it once.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">20 May 2026</div><div class="area">Guest data</div></div><h3>Guest registration and rental data</h3><p>Spain's interior ministry switched on its SES.HOSPEDAJES traveller register on 2 December 2024, and more than 61,500 hotel establishments had registered that year.<sup><a href="#s7">7</a></sup> The EU's short-term rental data regulation applies from 20 May 2026, which reaches vacation-club units rented out by the night.<sup><a href="#s8">8</a></sup></p><p class="with"><b>With Compile-Once:</b> <code class="k">guest-registration</code> assembles each country's required fields from <code>guest.v5</code>. Which data a country may lawfully demand stays a question for Legal.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">29.9%</div><div class="area">Distribution</div></div><h3>Commission and direct share</h3><p>Online travel agencies took 29.9% of European hotel bookings in 2025, about the same as two years earlier, in HOTREC's distribution study; direct bookings edged up to 51.3%.<sup><a href="#s9">9</a></sup> Every point of share moved to direct is margin, as long as the direct price is right.</p><p class="with"><b>With Compile-Once:</b> <code class="k">rate-parity-watch</code> compares the direct all-in price with each channel's listing every hour. Pricing strategy stays with revenue managers.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">65%</div><div class="area">People</div></div><h3>Frontline staffing</h3><p>65% of US hotels surveyed by AHLA reported staffing shortages in early 2025, most often in housekeeping (38%) and at the front desk (26%).<sup><a href="#s10">10</a></sup> Schedules are built property by property, under labour rules that differ by city and country.</p><p class="with"><b>With Compile-Once:</b> <code class="k">housekeeping-hours</code> and <code class="k">labour-rule-check</code> run on <code>people.v4</code> for every hotel that opts in. Who works which shift stays a manager's call.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">IFRS 15</div><div class="area">Finance</div></div><h3>Points liability and breakage</h3><p>Under IFRS 15 and ASC 606, points earned are a separate obligation: revenue is deferred until points are redeemed or expire, using an estimate of how many never will be.<sup><a href="#s11">11</a></sup> With partners buying points and hotels paid for award nights, small errors compound across 118 million members.</p><p class="with"><b>With Compile-Once:</b> <code class="k">points-liability</code> on <code>member.v6</code> calculates the deferral nightly. The breakage estimate itself is set and signed off by people.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">31 Mar 2025</div><div class="area">Payments</div></div><h3>PCI DSS v4.0 in full</h3><p>The future-dated requirements of PCI DSS v4.0 became mandatory on 31 March 2025, including payment-page script controls and a response process for card numbers found where they shouldn't be.<sup><a href="#s12">12</a></sup> Hotels hold cards for days, across property systems, POS and call centres.</p><p class="with"><b>With Compile-Once:</b> <code class="k">pan-scope-scan</code> on <code>folio.v3</code> looks for card numbers outside the token vault every night and opens an incident when it finds one.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">$100M</div><div class="area">Cyber</div></div><h3>Help-desk social engineering</h3><p>In September 2023, attackers who talked their way past IT help desks disrupted two Las Vegas casino-resort groups; one estimated a hit of about $100 million to a single quarter's results.<sup><a href="#s13">13</a></sup> Hotel groups run large, shared service desks for thousands of properties.</p><p class="with"><b>With Compile-Once:</b> <code class="k">helpdesk-verify</code> checks identity evidence against <code>people.v4</code> before any password or MFA reset. Detection and response stay with the security team.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">£18.4M</div><div class="area">Privacy · M&amp;A</div></div><h3>Inherited guest-data risk</h3><p>In October 2020 the UK regulator fined a global hotel group £18.4 million over a breach of guest records that began in the systems of a chain it later acquired.<sup><a href="#s14">14</a></sup> Every acquisition brings its own guest database, consents and card exports.</p><p class="with"><b>With Compile-Once:</b> <code class="k">consent-check</code> and <code class="k">pan-scope-scan</code> run on an acquired brand's data in its first weeks. The privacy officer decides what is kept.</p></article>
+    <article class="pain"><div class="top2"><div class="fig">30,000+</div><div class="area">Sustainability</div></div><h3>Carbon per occupied room</h3><p>More than 30,000 hotels use the Hotel Carbon Measurement Initiative to report carbon per occupied room, which corporate buyers ask for in every request for proposal.<sup><a href="#s15">15</a></sup> The EU's 2026 Omnibus directive narrowed CSRD to groups with over 1,000 staff and €450 million turnover; a hotel group this size is still in.<sup><a href="#s16">16</a></sup></p><p class="with"><b>With Compile-Once:</b> <code class="k">carbon-per-room</code> applies the method to meter and occupancy data on <code>property.v6</code> for every hotel, owned or franchised.</p></article>
+  </div>
+</section>
+
+<section class="block" id="platform" aria-labelledby="h-plat">
+  <div class="sechead">
+    <div><p class="eyebrow">The group on Compile-Once</p>
+    <h2 id="h-plat">Seven kitchen stations, seven side stations, 24 capsules</h2></div>
+    <p class="lede">Group spheres are shared by every business line, each through one versioned contract. Each line also keeps a sphere only it needs. The capsules are listed like a banquet menu, by who orders them; a green mark means three or more lines install the same capsule.</p>
+  </div>
+  <div class="pantry" id="pantry"></div>
+  <div class="menu" id="menu"></div>
+  <p class="eyebrow" style="margin-top:8px">Three constellations that cross business lines</p>
+  <div class="orders" id="orders"></div>
+</section>
+
+<section class="block" id="people" aria-labelledby="h-people">
+  <div class="sechead">
+    <div><p class="eyebrow">The people side</p>
+    <h2 id="h-people">Revenue owns the rate contract. Front office keeps the apology.</h2></div>
+    <p class="lede">The software team stops rebuilding the same rule for each brand and each property system. Its work moves to owning contracts, governing the Forge and curating the Exchange. Titles for some of these roles are still settling.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><h3>Contract owners per sphere</h3><p>Revenue and Distribution owns <code>rate.v4</code>, Tessaline Circle owns <code>member.v6</code>, Owner Relations owns <code>property.v6</code>. A contract change is a planned event with tests, announced to owners and franchisees.</p></div>
+    <div class="role"><h3>Forge governance board</h3><p>Distribution, tax, privacy, payments security, owner relations and a franchisee representative. They set what the Forge may build, which data each capsule may read, and who approves.</p></div>
+    <div class="role"><h3>Exchange curators</h3><p>They merge near-duplicates (three brands asking for three fee rules), retire capsules nobody owns, and write what each capsule does in plain English for general managers.</p></div>
+    <div class="role"><h3>Forward deployed engineers</h3><p>Engineers who sit with a team, such as a franchise region's support desk or the tax team in Amsterdam, and turn its backlog into Forge requests and tests. The term comes from software firms and is spreading.</p></div>
+    <div class="role"><h3>General managers and owners</h3><p>They choose which capsules their hotel installs within brand standards, and read the same owner statement the group reads.</p></div>
+    <div class="role"><h3>Front office and revenue managers</h3><p>Walking a guest, waiving a charge, setting tonight's price: these stay judgements. Capsules supply the options and the arithmetic.</p></div>
+  </div>
+</section>
+
+<section class="block" id="edges" aria-labelledby="h-edges">
+  <div class="sechead">
+    <div><p class="eyebrow">Edges, honestly</p>
+    <h2 id="h-edges">Where this gets hard at a hotel group</h2></div>
+    <p class="lede">Compile-Once makes routine rules cheap, tested and shared. It doesn't run a hotel.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><h3>Franchisees choose their own systems</h3><p>A contract can only read what a property system exposes. Some older systems at franchised hotels will need a bridge, or a brand-standard deadline, before capsules can run there.</p></div>
+    <div class="edge"><h3>Hospitality is judgement</h3><p>Whether to walk a guest, how to apologise, when to upgrade: capsules give the front office facts and options. The person at the desk decides.</p></div>
+    <div class="edge"><h3>Tax rules change mid-booking</h3><p>Levies often apply by stay date, booking date or both, as Edinburgh's did.<sup><a href="#s4">4</a></sup> Each parameter set needs an owner who reads the new rule before the Forge retests.</p></div>
+    <div class="edge"><h3>Owners will audit the code</h3><p>Owner statements and walk recharges move owners' money. Owners and their lenders will want to see the tests, the versions and who approved them.</p></div>
+    <div class="edge"><h3>Pricing strategy needs a model</h3><p>Forecasting demand and setting tonight's rate are open-ended. Route them to a revenue system or a model on purpose; the arithmetic after the decision runs as code.</p></div>
+  </div>
+</section>
+
+<section class="block" id="talk" aria-labelledby="h-cta">
+  <div class="cta">
+    <div>
+      <p class="eyebrow">For hotel group leaders</p>
+      <h2 id="h-cta">Planning 2027 at hotel-group scale? Let's map your first Data Sphere.</h2>
+      <p>Start with one business line, one sphere and one contract. Build the capsules your distribution, tax and owner-relations teams ask for most, prove one reuse in a second brand or country, and measure what changed.</p>
+      <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn</a>
+      <p class="note">Muthukumar Subramanian · Agentic AI Architect · linkedin.com/in/muthu4all</p>
+    </div>
+    <div>
+      <p class="eyebrow">An illustrative first eight weeks</p>
+      <ol class="weeks">
+        <li><b>Weeks 1–2</b><span>Pick one business line, such as premium full-service in Europe, and one sphere: rate and inventory. Write its contract with the revenue leader who owns it.</span></li>
+        <li><b>Weeks 3–6</b><span>Forge 10–20 capsules from the real backlog: total price, city levies, parity checks, folio checks. Each with tests and a named owner.</span></li>
+        <li><b>Weeks 5–7</b><span>Prove one cross-line reuse: select-service franchisees in another country install the same capsule with their own rules as parameters.</span></li>
+        <li><b>Weeks 7–8</b><span>Measure run-time cost, latency, change backlog and audit readiness: how long it takes to show a regulator or an owner how a price was built.</span></li>
+      </ol>
+      <p class="il">Illustrative plan, not a promise of results.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sources" aria-labelledby="h-src">
+  <p class="eyebrow">Sources</p>
+  <h2 id="h-src" style="margin-bottom:22px">Where the figures come from</h2>
+  <ol class="src">
+    <li id="s1">U.S. Federal Trade Commission, Rule on Unfair or Deceptive Fees: Frequently Asked Questions (16 CFR Part 464, effective 12 May 2025). <a href="https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions" target="_blank" rel="noopener">ftc.gov</a></li>
+    <li id="s2">CMS, "The DMCC Act: Consumer elements come into force from 6 April 2025" (drip pricing ban). <a href="https://cms.law/en/gbr/legal-updates/the-dmcc-act-consumer-elements-come-into-force-from-6-april-2025" target="_blank" rel="noopener">cms.law</a></li>
+    <li id="s3">NH Nieuws, "Verhoging toeristenbelasting vanaf 2027 staat vast" (12 November 2026). <a href="https://www.nhnieuws.nl/nieuws/365404/verhoging-toeristenbelasting-vanaf-2027-staat-vast" target="_blank" rel="noopener">nhnieuws.nl</a>; NL Times, "Amsterdam approves sharp tourist tax increase" (12 November 2026). <a href="https://nltimes.nl/2026/11/12/amsterdam-approves-sharp-tourist-tax-increase-despite-objections-businesses" target="_blank" rel="noopener">nltimes.nl</a></li>
+    <li id="s4">The City of Edinburgh Council, "Edinburgh Visitor Levy comes into effect" (5%, maximum five consecutive nights, from 24 July 2026). <a href="https://www.edinburgh.gov.uk/news/article/14452/edinburgh-visitor-levy-comes-into-effect" target="_blank" rel="noopener">edinburgh.gov.uk</a></li>
+    <li id="s5">Time Out, "Kyoto's highest hotel tax hike takes effect" (from 1 March 2026; ¥200 to ¥10,000 per person per night). <a href="https://www.timeout.com/osaka/news/kyotos-highest-hotel-tax-hike-takes-effect-all-you-need-to-know-030226" target="_blank" rel="noopener">timeout.com</a></li>
+    <li id="s6">Welsh Government, Visitor levy in Wales (£1.30 per person per night; earliest start April 2027). <a href="https://www.gov.wales/visitor-levy-wales" target="_blank" rel="noopener">gov.wales</a>; Cardiff Council, Visitor levy (from 1 April 2027). <a href="https://cardiff.gov.uk/visitorlevy" target="_blank" rel="noopener">cardiff.gov.uk</a></li>
+    <li id="s7">La Moncloa (Government of Spain), Ministry of the Interior press release on the new accommodation and vehicle rental registry, SES.HOSPEDAJES (2 December 2024). <a href="https://lamoncloa.gob.es/lang/en/gobierno/news/paginas/2024/20241202-accommodation-vehicle-rental-registration.aspx" target="_blank" rel="noopener">lamoncloa.gob.es</a></li>
+    <li id="s8">EUR-Lex summary, Regulation (EU) 2024/1028 on data collection and sharing for short-term accommodation rental services (applies from 20 May 2026). <a href="https://eur-lex.europa.eu/EN/legal-content/summary/online-short-term-accommodation-rental-services-data-collection-and-sharing.html" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="s9">Hospitality Net, "Hotel distribution in 2026: The OTAs still sell your rooms" (on the HOTREC European Hotel Distribution Study, 2025 data). <a href="https://www.hospitalitynet.org/opinion/4135022/hotel-distribution-in-2026-the-otas-still-sell-your-rooms" target="_blank" rel="noopener">hospitalitynet.org</a></li>
+    <li id="s10">American Hotel &amp; Lodging Association, "65% of surveyed hotels report staffing shortages" (20 February 2025). <a href="https://www.ahla.com/node/4206" target="_blank" rel="noopener">ahla.com</a></li>
+    <li id="s11">IFRS Foundation, IFRS 15 Illustrative Examples (Example 52, customer loyalty programme). <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2024/issued/ifrs15-ie.html" target="_blank" rel="noopener">ifrs.org</a>; IFRS Community, Customer loyalty programmes under IFRS 15. <a href="https://ifrscommunity.com/knowledge-base/customer-loyalty-programmes/" target="_blank" rel="noopener">ifrscommunity.com</a></li>
+    <li id="s12">PCI Security Standards Council, "Now is the time for organizations to adopt the future-dated requirements of PCI DSS v4.x". <a href="https://blog.pcisecuritystandards.org/now-is-the-time-for-organizations-to-adopt-the-future-dated-requirements-of-pci-dss-v4-x" target="_blank" rel="noopener">pcisecuritystandards.org</a></li>
+    <li id="s13">NBC News, report on the casino-resort operator's $100 million estimate after the September 2023 cyberattack (October 2023). <a href="https://www.nbcnews.com/business/business-news/cyberattack-cost-mgm-resorts-100-million-las-vegas-company-says-rcna119138" target="_blank" rel="noopener">nbcnews.com</a>; Fortune, on the related attack the same month (September 2023). <a href="https://fortune.com/2023/09/15/caesars-entertainment-cyberattack-mgm-resorts-data-breach/" target="_blank" rel="noopener">fortune.com</a></li>
+    <li id="s14">Hospitality Net, "Marriott Hotels Fined £18.4m For Data Breach That Hit Millions" (October 2020, ICO penalty). <a href="https://www.hospitalitynet.org/news/4101453.html" target="_blank" rel="noopener">hospitalitynet.org</a></li>
+    <li id="s15">Hospitality Net, Sustainable Hospitality Alliance release on the updated Hotel Carbon Measurement Initiative (used by more than 30,000 hotels; 26 October 2022). <a href="https://www.hospitalitynet.org/news/4113161.html" target="_blank" rel="noopener">hospitalitynet.org</a></li>
+    <li id="s16">Linklaters, EU Omnibus I: CSRD and CS3D amendments finalised (scope of more than 1,000 employees and €450 million turnover; published February 2026). <a href="https://sustainablefutures.linklaters.com/post/102ly34/eu-omnibus-i-csrd-and-cs3d-amendments-finalised-what-do-you-need-to-know" target="_blank" rel="noopener">linklaters.com</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>The Compile-Once Enterprise · concept and architecture by Muthukumar Subramanian · Agentic AI Architect · linkedin.com/in/muthu4all</p>
+  <p>Figures marked illustrative are examples, not measurements. Tessaline Hotel Group and Sabledown are fictional composites. Industry facts are sourced; company figures are illustrative.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+/* ---------- data ---------- */
+var LINES=[
+ {id:"lux",nm:"Luxury",full:"Luxury",n:"210 hotels",mix:[30,62,8],own:"pref",desc:"Three brands of city palaces and landmark hotels.",legacy:"two property-system products, spa and dining POS, guest-preference notes",tag:"€612 + tax at check-out",ans:"€612, with the city tax added at check-out",ams:2},
+ {id:"prem",nm:"Premium",full:"Premium full-service",n:"940 hotels",mix:[4,56,40],own:"event",desc:"Four brands of business and convention hotels.",legacy:"four property-system products, sales and catering, banquet POS",tag:"€498, fee left out",ans:"€498, leaving out a €20 amenity fee",ams:9},
+ {id:"sel",nm:"Select-service",full:"Select-service",n:"2,880 hotels",mix:[0,8,92],own:"pip",desc:"Three brands, almost all franchised.",legacy:"nine property-system products chosen by franchisees",tag:"€231, rounded nightly",ans:"€231, with the tax rounded night by night",ams:21},
+ {id:"ext",nm:"Extended stay",full:"Extended stay",n:"620 hotels",mix:[2,14,84],own:"long",desc:"Two brands of studios for long stays and airline crews.",legacy:"three property-system products, long-stay billing",tag:"30+ nights? unsure",ans:"€184 a night; after 30 nights, nobody is sure",ams:4},
+ {id:"res",nm:"Resorts",full:"Resorts",n:"250 resorts",mix:[22,64,14],own:"act",desc:"Beach, ski and all-inclusive resorts.",legacy:"two property-system products, activity booking, all-inclusive POS",tag:"fee rule copied ×3",ans:"No Amsterdam resort, but its fee rule was copied into three city hotels",ams:0},
+ {id:"vo",nm:"Vacation Club",full:"Tessaline Vacation Club",n:"100 resorts",mix:[70,30,0],own:"vo",desc:"Vacation ownership with points and maintenance fees.",legacy:"contract servicing, points reservations, a rental desk",tag:"points stay: tax on?",ans:"A points stay: tax on which value?",ams:0},
+ {id:"loy",nm:"Loyalty",full:"Tessaline Circle",n:"118M members",mix:null,own:"partner",desc:"The loyalty programme, run as its own business.",legacy:"loyalty platform, partner earn files, co-brand card feed",tag:"award night: it depends",ans:"An award night: it depends on the property system",ams:0},
+ {id:"sab",nm:"Sabledown",full:"Sabledown",n:"64 hotels",mix:[20,80,0],own:null,desc:"Boutique lifestyle brand joining in 2027, 14 cities.",legacy:"its own cloud property system, booking engine and guest CRM",tag:"",ans:"",ams:2}
+];
+var GS=["guest","rate","folio","member","property","people","supplier"];
+var SPH={
+ guest:{nm:"Guest",cid:"guest.v5",g:1,owner:"Guest Data Office",holds:"profiles, stays, consents, registration fields",src:"central reservations, every property system, the guest CRM"},
+ rate:{nm:"Rate and inventory",sh:"Rate",cid:"rate.v4",g:1,owner:"Revenue and Distribution",holds:"rates, availability, mandatory fees, tax and levy rules, channel mappings",src:"central reservations, the channel manager, the revenue system"},
+ folio:{nm:"Folio",cid:"folio.v3",g:1,owner:"Group Finance",holds:"charges, payment tokens, taxes collected, settlements",src:"property folios, F&B point of sale, the payment gateway"},
+ member:{nm:"Member",cid:"member.v6",g:1,owner:"Tessaline Circle",holds:"tiers, points balances, benefits, award nights",src:"the loyalty platform"},
+ property:{nm:"Property and owner",sh:"Property",cid:"property.v6",g:1,owner:"Owner Relations and Franchise Development",holds:"ownership model, agreements, fee terms, audit results, meters",src:"owner reporting, the franchise system, energy meters"},
+ people:{nm:"People",cid:"people.v4",g:1,owner:"Group HR",holds:"staff, schedules, certifications, system access",src:"HR and scheduling systems in each region, the identity directory"},
+ supplier:{nm:"Supplier",cid:"supplier.v3",g:1,owner:"Group Procurement",holds:"suppliers, contracts, purchase orders, receipts",src:"the sourcing platform and the ERP"},
+ pref:{nm:"Preferences",cid:"pref.v2",line:"lux",owner:"Luxury guest relations",holds:"pillow, allergy and occasion notes, butler requests",src:"preference notes in two property systems"},
+ event:{nm:"Groups and events",cid:"event.v3",line:"prem",owner:"Premium sales",holds:"group blocks, banquet orders, attrition clauses",src:"sales and catering"},
+ pip:{nm:"Improvement plans",cid:"pip.v2",line:"sel",owner:"Select-service brand operations",holds:"each franchised hotel's renovation obligations and deadlines",src:"the franchise system"},
+ long:{nm:"Long stays",cid:"longstay.v2",line:"ext",owner:"Extended-stay operations",holds:"stays past 30 nights, crew contracts, long-stay tax status",src:"long-stay billing"},
+ act:{nm:"Activities",cid:"activity.v2",line:"res",owner:"Resort operations",holds:"spa, golf, kids' club, all-inclusive packages",src:"activity booking and all-inclusive POS"},
+ vo:{nm:"Owner contracts",cid:"ownership.v3",line:"vo",owner:"Vacation Club servicing",holds:"owner contracts, points, maintenance fees, rentals",src:"contract servicing and points reservations"},
+ partner:{nm:"Partner earn",cid:"partner.v2",line:"loy",owner:"Circle partnerships",holds:"points sold to partners, co-brand card earn",src:"partner earn files and the co-brand card feed"}
+};
+var ALLH=["lux","prem","sel","ext","res","vo"],ALL=ALLH.concat(["loy"]);
+var CAPS=[
+ {id:"total-price-quote",k:"calculation",sp:"rate",ow:"Revenue and Distribution",d:"The all-in price for any stay: room, every mandatory fee and the city's levy, the same in every channel.",use:ALL,tests:52,grp:0},
+ {id:"city-levy",k:"calculation",sp:"rate",ow:"Group Tax",d:"Each city's tourist tax as a parameter set with an effective date: a percentage, a per-person charge or a price band.",use:["lux","prem","sel","ext","res","loy"],tests:64,grp:0},
+ {id:"rate-parity-watch",k:"monitor",sp:"rate",ow:"Distribution",d:"Compares the direct all-in price with each channel's listing, every hour.",use:["lux","prem","sel","ext","res"],tests:28,grp:0},
+ {id:"folio-close-check",k:"rules check",sp:"folio",ow:"Property Accounting",d:"Checks every folio at check-out: balanced, tax collected for the right city, deposits applied.",use:ALLH,tests:45,grp:0},
+ {id:"consent-check",k:"rules check",sp:"guest",ow:"Legal and Privacy",d:"Checks each marketing message against the guest's consent and the country's rules.",use:ALL,tests:36,grp:0},
+ {id:"status-honour",k:"rules check",sp:"member",ow:"Tessaline Circle",d:"Applies a member's tier benefits at any hotel, including one they were moved to.",use:ALLH,tests:40,grp:1},
+ {id:"points-liability",k:"calculation",sp:"member",ow:"Group Finance",d:"Deferred revenue for points outstanding, using the breakage estimate people approve.",use:["loy"],tests:47,grp:1},
+ {id:"guest-registration",k:"extraction",sp:"guest",ow:"Legal and Privacy",d:"Assembles the guest fields a country's traveller register requires. The hotel sends them.",use:["lux","prem","sel","res"],tests:30,grp:1},
+ {id:"relocation-match",k:"matching",sp:"rate",ow:"Front Office Standards",d:"Finds the nearest sister hotel with a room of the same or better category tonight.",use:["lux","prem","sel","ext","res"],tests:33,grp:1},
+ {id:"owner-statement",k:"calculation",sp:"property",ow:"Owner Relations",d:"The monthly owner statement: revenue, fees, recharges, with levies kept apart.",use:["lux","prem","ext","res"],tests:38,grp:2},
+ {id:"franchise-fee",k:"calculation",sp:"property",ow:"Franchise Development",d:"Royalty, marketing and loyalty fees from room revenue, per agreement.",use:["prem","sel","ext","res"],tests:41,grp:2},
+ {id:"walk-cost-recharge",k:"calculation",sp:"property",ow:"Owner Relations",d:"Who pays when a guest is walked: the night, transport and goodwill, per agreement.",use:["sel","prem","ext"],tests:29,grp:2},
+ {id:"brand-audit-score",k:"rules check",sp:"property",ow:"Brand Standards",d:"Scores an inspection against the brand's standards and tracks repeat failures.",use:ALLH,tests:35,grp:2},
+ {id:"carbon-per-room",k:"calculation",sp:"property",ow:"Sustainability",d:"Carbon per occupied room from meter and occupancy data, by the HCMI method.",use:ALLH,tests:26,grp:2},
+ {id:"housekeeping-hours",k:"calculation",sp:"people",ow:"Hotel Operations",d:"Housekeeping hours needed tomorrow from departures, stay-overs and room types.",use:["lux","prem","sel","ext","res"],tests:34,grp:3},
+ {id:"labour-rule-check",k:"rules check",sp:"people",ow:"Group HR",d:"Checks a schedule against breaks, overtime and scheduling rules, set per city and country.",use:ALLH,tests:50,grp:3},
+ {id:"three-way-match",k:"matching",sp:"supplier",ow:"Group Procurement",d:"Matches purchase order, delivery and invoice for food, linen and amenities.",use:["lux","prem","res","vo"],tests:27,grp:3},
+ {id:"pan-scope-scan",k:"monitor",sp:"folio",ow:"Cyber and Payments",d:"Finds card numbers outside the token vault, nightly, and opens an incident.",use:ALL,tests:24,grp:4},
+ {id:"helpdesk-verify",k:"rules check",sp:"people",ow:"Cyber and Payments",d:"Checks identity evidence before any password or MFA reset at the service desk.",use:ALL,tests:22,grp:4},
+ {id:"group-block-pickup",k:"monitor",sp:"event",ow:"Premium sales",d:"Tracks a group block's pickup against its attrition clause, daily.",use:["prem"],tests:26,grp:5},
+ {id:"longstay-tax-rule",k:"rules check",sp:"long",ow:"Extended-stay operations",d:"Applies each jurisdiction's long-stay rule, set as parameters, once a stay passes its threshold.",use:["ext"],tests:30,grp:5},
+ {id:"package-split",k:"calculation",sp:"act",ow:"Resort operations",d:"Splits an all-inclusive price into room, food and activities for tax and owner reporting.",use:["res"],tests:31,grp:5},
+ {id:"vo-maintenance-fee",k:"calculation",sp:"vo",ow:"Vacation Club servicing",d:"An owner's annual maintenance fee and points, from the contract and the resort budget.",use:["vo"],tests:33,grp:5},
+ {id:"brand-map",k:"matching",sp:"rate",ow:"Revenue and Distribution",d:"Maps an acquired brand's room types and rate plans to group codes. A revenue leader approves each mapping.",use:["sab"],tests:21,grp:6}
+];
+var COURSES=["For every table","Guests and loyalty","Owners and franchise","People and back of house","Security and payments","One line only","Joining the group"];
+var PARAM={lux:"UK · drip-pricing rule",prem:"EU · Amsterdam levy",sel:"US · FTC fees rule",ext:"US · long-stay rule",res:"resort fee in total",vo:"points · cash value",loy:"award nights"};
+var CONS=[
+ {id:"walk",t:"A guest is walked at a franchised hotel",who:"Austin · select-service franchisee, a Premium sister hotel, Circle, Owner Relations, Finance",start:{t:"tb",id:"sel"},steps:[
+  {c:"relocation-match",n:{t:"st",id:"rate"},o:"Sister hotel 1.2 km away, same category, one room held"},
+  {c:"total-price-quote",n:{t:"tb",id:"prem"},o:"All-in price at the new hotel; the guest pays no more than booked"},
+  {c:"status-honour",n:{t:"st",id:"member"},o:"Gold benefits honoured there: breakfast and late check-out"},
+  {dec:1,n:{t:"tb",id:"sel"},who:"Front office manager",o:"Calls the guest, apologises, adds goodwill points."},
+  {c:"walk-cost-recharge",n:{t:"st",id:"property"},o:"Night, taxi and goodwill charged to the franchised owner, per agreement"},
+  {c:"folio-close-check",n:{t:"st",id:"folio"},o:"Both folios closed, deposit moved, tax for the right city"}]},
+ {id:"levy",t:"Amsterdam's tax goes to 16%",who:"Group Tax, Distribution, Owner Relations · every Amsterdam hotel",start:{t:"pass"},steps:[
+  {c:"city-levy",n:{t:"st",id:"rate"},o:"Amsterdam parameter set: 16% from 1 January 2027; 64 tests rerun"},
+  {dec:1,n:{t:"pass"},who:"Group Tax",o:"Approves the new parameter set."},
+  {c:"total-price-quote",n:{t:"st",id:"rate"},fan:["lux","prem","sel","ext"],o:"36 Amsterdam hotels re-priced the same day: 3 owned, 12 managed, 21 franchised"},
+  {c:"rate-parity-watch",n:{t:"st",id:"rate"},o:"3 channel listings still on 12.5%, flagged to Distribution"},
+  {c:"owner-statement",n:{t:"st",id:"property"},o:"The levy kept out of owners' room revenue from 1 January"}]},
+ {id:"merge",t:"Sabledown joins the group",who:"Revenue, Privacy, Payments, Circle · weeks 1 to 7",start:{t:"tb",id:"sab"},steps:[
+  {c:null,n:{t:"tb",id:"sab"},wk:"Wk 1–3",o:"Its cloud PMS and booking engine mapped to guest.v5, rate.v4 and folio.v3",contracts:["guest","rate","folio"]},
+  {c:"brand-map",n:{t:"st",id:"rate"},wk:"Wk 4",o:"212 room types and 640 rate plans mapped to group codes"},
+  {dec:1,n:{t:"tb",id:"sab"},wk:"Wk 4",who:"Revenue leader",o:"Approves the mappings."},
+  {c:"consent-check",n:{t:"st",id:"guest"},wk:"Wk 5",o:"1.3 million guest profiles checked; those without valid consent left out of marketing"},
+  {c:"pan-scope-scan",n:{t:"st",id:"folio"},wk:"Wk 5",o:"Card numbers found in two old exports; the security team closes the incident"},
+  {c:"city-levy",n:{t:"st",id:"rate"},wk:"Wk 6",o:"Amsterdam, Edinburgh and Kyoto levies priced on Sabledown's own site"},
+  {c:"status-honour",n:{t:"st",id:"member"},wk:"Wk 7",o:"Sabledown guests join Tessaline Circle with matched status"}]}
+];
+var OUT=[["Total-price rule","built 7 times","once · 31 parameter sets"],["New city tax live","4–6 weeks","same day"],["Open change requests","1,140","610"],["Owner statements out","day 10","day 3"],["Sabledown on group capsules","","7 weeks"],["Model calls at run time","","0"]];
+var BEATS=[
+ {n:"Today",t:"Today: one question, seven answers",d:"Ask what a guest pays, all in, for one night in Amsterdam. Each business line runs its own property systems and its own copy of the fee and tax rules, so each gives a different answer, and change requests pile up in the corridor.",dur:8000},
+ {n:"Spheres",t:"The kitchen becomes seven data spheres",d:"Seven group spheres are the kitchen's pantry stations that every table is served from. Each line keeps a side station of its own. Every station is reached through a versioned contract; the source systems stay in the store room.",dur:8000},
+ {n:"Forge",t:"The Forge, at the pass",d:"Revenue and Distribution asks in plain English. The Forge reads rate.v4, writes a small program and 52 tests, checks data access in a sandbox, and a named owner approves. This is the only place a model runs.",dur:10500},
+ {n:"Exchange",t:"Installed at every table, not copied",d:"Every business line installs the same capsule from the Capsule Exchange, with its own country and product rules as parameters. The brass place cards show what each table has installed from the catalogue of 24.",dur:9500},
+ {n:"Walk",t:"Constellation 1: a guest is walked",d:"A franchised select-service hotel in Austin is overbooked. Five capsules across four spheres run as plain code; the front office manager decides how to make it right.",dur:10500},
+ {n:"Levy",t:"Constellation 2: Amsterdam's tax goes to 16%",d:"Group Tax changes one parameter set. Every Amsterdam hotel, owned, managed or franchised, shows the new all-in price in every channel the same day.",dur:10000},
+ {n:"Sabledown",t:"Constellation 3: Sabledown joins",d:"The boutique brand's own systems get contracts against the group spheres. Existing capsules then run on its data, week by week, without being rebuilt.",dur:11500},
+ {n:"Outcome",t:"The group, one year on",d:"One rule, one owner, many installs. Illustrative figures for a group of this size over its first twelve months.",dur:8000}
+];
+var FUN=["Revenue and distribution","Brand standards","Owner relations","Procurement","Finance and tax","HR","Legal and privacy","Cyber and payments"];
+/* ---------- helpers ---------- */
+var lineIdx={};LINES.forEach(function(l,i){lineIdx[l.id]=i;});
+var capById={};CAPS.forEach(function(c){capById[c.id]=c;});
+function clamp(x,a,b){return x<a?a:x>b?b:x;}
+function ease(x){x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function capsFor(id){return CAPS.filter(function(c){return c.use.indexOf(id)>=0;});}
+function lineNm(id){return LINES[lineIdx[id]].full;}
+/* ---------- static sections ---------- */
+(function(){
+ var h1="",h2="";
+ GS.forEach(function(k){var s=SPH[k];h1+='<div class="sp"><div class="nm">'+esc(s.nm)+'<br><span class="cid">'+s.cid+'</span></div><div class="ds">'+esc(s.holds)+'. <i>Owner: '+esc(s.owner)+'. Sources stay where they are: '+esc(s.src)+'.</i></div></div>';});
+ Object.keys(SPH).forEach(function(k){var s=SPH[k];if(s.g)return;h2+='<div class="sp"><div class="nm">'+esc(s.nm)+'<br><span class="cid o">'+s.cid+'</span></div><div class="ds">'+esc(lineNm(s.line))+': '+esc(s.holds)+'. <i>Owner: '+esc(s.owner)+'.</i></div></div>';});
+ document.getElementById("pantry").innerHTML='<div class="pcard"><div class="ph"><b>Kitchen stations · group spheres</b><span>shared by every line</span></div>'+h1+'</div><div class="pcard o"><div class="ph"><b>Side stations · line spheres</b><span>owned by one line</span></div>'+h2+'</div>';
+ var m='<div class="mh"><span>Capsule Exchange · 24 listed</span><b>The menu</b></div><div class="mcols">';
+ COURSES.forEach(function(g,gi){
+  m+='<div class="course"><h3>'+esc(g)+'</h3>';
+  CAPS.forEach(function(c){if(c.grp!==gi)return;var n=c.use.length;
+   var who=n===ALL.length?"every business line":c.use.map(function(u){return LINES[lineIdx[u]].full;}).join(", ");
+   m+='<div class="mi"><div class="r"><b>'+c.id+'</b><span class="dots"></span><span class="kind">'+c.k+'</span></div><p>'+esc(c.d)+' <span class="cid'+(SPH[c.sp].g?'':' o')+'">'+SPH[c.sp].cid+'</span></p><div class="use">Used by '+esc(who)+(n>=3?'<span class="re">reused · '+n+' lines</span>':'')+'</div></div>';});
+  m+='</div>';});
+ document.getElementById("menu").innerHTML=m+'</div>';
+ var o="";
+ CONS.forEach(function(c,i){o+='<div class="order"><div class="ck">Constellation '+(i+1)+'</div><h3>'+esc(c.t)+'</h3><p class="who">'+esc(c.who)+'</p><ol>';
+  c.steps.forEach(function(s){var wk=s.wk?'<span class="wk">'+s.wk+'</span>':'';
+   if(s.dec)o+='<li class="dec">'+wk+'<b>A person decides · '+esc(s.who)+'.</b> '+esc(s.o)+'</li>';
+   else o+='<li>'+wk+'<b>'+(s.c||"contracts mapped")+'</b> → '+esc(s.o)+'</li>';});
+  o+='</ol></div>';});
+ document.getElementById("orders").innerHTML=o;
+})();
+
+/* ---------- stage ---------- */
+var cv=document.getElementById("stage"),ctx=cv.getContext("2d"),cwrap=document.getElementById("cwrap");
+var C={},FD="Georgia,serif",FB="sans-serif",FM="monospace";
+var TOK=["bg","paper","paper2","ink","ink2","ink3","line","line2","grp","grpsoft","grpfill","own","ownsoft","ownfill","brass","brassfill","brasssoft","onbrass","red","redsoft","redfill","ok","oksoft","floor","cloth","corr","kitchen","steel","wall","code","codeink","codek","codec"];
+function readTok(){var cs=getComputedStyle(root);TOK.forEach(function(k){C[k]=cs.getPropertyValue("--"+k).trim();});
+ FD=cs.getPropertyValue("--f-disp").trim();FB=cs.getPropertyValue("--f-body").trim();FM=cs.getPropertyValue("--f-mono").trim();}
+var L={},dpr=1,hits=[],TB=[],LS=[],ST={},PL=[],PASS={},EX={},STORE={};
+function layout(){
+ var W=Math.max(300,Math.floor(cwrap.clientWidth)),P=W<900,i;L={W:W,P:P};
+ if(!P){
+  L.dw=clamp(Math.round(W*.3),300,372);L.pw=W-L.dw-22;L.px=0;L.py=0;L.dx=L.pw+22;L.dy=0;
+  L.slot=L.pw/4;L.R=Math.min(56,L.slot*.27);L.hd=0;
+  L.bh=472;L.rowY=[118,324];
+  L.c0=L.bh;L.c1=L.c0+84;L.lane=L.c1-10;
+  L.k0=L.c1;
+  L.H=L.k0+34+58+30+58+14;L.dh=L.H;
+ }else{
+  L.dw=W;L.dx=0;L.dy=0;
+  L.dh=measureDock(W)+8;
+  L.px=0;L.py=L.dh+16;L.pw=W;L.slot=W/2;L.R=Math.min(44,L.slot*.26);
+  L.hd=50;var ch=L.R+14;L.rowH=ch*2+34;
+  L.rowY=[];for(i=0;i<4;i++)L.rowY.push(L.py+L.hd+ch+i*L.rowH);
+  L.bh=L.hd+4*L.rowH+6;
+  L.c0=L.py+L.bh;L.c1=L.c0+128;L.lane=L.c1-10;
+  L.k0=L.c1;
+  L.H=L.k0+34+3*56+14+66+8;
+ }
+ /* tables */
+ TB=[];
+ for(i=0;i<8;i++){var row,col;if(!P){row=i<4?0:1;col=i%4;}else{row=Math.floor(i/2);col=i%2;}
+  var cx=L.px+L.slot*(col+.5),cy=L.rowY[row],leg;
+  if(!P)leg=col<3?L.px+L.slot*(col+1):L.px+L.slot*col;else leg=L.px+L.pw/2;
+  TB.push({cx:cx,cy:cy,R:L.R,col:col,row:row,leg:leg});}
+ /* side stations */
+ LS=[];
+ for(i=0;i<8;i++){var t=TB[i],w,h,y;
+  if(!P){w=Math.min(L.slot-30,140);h=40;y=t.cy+t.R+21;}else{w=Math.min(L.slot-18,150);h=24;y=t.cy+t.R+17;}
+  LS.push({x:t.cx-w/2,y:y,w:w,h:h});}
+ /* corridor plaques */
+ PL=[];
+ for(i=0;i<8;i++){var pc,pr,pw2;
+  if(!P){pc=i%4;pr=Math.floor(i/4);pw2=L.slot-22;PL.push({x:L.px+pc*L.slot+11,y:L.c0+27+pr*23,w:pw2,h:19});}
+  else{pc=i%2;pr=Math.floor(i/2);pw2=L.slot-16;PL.push({x:L.px+pc*L.slot+8,y:L.c0+27+pr*22,w:pw2,h:19});}}
+ /* kitchen */
+ ST={};
+ if(!P){var gap=10,sw=(L.pw-gap*6-8)/7,sy=L.k0+34;
+  GS.forEach(function(k,j){ST[k]={x:L.px+4+j*(sw+gap),y:sy,w:sw,h:58};});
+  var py2=sy+58+30;
+  STORE={x:L.px+4,y:py2,w:L.pw*.27,h:58};
+  PASS={x:L.px+L.pw*.31,y:py2,w:L.pw*.38,h:58};
+  EX={x:L.px+L.pw*.72,y:py2,w:L.pw*.28-4,h:58};
+ }else{var sw3=(L.pw-16)/3,sy3=L.k0+34;
+  GS.forEach(function(k,j){ST[k]={x:L.px+(j%3)*(sw3+8),y:sy3+Math.floor(j/3)*56,w:sw3,h:48,col:j%3};});
+  EX={x:L.px+sw3+8,y:sy3+2*56,w:2*sw3+8,h:48};
+  PASS={x:L.px,y:sy3+3*56+14,w:L.pw/2-4,h:66};
+  STORE={x:L.px+L.pw/2+4,y:PASS.y,w:L.pw/2-4,h:66};
+ }
+ dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(L.H*dpr);cv.style.height=L.H+"px";
+}
+/* gaps between kitchen stations (desktop), for paths up from the pass and the Exchange */
+function gapNear(x){var best=null,bd=1e9;for(var j=0;j<GS.length-1;j++){var a=ST[GS[j]],g=a.x+a.w+5,d=Math.abs(g-x);if(d<bd){bd=d;best=g;}}return best;}
+function toLane(n){
+ var P=L.P,r;
+ if(n.t==="tb"){var t=TB[lineIdx[n.id]],sx=offX(lineIdx[n.id]),cx=t.cx+sx,sg=t.leg>cx?1:-1;
+  return [{x:cx+sg*(t.R+2),y:t.cy},{x:t.leg,y:t.cy},{x:t.leg,y:L.lane}];}
+ if(n.t==="st"){r=ST[n.id];
+  if(!P)return [{x:r.x+r.w/2,y:r.y},{x:r.x+r.w/2,y:L.lane}];
+  var side=r.col<2?r.x+r.w:r.x,gx=r.col<2?r.x+r.w+4:r.x-4;return [{x:side,y:r.y+r.h/2},{x:gx,y:r.y+r.h/2},{x:gx,y:L.lane}];}
+ if(n.t==="pass"){r=PASS;if(!P){var g=gapNear(r.x+r.w/2);return [{x:g,y:r.y},{x:g,y:L.lane}];}var pg=ST.guest.x+ST.guest.w+4;return [{x:pg,y:r.y},{x:pg,y:L.lane}];}
+ if(n.t==="ex"){r=EX;if(!P){var g2=gapNear(r.x+r.w*.35);return [{x:r.x+14,y:r.y},{x:r.x+14,y:r.y-12},{x:g2,y:r.y-12},{x:g2,y:L.lane}];}
+  return [{x:r.x,y:r.y+r.h/2},{x:r.x-4,y:r.y+r.h/2},{x:r.x-4,y:L.lane}];}
+ if(n.t==="pl"){r=PL[n.i];return [{x:r.x+r.w/2,y:r.y+r.h},{x:r.x+r.w/2,y:L.lane}];}
+ return [];
+}
+function same(a,b){return a.t===b.t&&a.id===b.id&&a.i===b.i;}
+function route(a,b){if(same(a,b)){var p=toLane(a);return [p[0]];}var pa=toLane(a),pb=toLane(b).slice().reverse();return pa.concat(pb);}
+function plen(pts){var s=0;for(var i=1;i<pts.length;i++)s+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);return s;}
+function pointAt(pts,f){var tot=plen(pts),d=tot*clamp(f,0,1);if(pts.length<2)return {x:pts[0].x,y:pts[0].y,i:0};
+ for(var i=1;i<pts.length;i++){var sl=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);if(d<=sl||i===pts.length-1){var u=sl?clamp(d/sl,0,1):1;return {x:pts[i-1].x+(pts[i].x-pts[i-1].x)*u,y:pts[i-1].y+(pts[i].y-pts[i-1].y)*u,i:i};}d-=sl;}
+ return pts[pts.length-1];}
+function nodePt(n){if(n.t==="tb"){var t=TB[lineIdx[n.id]];return {x:t.cx+offX(lineIdx[n.id]),y:t.cy};}if(n.t==="st"){var r=ST[n.id];return {x:r.x+r.w/2,y:r.y+r.h/2};}
+ if(n.t==="pass")return {x:PASS.x+PASS.w/2,y:PASS.y+PASS.h/2};if(n.t==="ex")return {x:EX.x+EX.w/2,y:EX.y+EX.h/2};return {x:0,y:0};}
+
+/* ---------- state ---------- */
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var beat=0,prog=0,playing=false,last=0,sel=null,hov=null,started=false;
+/* Sabledown table slides in during beat 7 (index 6) */
+function sabIn(){return beat<6?0:beat===6?ease(seg(prog,0,.12)):1;}
+function offX(i){if(i!==7||beat!==6)return 0;var s=sabIn();return (1-s)*L.slot*.55*(L.P?.6:1);}
+
+/* ---------- drawing primitives ---------- */
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function F(sz,w,fam){return (w||400)+" "+sz+"px "+(fam||FB);}
+function fit(t,maxW,sz,w,fam,min){ctx.font=F(sz,w,fam);while(sz>min&&ctx.measureText(t).width>maxW){sz-=.5;ctx.font=F(sz,w,fam);}return sz;}
+function wrap(t,maxW){var ws=String(t).split(" "),out=[],cur="";for(var i=0;i<ws.length;i++){var tr=cur?cur+" "+ws[i]:ws[i];if(ctx.measureText(tr).width>maxW&&cur){out.push(cur);cur=ws[i];}else cur=tr;}if(cur)out.push(cur);return out;}
+function text(t,x,y,maxW,lh,maxL){var ls=wrap(t,maxW);if(maxL&&ls.length>maxL){ls=ls.slice(0,maxL);ls[maxL-1]=ls[maxL-1].replace(/\s*\S*$/,"")+"…";}for(var i=0;i<ls.length;i++)ctx.fillText(ls[i],x,y+i*lh);return ls.length*lh;}
+function tick(x,y,s,col){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+s*.35,y+s*.35);ctx.lineTo(x+s,y-s*.42);ctx.stroke();ctx.restore();}
+function diamond(x,y,s,stroke,fill){ctx.beginPath();ctx.moveTo(x,y-s);ctx.lineTo(x+s,y);ctx.lineTo(x,y+s);ctx.lineTo(x-s,y);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+function hit(r,o){hits.push({x:r.x,y:r.y,w:r.w,h:r.h,o:o});}
+function poly(pts){ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i].x,pts[i].y);}
+function sub(pts,f){/* the travelled part of a path */var tot=plen(pts),d=tot*clamp(f,0,1),out=[pts[0]];
+ for(var i=1;i<pts.length;i++){var sl=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);if(d>=sl){out.push(pts[i]);d-=sl;}else{var u=sl?d/sl:0;out.push({x:pts[i-1].x+(pts[i].x-pts[i-1].x)*u,y:pts[i-1].y+(pts[i].y-pts[i-1].y)*u});break;}}return out;}
+function isSel(o){return sel&&o&&sel.t===o.t&&sel.id===o.id;}
+function isHov(o){return hov&&o&&hov.t===o.t&&hov.id===o.id;}
+
+/* ---------- beat-derived state ---------- */
+function installed(id){
+ if(id==="sab"){if(beat<6)return 0;if(beat===7)return 14;var cs=CONS[2],n=0,tl=stepTimes(cs);cs.steps.forEach(function(s,k){if(s.c&&prog>=tl[k+1])n++;});return n;}
+ var full=capsFor(id).length;
+ if(beat<3)return 0;if(beat===3)return Math.round(full*ease(seg(prog,.62,.95)));return full;}
+function listed(){if(beat<2)return 0;if(beat===2)return prog>.86?1:0;if(beat===3)return 1+Math.round(23*ease(seg(prog,.55,.9)));return 24;}
+function spheresOn(){return beat<1?0:beat===1?prog:1;}
+function stepTimes(cs){var k=cs.steps.length,ts=[.04];for(var i=1;i<=k;i++)ts.push(.08+i*(.76/k));return ts;}
+
+/* ---------- plan ---------- */
+function drawBallroom(){
+ var x=L.px+1,y=L.py+1,w=L.pw-2,h=L.bh-2;
+ ctx.fillStyle=C.floor;ctx.fillRect(x,y,w,h);
+ /* ceiling rosettes */
+ ctx.strokeStyle=C.line2;ctx.lineWidth=1;
+ var ros=[];if(!L.P){ros=[[L.slot*.5,(L.rowY[0]+L.rowY[1])/2],[L.slot*1.5,(L.rowY[0]+L.rowY[1])/2],[L.slot*2.5,(L.rowY[0]+L.rowY[1])/2]];}
+ ros.forEach(function(r){ctx.beginPath();ctx.arc(L.px+r[0]+L.slot*.5,r[1]+8,9,0,7);ctx.stroke();ctx.beginPath();ctx.arc(L.px+r[0]+L.slot*.5,r[1]+8,15,0,7);ctx.stroke();});
+ /* walls: double line */
+ ctx.strokeStyle=C.wall;ctx.lineWidth=2.2;ctx.strokeRect(x,y,w,h);
+ ctx.lineWidth=.8;ctx.strokeRect(x+5,y+5,w-10,h-10);
+ /* doors to the corridor */
+ var doors=L.P?[L.px+L.pw/2]:[L.px+L.slot,L.px+L.slot*2,L.px+L.slot*3];
+ doors.forEach(function(dx){ctx.fillStyle=C.floor;ctx.fillRect(dx-15,y+h-7,30,10);ctx.strokeStyle=C.ink3;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(dx-15,y+h);ctx.lineTo(dx-15,y+h-15);ctx.stroke();ctx.beginPath();ctx.arc(dx-15,y+h,15,-Math.PI/2,0);ctx.setLineDash([2,3]);ctx.stroke();ctx.setLineDash([]);});
+ /* side door for the joining brand */
+ var st=TB[7],dy=st.cy;ctx.fillStyle=C.floor;ctx.fillRect(x+w-7,dy-20,10,40);ctx.strokeStyle=C.ink3;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+w,dy-20);ctx.lineTo(x+w-17,dy-20);ctx.stroke();ctx.beginPath();ctx.arc(x+w,dy-20,17,Math.PI/2,Math.PI);ctx.setLineDash([2,3]);ctx.stroke();ctx.setLineDash([]);
+ /* title + legend */
+ ctx.fillStyle=C.ink3;ctx.font=F(L.P?11:11.5,600,FM);ctx.textAlign="left";
+ var tt=L.P?"BALLROOM · BUSINESS LINES":"THE BALLROOM · ONE TABLE PER BUSINESS LINE, ONE CHAIR PER HOTEL";
+ ctx.fillText(tt,x+16,y+24);
+ var lx,ly;if(!L.P){ctx.font=F(12,500,FM);lx=x+w-16-(ctx.measureText("ownedmanagedfranchised").width+75);ly=y+24;}else{lx=x+16;ly=y+42;}
+ legendChairs(lx,ly);
+}
+function legendChairs(x,y){ctx.font=F(12,500,FM);ctx.textAlign="left";var items=[["owned",0],["managed",1],["franchised",2]];
+ items.forEach(function(it){chair(x+6,y-4,0,it[1],1);ctx.fillStyle=C.ink2;ctx.fillText(it[0],x+15,y);x+=ctx.measureText(it[0]).width+30;});}
+function chair(x,y,ang,type,sc){ctx.save();ctx.translate(x,y);ctx.rotate(ang);var w=(L.P?10:12)*(sc||1),h=(L.P?7:8)*(sc||1);rr(-w/2,-h/2,w,h,2.5);
+ if(type===0){ctx.fillStyle=C.ink;ctx.fill();}else if(type===1){ctx.fillStyle=C.grp;ctx.fill();}else if(type===2){ctx.fillStyle=C.floor;ctx.fill();ctx.strokeStyle=C.brassfill;ctx.lineWidth=2;ctx.stroke();}else{ctx.fillStyle=C.floor;ctx.fill();ctx.strokeStyle=C.ink3;ctx.lineWidth=1.3;ctx.stroke();}
+ ctx.restore();}
+function drawTable(i){
+ var t=TB[i],l=LINES[i],R=t.R,cx=t.cx+offX(i),cy=t.cy,o={t:"tb",id:l.id};
+ if(i===7&&sabIn()===0){/* reserved place */
+  ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle=C.ink3;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.textAlign="center";ctx.fillStyle=C.ink2;fit("Reserved",R*2-20,L.P?15:17,500,FD,11);ctx.font="italic "+ctx.font;ctx.fillText("Reserved",cx,cy-2);
+  ctx.fillStyle=C.ink3;ctx.font=F(L.P?11:12,500,FM);ctx.fillText("Sabledown",cx,cy+16);ctx.fillText("2027",cx,cy+31);ctx.restore();
+  if(isSel(o)||isHov(o)){ctx.strokeStyle=C.brassfill;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,R+8,0,7);ctx.stroke();}
+  hit({x:cx-R-10,y:cy-R-10,w:2*R+20,h:2*R+20},o);return;}
+ ctx.save();if(i===7){ctx.globalAlpha=sabIn();ctx.beginPath();ctx.rect(L.px,L.py,L.pw-3,L.bh);ctx.clip();}
+ /* chairs */
+ var n=12,types=[];if(l.mix){var a=Math.round(l.mix[0]*n/100),b=Math.round(l.mix[1]*n/100);for(var k=0;k<n;k++)types.push(k<a?0:k<a+b?1:2);}else for(var q=0;q<n;q++)types.push(3);
+ var cr=R+(L.P?10:12);
+ for(var c=0;c<n;c++){var ang=-Math.PI/2+(c+.5)*(2*Math.PI/n);chair(cx+Math.cos(ang)*cr,cy+Math.sin(ang)*cr,ang+Math.PI/2,types[c]);}
+ /* cloth */
+ ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=C.cloth;ctx.fill();ctx.strokeStyle=C.ink2;ctx.lineWidth=1.4;ctx.stroke();
+ ctx.beginPath();ctx.arc(cx,cy,R-5,0,7);ctx.strokeStyle=C.line;ctx.lineWidth=.8;ctx.stroke();
+ /* capsule place cards on the rim */
+ var m=installed(l.id),slots=18;
+ for(var s=0;s<Math.min(m,slots);s++){var an=-Math.PI/2+s*(2*Math.PI/slots);ctx.save();ctx.translate(cx+Math.cos(an)*(R-(L.P?4:5)),cy+Math.sin(an)*(R-(L.P?4:5)));ctx.rotate(an+Math.PI/2);ctx.fillStyle=C.brassfill;ctx.fillRect(L.P?-3.5:-4.5,L.P?-2:-2.5,L.P?7:9,L.P?4:5);ctx.restore();}
+ /* names */
+ ctx.textAlign="center";ctx.fillStyle=C.ink;
+ var ns=L.P?14:17,mw=R*2-(L.P?14:22);ctx.font=F(ns,600,FD);var nl=[l.nm];
+ if(ctx.measureText(l.nm).width>mw){var sp2=l.nm.indexOf(" ")>0?l.nm.indexOf(" "):l.nm.indexOf("-");nl=l.nm.indexOf(" ")>0?[l.nm.slice(0,sp2),l.nm.slice(sp2+1)]:[l.nm.slice(0,sp2+1),l.nm.slice(sp2+1)];ns=L.P?13.5:16;}
+ var lh2=ns+1,blk=nl.length*lh2+(L.P?14:15)+(m?(L.P?13:14):0),ty=cy-blk/2+ns*.78;
+ nl.forEach(function(s,k){fit(s,mw,ns,600,FD,10);ctx.fillText(s,cx,ty+k*lh2);});ty+=(nl.length-1)*lh2;
+ ctx.fillStyle=C.ink3;ctx.font=F(L.P?10.5:12,500,FM);ctx.fillText(l.n,cx,ty+(L.P?14:16));
+ if(m){ctx.fillStyle=C.brass;ctx.font=F(L.P?10.5:11.5,600,FM);ctx.fillText(m+(m===1?" capsule":" capsules"),cx,ty+(L.P?27:30));}
+ ctx.restore();
+ if(isSel(o)||isHov(o)){ctx.strokeStyle=C.brassfill;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,cr+9,0,7);ctx.stroke();}
+ hit({x:cx-cr-6,y:cy-cr-6,w:2*cr+12,h:2*cr+12},o);
+}
+function drawSideStation(i){
+ var r=LS[i],l=LINES[i];
+ if(i===7){/* the joining brand's own systems, then its contracts */
+  if(beat<6)return;var ts=stepTimes(CONS[2]),on=beat===7||prog>=ts[1],al=beat===6?sabIn():1,ox=offX(7);
+  ctx.save();ctx.globalAlpha=al;rr(r.x+ox,r.y,r.w,r.h,4);ctx.fillStyle=on?C.grpfill:C.paper2;ctx.fill();
+  if(!on)ctx.setLineDash([4,4]);ctx.strokeStyle=on?C.grp:C.ink3;ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);ctx.textAlign="center";
+  var t1=on?"On group contracts":"Own stack, no contracts",t2=on?"guest · rate · folio":"cloud PMS · booking engine";
+  if(!L.P){ctx.fillStyle=on?C.grp:C.ink2;fit(t1,r.w-12,12.5,600,FB,9.5);ctx.fillText(t1,r.x+ox+r.w/2,r.y+16);ctx.fillStyle=C.ink2;fit(t2,r.w-12,12,500,FM,9);ctx.fillText(t2,r.x+ox+r.w/2,r.y+32);}
+  else{ctx.fillStyle=on?C.grp:C.ink2;fit(on?"guest·rate·folio":"own stack",r.w-10,11.5,600,FM,9);ctx.fillText(on?"guest·rate·folio":"own stack",r.x+ox+r.w/2,r.y+16.5);}
+  ctx.restore();hit({x:r.x+ox,y:r.y,w:r.w,h:r.h},{t:"tb",id:"sab"});return;}
+ if(beat===0||(beat===1&&prog<.3)){/* today: each table's own answer */
+  if(beat===1){ctx.save();ctx.globalAlpha=1-seg(prog,0,.3);}
+  var a=RM||!started||beat===1?1:ease(seg(prog,.04+i*.06,.18+i*.06));
+  ctx.save();ctx.globalAlpha*=a;rr(r.x,r.y+(L.P?0:6),r.w,L.P?r.h:28,4);ctx.fillStyle=C.redfill;ctx.fill();ctx.strokeStyle=C.red;ctx.lineWidth=1.2;ctx.stroke();
+  ctx.fillStyle=C.red;ctx.textAlign="center";fit(l.tag,r.w-12,L.P?11.5:12.5,600,FB,9.5);ctx.fillText(l.tag,r.x+r.w/2,r.y+(L.P?16.5:25));ctx.restore();
+  if(beat===1)ctx.restore();
+  return;}
+ var al=beat===1?ease(seg(prog,.35+i*.04,.6+i*.04)):1,sp=SPH[l.own],o={t:"ls",id:l.own};
+ ctx.save();ctx.globalAlpha=al;rr(r.x,r.y,r.w,r.h,4);ctx.fillStyle=C.ownfill;ctx.fill();ctx.strokeStyle=C.own;ctx.lineWidth=isSel(o)||isHov(o)?2.6:1.2;ctx.stroke();
+ ctx.textAlign="center";
+ if(!L.P){ctx.fillStyle=C.own;fit(sp.nm,r.w-12,12.5,600,FB,10);ctx.fillText(sp.nm,r.x+r.w/2,r.y+16);ctx.fillStyle=C.ink2;fit(sp.cid,r.w-12,12,500,FM,10);ctx.fillText(sp.cid,r.x+r.w/2,r.y+32);}
+ else{ctx.fillStyle=C.own;fit(sp.cid,r.w-12,12,600,FM,10);ctx.fillText(sp.cid,r.x+r.w/2,r.y+16.5);}
+ ctx.restore();hit(r,o);
+}
+function drawCorridor(){
+ var x=L.px+1,y=L.c0,w=L.pw-2,h=L.c1-L.c0;
+ ctx.fillStyle=C.corr;ctx.fillRect(x,y+1,w,h-1);ctx.strokeStyle=C.wall;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+h);ctx.moveTo(x+w,y);ctx.lineTo(x+w,y+h);ctx.stroke();
+ ctx.fillStyle=C.ink3;ctx.font=F(L.P?11:11.5,600,FM);ctx.textAlign="left";ctx.fillText(L.P?"SERVICE CORRIDOR · SHARED FUNCTIONS":"SERVICE CORRIDOR · SHARED FUNCTIONS EVERY TABLE DEPENDS ON",x+14,y+18);
+ PL.forEach(function(r,i){var o={t:"pl",id:FUN[i]};rr(r.x,r.y,r.w,r.h,3);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=isSel(o)||isHov(o)?C.brassfill:C.line;ctx.lineWidth=isSel(o)||isHov(o)?2:1;ctx.stroke();
+  ctx.fillStyle=C.ink2;ctx.textAlign="center";fit(FUN[i],r.w-10,L.P?11.5:12.5,500,FB,9.5);ctx.fillText(FUN[i],r.x+r.w/2,r.y+14);hit(r,o);});
+ /* change backlog */
+ var bl=beat===0?(RM||!started?1:ease(seg(prog,.3,.9))):beat===1?1-.5*prog:beat===7?.18:0;
+ if(bl>0){var nmax=L.P?8:30,nn=Math.round(nmax*bl),tx=x+14;
+  for(var k=0;k<nn;k++){var jy=((k*37)%5)-2;ctx.save();ctx.translate(tx+k*(L.P?13:15),L.lane-1+jy*.6);ctx.rotate(((k*53)%7-3)*.04);ctx.fillStyle=C.redfill;ctx.strokeStyle=C.red;ctx.lineWidth=1;ctx.fillRect(-5,-4,10,8);ctx.strokeRect(-5,-4,10,8);ctx.restore();}
+  ctx.fillStyle=C.red;ctx.font=F(L.P?11:12,600,FM);ctx.textAlign="left";
+  var lab=beat===7?"610 open requests":(beat===1&&prog>.5)||beat>=2?"backlog shrinking":L.P?"1,140 requests":"1,140 open change requests";
+  ctx.fillText(lab,tx+nn*(L.P?13:15)+8,L.lane+4);}
+}
+function drawKitchen(){
+ var x=L.px+1,y=L.k0,w=L.pw-2,h=L.H-L.k0-2,on=spheresOn();
+ ctx.fillStyle=C.kitchen;ctx.fillRect(x,y,w,h);
+ /* tiled floor hint */
+ ctx.strokeStyle=C.line2;ctx.lineWidth=.6;for(var gx=x+24;gx<x+w;gx+=24){ctx.beginPath();ctx.moveTo(gx,y);ctx.lineTo(gx,y+h);ctx.stroke();}
+ ctx.strokeStyle=C.wall;ctx.lineWidth=2.2;ctx.strokeRect(x,y,w,h);ctx.lineWidth=.8;ctx.strokeRect(x+5,y+5,w-10,h-10);
+ ctx.fillStyle=C.kitchen;var gaps=L.P?[ST.guest.x+ST.guest.w+4,ST.rate.x+ST.rate.w+4]:GS.map(function(k){return ST[k].x+ST[k].w/2;}).concat([gapNear(PASS.x+PASS.w/2),gapNear(EX.x+EX.w*.35)]);
+ gaps.forEach(function(g){ctx.fillRect(g-11,y-1.5,22,9);});
+ ctx.fillStyle=C.ink3;ctx.font=F(L.P?11:11.5,600,FM);ctx.textAlign="left";
+ ctx.fillText(L.P?(on>.2?"KITCHEN · GROUP SPHERES":"KITCHEN · EMPTY STATIONS"):(on>.2?"KITCHEN · GROUP DATA SPHERES, EACH BEHIND A CONTRACT":"KITCHEN · EMPTY STATIONS: EVERY TABLE COOKS ITS OWN"),x+14,y+19);
+ GS.forEach(function(k,j){var r=ST[k],s=SPH[k],o={t:"st",id:k},a=beat===1?ease(seg(prog,.05+j*.05,.35+j*.05)):on;
+  rr(r.x,r.y,r.w,r.h,4);ctx.fillStyle=C.steel;ctx.fill();
+  if(a>0){ctx.save();ctx.globalAlpha=a;rr(r.x,r.y,r.w,r.h,4);ctx.fillStyle=C.grpfill;ctx.fill();ctx.restore();}
+  ctx.strokeStyle=isSel(o)||isHov(o)?C.brassfill:a>.5?C.grp:C.line;ctx.lineWidth=isSel(o)||isHov(o)?2.6:1.2;rr(r.x,r.y,r.w,r.h,4);ctx.stroke();
+  ctx.textAlign="center";ctx.fillStyle=a>.5?C.ink:C.ink3;var nm=s.sh||s.nm;fit(nm,r.w-12,L.P?13:13.5,600,FB,10);ctx.fillText(nm,r.x+r.w/2,r.y+(L.P?18:21));
+  if(a>0){ctx.save();ctx.globalAlpha=a;var pw=r.w-(L.P?10:14),px=r.x+(r.w-pw)/2,py=r.y+r.h-(L.P?23:26),ph=L.P?18:19;rr(px,py,pw,ph,3);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=C.grp;ctx.lineWidth=1;ctx.stroke();
+   ctx.fillStyle=C.grp;fit(s.cid,pw-8,12,600,FM,9.5);ctx.fillText(s.cid,r.x+r.w/2,py+13.5);ctx.restore();}
+  hit(r,o);});
+ /* store room */
+ var r=STORE,os={t:"store",id:"store"};ctx.save();rr(r.x,r.y,r.w,r.h,4);ctx.clip();ctx.fillStyle=C.kitchen;ctx.fillRect(r.x,r.y,r.w,r.h);ctx.strokeStyle=C.line;ctx.lineWidth=1;for(var d=-r.h;d<r.w;d+=10){ctx.beginPath();ctx.moveTo(r.x+d,r.y+r.h);ctx.lineTo(r.x+d+r.h,r.y);ctx.stroke();}ctx.restore();
+ rr(r.x,r.y,r.w,r.h,4);ctx.strokeStyle=isSel(os)||isHov(os)?C.brassfill:C.ink3;ctx.lineWidth=isSel(os)||isHov(os)?2.4:1.2;ctx.stroke();
+ ctx.fillStyle=C.kitchen;rr(r.x+6,r.y+6,r.w-12,r.h-12,3);ctx.fill();
+ ctx.textAlign="left";ctx.fillStyle=C.ink3;ctx.font=F(11,600,FM);ctx.fillText(L.P?"STORE ROOM":"STORE ROOM · SOURCE SYSTEMS STAY",r.x+12,r.y+20);
+ ctx.fillStyle=C.ink2;ctx.font=F(L.P?12:12.5,500,FB);text(L.P?"Sources stay: PMS ×21 · CRS · RMS · POS · ERP":"PMS ×21 · CRS · channels · RMS · POS · loyalty · ERP",r.x+12,r.y+37,r.w-24,15,L.P?3:2);
+ hit(r,os);
+ /* the pass: where the Forge runs */
+ r=PASS;var op={t:"pass",id:"pass"},lamp=beat===2?ease(seg(prog,.28,.4))*(1-ease(seg(prog,.88,1))):0;
+ for(var lp=0;lp<6;lp++){var lx=r.x+r.w*(lp+.5)/6;ctx.beginPath();ctx.arc(lx,r.y-7,4.5,0,7);ctx.fillStyle=lamp>0?C.brassfill:C.steel;ctx.globalAlpha=lamp>0?.35+.65*lamp*(.7+.3*Math.sin(Date.now()/180+lp)):1;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=C.ink3;ctx.lineWidth=1;ctx.stroke();}
+ rr(r.x,r.y,r.w,r.h,4);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=isSel(op)||isHov(op)?C.brassfill:C.ink;ctx.lineWidth=isSel(op)||isHov(op)?2.6:1.6;ctx.stroke();
+ if(lamp>0){ctx.save();ctx.globalAlpha=lamp*.5;rr(r.x,r.y,r.w,r.h,4);ctx.fillStyle=C.brasssoft;ctx.fill();ctx.restore();}
+ ctx.textAlign="left";ctx.fillStyle=C.brass;ctx.font=F(L.P?11.5:12.5,700,FM);ctx.fillText(L.P?"PASS · FORGE":"THE PASS · THE FORGE",r.x+12,r.y+20);
+ ctx.fillStyle=C.ink2;ctx.font=F(L.P?12.5:13,500,FB);
+ if(beat===2&&prog>.78)ctx.fillText(L.P?"Tested, approved:":"Tested and approved:",r.x+12,r.y+37);
+ else text(L.P?"The only place a model runs.":"The only place a model runs. Every capsule is checked here before it leaves.",r.x+12,r.y+37,r.w-24,15,2);
+ hit(r,op);
+ /* capsule exchange */
+ r=EX;var oe={t:"ex",id:"ex"},nl=listed();
+ rr(r.x,r.y,r.w,r.h,4);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=isSel(oe)||isHov(oe)?C.brassfill:C.brass;ctx.lineWidth=isSel(oe)||isHov(oe)?2.6:1.3;ctx.stroke();
+ ctx.fillStyle=C.brass;ctx.textAlign="left";ctx.font=F(L.P?11:12,700,FM);ctx.fillText(L.P?"EXCHANGE":"CAPSULE EXCHANGE",r.x+10,r.y+17);
+ ctx.textAlign="right";ctx.fillStyle=C.ink3;ctx.font=F(11,500,FM);ctx.fillText(nl+" listed",r.x+r.w-10,r.y+17);
+ var cols=12,rows=2,cw=(r.w-20)/cols,chh=L.P?9:10;
+ for(var q=0;q<cols*rows;q++){var qx=r.x+10+(q%cols)*cw,qy=r.y+26+Math.floor(q/cols)*(chh+5);ctx.fillStyle=q<nl?C.brassfill:C.line2;ctx.fillRect(qx+1,qy,cw-3,chh);}
+ hit(r,oe);
+}
+/* a brass capsule card in flight or at rest */
+function card(x,y,label,sc){ctx.save();ctx.translate(x,y);ctx.scale(sc||1,sc||1);ctx.font=F(L.P?11:12,600,FM);var w=label?ctx.measureText(label).width+16:16,h=label?20:11;
+ rr(-w/2,-h/2,w,h,3);ctx.fillStyle=C.brassfill;ctx.fill();ctx.strokeStyle=C.onbrass;ctx.globalAlpha*=.5;ctx.lineWidth=1;ctx.stroke();ctx.globalAlpha/=.5;
+ if(label){ctx.fillStyle=C.onbrass;ctx.textAlign="center";ctx.fillText(label,0,4.5);}ctx.restore();}
+function waiter(x,y){ctx.save();ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle=C.paper;ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fillStyle=C.brassfill;ctx.fill();ctx.restore();}
+function badge(x,y,n,col,onc){ctx.beginPath();ctx.arc(x,y,L.P?10:11,0,7);ctx.fillStyle=col;ctx.fill();ctx.fillStyle=onc;ctx.font=F(L.P?11:12,700,FM);ctx.textAlign="center";ctx.fillText(n,x,y+4);}
+function overlayForge(){
+ var start={t:"pl",i:0},pts=route(start,{t:"pass"}),f=ease(seg(prog,.04,.28));
+ if(prog<.3){ctx.save();ctx.strokeStyle=C.brass;ctx.setLineDash([4,5]);ctx.lineWidth=1.6;poly(sub(pts,f));ctx.stroke();ctx.restore();
+  var p=pointAt(pts,f);ctx.save();ctx.translate(p.x,p.y);rr(-11,-8,22,16,2);ctx.fillStyle=C.cloth;ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.stroke();ctx.strokeStyle=C.ink3;ctx.beginPath();ctx.moveTo(-7,-3);ctx.lineTo(7,-3);ctx.moveTo(-7,2);ctx.lineTo(4,2);ctx.stroke();ctx.restore();}
+ if(prog>.78){var a=ease(seg(prog,.78,.9));ctx.save();ctx.globalAlpha=a;card(L.P?PASS.x+PASS.w/2:PASS.x+PASS.w-96,L.P?PASS.y+PASS.h-14:PASS.y+33,L.P?"total-price":"total-price-quote",L.P?.92:.95);ctx.restore();}
+}
+function overlayExchange(){
+ var pp=route({t:"pass"},{t:"ex"}),f=ease(seg(prog,0,.15));
+ if(prog<.16){var p=pointAt(pp,f);card(p.x,p.y,"",1);}
+ for(var i=0;i<7;i++){var t0=.15+i*.055,t1=t0+.2,ff=seg(prog,t0,t1);if(ff<=0)continue;
+  var pts=route({t:"ex"},{t:"tb",id:LINES[i].id});
+  if(ff<1){var q=pointAt(pts,ease(ff));ctx.save();ctx.strokeStyle=C.brass;ctx.globalAlpha=.45;ctx.setLineDash([3,5]);ctx.lineWidth=1.3;poly(sub(pts,ease(ff)));ctx.stroke();ctx.restore();card(q.x,q.y,"",1);}
+  else{var t=TB[i],a=ease(seg(prog,t1,t1+.06));ctx.save();ctx.globalAlpha=a;var lab=PARAM[LINES[i].id];ctx.font=F(L.P?10.5:11.5,600,FM);
+   var w=Math.min(ctx.measureText(lab).width+16,L.slot-14),h=L.P?18:20,x=t.cx-w/2,y=t.cy+t.R-(L.P?2:4);
+   rr(x,y,w,h,3);ctx.fillStyle=C.brassfill;ctx.fill();ctx.fillStyle=C.onbrass;ctx.textAlign="center";fit(lab,w-10,L.P?10.5:11.5,600,FM,9);ctx.fillText(lab,t.cx,y+(L.P?12.8:14));
+   var cap=capById["total-price-quote"];hit({x:x,y:y,w:w,h:h},{t:"cap",id:cap.id});ctx.restore();}}
+}
+function overlayCons(ci){
+ var cs=CONS[ci],ts=stepTimes(cs),nodes=[cs.start].concat(cs.steps.map(function(s){return s.n;}));
+ /* full route, faint */
+ var legs=[];for(var k=1;k<nodes.length;k++)legs.push(route(nodes[k-1],nodes[k]));
+ ctx.save();ctx.strokeStyle=C.brass;ctx.globalAlpha=.28;ctx.setLineDash([3,5]);ctx.lineWidth=1.4;legs.forEach(function(p){if(p.length>1){poly(p);ctx.stroke();}});ctx.restore();
+ /* contracts for the joining brand */
+ if(ci===2){var s0=cs.steps[0];if(prog>=ts[0]){var ca=ease(seg(prog,ts[0],ts[1]));s0.contracts.forEach(function(k,j){var pts=route({t:"tb",id:"sab"},{t:"st",id:k});ctx.save();ctx.strokeStyle=C.grp;ctx.lineWidth=1.6;ctx.globalAlpha=.75;poly(sub(pts,ca));ctx.stroke();ctx.restore();});}}
+ /* travelled part + waiter */
+ var cur=null;
+ for(var k2=0;k2<legs.length;k2++){var a=ts[k2],b=ts[k2+1],ff=seg(prog,a+.015,b-.02);
+  if(prog>=a&&legs[k2].length>1){ctx.save();ctx.strokeStyle=C.brass;ctx.setLineDash([6,5]);ctx.lineWidth=2.4;poly(sub(legs[k2],ease(ff)));ctx.stroke();ctx.restore();}
+  if(prog>=a&&prog<b)cur=pointAt(legs[k2],ease(ff));}
+ if(!cur){var lastN=nodes[nodes.length-1];cur=prog<ts[0]?nodePt(nodes[0]):toLane(lastN)[0];}
+ /* fan step (constellation 2) */
+ cs.steps.forEach(function(s,k){if(!s.fan||prog<ts[k+1])return;var fa=ease(seg(prog,ts[k+1],ts[k+1]+.12));
+  s.fan.forEach(function(id){var pts=route({t:"st",id:"rate"},{t:"tb",id:id});ctx.save();ctx.strokeStyle=C.brass;ctx.lineWidth=2;ctx.globalAlpha=.85;poly(sub(pts,fa));ctx.stroke();ctx.restore();
+   if(fa>=1){var t=TB[lineIdx[id]],l=LINES[lineIdx[id]];ctx.save();ctx.strokeStyle=C.brassfill;ctx.lineWidth=4;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(t.cx,t.cy,t.R+(L.P?10:12)+9,0,7);ctx.stroke();ctx.restore();
+    var lab="Amsterdam · "+l.ams;ctx.font=F(L.P?11:12,700,FM);var w=ctx.measureText(lab).width+14,x=t.cx-w/2,y=L.P?t.cy+t.R-4:t.cy-t.R-28;rr(x,y,w,19,3);ctx.fillStyle=C.ink;ctx.fill();ctx.fillStyle=C.paper;ctx.textAlign="center";ctx.fillText(lab,t.cx,y+13.5);}});});
+ /* stops */
+ cs.steps.forEach(function(s,k){if(prog<ts[k+1]-.005)return;var np=s.n,pt;
+  if(np.t==="tb"){var t=TB[lineIdx[np.id]];pt={x:t.cx+offX(lineIdx[np.id])+t.R*.62,y:t.cy-t.R*.62};}
+  else if(np.t==="st"){var r=ST[np.id];pt=L.P?{x:r.x+r.w-11,y:r.y+11}:{x:r.x+r.w-13,y:r.y+r.h+3};}
+  else if(np.t==="pass"){pt={x:PASS.x+PASS.w-16,y:PASS.y+2};}
+  /* stagger repeated stops at the same node */
+  var dup=0;for(var j=0;j<k;j++)if(same(cs.steps[j].n,np))dup++;pt.x-=dup*(L.P?22:24);
+  if(s.dec){diamond(pt.x,pt.y,L.P?10:11,C.ok,C.paper);ctx.fillStyle=C.ok;ctx.font=F(L.P?10.5:11,700,FM);ctx.textAlign="center";ctx.fillText(String(k+1),pt.x,pt.y+4);}
+  else badge(pt.x,pt.y,String(k+1),C.brassfill,C.onbrass);});
+ waiter(cur.x,cur.y);
+}
+function drawPlan(){
+ drawBallroom();
+ for(var i=0;i<8;i++)drawTable(i);
+ for(var j=0;j<8;j++)drawSideStation(j);
+ drawCorridor();
+ drawKitchen();
+ if(beat===2)overlayForge();
+ if(beat===3)overlayExchange();
+ if(beat>=4&&beat<=6)overlayCons(beat-4);
+ if(beat===7){/* outcome: every table lit */for(var k=0;k<8;k++){var t=TB[k];ctx.save();ctx.strokeStyle=C.brassfill;ctx.globalAlpha=.25+.25*ease(seg(prog,0,.4));ctx.lineWidth=3;ctx.beginPath();ctx.arc(t.cx,t.cy,t.R+(L.P?10:12)+9,0,7);ctx.stroke();ctx.restore();}}
+}
+
+/* ---------- the docket (service order) ---------- */
+function dockFrame(x,y,w,h){
+ rr(x,y,w,h,4);ctx.fillStyle=C.cloth;ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.stroke();
+ /* perforation */
+ ctx.fillStyle=C.paper;for(var px=x+14;px<x+w-8;px+=14){ctx.beginPath();ctx.arc(px,y,3.2,0,7);ctx.fill();}
+ ctx.strokeStyle=C.line;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(x+10,y+12);ctx.lineTo(x+w-10,y+12);ctx.stroke();ctx.setLineDash([]);
+}
+function dockBody(x,y,w,b,p){
+ /* returns the y reached; draws in the current alpha */
+ var P=L.P,pad=P?14:20,X=x+pad,W=w-pad*2,Y=y+30,i;
+ ctx.textAlign="left";ctx.fillStyle=C.ink3;ctx.font=F(11.5,600,FM);ctx.fillText("SERVICE ORDER · "+(b+1)+" / 8",X,Y);
+ ctx.textAlign="right";ctx.fillStyle=C.brass;ctx.fillText(BEATS[b].n.toUpperCase(),X+W,Y);ctx.textAlign="left";
+ Y+=10;ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+W,Y);ctx.moveTo(X,Y+3);ctx.lineTo(X+W,Y+3);ctx.stroke();Y+=P?26:30;
+ if(!P){ctx.fillStyle=C.ink;ctx.font=F(21,600,FD);Y+=text(BEATS[b].t,X,Y,W,26)+8;}else Y-=6;
+ if(b===0){
+  ctx.fillStyle=C.ink2;ctx.font="italic "+F(P?15.5:17,500,FD);Y+=text("“What does a guest pay, all in, for one night in Amsterdam?”",X,Y,W,P?20:23)+6;
+  for(i=0;i<7;i++){var l=LINES[i],a=RM||!started?1:ease(seg(p,.04+i*.06,.18+i*.06));ctx.save();ctx.globalAlpha*=Math.max(.15,a);
+   ctx.strokeStyle=C.line2;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X,Y-12);ctx.lineTo(X+W,Y-12);ctx.stroke();
+   ctx.fillStyle=C.ink;ctx.font=F(P?13:14,600,FB);ctx.fillText(l.full,X,Y+4);
+   if(P){ctx.fillStyle=C.red;ctx.font=F(13,500,FB);ctx.textAlign="right";fit(l.tag,W*.56,13,500,FB,10);ctx.fillText(l.tag,X+W,Y+4);ctx.textAlign="left";Y+=24;}
+   else{ctx.fillStyle=C.red;ctx.font=F(14,400,FB);Y+=text(l.ans,X,Y+22,W,18)+30;}
+   ctx.restore();}
+  Y+=P?2:4;ctx.fillStyle=C.redfill;rr(X,Y-8,W,P?46:52,4);ctx.fill();ctx.fillStyle=C.red;ctx.font=F(P?13:14,600,FB);
+  ctx.fillText("1,140 open change requests",X+12,Y+(P?10:12));ctx.fillText("7 copies of the same price rule",X+12,Y+(P?29:33));Y+=P?48:56;
+  ctx.fillStyle=C.ink3;ctx.font=F(12,500,FM);ctx.fillText("Illustrative answers and counts",X,Y+6);Y+=12;
+ }else if(b===1){
+  ctx.fillStyle=C.grp;ctx.font=F(12,700,FM);ctx.fillText("GROUP SPHERES · KITCHEN STATIONS",X,Y);Y+=10;
+  GS.forEach(function(k,j){var s=SPH[k],a=ease(seg(p,.05+j*.05,.35+j*.05));ctx.save();ctx.globalAlpha*=Math.max(.2,a);
+   ctx.fillStyle=C.ink;ctx.font=F(P?13.5:14.5,600,FB);ctx.fillText(s.nm,X,Y+(P?17:20));
+   ctx.textAlign="right";ctx.fillStyle=C.grp;ctx.font=F(P?12:12.5,600,FM);ctx.fillText(s.cid,X+W,Y+(P?17:20));ctx.textAlign="left";
+   if(!P){ctx.fillStyle=C.ink3;ctx.font=F(12.5,400,FB);fit("Owner: "+s.owner,W,12.5,400,FB,10);ctx.fillText("Owner: "+s.owner,X,Y+37);Y+=44;}else Y+=22;
+   ctx.restore();});
+  Y+=P?14:16;ctx.fillStyle=C.own;ctx.font=F(12,700,FM);ctx.fillText("LINE SPHERES · SIDE STATIONS",X,Y);Y+=10;
+  var cx=X,cy=Y+(P?6:8),ch=P?20:22;ctx.font=F(P?11.5:12,600,FM);
+  ["pref","event","pip","long","act","vo","partner"].forEach(function(k,j){var s=SPH[k],tw=ctx.measureText(s.cid).width+14,a=ease(seg(p,.35+j*.04,.6+j*.04));
+   if(cx+tw>X+W){cx=X;cy+=ch+6;}ctx.save();ctx.globalAlpha*=Math.max(.2,a);rr(cx,cy,tw,ch,3);ctx.fillStyle=C.ownfill;ctx.fill();ctx.fillStyle=C.own;ctx.fillText(s.cid,cx+7,cy+(P?14:15));ctx.restore();cx+=tw+6;});
+  Y=cy+ch+(P?20:26);ctx.fillStyle=C.ink2;ctx.font=F(P?13.5:14.5,400,FB);Y+=text("Source systems stay in the store room. Contracts read them; nothing is copied across spheres.",X,Y,W,P?18:20);
+ }else if(b===2){
+  var ta=ease(seg(p,.02,.15));ctx.save();ctx.globalAlpha*=Math.max(.1,ta);
+  ctx.font=F(P?13.5:14.5,400,FB);var req="“For any stay, show the all-in price: room, every mandatory fee and the city's tax, the same on our site, app, call centre and every channel.”",rl=wrap(req,W-24),rh=rl.length*(P?18:20)+(P?34:38);
+  rr(X,Y-6,W,rh,4);ctx.fillStyle=C.paper2;ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();
+  ctx.fillStyle=C.brass;ctx.font=F(11.5,700,FM);ctx.fillText("REQUEST · REVENUE AND DISTRIBUTION",X+12,Y+12);
+  ctx.fillStyle=C.ink;ctx.font=F(P?13.5:14.5,400,FB);for(i=0;i<rl.length;i++)ctx.fillText(rl[i],X+12,Y+(P?30:32)+i*(P?18:20));ctx.restore();Y+=rh+(P?6:12);
+  var code=["def quote(stay, c):   # c = rate.v4","  room = c.room_total(stay)","  fees = c.mandatory_fees(stay)","  levy = c.city_levy(stay, room)","  return room + fees + levy"];
+  var ca=ease(seg(p,.2,.32)),lh=P?16:18,chh=code.length*lh+(P?30:34);ctx.save();ctx.globalAlpha*=Math.max(.1,ca);
+  rr(X,Y-4,W,chh,4);ctx.fillStyle=C.code;ctx.fill();ctx.fillStyle=C.codek;ctx.font=F(11,600,FM);ctx.fillText("total_price_quote.py · generated",X+12,Y+12);
+  var shown=Math.round(code.length*ease(seg(p,.2,.45)));
+  for(i=0;i<code.length;i++){if(i>=shown&&!RM)break;var ln=code[i];ctx.font=F(P?11:12,500,FM);fit(ln,W-24,P?11:12,500,FM,8.5);
+   var hsh=ln.indexOf("#");if(hsh>0){ctx.fillStyle=C.codeink;ctx.fillText(ln.slice(0,hsh),X+12,Y+30+i*lh);ctx.fillStyle=C.codec;ctx.fillText(ln.slice(hsh),X+12+ctx.measureText(ln.slice(0,hsh)).width,Y+30+i*lh);}
+   else{ctx.fillStyle=i===0?C.codek:C.codeink;ctx.fillText(ln,X+12,Y+30+i*lh);}}
+  ctx.restore();Y+=chh+(P?10:16);
+  var tp=ease(seg(p,.45,.74)),nT=Math.round(52*tp);ctx.fillStyle=C.ink;ctx.font=F(P?13.5:14.5,600,FB);ctx.fillText("Tests in the sandbox",X,Y+4);ctx.textAlign="right";ctx.font=F(P?12.5:13,600,FM);ctx.fillStyle=nT===52?C.ok:C.ink2;ctx.fillText(nT+" / 52 passed",X+W,Y+4);ctx.textAlign="left";
+  Y+=12;rr(X,Y,W,7,3.5);ctx.fillStyle=C.line2;ctx.fill();if(tp>0){rr(X,Y,W*tp,7,3.5);ctx.fillStyle=C.ok;ctx.fill();}Y+=P?24:30;
+  var chk=[["Reads rate.v4 only, through its contract",.7],["Same input, same answer: 0 model calls at run time",.76]];
+  chk.forEach(function(c){var a=ease(seg(p,c[1],c[1]+.05));ctx.save();ctx.globalAlpha*=Math.max(.15,a);tick(X+1,Y-3,11,C.ok);ctx.fillStyle=C.ink2;ctx.font=F(P?13:14,400,FB);Y+=text(c[0],X+20,Y+1,W-20,P?17:19)+(P?5:7);ctx.restore();});
+  var ap=ease(seg(p,.82,.92));ctx.save();ctx.globalAlpha*=ap;Y+=4;rr(X,Y-4,W,P?34:38,4);ctx.strokeStyle=C.ok;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=C.oksoft;ctx.fill();
+  ctx.fillStyle=C.ok;ctx.font=F(P?13:14,700,FB);fit("Approved · Group VP, Distribution · v1",W-24,P?13:14,700,FB,10);ctx.fillText("Approved · Group VP, Distribution · v1",X+12,Y+(P?17:19));ctx.restore();Y+=P?36:44;
+ }else if(b===3){
+  ctx.fillStyle=C.ink2;ctx.font=F(P?13.5:14.5,400,FB);Y+=text("total-price-quote, installed by seven lines. Each local rule is a parameter:",X,Y,W,P?18:20)+(P?6:10);
+  for(i=0;i<7;i++){var l3=LINES[i],a3=ease(seg(p,.37+i*.055,.43+i*.055));ctx.save();ctx.globalAlpha*=Math.max(.18,a3);
+   ctx.strokeStyle=C.line2;ctx.beginPath();ctx.moveTo(X,Y-(P?13:15));ctx.lineTo(X+W,Y-(P?13:15));ctx.stroke();
+   ctx.fillStyle=C.ink;ctx.font=F(P?13:14,600,FB);ctx.fillText(l3.full,X,Y+2);ctx.textAlign="right";ctx.fillStyle=C.brass;ctx.font=F(P?11.5:12.5,600,FM);fit(PARAM[l3.id],W*.5,P?11.5:12.5,600,FM,9.5);ctx.fillText(PARAM[l3.id],X+W,Y+2);ctx.textAlign="left";ctx.restore();Y+=P?23:27;}
+  Y+=P?10:14;var a4=ease(seg(p,.6,.9));ctx.save();ctx.globalAlpha*=Math.max(.15,a4);ctx.fillStyle=C.brass;ctx.font=F(12,700,FM);ctx.fillText("ALSO INSTALLED FROM THE EXCHANGE",X,Y);Y+=P?18:22;
+  ["labour-rule-check · 6 lines","folio-close-check · 6 lines","pan-scope-scan · 7 lines","owner-statement · 4 lines"].forEach(function(s){ctx.fillStyle=C.ink2;ctx.font=F(P?12:13,500,FM);fit(s,W,P?12:13,500,FM,9.5);ctx.fillText(s,X,Y);Y+=P?18:21;});ctx.restore();
+  Y+=P?2:6;ctx.fillStyle=C.ink3;ctx.font=F(P?12.5:13.5,400,FB);Y+=text("One capsule, one owner, 31 parameter sets. A fix is made once, for every table.",X,Y,W,P?17:19);
+ }else if(b>=4&&b<=6){
+  var cs=CONS[b-4],ts=stepTimes(cs);ctx.fillStyle=C.ink3;ctx.font=F(P?12.5:13.5,400,FB);Y+=text(cs.who,X,Y,W,P?16:18)+(P?8:12);
+  cs.steps.forEach(function(s,k){var on=p>=ts[k+1]-.005||RM;ctx.save();ctx.globalAlpha*=on?1:.28;
+   ctx.strokeStyle=C.line2;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X,Y-(P?12:14));ctx.lineTo(X+W,Y-(P?12:14));ctx.stroke();
+   var bx=X+10,by=Y;if(s.dec)diamond(bx,by-1,P?9:10,C.ok,C.oksoft);else{ctx.beginPath();ctx.arc(bx,by-1,P?9.5:10.5,0,7);ctx.fillStyle=C.brassfill;ctx.fill();}
+   ctx.fillStyle=s.dec?C.ok:C.onbrass;ctx.font=F(P?10.5:11.5,700,FM);ctx.textAlign="center";ctx.fillText(String(k+1),bx,by+3);ctx.textAlign="left";
+   var tx=X+28,tw=W-28,hd=s.dec?"A person decides · "+s.who:(s.c||"contracts mapped");
+   if(s.wk){ctx.fillStyle=C.brass;ctx.font=F(P?11:11.5,700,FM);ctx.fillText(s.wk,tx,by+3);tx+=ctx.measureText(s.wk).width+8;tw-=ctx.measureText(s.wk).width+8;}
+   ctx.fillStyle=s.dec?C.ok:C.ink;ctx.font=s.dec?F(P?13:14,700,FB):F(P?12.5:13.5,700,FM);fit(hd,tw,P?(s.dec?13:12.5):(s.dec?14:13.5),700,s.dec?FB:FM,9.5);ctx.fillText(hd,tx,by+3);
+   ctx.fillStyle=C.ink2;ctx.font=F(P?13:14,400,FB);var hgt=text(s.o,X+28,by+(P?20:22),W-28,P?16.5:18.5);Y+=hgt+(P?26:32);ctx.restore();});
+  Y-=P?6:8;ctx.fillStyle=C.ink3;ctx.font=F(12,500,FM);ctx.fillText(b===4?"Plain code each run · 0 model calls":b===5?"One parameter change · same day":"Illustrative weeks and counts",X,Y+4);Y+=10;
+ }else{
+  OUT.forEach(function(r,k){var a=ease(seg(p,.05+k*.1,.25+k*.1));ctx.save();ctx.globalAlpha*=Math.max(.15,RM?1:a);
+   ctx.strokeStyle=C.line2;ctx.beginPath();ctx.moveTo(X,Y-(P?14:16));ctx.lineTo(X+W,Y-(P?14:16));ctx.stroke();
+   ctx.fillStyle=C.ink2;ctx.font=F(P?13:14,500,FB);ctx.fillText(r[0],X,Y+2);
+   if(r[1]){ctx.fillStyle=C.ink3;ctx.font=F(P?12:12.5,500,FM);ctx.fillText(r[1]+" →",X,Y+(P?19:22));}
+   ctx.textAlign="right";ctx.fillStyle=C.brass;ctx.font=F(P?19:22,600,FD);fit(r[2],W*.55,P?19:22,600,FD,12);ctx.fillText(r[2],X+W,Y+(P?14:16));ctx.textAlign="left";ctx.restore();Y+=P?44:52;});
+  ctx.fillStyle=C.ink3;ctx.font=F(12,500,FM);ctx.fillText("All figures illustrative",X,Y);Y+=8;
+ }
+ return Y;
+}
+function measureDock(W){var mx=0,sa=ctx.globalAlpha;var saveL=L;L={P:true,W:W};ctx.save();ctx.globalAlpha=0;
+ for(var b=0;b<8;b++){var y=dockBody(0,0,W,b,1);if(y>mx)mx=y;}ctx.restore();L=saveL;L.P=true;return Math.ceil(mx+14);}
+function drawDock(){dockFrame(L.dx,L.dy,L.dw,L.dh);ctx.save();rr(L.dx,L.dy,L.dw,L.dh,4);ctx.clip();dockBody(L.dx,L.dy,L.dw,beat,prog);ctx.restore();}
+
+/* ---------- frame ---------- */
+function draw(){
+ hits=[];ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,L.W,L.H);
+ drawPlan();drawDock();
+}
+
+/* ---------- controls ---------- */
+var capN=document.getElementById("capN"),capT=document.getElementById("capT"),capD=document.getElementById("capD"),playB=document.getElementById("playB"),beatsEl=document.getElementById("beats"),detail=document.getElementById("detail");
+BEATS.forEach(function(b,i){var bt=document.createElement("button");bt.type="button";bt.innerHTML="<b>"+(i+1)+"</b>"+b.n;bt.addEventListener("click",function(){go(i,RM?1:0);if(!RM)setPlay(true);});beatsEl.appendChild(bt);});
+function syncCap(){capN.textContent="Beat "+(beat+1)+" of 8";capT.textContent=BEATS[beat].t;capD.textContent=BEATS[beat].d;
+ Array.prototype.forEach.call(beatsEl.children,function(b,i){if(i===beat)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");b.classList.toggle("done",i<beat);});}
+function go(b,p){beat=(b+8)%8;prog=p||0;syncCap();draw();}
+function setPlay(on){playing=on;started=true;playB.textContent=on?"Pause":"Play";if(on){last=performance.now();requestAnimationFrame(loop);}}
+function loop(now){if(!playing)return;var dt=now-last;last=now;prog+=dt/BEATS[beat].dur;
+ if(prog>=1){if(beat<7){beat++;prog=0;syncCap();}else{prog=1;setPlay(false);}}
+ draw();if(playing)requestAnimationFrame(loop);}
+playB.addEventListener("click",function(){if(playing)setPlay(false);else{if(beat===7&&prog>=1)go(0,0);else if(beat===0&&prog===0)go(0,0);setPlay(true);}});
+document.getElementById("prevB").addEventListener("click",function(){setPlay(false);started=true;go(beat-1,1);});
+document.getElementById("nextB").addEventListener("click",function(){setPlay(false);started=true;go(beat+1,1);});
+cwrap.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();setPlay(false);started=true;go(beat+1,1);}else if(e.key==="ArrowLeft"){e.preventDefault();setPlay(false);started=true;go(beat-1,1);}else if(e.key===" "){e.preventDefault();playB.click();}});
+/* explore */
+function capsList(arr){return arr.map(function(c){return '<code class="k">'+c.id+'</code>';}).join(" ");}
+function describe(o){
+ if(o.t==="tb"){var l=LINES[lineIdx[o.id]],cs=capsFor(o.id);
+  if(o.id==="sab")return '<b>Sabledown</b> · boutique lifestyle brand joining in 2027 · 64 hotels in 14 cities. Systems: '+esc(l.legacy)+'. In constellation 3 its systems get contracts and existing capsules run on its data within seven weeks (illustrative).';
+  var mix=l.mix?"Ownership: "+l.mix[0]+"% owned, "+l.mix[1]+"% managed, "+l.mix[2]+"% franchised (illustrative). ":"";
+  return '<b>'+esc(l.full)+'</b> · '+esc(l.n)+'. '+esc(l.desc)+' '+mix+'Systems: '+esc(l.legacy)+'. Own sphere: <span class="cid o">'+SPH[l.own].cid+'</span>. Installs '+cs.length+' capsules: '+capsList(cs)+'.';}
+ if(o.t==="st"||o.t==="ls"){var s=SPH[o.id],bound=CAPS.filter(function(c){return c.sp===o.id;});
+  return '<b>'+esc(s.nm)+'</b> <span class="cid'+(s.g?'':' o')+'">'+s.cid+'</span> · '+(s.g?'group sphere, shared by every line':'owned by '+esc(lineNm(s.line)))+'. Owner: '+esc(s.owner)+'. Holds '+esc(s.holds)+'. Sources stay where they are: '+esc(s.src)+'.'+(bound.length?' Capsules bound to it: '+capsList(bound)+'.':' No capsules yet.');}
+ if(o.t==="pass")return '<b>The pass · the Forge</b>. The only place a large language model runs. A team asks in plain English; the Forge reads the sphere\'s contract, writes a small program and its tests, runs them in a sandbox, checks data access, and a named owner approves. When a rule or a contract changes, it regenerates and retests.';
+ if(o.t==="ex")return '<b>Capsule Exchange</b> · 24 capsules listed. Teams and hotels install capsules here instead of raising tickets: '+capsList(CAPS)+'.';
+ if(o.t==="store")return '<b>Store room · source systems</b>. Property systems at each hotel (21 products across the estate, because franchisees choose), the central reservation system, the channel manager, the revenue system, F&amp;B point of sale, the loyalty platform, sales and catering, owner reporting and the ERP. They stay where they are; contracts read them.';
+ if(o.t==="pl")return '<b>'+esc(o.id)+'</b> · a shared function in the service corridor. It serves every table, and owns or uses the group spheres in the kitchen.';
+ if(o.t==="cap"){var c=capById[o.id];return '<code class="k">'+c.id+'</code> · '+c.k+' on <span class="cid">'+SPH[c.sp].cid+'</span> · owner '+esc(c.ow)+' · '+c.tests+' tests. '+esc(c.d)+' Installed by '+c.use.length+' lines, each with its own parameters.';}
+ return "";}
+function pick(e){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(var i=hits.length-1;i>=0;i--){var h=hits[i];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h)return h.o;}return null;}
+cv.addEventListener("click",function(e){var o=pick(e);sel=o;detail.innerHTML='<div class="dk">'+(o?"Selected":"Explore")+'</div><div class="dv">'+(o?describe(o):"Click a table, a kitchen station, a side station, the pass or the Capsule Exchange.")+'</div>';draw();});
+cv.addEventListener("mousemove",function(e){var o=pick(e);var ch=(o&&(!hov||hov.t!==o.t||hov.id!==o.id))||(!o&&hov);hov=o;cv.style.cursor=o?"pointer":"default";if(ch&&!playing)draw();});
+cv.addEventListener("mouseleave",function(){if(hov){hov=null;if(!playing)draw();}});
+/* theme */
+document.getElementById("themeBtn").addEventListener("click",function(){var cur=root.getAttribute("data-theme");var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;root.setAttribute("data-theme",dark?"light":"dark");});
+function retheme(){readTok();draw();}
+new MutationObserver(retheme).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",retheme);else if(mq.addListener)mq.addListener(retheme);
+/* size */
+var lastW=0;function resize(){var w=Math.floor(cwrap.clientWidth);if(w===lastW)return;lastW=w;layout();draw();}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(cwrap);else window.addEventListener("resize",resize);
+readTok();layout();go(0,RM?1:0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){readTok();lastW=0;resize();});
+if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load("600 16px 'Bodoni Moda'"),document.fonts.load("italic 500 16px 'Bodoni Moda'"),document.fonts.load("500 14px Jost"),document.fonts.load("600 14px Jost"),document.fonts.load("600 12px 'Sometype Mono'")]).then(function(){lastW=0;resize();}).catch(function(){});}
+if(!RM&&window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;setTimeout(function(){if(!playing&&beat===0&&prog===0)setPlay(true);},700);}});},{threshold:.3});io.observe(cwrap);}
+})();
+</script>
+
+</body>
+</html>

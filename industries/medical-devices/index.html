@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compile-Once Medical Devices</title>
+<meta name="description" content="A whole medtech group on the Compile-Once Enterprise: implants, diagnostics, surgical robotics, connected diabetes and field service, drawn as a multi-channel patient monitor, with qualified people deciding on patient safety. An architecture concept by Muthukumar Subramanian.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/industries/medical-devices/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Compile-Once Medical Devices">
+<meta property="og:description" content="A whole medtech group on the Compile-Once Enterprise: implants, diagnostics, surgical robotics, connected diabetes and field service, drawn as a multi-channel patient monitor, with qualified people deciding on patient safety. An architecture concept by Muthukumar Subramanian.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/medical-devices/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/industries/medical-devices/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;max-width:1480px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,rgba(128,128,128,.28));font:500 .9rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sitebar a{color:inherit;opacity:.72;text-decoration:none}.sitebar a:hover{opacity:1}.sitebar .home{font-weight:700;opacity:1}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Sofia+Sans+Condensed:wght@500;600;700;800&family=Fragment+Mono&display=swap">
+<style>
+/* Visual world: a multi-channel patient monitor for the whole group.
+   Light theme = the strip printed on clinical chart paper (pink grid, dark inks).
+   Dark theme  = the bedside screen (black glass, bright traces).
+   Each business line keeps one trace colour everywhere on the page.
+   Periwinkle "cap" = everything Compile-Once adds (capsules as alarm limits, constellation markers).
+   Violet "human" = the points where a qualified person decides. */
+:root{
+  --bg:#eef1f2; --paper:#fbfcfc; --panel:#ffffff; --panel2:#f4f7f8;
+  --ink:#0c1a21; --ink2:#2c3f49; --muted:#56676f; --faint:#86959c;
+  --rule:#d2dade; --rule2:#e3e9eb;
+  --grid:rgba(206,82,98,.09); --grid2:rgba(206,82,98,.2);
+  --screen:#fdfdfb; --screen-hdr:#f1f4f5; --screen-edge:#c6d0d4;
+  --c-cv:#0a8146; --c-or:#b02b7a; --c-dx:#0a6f9c; --c-rb:#c2352a; --c-db:#946400; --c-fs:#5546c0; --c-on:#c0501a;
+  --cap:#2343e0; --cap-soft:rgba(35,67,224,.10); --cap-line:rgba(35,67,224,.55); --cap-ink:#ffffff;
+  --alarm:#c31f30; --alarm-soft:rgba(195,31,48,.10); --warn:#9a6400; --warn-soft:rgba(214,150,0,.15);
+  --ok:#0a7a42; --ok-soft:rgba(10,122,66,.10);
+  --human:#6c35a8; --human-soft:rgba(108,53,168,.10);
+  --hl:rgba(195,31,48,.13);
+  --shadow:0 1px 2px rgba(12,26,33,.05),0 6px 22px rgba(12,26,33,.06);
+  --cta-bg:#0c1a21; --cta-ink:#f3f7f8; --cta-mut:#c3d0d5; --cta-dim:#8fa2aa; --cta-rule:#22343d;
+  --f-disp:"Sofia Sans Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
+  --f-body:"Sofia Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"Fragment Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#05090b; --paper:#080e11; --panel:#0c1418; --panel2:#0f191e;
+    --ink:#e8f0f2; --ink2:#bccbd0; --muted:#8a9ca3; --faint:#5f7179;
+    --rule:#1b2a31; --rule2:#132026;
+    --grid:rgba(110,170,185,.045); --grid2:rgba(110,170,185,.09);
+    --screen:#020507; --screen-hdr:#0a1216; --screen-edge:#1c2b32;
+    --c-cv:#41e083; --c-or:#ff72c6; --c-dx:#48d4ff; --c-rb:#ff6455; --c-db:#ffd84d; --c-fs:#b4a8ff; --c-on:#ff9c55;
+    --cap:#9fb3ff; --cap-soft:rgba(159,179,255,.13); --cap-line:rgba(159,179,255,.6); --cap-ink:#071230;
+    --alarm:#ff4f61; --alarm-soft:rgba(255,79,97,.15); --warn:#ffc544; --warn-soft:rgba(255,197,68,.13);
+    --ok:#41e083; --ok-soft:rgba(65,224,131,.11);
+    --human:#d2a9ff; --human-soft:rgba(210,169,255,.13);
+    --hl:rgba(255,79,97,.2);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+    --cta-bg:#0d1a20; --cta-ink:#f1f6f7; --cta-mut:#bfccd1; --cta-dim:#8ea0a7; --cta-rule:#22363f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#05090b; --paper:#080e11; --panel:#0c1418; --panel2:#0f191e;
+  --ink:#e8f0f2; --ink2:#bccbd0; --muted:#8a9ca3; --faint:#5f7179;
+  --rule:#1b2a31; --rule2:#132026;
+  --grid:rgba(110,170,185,.045); --grid2:rgba(110,170,185,.09);
+  --screen:#020507; --screen-hdr:#0a1216; --screen-edge:#1c2b32;
+  --c-cv:#41e083; --c-or:#ff72c6; --c-dx:#48d4ff; --c-rb:#ff6455; --c-db:#ffd84d; --c-fs:#b4a8ff; --c-on:#ff9c55;
+  --cap:#9fb3ff; --cap-soft:rgba(159,179,255,.13); --cap-line:rgba(159,179,255,.6); --cap-ink:#071230;
+  --alarm:#ff4f61; --alarm-soft:rgba(255,79,97,.15); --warn:#ffc544; --warn-soft:rgba(255,197,68,.13);
+  --ok:#41e083; --ok-soft:rgba(65,224,131,.11);
+  --human:#d2a9ff; --human-soft:rgba(210,169,255,.13);
+  --hl:rgba(255,79,97,.2);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+  --cta-bg:#0d1a20; --cta-ink:#f1f6f7; --cta-mut:#bfccd1; --cta-dim:#8ea0a7; --cta-rule:#22363f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body);font-feature-settings:"tnum" 0}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--cap);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--f-mono);font-size:.86em;letter-spacing:0}
+sup a{color:var(--cap);text-decoration:none;font-family:var(--f-mono);font-size:.72em;padding-left:1px}
+sup a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--f-disp);margin:0;color:var(--ink)}
+p{margin:0 0 1em}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--rule)}
+.top .brand{font:700 1.02rem var(--f-body);letter-spacing:.01em}
+.top .brand span{color:var(--muted);font-weight:500}
+.top .note{margin-left:auto;color:var(--muted);font-size:.84rem;min-width:0}
+.btn-theme{font:600 .84rem var(--f-mono);background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:7px 12px;cursor:pointer}
+.btn-theme:hover{border-color:var(--ink2)}
+
+/* hero */
+.hero{padding:56px 0 18px}
+.eyebrow{font:500 .8rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.eyebrow b{color:var(--c-cv);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c-cv);display:inline-block}
+.hero h1{font-weight:800;font-size:clamp(2.4rem,5.6vw,5rem);line-height:.98;letter-spacing:-.012em;margin:18px 0 0;max-width:1180px}
+.hero h1 .alarm{color:var(--alarm);display:block;margin-top:.12em}
+.hero-trace{display:block;width:100%;height:78px;margin:22px 0 6px}
+.hero-trace .base{stroke:var(--rule);stroke-width:1}
+.hero-trace .w{fill:none;stroke:var(--c-cv);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--screen-edge);border-radius:10px;overflow:hidden;background:var(--screen)}
+.vital{padding:16px 18px 18px;border-left:1px solid var(--screen-edge);min-width:0;position:relative}
+.vital:first-child{border-left:0}
+.vital .vl{display:flex;justify-content:space-between;gap:8px;font:500 .76rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.vital .vl i{font-style:normal;color:var(--faint)}
+.vital .vv{font:800 clamp(2rem,3.3vw,2.9rem)/1 var(--f-disp);margin:10px 0 8px;letter-spacing:-.01em;white-space:nowrap}
+.vital p{margin:0;color:var(--ink2);font-size:.92rem;line-height:1.45}
+.v1 .vl b,.v1 .vv{color:var(--c-cv)} .v2 .vl b,.v2 .vv{color:var(--c-dx)} .v3 .vl b,.v3 .vv{color:var(--alarm)} .v4 .vl b,.v4 .vv{color:var(--c-db)}
+.vital .vl b{font-weight:500}
+.hero-low{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;margin-top:34px;align-items:start}
+.hero-low .lede{font-size:1.1rem;color:var(--ink2);line-height:1.62;margin:0}
+.concept{border:1px solid var(--rule);border-left:4px solid var(--cap);background:var(--panel);border-radius:8px;padding:20px 22px;box-shadow:var(--shadow)}
+.concept p{margin:0 0 .8em;font-size:1rem;line-height:1.55}
+.concept .line{font:700 1.35rem var(--f-disp);color:var(--cap);margin:.2em 0 .5em;letter-spacing:.01em}
+.credit{font-size:.92rem;color:var(--muted);margin:0}
+.credit b{color:var(--ink)}
+.fict{font-size:.84rem;color:var(--muted);margin:.5em 0 0;padding-left:10px;border-left:2px solid var(--rule)}
+
+/* sections */
+section.s{padding:78px 0 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:28px}
+.kick{font:500 .8rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.kick b{color:var(--cap);font-weight:500}
+.sh h2{font-weight:800;font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.02;letter-spacing:-.005em}
+.sh p{color:var(--ink2);margin:0;font-size:1.02rem}
+
+/* group map: central station */
+.station{border:1px solid var(--screen-edge);border-radius:12px;background:var(--screen);overflow:hidden}
+.st-head{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;padding:16px 20px;background:var(--screen-hdr);border-bottom:1px solid var(--screen-edge)}
+.st-head h3{font-size:1.5rem;font-weight:800}
+.st-head span{font:500 .82rem var(--f-mono);color:var(--muted)}
+.beds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--screen-edge)}
+.bed{background:var(--screen);padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column}
+.bed .ch{display:flex;align-items:center;justify-content:space-between;font:500 .74rem var(--f-mono);letter-spacing:.1em;color:var(--muted)}
+.bed .ch b{font-weight:500;color:var(--lc)}
+.bed h4{font:800 1.3rem var(--f-disp);margin:6px 0 2px;color:var(--lc)}
+.bed svg{display:block;width:100%;height:38px;margin:4px 0 6px}
+.bed svg path{fill:none;stroke:var(--lc);stroke-width:1.7;stroke-linejoin:round}
+.bed p{font-size:.93rem;line-height:1.45;color:var(--ink2);margin:0 0 10px}
+.bed .sys{margin-top:auto;font:400 .78rem/1.55 var(--f-mono);color:var(--muted)}
+.bed .cc{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.bed .cc span{font:500 .72rem var(--f-mono);border:1px solid var(--rule);border-radius:3px;padding:1px 5px;color:var(--ink2)}
+.bed.acq{background:repeating-linear-gradient(135deg,transparent 0 9px,var(--warn-soft) 9px 10px),var(--screen)}
+.bed.acq .tag{font:500 .72rem var(--f-mono);letter-spacing:.1em;color:var(--c-on);border:1px dashed var(--c-on);padding:1px 6px;border-radius:3px}
+.bed.fill{background:var(--screen-hdr);justify-content:center}
+.bed.fill b{font:800 2.2rem/1 var(--f-disp);color:var(--ink)}
+.bed.fill span{color:var(--muted);font-size:.9rem;display:block;margin-top:6px}
+.bus{padding:16px 20px 18px;border-top:1px solid var(--screen-edge);background:var(--screen-hdr)}
+.bus .bl{font:500 .76rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.bus ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bus li{border:1px solid var(--rule);background:var(--screen);border-radius:6px;padding:8px 10px;min-width:0}
+.bus li b{display:block;font:700 .98rem var(--f-disp)}
+.bus li span{font:400 .76rem/1.45 var(--f-mono);color:var(--muted)}
+.st-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:16px 20px 18px;border-top:1px solid var(--screen-edge)}
+.st-foot p{margin:0;font-size:.94rem;color:var(--ink2);line-height:1.5}
+.st-foot p b{color:var(--ink)}
+.plants{grid-column:1/-1;font:400 .8rem var(--f-mono);color:var(--muted);border-top:1px dashed var(--rule);padding-top:10px}
+
+/* signature stage */
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.howto div{background:var(--panel);padding:10px 14px;font-size:.92rem;line-height:1.4;color:var(--ink2);min-width:0}
+.howto b{display:block;font:700 .98rem var(--f-disp);color:var(--ink)}
+.howto .k1 b{color:var(--c-cv)} .howto .k2 b{color:var(--ink)} .howto .k3 b{color:var(--cap)} .howto .k4 b{color:var(--human)}
+.stage{border:1px solid var(--screen-edge);border-radius:12px;background:var(--screen);overflow:hidden;box-shadow:var(--shadow)}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--screen-edge);background:var(--screen-hdr)}
+.ctrl button{font:600 .86rem var(--f-body);color:var(--ink);background:var(--screen);border:1px solid var(--rule);border-radius:6px;padding:7px 11px;cursor:pointer;min-height:36px}
+.ctrl button:hover{border-color:var(--ink2)}
+#play{min-width:84px;background:var(--ink);color:var(--screen);border-color:var(--ink)}
+#beats{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+#beats button{font:600 .82rem var(--f-body);padding:6px 9px}
+#beats button .n{font-family:var(--f-mono);color:var(--muted);margin-right:5px;font-weight:400}
+#beats button[aria-current="step"]{background:var(--cap);border-color:var(--cap);color:var(--cap-ink)}
+#beats button[aria-current="step"] .n{color:var(--cap-ink)}
+.stage-body{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+.cv-wrap{position:relative;min-width:0}
+#mon{display:block;width:100%;height:640px;cursor:default;touch-action:pan-y}
+.rail{border-left:1px solid var(--screen-edge);background:var(--panel);padding:18px 18px 20px;min-width:0}
+.rail .rk{font:500 .76rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cap);margin:0 0 8px}
+.rail h3{font-size:1.5rem;font-weight:800;line-height:1.08;margin:0 0 10px}
+.rail p{font-size:.95rem;line-height:1.5;color:var(--ink2);margin:0 0 .8em}
+.rail q{font-style:italic;color:var(--ink)}
+.rail ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.rail li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:5px 8px;border-radius:6px;border:1px solid var(--rule2);font-size:.9rem;line-height:1.38;color:var(--muted);transition:background .25s,border-color .25s,color .25s}
+.rail li .i{font:600 .8rem/22px var(--f-mono);text-align:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--rule);color:var(--muted)}
+.rail li b{display:block;font:600 .84rem var(--f-mono);color:var(--ink2)}
+.rail li.on{border-color:var(--cap-line);background:var(--cap-soft);color:var(--ink)}
+.rail li.on .i{background:var(--cap);border-color:var(--cap);color:var(--cap-ink)}
+.rail li.done{color:var(--ink2)}
+.rail li.done .i{border-color:var(--cap-line);color:var(--cap)}
+.rail li.person.on{border-color:var(--human);background:var(--human-soft)}
+.rail li.person.on .i{background:var(--human);border-color:var(--human);color:var(--panel)}
+.rail li.person b{color:var(--human)}
+.rail .outs{display:grid;gap:8px;margin-top:6px}
+.rail .outs div{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--rule2);padding-top:8px}
+.rail .outs b{font:800 1.5rem/1.05 var(--f-disp);color:var(--cap)}
+.rail .outs span{font-size:.88rem;color:var(--ink2);line-height:1.35}
+.rail .il{font:500 .74rem var(--f-mono);color:var(--muted);margin-top:10px}
+.explore{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;border-top:1px solid var(--screen-edge)}
+.ex-pick{padding:14px 16px;border-right:1px solid var(--screen-edge);min-width:0}
+.ex-pick .el{font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{font:600 .84rem var(--f-body);background:var(--screen);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button i{width:9px;height:9px;border-radius:50%;background:var(--lc,var(--cap));display:inline-block}
+.chips button.sp{font-family:var(--f-mono);font-weight:400;font-size:.8rem}
+.chips button[aria-pressed="true"]{border-color:var(--cap);background:var(--cap-soft)}
+.ex-card{padding:14px 18px 16px;background:var(--panel);min-width:0}
+.ex-card .et{font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.ex-card h4{font:800 1.3rem var(--f-disp);margin:0 0 6px}
+.ex-card p{font-size:.93rem;line-height:1.48;color:var(--ink2);margin:0 0 .6em}
+.ex-card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:.88rem}
+.ex-card dt{font:500 .78rem var(--f-mono);color:var(--muted);padding-top:2px}
+.ex-card dd{margin:0;color:var(--ink)}
+.illus{font:500 .78rem var(--f-mono);color:var(--muted);margin:10px 0 0}
+
+/* alarm log */
+.log{border:1px solid var(--rule);border-radius:10px;background:var(--panel);overflow:hidden}
+.log-h{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.82fr);gap:24px;padding:10px 20px;background:var(--panel2);border-bottom:1px solid var(--rule);font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.82fr);gap:24px;padding:18px 20px;border-bottom:1px solid var(--rule2);position:relative}
+.ev:last-child{border-bottom:0}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc)}
+.ev.hi{--pc:var(--alarm)} .ev.md{--pc:var(--warn)}
+.ev .when{min-width:0}
+.ev .when b{display:block;font:800 1.32rem/1.05 var(--f-disp);color:var(--ink)}
+.ev .when span{display:inline-block;margin-top:6px;font:500 .7rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pc);border:1px solid var(--pc);border-radius:3px;padding:1px 5px}
+.ev .when em{display:block;font:400 .78rem var(--f-mono);color:var(--muted);font-style:normal;margin-top:6px}
+.ev h3{font:800 1.28rem/1.15 var(--f-disp);margin:0 0 6px}
+.ev p{margin:0;color:var(--ink2);font-size:.97rem;line-height:1.52}
+.ev .fix{border-left:2px solid var(--cap-line);padding-left:14px;font-size:.95rem;line-height:1.5;color:var(--ink2);min-width:0}
+.ev .fix b{display:block;font:600 .76rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cap);margin-bottom:4px}
+.ev .fix code{font:400 .86em var(--f-mono);color:var(--ink);background:var(--cap-soft);padding:0 4px;border-radius:3px}
+
+/* spheres */
+.tier{border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:16px 18px;margin-bottom:14px}
+.tier .tl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 .76rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.ports{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.ports.l7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.port{border:1px solid var(--rule);border-top:3px solid var(--pcol,var(--cap));border-radius:6px;padding:9px 10px 10px;background:var(--paper);min-width:0}
+.port b{display:block;font:800 1.08rem var(--f-disp)}
+.port code{display:block;font:400 .8rem var(--f-mono);color:var(--cap);margin:2px 0 6px;overflow-wrap:anywhere}
+.port span{display:block;font-size:.82rem;line-height:1.38;color:var(--ink2)}
+.port em{display:block;font:400 .74rem var(--f-mono);font-style:normal;color:var(--muted);margin-top:6px}
+
+/* reuse matrix */
+.mx-wrap{border:1px solid var(--rule);border-radius:10px;background:var(--panel);overflow:hidden;margin-top:14px}
+.mx{width:100%;border-collapse:collapse;font-size:.92rem}
+.mx th,.mx td{padding:7px 10px;border-bottom:1px solid var(--rule2);text-align:left;vertical-align:middle}
+.mx thead th{font:500 .74rem var(--f-mono);letter-spacing:.06em;color:var(--muted);background:var(--panel2);position:sticky;top:0}
+.mx thead th.c{text-align:center;width:44px;color:var(--lc)}
+.mx tr.grp td{background:var(--panel2);font:600 .78rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding-top:10px}
+.mx td.id{font:400 .86rem var(--f-mono);color:var(--ink);white-space:nowrap}
+.mx td.id .nw{white-space:nowrap}
+.mx td.k{color:var(--muted);font-size:.86rem;white-space:nowrap}
+.mx td.sp{font:400 .8rem var(--f-mono);color:var(--cap);white-space:nowrap}
+.mx td.c{text-align:center;width:44px}
+.mx td.c i{display:inline-block;width:13px;height:13px;border-radius:3px;background:var(--lc)}
+.mx td.c s{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid var(--rule)}
+.mx td.n{font:700 .98rem var(--f-disp);text-align:right;color:var(--ink2);width:52px}
+.mx-note{padding:10px 14px;font-size:.86rem;color:var(--muted);border-top:1px solid var(--rule2)}
+.mx-scroll{overflow-x:auto}
+
+/* constellations */
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.con{border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:16px 16px 14px;min-width:0}
+.con .cl{font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cap);margin:0 0 6px}
+.con h3{font:800 1.3rem/1.1 var(--f-disp);margin:0 0 6px}
+.con > p{font-size:.92rem;color:var(--ink2);margin:0 0 10px;line-height:1.45}
+.con ol{list-style:none;margin:0;padding:0;position:relative}
+.con ol::before{content:"";position:absolute;left:11px;top:10px;bottom:16px;width:2px;background:var(--cap-line);opacity:.5}
+.con li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:5px 0;position:relative;font-size:.9rem;line-height:1.4;color:var(--ink2)}
+.con li .i{width:24px;height:24px;border-radius:50%;background:var(--cap);color:var(--cap-ink);font:600 .78rem/24px var(--f-mono);text-align:center;position:relative}
+.con li code{display:block;font:400 .84rem var(--f-mono);color:var(--ink)}
+.con li.person .i{background:var(--human);color:var(--panel)}
+.con li.person code{color:var(--human)}
+
+/* people + edges */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.role{padding:16px 20px 18px 0;border-bottom:1px solid var(--rule);min-width:0}
+.role:nth-child(3n+2),.role:nth-child(3n){padding-left:20px;border-left:1px solid var(--rule)}
+.role h3{font:800 1.24rem/1.15 var(--f-disp);margin:0 0 6px}
+.role p{font-size:.95rem;line-height:1.5;color:var(--ink2);margin:0}
+.role .rt{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.role.hum h3{color:var(--human)}
+.edges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.edge{border:1px solid var(--rule);border-top:3px solid var(--human);border-radius:8px;background:var(--panel);padding:14px 14px 16px;min-width:0}
+.edge .en{font:800 1.9rem/1 var(--f-disp);color:var(--human);opacity:.75}
+.edge h3{font:800 1.12rem/1.15 var(--f-disp);margin:8px 0 6px}
+.edge p{font-size:.9rem;line-height:1.48;color:var(--ink2);margin:0}
+
+/* CTA */
+.cta{background:var(--cta-bg);color:var(--cta-ink);border-radius:14px;padding:40px clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;margin-top:78px}
+.cta h2{color:var(--cta-ink);font-weight:800;font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.02}
+.cta .cl{font:500 .78rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cta-dim);margin:0 0 12px}
+.cta p{color:var(--cta-mut);font-size:1.02rem;margin:16px 0 22px}
+.btn-li{display:inline-flex;align-items:center;gap:10px;background:var(--cta-ink);color:var(--cta-bg);font:700 1rem var(--f-body);text-decoration:none;padding:13px 20px;border-radius:8px}
+.btn-li:hover{filter:brightness(.94)}
+.btn-li:focus-visible{outline-color:var(--cta-ink)}
+.cta .small{font-size:.84rem;color:var(--cta-dim);margin:14px 0 0}
+.weeks{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.weeks li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--cta-rule)}
+.weeks li:first-child{border-top:0;padding-top:0}
+.weeks b{font:800 1.15rem var(--f-disp);color:var(--cta-ink)}
+.weeks span{color:var(--cta-mut);font-size:.96rem;line-height:1.48}
+.weeks code{font:400 .86em var(--f-mono);color:var(--cta-ink)}
+
+/* sources + footer */
+.src{columns:2;column-gap:40px;margin:0;padding:0 0 0 1.6em;font-size:.86rem;color:var(--ink2)}
+.src li{break-inside:avoid;margin:0 0 9px;line-height:1.42}
+.src a{color:var(--ink2);overflow-wrap:anywhere;text-decoration-color:var(--rule)}
+.src a:hover{color:var(--cap)}
+.src li::marker{font-family:var(--f-mono);color:var(--muted)}
+footer{margin-top:60px;border-top:1px solid var(--rule);padding-top:18px;font-size:.86rem;color:var(--muted);display:grid;gap:4px}
+footer b{color:var(--ink)}
+
+@media (max-width:1100px){
+  .stage-body{grid-template-columns:minmax(0,1fr)}
+  .rail{border-left:0;border-top:1px solid var(--screen-edge)}
+  .edges{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .beds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bus ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ports{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ports.l7{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .vitals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vital:nth-child(3){border-left:0}
+  .vital:nth-child(n+3){border-top:1px solid var(--screen-edge)}
+  .hero-low,.sh,.st-foot,.cta,.explore{grid-template-columns:minmax(0,1fr)}
+  .sh{gap:14px}
+  .ex-pick{border-right:0;border-bottom:1px solid var(--screen-edge)}
+  .howto{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .log-h{display:none}
+  .ev{grid-template-columns:minmax(0,1fr);gap:10px}
+  .cons{grid-template-columns:minmax(0,1fr)}
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .role,.role:nth-child(3n+2),.role:nth-child(3n){padding:14px 0;border-left:0}
+  .edges{grid-template-columns:minmax(0,1fr)}
+  .src{columns:1}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .top .note{margin-left:0;flex-basis:100%;order:3}
+  .hero{padding-top:34px}
+  .hero-trace{height:56px}
+  .vital{padding:12px 12px 14px}
+  .vital .vv{font-size:1.8rem}
+  .vital p{font-size:.86rem}
+  .beds{grid-template-columns:minmax(0,1fr)}
+  .bus ul{grid-template-columns:minmax(0,1fr)}
+  .ports,.ports.l7{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .howto{grid-template-columns:minmax(0,1fr)}
+  .ctrl{padding:8px}
+  #beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  #beats button{padding:6px 4px;font-size:.76rem}
+  #beats button .n{display:block;margin:0}
+  #play{flex:1}
+  .mx td.k,.mx th.k{display:none}
+  .mx th,.mx td{padding:6px 5px}
+  .mx td.id{white-space:normal;font-size:.8rem;line-height:1.3}
+  .mx th.c,.mx td.c{width:24px;padding:6px 2px}
+  .mx td.c i,.mx td.c s{width:11px;height:11px}
+  .mx td.sp{display:none}
+  .mx th.sp{display:none}
+  .mx td.n,.mx th.n{display:none}
+  .weeks li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="sitebar" aria-label="Site"><a class="home" href="../../">&#8592; Compile-Once Enterprise</a><span><a href="../../architecture/">Architecture</a> · <a href="../../spec/">Spec</a> · <a href="../">Industries</a> · <a href="https://muthu4all.github.io/">Atlas</a></span></nav>
+
+
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">The Compile-Once Enterprise <span>· Medical devices</span></div>
+  <div class="note">Wexbury Medical Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+  <button class="btn-theme" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Light / dark</button>
+</header>
+
+<section class="hero" aria-labelledby="h1">
+  <div class="eyebrow"><span class="dot" aria-hidden="true"></span><b>Medical devices</b> · group-wide · planning for 2027</div>
+  <h1 id="h1">QMSR went live in February. EUDAMED in May. The first EU MDR deadline is 31&nbsp;December&nbsp;2027. <span class="alarm">Six business lines still answer each rule six ways.</span></h1>
+  <svg class="hero-trace" id="heroTrace" viewBox="0 0 1200 78" preserveAspectRatio="none" aria-hidden="true"><line class="base" x1="0" y1="52" x2="1200" y2="52"/><path class="w" d=""/></svg>
+  <div class="vitals" role="list">
+    <div class="vital v1" role="listitem"><div class="vl"><b>FDA QMSR</b><i>US</i></div><div class="vv">2 Feb 2026</div><p>The Quality Management System Regulation took effect, built on ISO 13485:2016. FDA stopped using its QSIT inspection technique the same day.<sup><a href="#src1">1</a></sup><sup><a href="#src2">2</a></sup></p></div>
+    <div class="vital v2" role="listitem"><div class="vl"><b>EUDAMED</b><i>EU</i></div><div class="vv">28 May 2026</div><p>Four modules became mandatory: actors, UDI and device registration, notified bodies and certificates, market surveillance.<sup><a href="#src3">3</a></sup><sup><a href="#src4">4</a></sup></p></div>
+    <div class="vital v3" role="listitem"><div class="vl"><b>EU MDR</b><i>EU</i></div><div class="vv">31 Dec 2027</div><p>Transition ends for class III and implantable class IIb devices; most others follow on 31 Dec 2028.<sup><a href="#src5">5</a></sup></p></div>
+    <div class="vital v4" role="listitem"><div class="vl"><b>AI-enabled devices</b><i>US</i></div><div class="vv">1,600+</div><p>authorised for the US market as of September 2026, on FDA's published list.<sup><a href="#src8">8</a></sup></p></div>
+  </div>
+  <div class="hero-low">
+    <p class="lede">For a medtech group, 2026 was the year the rulebooks moved at once. FDA now inspects against ISO 13485. EUDAMED is mandatory for its first four modules. The EU MDR's first transition deadline is about a year away, and AI-enabled devices have their own change rules on both sides of the Atlantic. Each rule lands on implants, diagnostics, robots, sensors and service at the same time. Each business line answers it in its own systems, with its own code and its own change backlog.</p>
+    <div>
+      <div class="concept">
+        <p><b>The Compile-Once Enterprise</b> uses a language model to build each of those answers once, as a small tested program with a named owner. Every business line and country installs it from one catalogue, with local rules as parameters. At run time it is plain code with zero model calls. Where a judgement touches patient safety, the program assembles the evidence and a qualified person decides.</p>
+        <div class="line">The LLM builds. Code runs.</div>
+        <p class="credit">An architecture concept by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+      </div>
+      <p class="fict">Wexbury Medical Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="group" aria-labelledby="h-group">
+  <div class="sh">
+    <div><p class="kick"><b>01</b> · Meet the group</p><h2 id="h-group">Wexbury Medical Group: six business lines, plants in eight countries, one start-up still on its own systems</h2></div>
+    <p>Think of it the way a central station sees a ward: every bed on one screen. Implants, diagnostics, robots, connected sensors and a service force, each with its own plants, regulators and systems. The shared functions run underneath all of them and feel every inconsistency first.</p>
+  </div>
+  <div class="station">
+    <div class="st-head"><h3>Wexbury Medical Group</h3><span>about 52,000 people · plants and sterilisation sites in 8 countries · sells in about 120 · revenue about $21B (illustrative)</span></div>
+    <div class="beds">
+      <div class="bed" style="--lc:var(--c-cv)"><div class="ch"><b>CH 1 · CV</b><span>implants</span></div><h4>Cardiovascular</h4><svg data-wave="ecg" viewBox="0 0 240 38" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><p>Heart valves, coronary stents and implantable rhythm devices, with a remote-monitoring service for patients at home.</p><div class="cc"><span>IE</span><span>CR</span><span>US</span></div><div class="sys">PLM · MES ×3 · complaint tool · remote-monitoring cloud</div></div>
+      <div class="bed" style="--lc:var(--c-or)"><div class="ch"><b>CH 2 · OR</b><span>implants · kits</span></div><h4>Orthopaedics</h4><svg data-wave="cap" viewBox="0 0 240 38" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><p>Knee and hip implants, spine and trauma systems, and thousands of loaner instrument sets that travel between hospitals.</p><div class="cc"><span>CH</span><span>US</span></div><div class="sys">MES ×2 · set-tracking system · consignment ledger</div></div>
+      <div class="bed" style="--lc:var(--c-dx)"><div class="ch"><b>CH 3 · DX</b><span>IVD</span></div><h4>Diagnostics</h4><svg data-wave="pleth" viewBox="0 0 240 38" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><p>Laboratory analysers and the reagents that run on them, sold under the EU IVDR as well as US rules.</p><div class="cc"><span>DE</span><span>SG</span></div><div class="sys">LIMS · MES ×2 · instrument connectivity hub</div></div>
+      <div class="bed" style="--lc:var(--c-rb)"><div class="ch"><b>CH 4 · RB</b><span>systems · single use</span></div><h4>Surgical Robotics</h4><svg data-wave="art" viewBox="0 0 240 38" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><p>Robotic systems for soft-tissue surgery, single-use instruments for every procedure, and a log from every console.</p><div class="cc"><span>US</span><span>MX</span></div><div class="sys">console log store · MES · service contracts in CRM</div></div>
+      <div class="bed" style="--lc:var(--c-db)"><div class="ch"><b>CH 5 · DB</b><span>connected · SaMD</span></div><h4>Connected Diabetes</h4><svg data-wave="cgm" viewBox="0 0 240 38" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><p>Glucose sensors, insulin pumps and a dosing app regulated as software as a medical device (SaMD).</p><div class="cc"><span>MY</span><span>US</span></div><div class="sys">device telemetry platform · app releases · patient-support CRM</div></div>
+      <div class="bed" style="--lc:var(--c-fs)"><div class="ch"><b>CH 6 · FS</b><span>service</span></div><h4>Field Service</h4><svg data-wave="resp" viewBox="0 0 240 38" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><p>About 4,800 engineers who install, repair and patch analysers, robots and monitors in 70 countries.</p><div class="cc"><span>70 countries</span></div><div class="sys">field-service management ×2 · parts depots in ERP</div></div>
+      <div class="bed acq" style="--lc:var(--c-on)"><div class="ch"><b>CH 7 · ON</b><span class="tag">ACQUIRED 2026</span></div><h4>Ondrel Health</h4><svg data-wave="af" viewBox="0 0 240 38" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg><p>A Toronto and Copenhagen start-up with a wearable ECG patch whose AI model flags possible atrial fibrillation for a clinician to review.</p><div class="cc"><span>CA</span><span>DK</span></div><div class="sys">own cloud · own complaint inbox · UDI in a spreadsheet</div></div>
+      <div class="bed fill"><b>7 lines</b><span>Each one answers the same regulator's question in its own system today.</span></div>
+    </div>
+    <div class="bus">
+      <div class="bl">Shared functions · every line plugs into these</div>
+      <ul>
+        <li><b>Quality and regulatory affairs</b><span>eQMS ×3 · submissions tracker</span></li>
+        <li><b>Clinical and post-market surveillance</b><span>complaint tools ×5 · study systems</span></li>
+        <li><b>Supply chain and sterilisation</b><span>ERP ×4 · MES ×11 · own and contract sterilisers</span></li>
+        <li><b>Commercial and hospital contracting</b><span>CRM ×2 · tender library</span></li>
+        <li><b>Finance</b><span>ERP ×4 · consignment ledgers</span></li>
+        <li><b>HR</b><span>HRIS · LMS ×3 for training records</span></li>
+        <li><b>Legal</b><span>contracts · IP · distributor agreements</span></li>
+        <li><b>Product security</b><span>SBOM store · vulnerability tracker</span></li>
+      </ul>
+    </div>
+    <div class="st-foot">
+      <p><b>Partners.</b> Contract sterilisers and manufacturers, notified bodies in the EU, distributors in about 80 markets, group purchasing organisations and hospital value-analysis committees, and large hospital groups such as Ashwick Health Network, which buys from four of the six lines.</p>
+      <p><b>Why Ondrel.</b> Wexbury bought Ondrel this year for its AI model and its clinicians' trust. It came with a cloud of its own, a complaint inbox in a shared mailbox and its UDI records in a spreadsheet. The board wants it reporting like the rest of the group within a quarter.</p>
+      <div class="plants">Plants and sterilisation sites: US United States · IE Ireland · CR Costa Rica · MX Mexico · CH Switzerland · DE Germany · SG Singapore · MY Malaysia</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="monitor" aria-labelledby="h-mon">
+  <div class="sh">
+    <div><p class="kick"><b>02</b> · The signature · eight beats</p><h2 id="h-mon">The whole group on one monitor</h2></div>
+    <p>One complaint, one vulnerability and one acquisition, followed across every business line in sync. Press play, step through the beats, or click a channel, a sphere or a capsule to read its details.</p>
+  </div>
+  <div class="howto" aria-label="How to read the monitor">
+    <div class="k1"><b>Channels</b>Each business line is a trace in its own colour.</div>
+    <div class="k2"><b>Inputs</b>Data Spheres sit along the bottom, each behind a contract such as <span class="mono">complaint.v3</span>.</div>
+    <div class="k3"><b>Alarm limits</b>Capsules are set once, then run on every channel that installs them.</div>
+    <div class="k4"><b>Person decides</b>Where patient safety needs judgement, the trace stops for a qualified person.</div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="ctrl">
+      <button id="play" type="button" aria-label="Play or pause the animation">Play</button>
+      <div id="beats" role="group" aria-label="Beats"></div>
+    </div>
+    <div class="stage-body">
+      <div class="cv-wrap"><canvas id="mon" role="img" aria-label="A multi-channel patient monitor showing Wexbury Medical Group's seven business lines as traces, with Data Spheres as inputs, capsules as alarm limits and constellations as events moving across channels. The panel beside it describes the current beat."></canvas></div>
+      <aside class="rail" aria-live="polite">
+        <p class="rk" id="rk">Beat 1 of 8</p>
+        <h3 id="rt"></h3>
+        <div id="rx"></div>
+        <ol id="rs"></ol>
+        <div id="ro"></div>
+      </aside>
+    </div>
+    <div class="explore">
+      <div class="ex-pick">
+        <p class="el">Explore · business lines</p>
+        <div class="chips" id="chLines"></div>
+        <p class="el">Explore · Data Spheres</p>
+        <div class="chips" id="chSph"></div>
+      </div>
+      <div class="ex-card" id="exCard" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="illus">All company figures in the animation (units, sites, backlog, timings) are illustrative.</p>
+</section>
+
+<section class="s" id="hurting" aria-labelledby="h-hurt">
+  <div class="sh">
+    <div><p class="kick"><b>03</b> · Industry context</p><h2 id="h-hurt">What's hurting medical devices right now</h2></div>
+    <p>Read it as an alarm log. Each entry is a real rule, deadline or figure from 2023 to 2026, with what Compile-Once would do about it, and where a person has to stay in charge.</p>
+  </div>
+  <div class="log">
+    <div class="log-h"><span>When</span><span>The pain</span><span>With Compile-Once</span></div>
+
+    <div class="ev hi"><div class="when"><b>31 Dec 2027</b><span>EU regulation</span><em>then 2028, 2029</em></div>
+      <div><h3>MDR and IVDR transition deadlines</h3><p>Legacy certificates for class III and implantable class IIb devices run out on 31 December 2027; most other devices have until 31 December 2028.<sup><a href="#src5">5</a></sup> IVDR legacy devices end in 2027, 2028 or 2029 depending on class.<sup><a href="#src6">6</a></sup> A Commission proposal to simplify both rules, published in December 2025, was still in Parliament and Council in October 2026, so the dates stand.<sup><a href="#src7">7</a></sup></p></div>
+      <div class="fix"><b>With Compile-Once</b><code>techfile.gap-check</code> reads the Device sphere and lists each device family's open documentation gaps against its certificate date. Clinical evidence and the notified body's judgement stay with people.</div></div>
+
+    <div class="ev hi"><div class="when"><b>2 Feb 2026</b><span>US quality</span><em>in force</em></div>
+      <div><h3>QMSR replaces the old Quality System Regulation</h3><p>FDA's Quality Management System Regulation took effect on 2 February 2026 and incorporates ISO 13485:2016 by reference.<sup><a href="#src1">1</a></sup> FDA retired the QSIT inspection technique the same day and moved to a new compliance programme.<sup><a href="#src2">2</a></sup> A group with many plants now needs one evidence trail that every site can show.</p></div>
+      <div class="fix"><b>With Compile-Once</b><code>qms.clause-map</code> maps each plant's procedures and records to the same clauses from the Quality sphere, so every site produces the same evidence index.</div></div>
+
+    <div class="ev hi"><div class="when"><b>Day 0</b><span>Vigilance</span><em>US 30 / 5 · EU 2 / 10 / 15</em></div>
+      <div><h3>Complaint handling and reporting clocks</h3><p>In the US, manufacturers report deaths, serious injuries and certain malfunctions within 30 calendar days, and within 5 work days when remedial action is needed to prevent unreasonable risk of substantial harm.<sup><a href="#src11">11</a></sup> Under the EU MDR, a serious public health threat is due within 2 days, a death or unanticipated serious deterioration within 10, any other serious incident within 15.<sup><a href="#src9">9</a></sup> EU guidance counts calendar days from awareness and says to report when in doubt.<sup><a href="#src10">10</a></sup></p></div>
+      <div class="fix"><b>With Compile-Once</b><code>complaint.clock-check</code> lists the clocks that could apply in each market and the latest safe date for each. Whether an event is reportable stays with a qualified person.</div></div>
+
+    <div class="ev hi"><div class="when"><b>2024 to 2025</b><span>Recalls</span><em>events and units</em></div>
+      <div><h3>Recalls and field safety corrective actions</h3><p>US medical device recall events reached a four-year high in 2024.<sup><a href="#src13">13</a></sup> In 2025 the number of events fell 8%, yet the number of defective units recalled rose.<sup><a href="#src12">12</a></sup> The slow part of any field action is the trace: which lots, which UDIs, which hospitals.</p></div>
+      <div class="fix"><b>With Compile-Once</b>Constellation 1 traces a component lot to every affected UDI and hospital in minutes. The field action itself is decided by qualified people.</div></div>
+
+    <div class="ev hi"><div class="when"><b>29 Mar 2023</b><span>Cybersecurity</span><em>updated June 2025</em></div>
+      <div><h3>Device cybersecurity and SBOMs</h3><p>Since section 524B of the FD&amp;C Act took effect on 29 March 2023, premarket submissions for cyber devices must include a software bill of materials (SBOM) and a plan to monitor and address vulnerabilities after launch.<sup><a href="#src14">14</a></sup><sup><a href="#src15">15</a></sup> FDA updated its final premarket cybersecurity guidance in June 2025.<sup><a href="#src16">16</a></sup></p></div>
+      <div class="fix"><b>With Compile-Once</b>Constellation 2 matches a vulnerable component against every SBOM, counts the installed base and checks patch eligibility. Disclosure and clinical risk calls stay with product security and clinical owners.</div></div>
+
+    <div class="ev md"><div class="when"><b>28 May 2026</b><span>EU database</span><em>4 of 6 modules</em></div>
+      <div><h3>UDI and EUDAMED registration</h3><p>Four EUDAMED modules became mandatory on 28 May 2026: actor registration, UDI and device registration, notified bodies and certificates, and market surveillance.<sup><a href="#src3">3</a></sup><sup><a href="#src4">4</a></sup> Every line's UDI data has to meet the same registration rules.</p></div>
+      <div class="fix"><b>With Compile-Once</b><code>udi.eudamed-sync</code> validates UDI-DI records against the registration rules before submission. One capsule, every line.</div></div>
+
+    <div class="ev md"><div class="when"><b>Sep 2026</b><span>AI devices</span><em>EU: 2 Aug 2028</em></div>
+      <div><h3>AI-enabled devices and change control</h3><p>FDA's list passed 1,600 authorised AI-enabled devices by September 2026.<sup><a href="#src8">8</a></sup> Its December 2024 final guidance lets a manufacturer agree a predetermined change control plan (PCCP) for future model updates.<sup><a href="#src17">17</a></sup> In the EU, the Digital Omnibus on AI, published in July 2026, moved AI Act obligations for AI inside regulated products such as medical devices to 2 August 2028.<sup><a href="#src18">18</a></sup></p></div>
+      <div class="fix"><b>With Compile-Once</b><code>pccp.change-check</code> tests whether a proposed update stays inside the authorised plan and assembles the evidence. The device's own model remains a model; its clinical validation stays with people.</div></div>
+
+    <div class="ev md"><div class="when"><b>Mar 2026</b><span>Sterilisation</span><em>EtO rules in flux</em></div>
+      <div><h3>Sterilisation capacity and ethylene oxide</h3><p>About half of sterile medical devices in the US are sterilised with ethylene oxide.<sup><a href="#src19">19</a></sup> EPA tightened emissions standards for commercial sterilisers in 2024,<sup><a href="#src20">20</a></sup> a July 2025 proclamation gave listed facilities two more years to comply,<sup><a href="#src21">21</a></sup> and EPA proposed to amend the standards again in March 2026.<sup><a href="#src22">22</a></sup> Capacity plans move with every step.</p></div>
+      <div class="fix"><b>With Compile-Once</b><code>sterile.load-release</code> checks each load's cycle records against the validated parameters, at own and contract sites alike. Release stays a QA signature.</div></div>
+
+    <div class="ev md"><div class="when"><b>2 Sep 2025</b><span>Trade</span><em>investigation opened</em></div>
+      <div><h3>Tariffs and supply concentration</h3><p>The US Commerce Department opened a Section 232 national-security investigation into imports of PPE, medical consumables and medical equipment, including devices, on 2 September 2025.<sup><a href="#src23">23</a></sup> A group with plants in several countries needs country-of-origin exposure per product, quickly.</p></div>
+      <div class="fix"><b>With Compile-Once</b><code>supplier.origin-exposure</code> calculates exposure per product and scenario from the Supplier sphere. Which scenario to plan for is a board decision.</div></div>
+
+    <div class="ev md"><div class="when"><b>−93%</b><span>Pricing</span><em>stent tender, China</em></div>
+      <div><h3>Tenders and hospital price pressure</h3><p>When China centralised its purchasing of coronary stents, the average price fell 93%.<sup><a href="#src24">24</a></sup> Hospital value-analysis committees and tenders in other markets ask for the same thing in a milder form: evidence of outcome and cost, per product, fast.</p></div>
+      <div class="fix"><b>With Compile-Once</b><code>account.tender-pack</code> assembles contract, usage and evidence data per account and tender. Pricing strategy stays with commercial leaders.</div></div>
+  </div>
+</section>
+
+<section class="s" id="oncoe" aria-labelledby="h-coe">
+  <div class="sh">
+    <div><p class="kick"><b>04</b> · The group on Compile-Once</p><h2 id="h-coe">Eight group spheres, seven line spheres, 23 capsules, three constellations</h2></div>
+    <p>Group spheres are shared by every business line. Each line also owns one sphere that only it understands. Every sphere is reached through a versioned contract; source systems stay where they are and nothing is copied across spheres.</p>
+  </div>
+  <div class="tier">
+    <div class="tl"><span>Group spheres · shared by all seven lines</span><span>contract · owner</span></div>
+    <div class="ports" id="gsph"></div>
+  </div>
+  <div class="tier">
+    <div class="tl"><span>Business-line spheres · one per line</span><span>reached by other lines only through the contract</span></div>
+    <div class="ports l7" id="lsph"></div>
+  </div>
+
+  <div class="mx-wrap">
+    <div class="mx-scroll">
+    <table class="mx" id="mx">
+      <thead><tr><th>Capsule</th><th class="k">Kind</th><th class="sp">Contract</th>
+        <th class="c" style="--lc:var(--c-cv)">CV</th><th class="c" style="--lc:var(--c-or)">OR</th><th class="c" style="--lc:var(--c-dx)">DX</th><th class="c" style="--lc:var(--c-rb)">RB</th><th class="c" style="--lc:var(--c-db)">DB</th><th class="c" style="--lc:var(--c-fs)">FS</th><th class="c" style="--lc:var(--c-on)">ON</th><th class="n">Lines</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <div class="mx-note">Grouped by who owns them. A filled square means that business line has installed the capsule from the Capsule Exchange, with its own markets and rule sets as parameters. Every capsule is deterministic code: same input, same answer, zero model calls at run time. Reading a free-text complaint narrative is routed to a model on purpose, with a person checking; capsules start once the facts are coded.</div>
+  </div>
+
+  <div class="cons">
+    <div class="con">
+      <p class="cl">Constellation 1</p>
+      <h3>A complaint about an implant lot</h3>
+      <p>A hospital in Lyon reports an open sterile pouch on a coronary stent.</p>
+      <ol>
+        <li><span class="i">1</span><div><code>complaint.dedupe-match</code>merges the hospital's report with two duplicates from the distributor</div></li>
+        <li><span class="i">2</span><div><code>complaint.clock-check</code>EU 15 days and US 30 days if reportable; flags a 5-day review</div></li>
+        <li><span class="i">3</span><div><code>supplier.lot-genealogy</code>the pouch lot also went into Orthopaedics trauma kits and Robotics instruments</div></li>
+        <li><span class="i">4</span><div><code>udi.lot-trace</code>affected UDIs across three lines</div></li>
+        <li><span class="i">5</span><div><code>account.implant-sites</code>hospitals that received them, shelf stock and implanted</div></li>
+        <li><span class="i">6</span><div><code>regulator-notice.assemble</code>draft reports and an evidence pack per market</div></li>
+        <li class="person"><span class="i">P</span><div><code>Qualified person decides</code>reportability, and whether to run a field safety corrective action</div></li>
+      </ol>
+    </div>
+    <div class="con">
+      <p class="cl">Constellation 2</p>
+      <h3>A flaw in a connected device's component</h3>
+      <p>A vulnerability is published in a TLS library used by several products.</p>
+      <ol>
+        <li><span class="i">1</span><div><code>sbom.component-match</code>finds the library in four lines' SBOMs; Ondrel's patch has no contract yet</div></li>
+        <li><span class="i">2</span><div><code>installed-base.count</code>units in the field per product and country</div></li>
+        <li><span class="i">3</span><div><code>patch.eligibility</code>which products can be patched remotely and which need a visit</div></li>
+        <li><span class="i">4</span><div><code>service.visit-plan</code>engineer visits grouped by site and skill</div></li>
+        <li><span class="i">5</span><div><code>regulator-notice.assemble</code>customer and regulator notice drafts with evidence</div></li>
+        <li class="person"><span class="i">P</span><div><code>Product security and clinical owners decide</code>risk, disclosure and timing</div></li>
+      </ol>
+    </div>
+    <div class="con">
+      <p class="cl">Constellation 3</p>
+      <h3>Onboarding Ondrel Health</h3>
+      <p>The acquired start-up joins the group's capsules in weeks.</p>
+      <ol>
+        <li><span class="i">1</span><div><code>contract · complaint.v3</code>Ondrel's complaint inbox mapped to the group contract (week 1)</div></li>
+        <li><span class="i">2</span><div><code>contract · device.v5, udi.v2</code>its device registry and UDI spreadsheet behind the group contracts (week 2)</div></li>
+        <li><span class="i">3</span><div><code>sphere · rhythm-model.v1</code>its model versions and validation sets become a line sphere (week 2)</div></li>
+        <li><span class="i">4</span><div><code>clock-check · eudamed-sync · sbom-match</code>existing capsules run on Ondrel's data (week 3)</div></li>
+        <li><span class="i">5</span><div><code>pccp.change-check</code>tests its next model update against the authorised plan (week 5)</div></li>
+        <li class="person"><span class="i">P</span><div><code>Regulatory lead approves</code>the change; clinical validation stays with clinical scientists</div></li>
+      </ol>
+    </div>
+  </div>
+  <p class="illus">Week numbers, units and sites are illustrative.</p>
+</section>
+
+<section class="s" id="people" aria-labelledby="h-people">
+  <div class="sh">
+    <div><p class="kick"><b>05</b> · The people side</p><h2 id="h-people">Who changes jobs, and who keeps the decisions</h2></div>
+    <p>The software team spends less time rewriting the same rule seven times and more time owning contracts, governing the Forge and curating the Exchange. The people who carry regulatory responsibility keep it.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><div class="rt">New</div><h3>Contract owners, one per sphere</h3><p>Post-market surveillance owns <span class="mono">complaint.v3</span>, regulatory affairs owns <span class="mono">device.v5</span>, supply chain owns <span class="mono">udi.v2</span>. They approve every contract version, because a contract change triggers regeneration and retesting of every capsule bound to it.</p></div>
+    <div class="role"><div class="rt">New</div><h3>Forge governance board</h3><p>Quality, regulatory, product security and IT decide which kinds of capsule may be forged, how the Forge and its output are validated inside the QMS, and which model the Forge itself may use.</p></div>
+    <div class="role"><div class="rt">Changed</div><h3>Capsule owners in the business</h3><p>The Head of Post-Market Surveillance in Cardiovascular owns <span class="mono">complaint.clock-check</span>. Owners sign off each version and answer for it at audit, the way they already answer for a procedure.</p></div>
+    <div class="role"><div class="rt">New</div><h3>Exchange curators</h3><p>They spot duplicates before they are forged, keep each market's rule set current, and retire capsules nobody uses. In a group built by acquisition, this is where seven complaint rules become one.</p></div>
+    <div class="role"><div class="rt">New, title still settling</div><h3>Forward deployed engineers</h3><p>An FDE is an engineer who sits inside a business line or a plant for a few weeks and writes its first contracts and capsules with the people who do the work. Several companies use the title; what it covers is still settling.</p></div>
+    <div class="role hum"><div class="rt">Unchanged, and better supplied</div><h3>Qualified people keep the calls</h3><p>The person responsible for regulatory compliance the EU MDR requires,<sup><a href="#src25">25</a></sup> vigilance leads, product security officers and clinicians still decide reportability, recalls and clinical risk. Capsules bring them the evidence in minutes.</p></div>
+  </div>
+</section>
+
+<section class="s" id="edges" aria-labelledby="h-edges">
+  <div class="sh">
+    <div><p class="kick"><b>06</b> · Edges, honestly</p><h2 id="h-edges">Where this stops, and where it gets hard</h2></div>
+    <p>Patient safety sets the boundary. Capsules check and assemble evidence; people with the qualifications and the accountability make the decisions.</p>
+  </div>
+  <div class="edges">
+    <div class="edge"><div class="en">1</div><h3>Reportability edge cases stay human</h3><p>A capsule can say which clocks could apply and when they run out. Whether an event is reportable, and whether to recall, is a qualified person's decision, made on the evidence the capsules bring.</p></div>
+    <div class="edge"><div class="en">2</div><h3>The AI device is still a model</h3><p>Compile-Once does not turn Ondrel's arrhythmia model into rules. It governs the evidence around the model: versions, change plans, complaints. Clinical validation stays with clinical scientists.</p></div>
+    <div class="edge"><div class="en">3</div><h3>Validation is real work</h3><p>In a regulated QMS the Forge and every capsule need software validation and change control. Plan for it from week one; it is cheaper than validating seven hand-written versions of the same rule.</p></div>
+    <div class="edge"><div class="en">4</div><h3>Messy text needs a model on purpose</h3><p>Complaint narratives, field notes and hospital emails are free text. Reading them is routed to a model, with a person checking. Capsules start once the facts are coded.</p></div>
+    <div class="edge"><div class="en">5</div><h3>Contracts drift, plants differ</h3><p>Eleven MES instances will not agree on what a lot is. Contract owners have to settle it, and every contract change becomes a controlled event with retesting behind it.</p></div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="h-cta">
+  <div>
+    <p class="cl">Planning 2027</p>
+    <h2 id="h-cta">Planning 2027 at medtech scale? Let's map your first Data Sphere.</h2>
+    <p>Start where the rules move fastest and the evidence matters most: complaints. One business line, one sphere, one contract, and a reuse by a second line before week eight.</p>
+    <a class="btn-li" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn <span aria-hidden="true">→</span></a>
+    <p class="small">An illustrative first-8-weeks pilot. No fixed price, no promised result: we measure and decide together.</p>
+  </div>
+  <ol class="weeks">
+    <li><b>Weeks 1–2</b><span>Pick one business line, such as Cardiovascular, and its Complaint sphere. Write <code>complaint.v3</code>: sources, schema, rules, access and owners.</span></li>
+    <li><b>Weeks 3–6</b><span>Forge 10 to 20 capsules with tests and named owners: <code>clock-check</code>, <code>dedupe-match</code>, <code>lot-trace</code>, <code>notice.assemble</code> and the rest.</span></li>
+    <li><b>Week 7</b><span>One cross-line reuse: Orthopaedics or Diagnostics installs <code>complaint.clock-check</code> from the Exchange with its own rule set as a parameter.</span></li>
+    <li><b>Week 8</b><span>Measure runtime cost, latency, change backlog and audit readiness against the old way. Decide on the next sphere.</span></li>
+  </ol>
+</section>
+
+<section class="s" id="sources" aria-labelledby="h-src">
+  <div class="sh" style="margin-bottom:18px"><div><p class="kick"><b>07</b> · Sources</p><h2 id="h-src">Sources</h2></div><p>Every regulation, date and industry figure on this page, checked in November 2026. Wexbury Medical Group, Ondrel Health and all company figures are fictional and illustrative.</p></div>
+  <ol class="src">
+    <li id="src1">FDA, Quality Management System Regulation (QMSR). <a href="https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-system-qs-regulationmedical-device-good-manufacturing-practices" target="_blank" rel="noopener">fda.gov</a></li>
+    <li id="src2">King &amp; Spalding, The QMSR goes live and FDA implements a new medical device inspection technique (2026). <a href="https://www.kslaw.com/insights/articles/the-qmsr-goes-live-and-fda-implements-a-new-medical-device-inspection-technique" target="_blank" rel="noopener">kslaw.com</a></li>
+    <li id="src3">European Commission, EUDAMED overview. <a href="https://health.ec.europa.eu/md_eudamed/overview" target="_blank" rel="noopener">health.ec.europa.eu</a></li>
+    <li id="src4">TÜV NORD, EUDAMED: mandatory use of first four modules from May 28, 2026. <a href="https://www.tuev-nord.de/en/knowledge/standards-in-focus/eudamed-mandatory-use-of-first-four-modules-from-may-28-2026/" target="_blank" rel="noopener">tuev-nord.de</a></li>
+    <li id="src5">Council of the EU, Commission proposal for targeted amendments to the MDR and IVDR, ST 16919/2025 (states the 2027 and 2028 transition ends under Regulation (EU) 2023/607). <a href="https://data.consilium.europa.eu/doc/document/ST-16919-2025-INIT/en/pdf" target="_blank" rel="noopener">data.consilium.europa.eu</a></li>
+    <li id="src6">European Commission, IVDR transitional provisions (Regulation (EU) 2024/1860). <a href="https://health.ec.europa.eu/medical-devices-vitro-diagnostics/transitional-provisions_en" target="_blank" rel="noopener">health.ec.europa.eu</a></li>
+    <li id="src7">DeeMED Consulting, EU MDR and IVDR targeted revision: status, updated October 2026. <a href="https://www.deemedconsulting.com/insights/2026-10-05-eu-mdr-ivdr-targeted-revision-proposal-status" target="_blank" rel="noopener">deemedconsulting.com</a></li>
+    <li id="src8">FDA, Artificial Intelligence-Enabled Medical Devices ("over 1,600 … as of September 2026"). <a href="https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices" target="_blank" rel="noopener">fda.gov</a></li>
+    <li id="src9">Regulation (EU) 2017/745 on medical devices, Article 87. <a href="https://eur-lex.europa.eu/eli/reg/2017/745/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a></li>
+    <li id="src10">MDCG 2023-3, Questions and answers on vigilance terms and concepts. <a href="https://health.ec.europa.eu/system/files/2023-02/mdcg_2023-3_en_0.pdf" target="_blank" rel="noopener">health.ec.europa.eu</a></li>
+    <li id="src11">21 CFR Part 803, Subpart E, Manufacturer reporting requirements. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-803/subpart-E" target="_blank" rel="noopener">ecfr.gov</a></li>
+    <li id="src12">Sedgwick, U.S. industries see more recalls and defective units in 2025 (19 Feb 2026). <a href="https://www.sedgwick.com/press-release/u-s-industries-see-more-recalls-and-defective-units-in-2025/" target="_blank" rel="noopener">sedgwick.com</a></li>
+    <li id="src13">Sedgwick, U.S. product recalls reach second-highest level in six years during 2024 (13 Feb 2025). <a href="https://www.sedgwick.com/?p=17267" target="_blank" rel="noopener">sedgwick.com</a></li>
+    <li id="src14">Federal Register, Cybersecurity in Medical Devices: Refuse to Accept Policy for Cyber Devices and Related Systems Under Section 524B (30 Mar 2023). <a href="https://www.govinfo.gov/content/pkg/FR-2023-03-30/html/2023-06646.htm" target="_blank" rel="noopener">govinfo.gov</a></li>
+    <li id="src15">FDA, Cybersecurity in Medical Devices Frequently Asked Questions. <a href="https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity-medical-devices-frequently-asked-questions-faqs" target="_blank" rel="noopener">fda.gov</a></li>
+    <li id="src16">Federal Register, premarket cybersecurity guidance notice (27 Jun 2025). <a href="https://www.govinfo.gov/content/pkg/FR-2025-06-27/html/2025-11669.htm" target="_blank" rel="noopener">govinfo.gov</a></li>
+    <li id="src17">Federal Register, Marketing Submission Recommendations for a Predetermined Change Control Plan for AI-Enabled Device Software Functions (4 Dec 2024). <a href="https://www.govinfo.gov/content/pkg/FR-2024-12-04/html/2024-28361.htm" target="_blank" rel="noopener">govinfo.gov</a></li>
+    <li id="src18">Cuatrecasas, Digital Omnibus on AI has been published (2026). <a href="https://www.cuatrecasas.com/en/portugal/intellectual-property/art/digital-omnibus-ai-has-been-published" target="_blank" rel="noopener">cuatrecasas.com</a></li>
+    <li id="src19">FDA, Sterilization for Medical Devices. <a href="https://www.fda.gov/medical-devices/general-hospital-devices-and-supplies/sterilization-medical-devices" target="_blank" rel="noopener">fda.gov</a></li>
+    <li id="src20">Harvard EELP, EPA finalized standards to reduce emissions of ethylene oxide from commercial sterilizers (2024). <a href="https://eelp.law.harvard.edu/tracker/epa-finalized-standards-to-reduce-emissions-of-carcinogen-ethylene-oxide-from-commercial-sterilizers/" target="_blank" rel="noopener">eelp.law.harvard.edu</a></li>
+    <li id="src21">The White House, Regulatory relief for certain stationary sources to promote American security with respect to sterile medical equipment (July 2025). <a href="https://www.whitehouse.gov/presidential-actions/2025/07/regulatory-relief-for-certain-stationary-sources-to-promote-american-security-with-respect-to-sterile-medical-equipment" target="_blank" rel="noopener">whitehouse.gov</a></li>
+    <li id="src22">Federal Register, EPA proposed amendments to ethylene oxide standards for commercial sterilizers (17 Mar 2026). <a href="https://www.govinfo.gov/content/pkg/FR-2026-03-17/html/2026-05167.htm" target="_blank" rel="noopener">govinfo.gov</a></li>
+    <li id="src23">US Bureau of Industry and Security, Section 232 investigation of imports of PPE, medical consumables and medical equipment, including devices. <a href="https://www.bis.gov/90fr-46383-notice-request-public-comments-section-232-national-security-investigation-imports-personal-protective" target="_blank" rel="noopener">bis.gov</a></li>
+    <li id="src24">China Daily via gov.cn, More people having stents implanted now they are cheaper (14 Mar 2024). <a href="https://english.www.gov.cn/news/202403/14/content_WS65f24f6ec6d0868f4e8e514a.html" target="_blank" rel="noopener">english.www.gov.cn</a></li>
+    <li id="src25">Regulation (EU) 2017/745, Article 15, Person responsible for regulatory compliance. <a href="https://www.legislation.gov.uk/eur/2017/745/article/15/adopted" target="_blank" rel="noopener">legislation.gov.uk (text as adopted)</a></li>
+  </ol>
+</section>
+
+<footer>
+  <div><b>The Compile-Once Enterprise</b> · concept and architecture by <b>Muthukumar Subramanian</b> · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Figures marked illustrative are examples, not measurements.</div>
+  <div>Wexbury Medical Group is a fictional composite. Industry facts are sourced; company figures are illustrative.</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r) => (r || document).querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const gauss = (x, m, w) => Math.exp(-((x - m) * (x - m)) / (2 * w * w));
+const fract = x => x - Math.floor(x);
+
+/* ---------- waveforms: one per business line ---------- */
+function ecg(t, noP){
+  const P = .92, ph = fract(t / P);
+  let y = (noP ? 0 : .12 * gauss(ph, .17, .028)) - .12 * gauss(ph, .355, .009) + 1.0 * gauss(ph, .38, .011) - .26 * gauss(ph, .405, .011) + .3 * gauss(ph, .63, .05);
+  return y * 2 - .45;
+}
+const WAVES = {
+  ecg: t => ecg(t),
+  af: t => { const w = t + .16 * Math.sin(t * 2.3) + .1 * Math.sin(t * 5.3 + 1); return ecg(w, true) + .05 * Math.sin(t * 37) + .035 * Math.sin(t * 53 + 2); },
+  pleth: t => { const ph = fract(t / .95); return (1.05 * gauss(ph, .24, .075) + .38 * gauss(ph, .5, .07) + .12 * gauss(ph, .62, .05)) * 1.7 - .8; },
+  art: t => { const ph = fract(t / .85); let y = ph < .1 ? ph / .1 : Math.exp(-(ph - .1) * 3.6) + .16 * gauss(ph, .4, .03); return y * 1.6 - .75; },
+  cap: t => { const ph = fract(t / 3.1); const s = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }; return (s(.18, .27, ph) - s(.7, .76, ph)) * (1.5 + .25 * ph) - .8; },
+  cgm: t => .55 * Math.sin(t * .95) + .28 * Math.sin(t * .41 + 1) + .07 * Math.sin(t * 4.2),
+  resp: t => { const ph = fract(t / 3.6) * Math.PI * 2; return .78 * Math.sin(ph) + .12 * Math.sin(2 * ph + .6); }
+};
+function noise(t, k){
+  let n = .14 * Math.sin(t * 31 + k * 3) + .09 * Math.sin(t * 17.3 + k) + .32 * Math.sin(t * .63 + k * 2);
+  const g = fract(t * .41 + k * .37);
+  if (g < .05) n += .9 * Math.sin(g * 120);
+  return n;
+}
+
+/* ---------- hero trace + mini waves ---------- */
+function pathFor(fn, w, h, t0, span, amp, step){
+  let d = "";
+  for (let x = 0; x <= w; x += step){ const y = h / 2 - fn(t0 + x / w * span) * amp; d += (x ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+  return d;
+}
+document.querySelectorAll("svg[data-wave] path").forEach((p, i) => {
+  const k = p.parentNode.getAttribute("data-wave");
+  const span = { ecg: 3.6, af: 3.6, pleth: 3.6, art: 3.4, cap: 9, cgm: 9, resp: 10 }[k];
+  p.setAttribute("d", pathFor(WAVES[k], 240, 38, i * 1.3, span, 14, 1.5));
+});
+(function(){
+  const p = $("#heroTrace .w");
+  let d = "";
+  for (let x = 0; x <= 1200; x += 1.5){ const y = 52 - Math.max(-.6, ecg(x / 1200 * 7.4 + .2)) * 22; d += (x ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+  p.setAttribute("d", d);
+  if (!reduce && p.getTotalLength){
+    const L = p.getTotalLength();
+    p.style.strokeDasharray = L + " " + L;
+    p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 7000, iterations: Infinity, easing: "linear" });
+  }
+})();
+
+/* ---------- data ---------- */
+const LINES = [
+  { id: "cv", name: "Cardiovascular", ab: "CV", sub: "valves · stents · rhythm", wave: "ecg", sph: "implant-registry.v2", tok: "--c-cv",
+    d: "Heart valves, coronary stents and implantable rhythm devices with remote monitoring. Plants in Ireland, Costa Rica and the US.", sys: "PLM · MES ×3 · complaint tool · remote-monitoring cloud", caps: 14 },
+  { id: "or", name: "Orthopaedics", ab: "OR", sub: "joints · spine · trauma", wave: "cap", sph: "instrument-set.v1", tok: "--c-or",
+    d: "Knee and hip implants, spine and trauma systems, and loaner instrument sets that travel between hospitals. Plants in Switzerland and the US.", sys: "MES ×2 · set-tracking system · consignment ledger", caps: 11 },
+  { id: "dx", name: "Diagnostics", ab: "DX", sub: "IVD analysers · reagents", wave: "pleth", sph: "assay.v3", tok: "--c-dx",
+    d: "Laboratory analysers and reagents under the EU IVDR and US rules. Plants in Germany and Singapore.", sys: "LIMS · MES ×2 · instrument connectivity hub", caps: 10 },
+  { id: "rb", name: "Surgical Robotics", ab: "RB", sub: "systems · single-use", wave: "art", sph: "procedure-log.v2", tok: "--c-rb",
+    d: "Robotic systems for soft-tissue surgery and single-use instruments, with a log from every console. US plant, instruments made in Mexico.", sys: "console log store · MES · service contracts in CRM", caps: 9 },
+  { id: "db", name: "Connected Diabetes", ab: "DB", sub: "sensors · pumps · SaMD", wave: "cgm", sph: "telemetry.v4", tok: "--c-db",
+    d: "Glucose sensors, insulin pumps and a dosing app regulated as software as a medical device. Sensors made in Malaysia.", sys: "device telemetry platform · app releases · patient-support CRM", caps: 12 },
+  { id: "fs", name: "Field Service", ab: "FS", sub: "4,800 engineers", wave: "resp", sph: "service-order.v3", tok: "--c-fs",
+    d: "Engineers who install, repair and patch analysers, robots and monitors in 70 countries.", sys: "field-service management ×2 · parts depots in ERP", caps: 7 },
+  { id: "on", name: "Ondrel Health", ab: "ON", sub: "acquired 2026 · AI patch", wave: "af", sph: "rhythm-model.v1", tok: "--c-on", acq: true,
+    d: "Acquired in 2026. A wearable ECG patch whose AI model flags possible atrial fibrillation for a clinician to review.", sys: "own cloud · complaint inbox in a shared mailbox · UDI spreadsheet", caps: 6 }
+];
+const LI = {}; LINES.forEach((l, i) => LI[l.id] = i);
+const SPH = [
+  { id: "device", name: "Device", c: "device.v5", own: "Regulatory affairs", src: "PLM, UDI database, SBOM store", what: "Device master: models, software versions, SBOMs, authorised change plans.", legacy: ["PLM ×3", "SBOM store"] },
+  { id: "complaint", name: "Complaint", c: "complaint.v3", own: "Post-market surveillance", src: "five complaint tools, service tickets, Ondrel's inbox", what: "Complaints and events with awareness dates, markets and outcomes.", legacy: ["complaint", "tools ×5"] },
+  { id: "udi", name: "UDI", c: "udi.v2", own: "Supply chain with regulatory", src: "MES ×11, ERP ×4, UDI database", what: "UDI-DI and production identifiers: lots, serials, shipments.", legacy: ["UDI", "spreadsheets"] },
+  { id: "account", name: "Account", c: "account.v4", own: "Commercial operations", src: "CRM ×2, ERP, consignment ledgers", what: "Hospitals, contracts, consignment stock and implant sites.", legacy: ["CRM ×2", "tender files"] },
+  { id: "supplier", name: "Supplier", c: "supplier.v3", own: "Procurement", src: "ERP ×4, supplier portal, steriliser records", what: "Suppliers, components, lot genealogy, country of origin, sterilisers.", legacy: ["ERP ×4", "portals"] },
+  { id: "quality", name: "Quality", c: "quality.v3", own: "Quality", src: "eQMS ×3, sterilisation records, submissions tracker", what: "Procedures, CAPA, nonconformances, sterilisation records, submissions.", legacy: ["eQMS ×3", ""] },
+  { id: "people", name: "People", c: "people.v2", own: "HR", src: "HRIS, LMS ×3", what: "Roles, training records and the qualified persons for each market.", legacy: ["LMS ×3", "HRIS"] },
+  { id: "ledger", name: "Ledger", c: "ledger.v4", own: "Finance", src: "ERP ×4, consignment ledgers", what: "Orders, invoices, consignment value and rebates.", legacy: ["ledgers ×4", ""] }
+];
+const SI = {}; SPH.forEach((s, i) => SI[s.id] = i);
+const LSPH = { cv: "Implant registry: which device, which lot, which patient record reference, which hospital.", or: "Loaner instrument sets: contents, location, reprocessing status.", dx: "Assays: reagent lots, calibrators, quality-control results.", rb: "Procedure logs from each console, with instrument usage counts.", db: "Device telemetry: sensor and pump versions, connection status.", fs: "Service orders: installed base, visits, parts and engineer skills.", on: "Ondrel's model versions, validation sets and its authorised change plan." };
+
+const CAPS = {
+  "clock-check": { id: "complaint.clock-check", k: "rules check", s: "complaint.v3", o: "Head of Post-Market Surveillance, Cardiovascular", w: "Lists which reporting clocks could apply in each market (US 30 days or 5 work days; EU 2, 10 or 15 days) and the latest safe date for each. It never decides reportability.", t: "64 golden · 22 edge · 8 permission" },
+  "dedupe": { id: "complaint.dedupe-match", k: "match", s: "complaint.v3", o: "Complaint handling lead", w: "Matches reports of the same event from hospitals, distributors and field engineers.", t: "40 golden · 18 edge · 6 permission" },
+  "genealogy": { id: "supplier.lot-genealogy", k: "lookup", s: "supplier.v3", o: "Supply chain quality", w: "Finds every finished-goods lot that used a given component or packaging lot, across plants and lines.", t: "36 golden · 12 edge · 6 permission" },
+  "lot-trace": { id: "udi.lot-trace", k: "lookup", s: "udi.v2", o: "Supply chain with regulatory", w: "Lists every UDI in a lot with its shipment history.", t: "30 golden · 14 edge · 6 permission" },
+  "implant-sites": { id: "account.implant-sites", k: "lookup", s: "account.v4", o: "Commercial operations", w: "Hospitals that received the units, split into shelf stock and implanted.", t: "28 golden · 10 edge · 8 permission" },
+  "notice": { id: "regulator-notice.assemble", k: "extraction", s: "quality.v3", o: "Regulatory affairs", w: "Assembles draft reports and an evidence pack per market from coded facts. A person reviews and signs.", t: "24 golden · 16 edge · 6 permission" },
+  "sbom": { id: "sbom.component-match", k: "match", s: "device.v5", o: "Product security", w: "Matches a named component and version against every product's SBOM.", t: "44 golden · 20 edge · 6 permission" },
+  "base": { id: "installed-base.count", k: "calculation", s: "service-order.v3", o: "Field Service operations", w: "Counts units in the field per product, version and country.", t: "26 golden · 9 edge · 6 permission" },
+  "patch": { id: "patch.eligibility", k: "rules check", s: "device.v5", o: "Product security with regulatory", w: "Decides from the validated patch list whether a product can be patched remotely or needs a visit.", t: "32 golden · 15 edge · 6 permission" },
+  "visit": { id: "service.visit-plan", k: "calculation", s: "service-order.v3", o: "Field Service planning", w: "Groups engineer visits by site, skill and parts.", t: "22 golden · 12 edge · 4 permission" },
+  "eudamed": { id: "udi.eudamed-sync", k: "rules check", s: "udi.v2", o: "Regulatory affairs", w: "Validates UDI-DI records against EUDAMED registration rules before submission.", t: "38 golden · 17 edge · 6 permission" },
+  "pccp": { id: "pccp.change-check", k: "rules check", s: "device.v5", o: "Regulatory lead, Ondrel Health", w: "Tests whether a proposed model update stays inside the authorised change control plan, and assembles the evidence.", t: "20 golden · 14 edge · 6 permission" }
+};
+const SHORT = { "clock-check": "clock-check", dedupe: "dedupe", genealogy: "genealogy", "lot-trace": "lot-trace", "implant-sites": "implant-sites", notice: "notice", sbom: "sbom-match", base: "installed-base", patch: "patch-check", visit: "visit-plan", eudamed: "eudamed-sync", pccp: "pccp-check" };
+
+const BEATS = [
+  { k: "Today", dur: 9, title: "Today: one complaint, seven answers",
+    text: "<p>A hospital reports an open sterile pouch on a coronary stent. <q>Is it reportable, and by when?</q></p><p>Each business line answers in its own complaint tool, with its own reading of the rules, and each country adds a variant. Ondrel is not even on the group's systems. Every rule change joins a backlog of 1,140 requests.</p>" },
+  { k: "Spheres", dur: 9, title: "Data Spheres and contracts",
+    text: "<p>Eight group spheres are shared by every line: Device, Complaint, UDI, Account, Supplier, Quality, People, Ledger. Each line also owns one sphere of its own, such as <span class='mono'>implant-registry.v2</span>.</p><p>Each sphere is reached through a versioned contract. Source systems stay where they are; the traces settle because every line now reads the same inputs.</p>" },
+  { k: "Forge", dur: 14, title: "The Forge builds one capsule",
+    text: "<p>Post-market surveillance in Cardiovascular asks in plain English. The Forge reads <span class='mono'>complaint.v3</span>, writes the program and its tests, runs them in a sandbox and checks data access. A named owner approves.</p><p>Out comes <span class='mono'>complaint.clock-check v1.0</span>, set on the trace like an alarm limit. It lists clocks. A qualified person still decides reportability.</p>" },
+  { k: "Exchange", dur: 10, title: "Reuse from the Capsule Exchange",
+    text: "<p>Five more lines install the same capsule instead of raising tickets. Diagnostics runs it with the EU IVDR rule set; the others with EU MDR and US rules. Field Service uses it at intake.</p><p>Local rules are parameters, not copies. Seven complaint rules become one capsule, with no model calls at run time.</p>" },
+  { k: "Implant lot", dur: 15, title: "Constellation 1 · A complaint about an implant lot", con: 4 },
+  { k: "Cyber flaw", dur: 13, title: "Constellation 2 · A flaw in a connected device's component", con: 5 },
+  { k: "Ondrel joins", dur: 13, title: "Constellation 3 · Onboarding Ondrel Health", con: 6 },
+  { k: "Outcome", dur: 10, title: "The outcome across the group",
+    text: "<p>Same monitor, calmer traces. Every line runs the same capsules against the same contracts; Ondrel reports like the rest of the group.</p>",
+    outs: [["7 → 1", "complaint-clock rules: one capsule, three rule sets"], ["4 days → 15 min", "from a suspect lot to the list of affected hospitals"], ["1,140 → 390", "open change requests across the group"], ["0", "model calls at run time"], ["Week 3", "Ondrel's data on group capsules"]] }
+];
+const CONS = {
+  4: { lead: "<p>A hospital in Lyon reports an open sterile pouch on a coronary stent. One run of plain code crosses four spheres and three business lines, and stops for a person.</p>", label: "LOT 24-1187",
+    steps: [
+      { c: "dedupe", port: "complaint", lines: ["cv"], out: "1 case, 2 duplicates merged" },
+      { c: "clock-check", port: "complaint", lines: ["cv"], out: "EU 15 d · US 30 d if reportable" },
+      { c: "genealogy", port: "supplier", lines: ["cv", "or", "rb"], out: "the pouch lot is in 3 lines" },
+      { c: "lot-trace", port: "udi", lines: ["cv", "or", "rb"], out: "2,272 UDIs" },
+      { c: "implant-sites", port: "account", lines: ["cv", "or", "rb"], out: "90 hospitals, 9 countries" },
+      { c: "notice", port: "quality", lines: ["cv", "or", "rb"], out: "drafts per market" },
+      { person: "Qualified person decides", out: "reportability and any field safety corrective action" }
+    ] },
+  5: { lead: "<p>A vulnerability is published in a TLS library. Product security needs to know, today, which products carry it and where they are.</p>", label: "TLS FLAW",
+    steps: [
+      { c: "sbom", port: "device", lines: ["cv", "dx", "rb", "db"], out: "found in 4 lines' SBOMs" },
+      { c: "base", port: null, lines: ["fs"], out: "431,000 units, 74 countries" },
+      { c: "patch", port: "device", lines: ["cv", "dx", "rb", "db"], out: "2 remote, 2 need a visit" },
+      { c: "visit", port: null, lines: ["fs"], out: "11,000 visits planned" },
+      { c: "notice", port: "quality", lines: ["cv", "dx", "rb", "db"], out: "customer and regulator drafts" },
+      { person: "Product security and clinical owners decide", out: "risk, disclosure and timing" }
+    ] },
+  6: { lead: "<p>Ondrel's systems stay where they are. They get contracts, and the group's existing capsules start running on its data.</p>", label: "ONBOARDING",
+    steps: [
+      { cx: "contract · complaint.v3", port: "complaint", lines: ["on"], out: "complaint inbox mapped · week 1" },
+      { cx: "contract · device.v5 · udi.v2", port: "device", lines: ["on"], out: "registry and UDI sheet · week 2" },
+      { cx: "sphere · rhythm-model.v1", port: null, lines: ["on"], out: "model versions as a line sphere · week 2" },
+      { cx: "clock-check · eudamed-sync · sbom-match", port: "udi", lines: ["on"], out: "group capsules live · week 3" },
+      { c: "pccp", port: "device", lines: ["on"], out: "next model update checked · week 5" },
+      { person: "Regulatory lead approves", out: "clinical validation stays with clinical scientists" }
+    ] }
+};
+
+/* ---------- state ---------- */
+let beat = reduce ? 4 : 0, p = reduce ? 1 : 0, playing = false, tNow = 2.6, started = false, visible = true, dirty = true, lastTs = null;
+let sel = null; // {type,id}
+const cv = $("#mon"), ctx = cv.getContext("2d");
+let W = 900, H = 640, dpr = 1, phone = false, G = {};
+let T = {};
+const F = { c: '"Sofia Sans Condensed","Arial Narrow",sans-serif', s: '"Sofia Sans","Segoe UI",system-ui,sans-serif', m: '"Fragment Mono",ui-monospace,Consolas,monospace' };
+function readTokens(){
+  const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
+  ["--screen", "--screen-hdr", "--screen-edge", "--panel", "--panel2", "--ink", "--ink2", "--muted", "--faint", "--rule", "--rule2", "--grid", "--grid2", "--cap", "--cap-soft", "--cap-line", "--cap-ink", "--alarm", "--alarm-soft", "--warn", "--warn-soft", "--ok", "--ok-soft", "--human", "--human-soft"].forEach(n => T[n.slice(2)] = g(n));
+  LINES.forEach(l => l.col = g(l.tok));
+  dirty = true;
+}
+readTokens();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readTokens);
+new MutationObserver(readTokens).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+$("#themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
+
+/* ---------- layout ---------- */
+function layout(){
+  const r = cv.parentElement.getBoundingClientRect();
+  W = Math.max(300, Math.round(r.width)); phone = W < 640; dpr = Math.min(2, window.devicePixelRatio || 1);
+  const g = {};
+  if (!phone){
+    g.pad = 16; g.hdr = 44; g.rowH = W > 960 ? 70 : 64; g.labelW = W > 960 ? 196 : 176; g.boxW = W > 960 ? 168 : 146;
+    g.tx = g.pad + g.labelW; g.tw = W - g.tx - g.boxW - g.pad - 10; g.top = g.hdr + 8; g.bot = g.top + 7 * g.rowH;
+    g.portsTop = g.bot + 30; g.portH = 60; g.pcols = 8; g.pgap = 8;
+    H = g.portsTop + g.portH + 18;
+  } else {
+    g.pad = 10; g.hdr = 38; g.rowH = 88; g.boxW = 100; g.tx = g.pad; g.tw = W - g.pad * 2 - g.boxW - 6; g.top = g.hdr + 6; g.bot = g.top + 7 * g.rowH;
+    g.portsTop = g.bot + 28; g.portH = 54; g.pcols = 4; g.pgap = 6;
+    H = g.portsTop + 2 * g.portH + g.pgap + 14;
+  }
+  g.pw = (W - 2 * g.pad - (g.pcols - 1) * g.pgap) / g.pcols;
+  G = g;
+  cv.style.height = H + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  dirty = true;
+}
+function row(i){
+  const top = G.top + i * G.rowH;
+  if (!phone) return { top, mid: top + G.rowH * .55, amp: G.rowH * .27, tx: G.tx + 6, tw: G.tw - 6, bx: W - G.pad - G.boxW };
+  return { top, mid: top + 24 + (G.rowH - 28) / 2, amp: (G.rowH - 32) / 2 * .78, tx: G.tx, tw: G.tw, bx: W - G.pad - G.boxW };
+}
+function port(i){
+  const c = i % G.pcols, r = Math.floor(i / G.pcols);
+  return { x: G.pad + c * (G.pw + G.pgap), y: G.portsTop + r * (G.portH + G.pgap), w: G.pw, h: G.portH };
+}
+
+/* ---------- drawing helpers ---------- */
+const font = (w, s, f) => w + " " + s + "px " + F[f];
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function fit(txt, maxW){ if (ctx.measureText(txt).width <= maxW) return txt; let s = txt; while (s.length > 1 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1); return s + "…"; }
+function wrap(txt, maxW){ const words = txt.split(" "), out = []; let line = ""; words.forEach(w => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line){ out.push(line); line = w; } else line = t; }); if (line) out.push(line); return out; }
+function text(s, x, y, f, col, align){ ctx.font = f; ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.fillText(s, x, y); }
+let hits = [];
+
+/* ---------- beat-dependent state ---------- */
+function stepStart(i, n){ return .05 + i * (.86 / n); }
+function activeStep(n){ let a = -1; for (let i = 0; i < n; i++) if (p >= stepStart(i, n)) a = i; return a; }
+function stepX(i, n){ const r0 = row(0); const a = phone ? .1 : .42, b = phone ? .94 : .95; return r0.tx + r0.tw * (a + (b - a) * (n > 1 ? i / (n - 1) : 0)); }
+const DROP = ["or", "dx", "rb", "db", "fs"];
+const dropT = id => .1 + DROP.indexOf(id) * .15;
+function onLive(){ if (beat > 6) return 1; if (beat < 6) return 0; const n = CONS[6].steps.length; return clamp((p - stepStart(0, n)) / (stepStart(2, n) - stepStart(0, n) + .05)); }
+function noiseAmt(){ if (beat === 0) return 1; if (beat === 1) return 1 - ease(p / .7); return 0; }
+function capsFor(id){
+  const out = [], b = beat, q = p, n4 = 7, n5 = 6, n6 = 6;
+  const after = (bb, qq) => b > bb || (b === bb && q >= qq);
+  if (id === "cv" && after(2, .9)) out.push("clock-check");
+  if (DROP.includes(id) && after(3, dropT(id) + .12)) out.push("clock-check");
+  if (id === "cv" && after(4, stepStart(0, n4))) out.push("dedupe");
+  if (["cv", "or", "rb"].includes(id)){ if (after(4, stepStart(2, n4))) out.push("genealogy"); if (after(4, stepStart(3, n4))) out.push("lot-trace"); if (after(4, stepStart(4, n4))) out.push("implant-sites"); }
+  if (["cv", "dx", "rb", "db"].includes(id)){ if (after(5, stepStart(0, n5))) out.push("sbom"); if (after(5, stepStart(2, n5))) out.push("patch"); }
+  if (id === "fs"){ if (after(5, stepStart(1, n5))) out.push("base"); if (after(5, stepStart(3, n5))) out.push("visit"); }
+  if (id === "on"){ if (after(6, stepStart(3, n6))) out.push("clock-check", "eudamed", "sbom"); if (after(6, stepStart(4, n6))) out.push("pccp"); }
+  return out;
+}
+const PARAM = { cv: ["EU MDR + US", "MDR+US"], or: ["EU MDR + US", "MDR+US"], dx: ["EU IVDR + US", "IVDR+US"], rb: ["EU MDR + US", "MDR+US"], db: ["EU MDR + US", "MDR+US"], fs: ["intake", "intake"] };
+function box(id){
+  const b = beat, q = p, L = LINES[LI[id]], ph = phone;
+  const o = (l, v, s, tone) => ({ l, v, s, tone });
+  if (b === 0){
+    const m = { cv: ["10 days", "EU reading", "alarm"], or: ["15 days", "own SOP", "warn"], dx: ["30 days", "US reading", "warn"], rb: ["ask RA", "email thread", "alarm"], db: ["5 days?", "two answers", "alarm"], fs: ["ticket", "not routed", "warn"], on: ["own inbox", "no contract", "mute"] }[id];
+    return o("BY WHEN?", m[0], m[1], m[2]);
+  }
+  if (b === 1){
+    if (id === "on") return o(ph ? "SOURCES" : "SYSTEMS → CONTRACT", "later", "own systems", "mute");
+    const v = { cv: "5 → 1", or: "4 → 1", dx: "6 → 1", rb: "3 → 1", db: "4 → 1", fs: "3 → 1" }[id];
+    return q > .15 + LI[id] * .08 ? o(ph ? "SOURCES" : "SYSTEMS → CONTRACT", v, ph ? "contract" : "via " + L.sph, "line") : o(ph ? "SOURCES" : "SYSTEMS → CONTRACT", "…", "", "mute");
+  }
+  if (b === 2){
+    if (id === "cv") return q < .88 ? o("FORGE", "in test", "complaint.v3", "cap") : o("CAPSULE", "v1.0", "approved · live", "cap");
+    return o("", "—", "", "mute");
+  }
+  if (b === 3){
+    if (id === "on") return o("RULE SET", "waits", "no contract yet", "mute");
+    if (id === "cv" || q >= dropT(id) + .12) return o("RULE SET", PARAM[id][ph ? 1 : 0], id === "fs" ? "routes to PMS" : "installed", "cap");
+    return o("RULE SET", "…", "", "mute");
+  }
+  if (b === 4){
+    const a = activeStep(7), lab = CONS[4].label;
+    if (id === "cv"){ if (a >= 4) return o(lab, "1,412", ph ? "63 sites" : "units · 63 sites", "line"); if (a >= 3) return o(lab, "1,412", "units", "line"); if (a >= 1) return o(lab, ph ? "15d/30d" : "15 d · 30 d", ph ? "if reportable" : "EU · US, if reportable", "cap"); if (a >= 0) return o(lab, "1 case", "2 merged", "cap"); return o(lab, "…", "", "mute"); }
+    if (id === "or" || id === "rb"){ const u = id === "or" ? ["640", "18"] : ["220", "9"]; if (a >= 4) return o(lab, u[0], ph ? u[1] + " sites" : "units · " + u[1] + " sites", "line"); if (a >= 3) return o(lab, u[0], "units", "line"); if (a >= 2) return o(lab, "linked", "pouch lot", "warn"); return o(lab, "…", "", "mute"); }
+    if (id === "dx" || id === "db"){ if (a >= 2) return o(lab, "clear", ph ? "not linked" : "not in genealogy", "ok"); return o(lab, "…", "", "mute"); }
+    if (id === "fs"){ if (a >= 4) return o(lab, "ready", "visit lists", "line"); return o(lab, "…", "", "mute"); }
+    return o(lab, "—", "not linked", "mute");
+  }
+  if (b === 5){
+    const a = activeStep(6), lab = CONS[5].label;
+    if (id === "on") return a >= 0 ? o(lab, "manual", "no SBOM contract", "warn") : o(lab, "…", "", "mute");
+    if (id === "or") return a >= 0 ? o(lab, "clear", ph ? "not connected" : "no connectivity", "ok") : o(lab, "…", "", "mute");
+    if (id === "fs"){ if (a >= 3) return o(lab, "11k", "visits planned", "line"); if (a >= 1) return o(lab, "431k", ph ? "units" : "units · 74 countries", "line"); return o(lab, "…", "", "mute"); }
+    const m = { cv: ["41k", "remote monitors", "remote patch"], dx: ["9.8k", "analysers", "needs visit"], rb: ["1.2k", "consoles", "needs visit"], db: ["379k", "pumps + app", "remote patch"] }[id];
+    if (a >= 2) return o(lab, m[0], m[2], m[2] === "needs visit" ? "warn" : "ok");
+    if (a >= 1) return o(lab, m[0], m[1], "line");
+    if (a >= 0) return o(lab, "match", "in SBOM", "cap");
+    return o(lab, "…", "", "mute");
+  }
+  if (b === 6){
+    if (id !== "on") return o(ph ? "SHARED" : "SHARED WITH ON", String({ cv: 3, or: 2, dx: 3, rb: 3, db: 4, fs: 1 }[id]), "capsules", "mute");
+    const a = activeStep(6), lab = CONS[6].label;
+    const m = [["wk 1", "complaint.v3"], ["wk 2", ph ? "device · udi" : "device.v5 · udi.v2"], ["wk 2", ph ? "line sphere" : "rhythm-model.v1"], ["wk 3", "3 capsules live"], ["wk 5", "PCCP check"], ["wk 5", "approved"]];
+    return a >= 0 ? o(lab, m[a][0], m[a][1], "cap") : o(lab, "…", "", "mute");
+  }
+  return o("IN USE", String(L.caps), ph ? "capsules" : "capsules · 0 model calls", "line");
+}
+
+/* ---------- main draw ---------- */
+function draw(){
+  hits = [];
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = T.screen; ctx.fillRect(0, 0, W, H);
+  // chart-paper grid behind the traces
+  ctx.lineWidth = 1;
+  for (let x = G.tx, k = 0; x <= G.tx + G.tw; x += 10, k++){ ctx.strokeStyle = k % 5 ? T.grid : T.grid2; ctx.beginPath(); ctx.moveTo(x + .5, G.top); ctx.lineTo(x + .5, G.bot); ctx.stroke(); }
+  for (let y = G.top, k = 0; y <= G.bot; y += 10, k++){ ctx.strokeStyle = k % 5 ? T.grid : T.grid2; ctx.beginPath(); ctx.moveTo(G.tx, y + .5); ctx.lineTo(G.tx + G.tw, y + .5); ctx.stroke(); }
+  drawHeader();
+  const con = CONS[beat];
+  let involved = null;
+  if (con){ involved = new Set(); const a = activeStep(con.steps.length); con.steps.forEach((s, i) => { if (i <= a && s.lines) s.lines.forEach(l => involved.add(l)); }); }
+  LINES.forEach((L, i) => drawRow(L, i, involved));
+  drawPorts();
+  if (beat === 3) drawExchange();
+  if (con) drawConst(con);
+  if (beat === 2) drawForge();
+  dirty = false;
+}
+
+function drawHeader(){
+  ctx.fillStyle = T["screen-hdr"]; ctx.fillRect(0, 0, W, G.hdr);
+  ctx.strokeStyle = T["screen-edge"]; ctx.beginPath(); ctx.moveTo(0, G.hdr + .5); ctx.lineTo(W, G.hdr + .5); ctx.stroke();
+  const y = G.hdr / 2 + 5;
+  if (beat === 3 && !phone){
+    const n = DROP.filter(id => p >= dropT(id) + .12).length + 1;
+    text("CAPSULE EXCHANGE · complaint.clock-check v1.0 · installed by " + n + " of 7 lines", G.pad, y, font(400, 12.5, "m"), T.cap);
+  } else text(phone ? "WEXBURY · GROUP VIEW" : "WEXBURY MEDICAL GROUP · GROUP VIEW", G.pad, y, font(400, phone ? 11.5 : 12.5, "m"), T.muted);
+  const B = BEATS[beat];
+  let right = (beat + 1) + "/8 · " + B.k.toUpperCase();
+  ctx.font = font(700, phone ? 14 : 16, "c");
+  text(right, W - G.pad, y, font(700, phone ? 14 : 16, "c"), T.cap, "right");
+  const rw = ctx.measureText(right).width;
+  if (beat === 0 && !phone){
+    const a = reduce ? 1 : .55 + .45 * Math.sin(tNow * 5);
+    const s = "SAME COMPLAINT · SEVEN ANSWERS · BACKLOG 1,140";
+    ctx.font = font(700, 14, "c"); const w = ctx.measureText(s).width + 20, x = W / 2 - w / 2 + 40;
+    ctx.globalAlpha = a; ctx.fillStyle = T.alarm; rr(x, 9, w, G.hdr - 18, 4); ctx.fill(); ctx.globalAlpha = 1;
+    text(s, x + 10, y, font(700, 14, "c"), T.screen);
+  }
+  if (beat >= 4 && !phone){
+    const s = "MODEL CALLS AT RUN TIME  0";
+    ctx.font = font(400, 12, "m"); const w = ctx.measureText(s).width;
+    text(s, W - G.pad - rw - 22 - w, y, font(400, 12, "m"), T.ok);
+  }
+}
+
+function drawRow(L, i, involved){
+  const r = row(i), id = L.id, isOn = id === "on";
+  const live = isOn ? onLive() : 1;
+  let dim = 1;
+  if (beat === 2 && id !== "cv") dim = .35;
+  if (beat === 6 && !isOn) dim = .45;
+  if (involved && involved.size && !involved.has(id) && beat !== 6) dim = .5;
+  // separator
+  ctx.strokeStyle = T.rule2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(G.pad, r.top + G.rowH - .5); ctx.lineTo(W - G.pad, r.top + G.rowH - .5); ctx.stroke();
+  // label
+  const selL = sel && sel.type === "line" && sel.id === id;
+  ctx.globalAlpha = Math.max(dim, .55);
+  if (!phone){
+    ctx.fillStyle = L.col; ctx.fillRect(G.pad, r.top + 12, 4, G.rowH - 24);
+    text(L.name, G.pad + 12, r.top + 26, font(800, 17, "c"), L.col);
+    text(L.sub, G.pad + 12, r.top + 44, font(500, 13, "s"), T.muted);
+    if (beat >= 1){ ctx.globalAlpha = Math.max(dim, .55) * (beat === 1 ? ease((p - .1) / .3) : 1); if (!(isOn && live < .5)) text(L.sph, G.pad + 12, r.top + 61, font(400, 12, "m"), T.cap); else text("no contract yet", G.pad + 12, r.top + 61, font(400, 12, "m"), T.faint); }
+    hits.push({ x: G.pad, y: r.top, w: G.labelW - 6, h: G.rowH, type: "line", id });
+  } else {
+    ctx.fillStyle = L.col; ctx.fillRect(G.pad, r.top + 7, 4, 15);
+    ctx.font = font(800, 16, "c");
+    text(L.name, G.pad + 10, r.top + 20, font(800, 16, "c"), L.col);
+    const nw = ctx.measureText(L.name).width;
+    if (beat >= 1){ ctx.globalAlpha = Math.max(dim, .55) * (beat === 1 ? ease((p - .1) / .3) : 1); ctx.font = font(400, 11.5, "m"); text(fit(isOn && live < .5 ? "no contract yet" : L.sph, G.tx + G.tw - (G.pad + 18 + nw)), G.pad + 18 + nw, r.top + 20, font(400, 11.5, "m"), isOn && live < .5 ? T.faint : T.cap); }
+    hits.push({ x: G.pad, y: r.top, w: W - 2 * G.pad, h: 24, type: "line", id });
+  }
+  ctx.globalAlpha = 1;
+  if (selL){ ctx.strokeStyle = T.cap; ctx.lineWidth = 2; rr(G.pad - 4, r.top + 3, W - 2 * G.pad + 8, G.rowH - 6, 6); ctx.stroke(); }
+  // trace
+  ctx.save(); ctx.beginPath(); ctx.rect(r.tx, r.top + 2, r.tw, G.rowH - 4); ctx.clip();
+  const sweep = 6, head = reduce ? -1 : fract(tNow / sweep), gap = .035, fn = WAVES[L.wave], k = i * 1.7;
+  const nA = isOn ? 0 : noiseAmt();
+  if (isOn && live < 1){
+    ctx.globalAlpha = 1 - live; ctx.setLineDash([5, 6]); ctx.strokeStyle = T.faint; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(r.tx, r.mid); ctx.lineTo(r.tx + r.tw, r.mid); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = font(400, phone ? 11.5 : 12.5, "m"); const s = phone ? "LEADS OFF · own systems" : "LEADS OFF · own cloud, own inbox, UDI in a spreadsheet";
+    const w = ctx.measureText(s).width + 14, x = r.tx + r.tw * (phone ? .42 : .48) - w / 2;
+    ctx.fillStyle = T.screen; ctx.fillRect(x, r.mid - 10, w, 20);
+    text(s, x + 7, r.mid + 4, ctx.font, T.muted);
+    ctx.globalAlpha = 1;
+  }
+  if (!isOn || live > 0){
+    ctx.globalAlpha = dim * (isOn ? live : 1);
+    ctx.strokeStyle = L.col; ctx.lineWidth = phone ? 1.6 : 1.9; ctx.lineJoin = "round";
+    ctx.beginPath(); let pen = false;
+    for (let x = 0; x <= r.tw; x += 2){
+      const f = x / r.tw; let age = head < 0 ? 1 - f : head - f; if (age < 0) age += 1;
+      if (head >= 0 && age > 1 - gap){ pen = false; continue; }
+      const ts = tNow - age * sweep;
+      let y = fn(ts + k);
+      if (nA > 0) y += nA * noise(ts, i + 1);
+      const py = r.mid - clamp(y, -1.3, 1.3) * r.amp;
+      if (!pen){ ctx.moveTo(r.tx + x, py); pen = true; } else ctx.lineTo(r.tx + x, py);
+    }
+    ctx.stroke();
+    if (head >= 0){ const ts = tNow; let y = fn(ts + k) + (nA > 0 ? nA * noise(ts, i + 1) : 0); ctx.fillStyle = L.col; ctx.beginPath(); ctx.arc(r.tx + head * r.tw, r.mid - clamp(y, -1.3, 1.3) * r.amp, 2.6, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  // capsules: alarm-limit line + pills
+  const caps = capsFor(id);
+  if (caps.length){
+    const ly = r.top + (phone ? 27 : 9);
+    if (caps.includes("clock-check")){
+      ctx.globalAlpha = Math.max(dim, .5); ctx.setLineDash([6, 5]); ctx.strokeStyle = T["cap-line"]; ctx.lineWidth = 1.2;
+      const yy = r.mid - r.amp * 1.18; ctx.beginPath(); ctx.moveTo(r.tx, yy); ctx.lineTo(r.tx + r.tw, yy); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    }
+    const show = caps.slice(-3); let x = r.tx + 4;
+    ctx.font = font(700, phone ? 12 : 12.5, "c");
+    show.forEach(c => {
+      const s = SHORT[c], w = ctx.measureText(s).width + 12;
+      if (x + w > r.tx + r.tw - 4) return;
+      const selC = sel && sel.type === "cap" && sel.id === c;
+      ctx.globalAlpha = Math.max(dim, .6); ctx.fillStyle = T.cap; rr(x, ly, w, 18, 4); ctx.fill();
+      if (selC){ ctx.strokeStyle = T.ink; ctx.lineWidth = 2; rr(x - 2, ly - 2, w + 4, 22, 5); ctx.stroke(); }
+      text(s, x + 6, ly + 13.5, font(700, phone ? 12 : 12.5, "c"), T["cap-ink"]);
+      hits.push({ x, y: ly, w, h: 18, type: "cap", id: c });
+      ctx.globalAlpha = 1; x += w + 5;
+    });
+    if (caps.length > 3){ text("+" + (caps.length - 3), x + 2, ly + 13.5, font(700, 12.5, "c"), T.cap); }
+  }
+  // numeric box
+  const bx = r.bx, bw = G.boxW, b = box(id);
+  ctx.strokeStyle = T["screen-edge"]; ctx.beginPath(); ctx.moveTo(bx - 6.5, r.top + 6); ctx.lineTo(bx - 6.5, r.top + G.rowH - 6); ctx.stroke();
+  let vc = L.col, bg = null;
+  if (b.tone === "alarm"){ vc = T.alarm; bg = T["alarm-soft"]; } else if (b.tone === "warn"){ vc = T.warn; bg = T["warn-soft"]; } else if (b.tone === "mute") vc = T.faint; else if (b.tone === "cap") vc = T.cap; else if (b.tone === "ok") vc = T.ok;
+  if (bg){ ctx.globalAlpha = b.tone === "alarm" && !reduce ? .55 + .45 * Math.sin(tNow * 5 + i) : 1; ctx.fillStyle = bg; rr(bx - 2, r.top + 5, bw, G.rowH - 10, 5); ctx.fill(); ctx.globalAlpha = 1; }
+  const bt = phone ? r.top + 26 : r.top;
+  if (b.l) text(fit(b.l, bw - 8), bx + 4, bt + (phone ? 12 : 18), font(400, phone ? 10.5 : 11, "m"), T.muted);
+  ctx.font = font(800, phone ? 21 : 26, "c");
+  text(fit(b.v, bw - 8), bx + 4, bt + (phone ? 36 : 45), ctx.font, vc);
+  if (b.s){ ctx.font = font(500, phone ? 12 : 13, "s"); text(fit(b.s, bw - 8), bx + 4, bt + (phone ? 52 : 62), ctx.font, T.ink2); }
+}
+
+function drawPorts(){
+  const b1 = beat === 1 ? p : (beat > 1 ? 1 : 0);
+  // input bus
+  ctx.strokeStyle = b1 > 0 ? T["cap-line"] : T.rule; ctx.lineWidth = 1;
+  const by = G.portsTop - 12;
+  ctx.globalAlpha = b1 > 0 ? .7 : .6;
+  ctx.beginPath(); ctx.moveTo(G.pad, by + .5); ctx.lineTo(W - G.pad, by + .5); ctx.stroke(); ctx.globalAlpha = 1;
+  text(b1 > .3 ? "DATA SPHERES · GROUP INPUTS" : "TODAY · LEGACY SYSTEMS", G.pad, by - 5, font(400, phone ? 10.5 : 11, "m"), T.muted);
+  SPH.forEach((s, i) => {
+    const P = port(i), on = b1 >= .2 + i * .07;
+    const selS = sel && sel.type === "sph" && sel.id === s.id;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(P.x + P.w / 2 + .5, by); ctx.lineTo(P.x + P.w / 2 + .5, P.y); ctx.strokeStyle = on ? T["cap-line"] : T.rule; ctx.stroke();
+    if (on){
+      ctx.fillStyle = T.panel; rr(P.x, P.y, P.w, P.h, 6); ctx.fill();
+      ctx.strokeStyle = selS ? T.cap : T["screen-edge"]; ctx.lineWidth = selS ? 2 : 1; rr(P.x, P.y, P.w, P.h, 6); ctx.stroke();
+      ctx.fillStyle = T.cap; ctx.fillRect(P.x + 1, P.y + 1, P.w - 2, 3);
+      const px = phone ? 5 : 7;
+      ctx.font = font(800, phone ? 14 : 15.5, "c"); text(fit(s.name, P.w - 2 * px), P.x + px, P.y + (phone ? 22 : 25), ctx.font, T.ink);
+      let cf = phone ? 10.5 : 11.5; ctx.font = font(400, cf, "m"); while (cf > 9.2 && ctx.measureText(s.c).width > P.w - 2 * px){ cf -= .2; ctx.font = font(400, cf, "m"); } text(fit(s.c, P.w - 2 * px), P.x + px, P.y + (phone ? 40 : 45), ctx.font, T.cap);
+    } else {
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = T.rule; rr(P.x, P.y, P.w, P.h, 6); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = font(500, phone ? 11.5 : 12.5, "s");
+      s.legacy.forEach((t, j) => { if (t) text(fit(t, P.w - 12), P.x + 7, P.y + (phone ? 22 : 25) + j * (phone ? 16 : 18), ctx.font, T.muted); });
+    }
+    hits.push({ x: P.x, y: P.y, w: P.w, h: P.h, type: "sph", id: s.id });
+  });
+}
+
+function drawExchange(){
+  // a copy of the capsule travels from Cardiovascular to each line in turn
+  const r0 = row(0);
+  DROP.forEach(id => {
+    const t0 = dropT(id), k = (p - t0) / .12;
+    if (k <= 0 || k >= 1) return;
+    const r1 = row(LI[id]), e = ease(k);
+    const x = r0.tx + 4, y = (r0.top + (phone ? 27 : 9)) * (1 - e) + (r1.top + (phone ? 27 : 9)) * e;
+    ctx.font = font(700, 12.5, "c"); const w = ctx.measureText("clock-check").width + 12;
+    ctx.globalAlpha = .9; ctx.fillStyle = T.cap; rr(x, y, w, 18, 4); ctx.fill();
+    text("clock-check", x + 6, y + 13.5, ctx.font, T["cap-ink"]); ctx.globalAlpha = 1;
+    ctx.strokeStyle = T["cap-line"]; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x + w / 2, r0.top + 27); ctx.lineTo(x + w / 2, y); ctx.stroke(); ctx.setLineDash([]);
+  });
+}
+
+function drawConst(con){
+  const n = con.steps.length, a = activeStep(n);
+  for (let i = 0; i <= a; i++){
+    const s = con.steps[i], x = stepX(i, n), k = ease((p - stepStart(i, n)) / .07), cur = i === a;
+    if (s.person){
+      ctx.globalAlpha = k * .14; ctx.fillStyle = T.human; ctx.fillRect(x - 9, G.top, 18, G.bot - G.top); ctx.globalAlpha = k;
+      ctx.strokeStyle = T.human; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, G.top + 4); ctx.lineTo(x, G.bot - 4); ctx.stroke();
+      const lab = phone ? "PERSON DECIDES" : s.person.toUpperCase();
+      ctx.font = font(800, phone ? 12.5 : 13.5, "c"); const w = Math.min(ctx.measureText(lab).width + 16, W - 2 * G.pad);
+      const lx = clamp(x - w + 10, G.pad, W - G.pad - w), ly = G.bot + 3;
+      ctx.fillStyle = T.human; rr(lx, ly, w, 20, 4); ctx.fill();
+      text(fit(lab, w - 14), lx + 8, ly + 14.5, ctx.font, T.screen);
+      ctx.globalAlpha = 1; continue;
+    }
+    const lines = s.lines || [];
+    // connector from the sphere port up to the event column
+    if (s.port){
+      const P = port(SI[s.port]), px = P.x + P.w / 2, lowest = lines.length ? Math.max(...lines.map(l => LI[l])) : 6, ty = row(lowest).mid;
+      ctx.globalAlpha = cur ? 1 : .35; ctx.strokeStyle = T.cap; ctx.lineWidth = cur ? 2 : 1.2;
+      const yb = G.bot + 10 + (i % 3) * 4, seg1 = P.y - yb, seg2 = Math.abs(x - px), seg3 = yb - ty, tot = seg1 + seg2 + seg3;
+      let left = tot * k;
+      ctx.beginPath(); ctx.moveTo(px, P.y);
+      const d1 = Math.min(left, seg1); ctx.lineTo(px, P.y - d1); left -= d1;
+      if (left > 0){ const d2 = Math.min(left, seg2); ctx.lineTo(px + Math.sign(x - px) * d2, yb); left -= d2; }
+      if (left > 0){ ctx.lineTo(x, yb - Math.min(left, seg3)); }
+      ctx.stroke();
+      if (cur){ ctx.globalAlpha = .25 + .25 * Math.sin(tNow * 6); ctx.strokeStyle = T.cap; ctx.lineWidth = 3; rr(P.x - 3, P.y - 3, P.w + 6, P.h + 6, 8); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+    // markers on each affected channel
+    lines.forEach(l => {
+      const r = row(LI[l]);
+      ctx.globalAlpha = k * (cur ? 1 : .8);
+      ctx.strokeStyle = T.cap; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, r.top + 4); ctx.lineTo(x, r.top + G.rowH - 4); ctx.stroke(); ctx.setLineDash([]);
+      if (cur && !reduce){ const rp = 10 + 10 * fract(tNow * 1.2); ctx.globalAlpha = k * (1 - fract(tNow * 1.2)) * .7; ctx.beginPath(); ctx.arc(x, r.mid, rp, 0, 7); ctx.stroke(); ctx.globalAlpha = k; }
+      ctx.fillStyle = cur ? T.cap : T.panel; ctx.strokeStyle = T.cap; ctx.lineWidth = 2;
+      const rad = phone ? 8.5 : 10;
+      ctx.beginPath(); ctx.arc(x, r.mid + (phone ? 4 : 0), rad, 0, 7); ctx.fill(); ctx.stroke();
+      text(String(i + 1), x, r.mid + (phone ? 8 : 4.5), font(700, phone ? 12 : 13, "c"), cur ? T["cap-ink"] : T.cap, "center");
+      ctx.globalAlpha = 1;
+    });
+  }
+}
+
+function drawForge(){
+  const q = p, r1 = row(1), r6 = row(6);
+  const x0 = phone ? G.pad : G.tx + G.tw * .1, x1 = W - G.pad, y0 = r1.top + 4, y1 = phone ? r6.top + G.rowH - 4 : H - 8, w = x1 - x0;
+  const a = ease(q / .05) * (q > .94 ? 1 - ease((q - .94) / .06) * .0 : 1);
+  ctx.globalAlpha = a;
+  ctx.fillStyle = T.panel; rr(x0, y0, w, y1 - y0, 8); ctx.fill();
+  ctx.strokeStyle = T.cap; ctx.lineWidth = 1.5; rr(x0, y0, w, y1 - y0, 8); ctx.stroke();
+  ctx.fillStyle = T.cap; rr(x0, y0, w, 28, 8); ctx.fill(); ctx.fillRect(x0, y0 + 18, w, 10);
+  text(phone ? "THE FORGE · complaint.v3" : "THE FORGE · new capsule against complaint.v3", x0 + 12, y0 + 19, font(700, phone ? 13 : 14.5, "c"), T["cap-ink"]);
+  const ix = x0 + 14, iw = w - 28, fs = phone ? 13.5 : 14, lh = phone ? 19 : 19;
+  let y = y0 + 48;
+  const lab = s => { ctx.font = font(400, phone ? 10.5 : 11, "m"); text(fit(s, iw), ix, y, ctx.font, T.muted); y += phone ? 15 : 17; };
+  lab(phone ? "REQUEST · POST-MARKET SURVEILLANCE, CV" : "REQUEST · POST-MARKET SURVEILLANCE, CARDIOVASCULAR");
+  const req = "For every new complaint, check our reportability criteria and list which reporting clocks could apply in each market, with the latest safe date for each. Flag anything uncertain for a qualified person.";
+  ctx.font = font(500, fs, "s");
+  const words = req.split(" "), shown = Math.floor(words.length * clamp(q / .2));
+  const lines = wrap(words.slice(0, Math.max(1, shown)).join(" "), iw);
+  lines.forEach(l => { text(l, ix, y, font(500, fs, "s"), T.ink); y += lh; });
+  const fullLines = wrap(req, iw).length; y += (fullLines - lines.length) * lh + 6;
+  if (q > .22){
+    ctx.globalAlpha = a * ease((q - .22) / .05);
+    lab(phone ? "CONTRACT READ · complaint.v3" : "CONTRACT READ · complaint.v3 · aware_date, markets, event_type, outcome, udi");
+    ctx.globalAlpha = a;
+  } else y += phone ? 15 : 17;
+  const code = phone ? [
+    "def clock_check(c, rules):",
+    "  day0 = c.aware_date",
+    "  out = []",
+    "  for m in c.markets:",
+    "    for k in rules[m].could_apply(c):",
+    "      out.append(Clock(m, k, k.due(day0)))",
+    "  return sorted(out, key=due)"] : [
+    "def clock_check(c: Complaint, rules: RuleSets) -> list[Clock]:",
+    "    day0 = c.aware_date                  # calendar days",
+    "    out = []",
+    "    for m in c.markets:                  # EU-MDR, EU-IVDR, US",
+    "        for k in rules[m].could_apply(c):",
+    "            out.append(Clock(m, k, k.due(day0)))",
+    "    return sorted(out, key=lambda x: x.due)"];
+  if (q > .27){
+    const nShow = Math.ceil(code.length * clamp((q - .27) / .18));
+    const ch = phone ? 15 : 16.5, cy = y - 4, cH = code.length * ch + 10;
+    ctx.fillStyle = T.panel2; rr(ix - 4, cy, iw + 8, cH, 5); ctx.fill();
+    ctx.font = font(400, phone ? 11 : 12.5, "m");
+    for (let j = 0; j < nShow; j++) text(fit(code[j], iw - 6), ix + 4, cy + 16 + j * ch, ctx.font, j === 0 ? T.cap : T.ink2);
+    y = cy + cH + (phone ? 20 : 22);
+  } else y += code.length * (phone ? 15 : 16.5) + 28;
+  const tests = [["golden cases", 64], [phone ? "edge cases" : "edge cases · day 0 on a weekend, both regimes", 22], ["permission cases", 8]];
+  if (q > .47){
+    lab("TESTS IN SANDBOX");
+    tests.forEach((t, j) => {
+      const k = clamp((q - .5 - j * .06) / .1), bw = phone ? 70 : 120, bx = ix + iw - bw;
+      ctx.font = font(500, phone ? 12 : 13.5, "s"); text(fit(t[0], iw - bw - (phone ? 100 : 130)), ix, y, ctx.font, T.ink);
+      ctx.fillStyle = T.rule2; rr(bx, y - 10, bw, 10, 3); ctx.fill();
+      ctx.fillStyle = k >= 1 ? T.ok : T.cap; rr(bx, y - 10, bw * k, 10, 3); ctx.fill();
+      text(k >= 1 ? t[1] + "/" + t[1] + " passed" : Math.round(t[1] * k) + "/" + t[1], bx - 8, y, font(600, phone ? 11.5 : 12.5, "m"), k >= 1 ? T.ok : T.muted, "right");
+      y += phone ? 18 : 21;
+    });
+  }
+  if (q > .72){
+    ctx.globalAlpha = a * ease((q - .72) / .05);
+    text(phone ? "DATA ACCESS · complaint.v3 only" : "DATA ACCESS · reads complaint.v3 only · zero model calls at run time", ix, y + 2, font(400, phone ? 11 : 12, "m"), T.ok);
+    y += phone ? 20 : 24; ctx.globalAlpha = a;
+  }
+  if (q > .8){
+    const k = ease((q - .8) / .06);
+    ctx.globalAlpha = a * k;
+    const sw = Math.min(iw, phone ? iw : 470), sh = phone ? 44 : 40, sy = Math.min(y - 6, y1 - sh - 10);
+    ctx.strokeStyle = T.ok; ctx.lineWidth = 2; rr(ix, sy, sw, sh, 5); ctx.stroke();
+    ctx.fillStyle = T["ok-soft"]; rr(ix, sy, sw, sh, 5); ctx.fill();
+    text("APPROVED · complaint.clock-check v1.0", ix + 10, sy + 17, font(800, phone ? 13.5 : 15, "c"), T.ok);
+    ctx.font = font(500, phone ? 11.5 : 12.5, "s");
+    text(fit("Owner: Head of Post-Market Surveillance, Cardiovascular", sw - 20), ix + 10, sy + (phone ? 35 : 33), ctx.font, T.ink2);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- rail ---------- */
+let railKey = "";
+function updateRail(){
+  const B = BEATS[beat], con = CONS[beat];
+  const a = con ? activeStep(con.steps.length) : -1;
+  const key = beat + ":" + a;
+  if (key === railKey) return; railKey = key;
+  $("#rk").textContent = "Beat " + (beat + 1) + " of 8" + (con ? " · one run" : "");
+  $("#rt").textContent = B.title;
+  $("#rx").innerHTML = con ? con.lead : B.text;
+  const ol = $("#rs"); ol.innerHTML = "";
+  if (con){
+    con.steps.forEach((s, i) => {
+      const li = document.createElement("li");
+      li.className = (s.person ? "person " : "") + (i === a ? "on" : i < a ? "done" : "");
+      const nm = s.person ? s.person : (s.cx || CAPS[s.c].id);
+      li.innerHTML = '<span class="i">' + (s.person ? "P" : i + 1) + '</span><div><b>' + nm + '</b>' + s.out + '</div>';
+      ol.appendChild(li);
+    });
+  }
+  const ro = $("#ro");
+  ro.innerHTML = B.outs ? '<div class="outs">' + B.outs.map(o => '<div><b>' + o[0] + '</b><span>' + o[1] + '</span></div>').join("") + '</div><p class="il">All figures illustrative.</p>' : (beat === 0 || con ? '<p class="il">Company figures illustrative.</p>' : "");
+  document.querySelectorAll("#beats button").forEach((b, i) => b.setAttribute("aria-current", i === beat ? "step" : "false"));
+}
+
+/* ---------- explore ---------- */
+function capHTML(c){ const C = CAPS[c]; return '<p class="et">Capsule · ' + C.k + '</p><h4 class="mono" style="font-family:var(--f-mono);font-size:1.05rem">' + C.id + '</h4><p>' + C.w + '</p><dl><dt>contract</dt><dd class="mono">' + C.s + '</dd><dt>owner</dt><dd>' + C.o + '</dd><dt>tests</dt><dd>' + C.t + ' (illustrative)</dd><dt>run time</dt><dd>deterministic code · zero model calls</dd></dl>'; }
+function showDetail(type, id){
+  sel = { type, id }; dirty = true;
+  let h = "";
+  if (type === "line"){
+    const L = LINES[LI[id]];
+    h = '<p class="et" style="color:' + L.col + '">Business line · ' + L.ab + '</p><h4>' + L.name + '</h4><p>' + L.d + '</p><dl><dt>legacy</dt><dd>' + L.sys + '</dd><dt>line sphere</dt><dd><span class="mono">' + L.sph + '</span> · ' + LSPH[id] + '</dd><dt>capsules</dt><dd>' + L.caps + ' installed by the outcome beat (illustrative)</dd></dl>';
+  } else if (type === "sph"){
+    const S = SPH[SI[id]];
+    h = '<p class="et">Group Data Sphere</p><h4>' + S.name + ' · <span class="mono" style="font-family:var(--f-mono);font-size:.9em;color:var(--cap)">' + S.c + '</span></h4><p>' + S.what + '</p><dl><dt>owner</dt><dd>' + S.own + '</dd><dt>sources</dt><dd>' + S.src + ' (stay where they are)</dd><dt>used by</dt><dd>all seven business lines, through the contract</dd></dl>';
+  } else if (type === "cap") h = capHTML(id);
+  $("#exCard").innerHTML = h;
+  document.querySelectorAll(".chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === type && b.dataset.id === id ? "true" : "false"));
+}
+(function(){
+  const cl = $("#chLines"), cs = $("#chSph");
+  LINES.forEach(L => { const b = document.createElement("button"); b.type = "button"; b.dataset.t = "line"; b.dataset.id = L.id; b.style.setProperty("--lc", "var(" + L.tok + ")"); b.innerHTML = "<i></i>" + L.name; b.addEventListener("click", () => showDetail("line", L.id)); cl.appendChild(b); });
+  SPH.forEach(S => { const b = document.createElement("button"); b.type = "button"; b.className = "sp"; b.dataset.t = "sph"; b.dataset.id = S.id; b.textContent = S.c; b.addEventListener("click", () => showDetail("sph", S.id)); cs.appendChild(b); });
+  $("#exCard").innerHTML = '<p class="et">Details</p><h4>Click anything on the monitor</h4><p>A channel name opens its business line. A port along the bottom opens its Data Sphere and contract. A blue pill on a trace opens that capsule\'s manifest: kind, contract, owner, tests.</p>';
+})();
+function hitAt(ev){
+  const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  for (let i = hits.length - 1; i >= 0; i--){ const h = hits[i]; if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) return h; }
+  return null;
+}
+cv.addEventListener("click", ev => { const h = hitAt(ev); if (h) showDetail(h.type, h.id); });
+cv.addEventListener("mousemove", ev => { cv.style.cursor = hitAt(ev) ? "pointer" : "default"; });
+
+/* ---------- controls ---------- */
+const beatsEl = $("#beats");
+BEATS.forEach((B, i) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="n">' + (i + 1) + "</span>" + B.k; b.addEventListener("click", () => go(i)); beatsEl.appendChild(b); });
+function setPlay(v){ playing = v; $("#play").textContent = v ? "Pause" : (beat === BEATS.length - 1 && p >= 1 ? "Replay" : "Play"); lastTs = null; }
+function go(i){ beat = clamp(i, 0, BEATS.length - 1); p = playing ? 0 : 1; railKey = ""; updateRail(); dirty = true; if (!playing) setPlay(false); }
+$("#play").addEventListener("click", () => {
+  started = true;
+  if (!playing && beat === BEATS.length - 1 && p >= 1){ beat = 0; p = 0; railKey = ""; }
+  else if (!playing && p >= 1 && beat < BEATS.length - 1){ beat++; p = 0; railKey = ""; }
+  setPlay(!playing); updateRail(); dirty = true;
+});
+$("#stage").addEventListener("keydown", ev => {
+  if (ev.target.closest && ev.target.closest(".chips")) return;
+  if (ev.key === "ArrowRight"){ go(beat + 1); ev.preventDefault(); }
+  if (ev.key === "ArrowLeft"){ go(beat - 1); ev.preventDefault(); }
+});
+
+/* ---------- loop ---------- */
+function frame(ts){
+  if (lastTs == null) lastTs = ts;
+  const dt = Math.min(.05, (ts - lastTs) / 1000); lastTs = ts;
+  if (playing){
+    tNow += dt; p += dt / BEATS[beat].dur;
+    if (p >= 1){ if (beat < BEATS.length - 1){ beat++; p = 0; } else { p = 1; setPlay(false); } }
+    dirty = true;
+  }
+  if (dirty && visible){ draw(); updateRail(); }
+  requestAnimationFrame(frame);
+}
+layout(); updateRail();
+new ResizeObserver(() => { layout(); }).observe(cv.parentElement);
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(es => es.forEach(e => {
+    visible = e.isIntersecting; if (visible) dirty = true;
+    if (visible && !started && !reduce){ started = true; setPlay(true); }
+  }), { threshold: .25 }).observe($("#stage"));
+} else if (!reduce){ started = true; setPlay(true); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { dirty = true; });
+requestAnimationFrame(frame);
+
+/* ---------- section 04 tables ---------- */
+(function(){
+  const g = $("#gsph"), l = $("#lsph");
+  SPH.forEach(S => { const d = document.createElement("div"); d.className = "port"; d.innerHTML = "<b>" + S.name + "</b><code>" + S.c + "</code><span>" + S.what + "</span><em>owner · " + S.own + "</em>"; g.appendChild(d); });
+  LINES.forEach(L => { const d = document.createElement("div"); d.className = "port"; d.style.setProperty("--pcol", "var(" + L.tok + ")"); d.innerHTML = "<b>" + L.name + "</b><code>" + L.sph + "</code><span>" + LSPH[L.id] + "</span>"; l.appendChild(d); });
+  const ALL = ["cv", "or", "dx", "rb", "db", "fs", "on"];
+  const M = [
+    ["Quality and regulatory", [
+      ["complaint.clock-check", "rules check", "complaint.v3", ALL],
+      ["complaint.dedupe-match", "match", "complaint.v3", ALL],
+      ["regulator-notice.assemble", "extraction", "quality.v3", ["cv", "or", "dx", "rb", "db", "on"]],
+      ["techfile.gap-check", "rules check", "device.v5", ["cv", "or", "dx", "rb", "db", "on"]],
+      ["udi.eudamed-sync", "rules check", "udi.v2", ["cv", "or", "dx", "rb", "db", "on"]],
+      ["qms.clause-map", "lookup", "quality.v3", ["cv", "or", "dx", "rb", "db", "fs"]],
+      ["capa.trend-monitor", "monitor", "quality.v3", ["cv", "or", "dx", "rb", "db", "fs"]]]],
+    ["Clinical and post-market", [
+      ["pms.signal-monitor", "monitor", "complaint.v3", ["cv", "or", "dx", "rb", "db", "on"]],
+      ["implant.registry-match", "match", "implant-registry.v2", ["cv", "or"]],
+      ["pccp.change-check", "rules check", "device.v5", ["db", "on"]]]],
+    ["Product security", [
+      ["sbom.component-match", "match", "device.v5", ["cv", "dx", "rb", "db", "on"]],
+      ["patch.eligibility", "rules check", "device.v5", ["cv", "dx", "rb", "db", "on"]],
+      ["installed-base.count", "calculation", "service-order.v3", ["cv", "dx", "rb", "db", "fs"]]]],
+    ["Supply chain and sterilisation", [
+      ["supplier.lot-genealogy", "lookup", "supplier.v3", ["cv", "or", "dx", "rb", "db"]],
+      ["udi.lot-trace", "lookup", "udi.v2", ["cv", "or", "dx", "rb", "db", "on"]],
+      ["sterile.load-release", "rules check", "quality.v3", ["cv", "or", "rb", "db"]],
+      ["supplier.origin-exposure", "calculation", "supplier.v3", ["cv", "or", "dx", "rb", "db", "fs"]],
+      ["reagent.expiry-swap", "calculation", "assay.v3", ["dx", "fs"]]]],
+    ["Commercial and finance", [
+      ["account.implant-sites", "lookup", "account.v4", ["cv", "or", "rb"]],
+      ["account.tender-pack", "extraction", "account.v4", ["cv", "or", "dx", "rb", "db"]],
+      ["consignment.reconcile", "match", "ledger.v4", ["cv", "or"]]]],
+    ["Field service", [
+      ["loaner-set.turnaround", "monitor", "instrument-set.v1", ["or", "rb", "fs"]],
+      ["service.visit-plan", "calculation", "service-order.v3", ["cv", "dx", "rb", "fs"]]]]
+  ];
+  const tb = $("#mx tbody"); let h = "", count = 0;
+  M.forEach(gp => {
+    h += '<tr class="grp"><td colspan="11">' + gp[0] + "</td></tr>";
+    gp[1].forEach(c => { count++; h += '<tr><td class="id">' + c[0].split(".").map(x => '<span class="nw">' + x + '</span>').join(".<wbr>") + '</td><td class="k">' + c[1] + '</td><td class="sp">' + c[2] + "</td>" + ALL.map(id => '<td class="c" style="--lc:var(--c-' + id + ')">' + (c[3].includes(id) ? '<i title="' + LINES[LI[id]].name + '"></i>' : "<s></s>") + "</td>").join("") + '<td class="n">' + c[3].length + "</td></tr>"; });
+  });
+  tb.innerHTML = h;
+})();
+})();
+</script>
+
+</body>
+</html>
