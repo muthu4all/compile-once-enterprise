@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
 <meta property="og:title" content="The Compile-Once Enterprise · inside an insurer">
-<meta property="og:description" content="Eight chapters: from a change backlog to a living catalogue of tested functions, with zero model calls at run time.">
+<meta property="og:description" content="Eight chapters: from a change backlog to a living catalog of tested functions, with zero model calls at run time.">
 <meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/industries/insurance/">
 <meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/assets/og/insurance.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
@@ -223,9 +223,9 @@ footer b{color:var(--ink)}
     <p>These are the pressures we hear about in claims, underwriting and IT. Each one is a volume problem, a data problem or a proof problem, and capsules are built for all three.</p>
   </div>
   <div class="pains">
-    <article class="pain"><h3><span class="tag">Catastrophe volume</span>Surges after every storm</h3><p>Swiss Re put insured natural catastrophe losses at <b>$137 billion in 2024</b>, with losses trending towards $145 billion in 2025. Claims volumes arrive in waves, not in averages.</p><p class="fix"><b>With Compile-Once:</b> triage, coverage and exposure capsules scale with the surge at near-zero cost per call, so adjusters spend their time on the complex losses.</p></article>
-    <article class="pain"><h3><span class="tag">Social inflation</span>Nuclear verdicts</h3><p>Marathon Strategies counted <b>135 US corporate verdicts over $10 million in 2024</b>, totalling $31.3 billion. Liability reserves set early can be wrong by multiples.</p><p class="fix"><b>With Compile-Once:</b> litigation-signal and reserve-adequacy capsules flag claims for early senior review. The reserve decision stays with a person.</p></article>
-    <article class="pain"><h3><span class="tag">Fraud</span>Organised and repeat claims</h3><p>The Coalition Against Insurance Fraud estimates fraud costs <b>$308.6 billion a year in the US</b> (2022 study; the method is debated). Rings reuse identities, addresses, repairers and photos.</p><p class="fix"><b>With Compile-Once:</b> duplicate-claim and network-link capsules run on every claim, every time, with the evidence attached for the special investigations unit.</p></article>
+    <article class="pain"><h3><span class="tag">Catastrophe volume</span>Surges after every storm</h3><p>Swiss Re put insured natural catastrophe losses at <b>$137 billion in 2024</b>, with losses trending toward $145 billion in 2025. Claims volumes arrive in waves, not in averages.</p><p class="fix"><b>With Compile-Once:</b> triage, coverage and exposure capsules scale with the surge at near-zero cost per call, so adjusters spend their time on the complex losses.</p></article>
+    <article class="pain"><h3><span class="tag">Social inflation</span>Nuclear verdicts</h3><p>Marathon Strategies counted <b>135 US corporate verdicts over $10 million in 2024</b>, totaling $31.3 billion. Liability reserves set early can be wrong by multiples.</p><p class="fix"><b>With Compile-Once:</b> litigation-signal and reserve-adequacy capsules flag claims for early senior review. The reserve decision stays with a person.</p></article>
+    <article class="pain"><h3><span class="tag">Fraud</span>Organized and repeat claims</h3><p>The Coalition Against Insurance Fraud estimates fraud costs <b>$308.6 billion a year in the US</b> (2022 study; the method is debated). Rings reuse identities, addresses, repairers and photos.</p><p class="fix"><b>With Compile-Once:</b> duplicate-claim and network-link capsules run on every claim, every time, with the evidence attached for the special investigations unit.</p></article>
     <article class="pain"><h3><span class="tag">Legacy core</span>The policy admin bottleneck</h3><p>Infosys estimates a policy administration system has <b>more than 100 surrounding systems</b>, and Majesco's 2026 research found most carriers, leaders included, still run legacy policy admin.</p><p class="fix"><b>With Compile-Once:</b> the core stays put. Data Spheres read it through contracts, and new functions arrive as capsules instead of core change requests.</p></article>
     <article class="pain"><h3><span class="tag">Regulation</span>Explain every automated decision</h3><p>The <b>EU AI Act</b> lists AI for risk assessment and pricing in <b>life and health insurance</b> as high-risk (Annex III, 5(c)). Supervisors want documentation, testing and human oversight.</p><p class="fix"><b>With Compile-Once:</b> each capsule ships with a manifest, tests, an owner and version history. Rules are readable code, which is easier to explain than a prompt.</p></article>
     <article class="pain"><h3><span class="tag">Reporting</span>IFRS 17 granularity</h3><p><b>IFRS 17</b>, effective from 1 January 2023, pushed insurers to report contract groups at a level of detail many source systems were never designed for.</p><p class="fix"><b>With Compile-Once:</b> reconciliation and data-quality capsules run continuously against the Policy and Billing spheres, not in a quarter-end scramble.</p></article>
@@ -302,14 +302,14 @@ footer b{color:var(--ink)}
 <section class="ref" aria-labelledby="edge-h">
   <div class="head">
     <h2 id="edge-h">Edges to design for</h2>
-    <p>The idea is strong because its limits are clear. These are the parts a real programme would have to get right.</p>
+    <p>The idea is strong because its limits are clear. These are the parts a real program would have to get right.</p>
   </div>
   <div class="edges">
     <div class="edge"><h3>Some questions are open</h3><p>"Explain this complaint to me" has no fixed answer. <b>Route open questions to a model on purpose</b> and keep routine ones on capsules. Most volume in an insurer is routine.</p></div>
     <div class="edge"><h3>Some capsules carry a small model</h3><p>Reading a scanned claim form needs character recognition. <b>The Forge writes the code around a small, local, versioned model</b>; it is bounded and tested like everything else.</p></div>
     <div class="edge"><h3>Generated code still needs owners</h3><p>Tests, security review and a named person per capsule. <b>A capsule without an owner is retired</b>, however useful it looks.</p></div>
     <div class="edge"><h3>Contracts drift</h3><p>Schemas change, rules change, regulations change. <b>Every contract change triggers regeneration and retesting</b> of the capsules bound to it.</p></div>
-    <div class="edge"><h3>Catalogue sprawl</h3><p>Thousands of capsules can become a new kind of mess. <b>The Exchange needs curation</b>: usage data, duplicates merged, unused capsules retired.</p></div>
+    <div class="edge"><h3>Catalog sprawl</h3><p>Thousands of capsules can become a new kind of mess. <b>The Exchange needs curation</b>: usage data, duplicates merged, unused capsules retired.</p></div>
     <div class="edge"><h3>The software team changes shape</h3><p>Fewer people hand-writing functions, more people <b>owning contracts, governing the Forge and curating the Exchange</b>. That shift needs planning and reskilling.</p></div>
   </div>
 </section>
@@ -376,7 +376,7 @@ const SPH = [
   {id:"customer", n:"Customer", src:["crm","dw"], v:"customer.v7", rows:"9.1M customers", fresh:"hourly",
    caps:[["Customer 360","Query"],["Household Linker","Match"],["Lapse-Risk Score","Score"],["Contact Preferences","Query"]]},
   {id:"billing", n:"Billing", src:["bil","pas"], v:"billing.v5", rows:"212M transactions", fresh:"hourly",
-   caps:[["Arrears Watch","Monitor"],["Refund Validator","Rules"],["Instalment Planner","Calculate"],["Premium Reconciler","Match"]]},
+   caps:[["Arrears Watch","Monitor"],["Refund Validator","Rules"],["Installment Planner","Calculate"],["Premium Reconciler","Match"]]},
   {id:"docs", n:"Documents", src:["dms","clm"], v:"documents.v4", rows:"40M files", fresh:"on arrival",
    caps:[["Document Search","Search"],["Form Extractor","Extract"],["Clause Finder","Search"],["Retention Checker","Rules"]]},
   {id:"uw", n:"Underwriting", src:["rat","pas"], v:"underwriting.v8", rows:"3.3M quotes", fresh:"every 15 min",
@@ -426,7 +426,7 @@ const CH = [
    p:"A first notice of loss arrives. Six Capsules across five spheres find the policy, confirm cover, read the form and photos, look for duplicate claims, set a reserve and book a repairer. The Forge wrote the composition and its tests once. Each run is plain code.",
    c:[["6 capsules · 5 spheres","r"],["triaged in 3.8 s","r"],["0 model calls","r"],["illustrative",""]]},
   {t:"It grows every day.", d:13,
-   p:"New requests become new Capsules. Changed rules become new versions, tested before they replace the old ones. Unused Capsules are retired. After a year the insurer has a living catalogue of functions instead of a backlog.",
+   p:"New requests become new Capsules. Changed rules become new versions, tested before they replace the old ones. Unused Capsules are retired. After a year the insurer has a living catalog of functions instead of a backlog.",
    c:[["1,140 capsules","r"],["86 constellations","r"],["backlog: 9 requests",""],["illustrative",""]]},
   {t:"Where the model lives now.", d:12,
    p:"The model sits on the build plane and works when something changes. Everything on the run plane is code: small, tested, owned and cheap to run. The software team's job moves from writing every function by hand to owning contracts, governing the Forge and curating the Exchange.",

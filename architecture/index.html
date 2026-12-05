@@ -63,15 +63,15 @@
 
 <h2 id="parts">2. The five parts</h2>
 <h3>2.1 Data Sphere</h3>
-<p>A bounded domain of an organisation's data, such as Claims, Payments or Patients, reached only through a <b>contract</b>. The contract holds a connection reference to the source systems, a schema, data-quality rules, access rules and the owners. Source systems stay where they are; spheres are views with rules, kept fresh as data flows in. A capsule may read only the sphere it is bound to, and data is not copied across spheres.</p>
+<p>A bounded domain of an organization's data, such as Claims, Payments or Patients, reached only through a <b>contract</b>. The contract holds a connection reference to the source systems, a schema, data-quality rules, access rules and the owners. Source systems stay where they are; spheres are views with rules, kept fresh as data flows in. A capsule may read only the sphere it is bound to, and data is not copied across spheres.</p>
 <h3>2.2 The Forge</h3>
 <p>The build environment, and the only place a model runs. It receives a request in plain language against one sphere, reads that sphere's contract, drafts a program, drafts tests (golden cases, edge cases and permission cases), runs them in a sandbox, checks the program's data access against the contract and presents the result to a named owner for approval. The Forge also regenerates capsules when a rule or a contract changes.</p>
 <h3>2.3 Capsule</h3>
 <p>One business function as a small, sealed, deterministic program bound to one sphere: a lookup, a rules check, a calculation, a match, a monitor or an extraction. A capsule ships with a <b>manifest</b> stating what it does, which sphere and contract version it reads, its inputs and outputs, its tests, its owner, its version and that it makes no model calls at run time. Where a task needs perception (reading a scanned form, classifying an image), a capsule may wrap a small, local, versioned model, declared in the manifest and tested like everything else.</p>
 <h3>2.4 Capsule Exchange</h3>
-<p>The organisation's internal catalogue of capsules: an app store for business functions. Teams discover and install capsules instead of raising tickets. Every listing shows the owner, version, tests, usage and dependencies, so duplicates are visible and unused capsules can be retired.</p>
+<p>The organization's internal catalog of capsules: an app store for business functions. Teams discover and install capsules instead of raising tickets. Every listing shows the owner, version, tests, usage and dependencies, so duplicates are visible and unused capsules can be retired.</p>
 <h3>2.5 Constellation</h3>
-<p>A composition of capsules across spheres that completes a bigger job, such as triaging a first notice of loss or clearing a cross-border payment. The Forge writes the composition and its tests once. Each run is plain code that calls the capsules in order, records every step, and hands decisions that need judgement to a person.</p>
+<p>A composition of capsules across spheres that completes a bigger job, such as triaging a first notice of loss or clearing a cross-border payment. The Forge writes the composition and its tests once. Each run is plain code that calls the capsules in order, records every step, and hands decisions that need judgment to a person.</p>
 
 <h2 id="lifecycle">3. Lifecycle</h2>
 <ol>
@@ -96,16 +96,16 @@
 
 <h2 id="governance">5. Governance</h2>
 <p>Every capsule has a named owner, a manifest, tests that must pass before every deployment, a version history and a rollback path. Every constellation records its steps and the point where a person decides. Contracts are versioned; a contract change is a controlled event that triggers regeneration of the capsules bound to it. The Exchange is the inventory of automated functions, which gives risk, audit and compliance teams one place to look.</p>
-<p>The architecture does not by itself make an organisation compliant with any law or standard. It makes the evidence easier to produce: what each automated function does, what data it uses, who approved it and whether its behaviour can be reproduced.</p>
+<p>The architecture does not by itself make an organization compliant with any law or standard. It makes the evidence easier to produce: what each automated function does, what data it uses, who approved it and whether its behavior can be reproduced.</p>
 
 <h2 id="fit">6. Where it fits, and where it doesn't</h2>
 <p>Before any automated request, ask which of three tools it needs:</p>
 <ul>
 <li><b>A program</b> when the answer follows rules from known data: eligibility, limits, matching, calculations, monitoring. Build a capsule.</li>
 <li><b>Search</b> when the answer is a passage that already exists in documents. Show the source; don't paraphrase it.</li>
-<li><b>A model</b> when the question is open, the language is messy or judgement is involved: explaining a complaint, drafting a reply, summarising a case. Route it to a model on purpose, with a person accountable for the outcome.</li>
+<li><b>A model</b> when the question is open, the language is messy or judgment is involved: explaining a complaint, drafting a reply, summarizing a case. Route it to a model on purpose, with a person accountable for the outcome.</li>
 </ul>
-<p>Most volume in large organisations is routine, which is why the first category is usually the largest.</p>
+<p>Most volume in large organizations is routine, which is why the first category is usually the largest.</p>
 
 <h2 id="maturity">7. Maturity model</h2>
 <div class="levels">
@@ -114,7 +114,7 @@
   <div class="level"><b>L2</b><div><h3>Contracts</h3><p>The first Data Spheres have versioned contracts; capsules are bound to them.</p></div></div>
   <div class="level"><b>L3</b><div><h3>Exchange</h3><p>Capsules are listed, owned and installed across departments; tickets for routine functions fall.</p></div></div>
   <div class="level"><b>L4</b><div><h3>Constellations</h3><p>End-to-end jobs run as composed capsules, with people at defined decision points.</p></div></div>
-  <div class="level"><b>L5</b><div><h3>Group scale</h3><p>Capsules are reused across business units and countries; acquired companies are mapped to existing contracts and gain the catalogue quickly.</p></div></div>
+  <div class="level"><b>L5</b><div><h3>Group scale</h3><p>Capsules are reused across business units and countries; acquired companies are mapped to existing contracts and gain the catalog quickly.</p></div></div>
 </div>
 
 <h2 id="anti">8. Anti-patterns</h2>
@@ -122,7 +122,7 @@
 <li><b>Model creep:</b> a model call slips back into a capsule's run path "just for this edge case". Declare it, test it, or route the case to a person.</li>
 <li><b>Sphere bypass:</b> a capsule reads a source system directly instead of through the contract.</li>
 <li><b>Orphan capsules:</b> capsules without an owner keep running. Retire them.</li>
-<li><b>Catalogue sprawl:</b> near-duplicate capsules multiply. Merge them using usage data.</li>
+<li><b>Catalog sprawl:</b> near-duplicate capsules multiply. Merge them using usage data.</li>
 <li><b>Untested regeneration:</b> a contract changes and capsules are regenerated without the old tests passing.</li>
 <li><b>Rubber-stamp approval:</b> owners approve without reading tests. Make the review small and specific.</li>
 </ul>
@@ -135,8 +135,8 @@
 <li><b>Decision point:</b> the step in a constellation where a person decides.</li>
 </ul>
 
-<h2 id="cite">10. Credit, licence and citation</h2>
-<p>The Compile-Once Enterprise is a concept and architecture by Muthukumar Subramanian. This text is published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: you may share and adapt it with attribution. The specification schemas and code are under the MIT licence.</p>
+<h2 id="cite">10. Credit, license and citation</h2>
+<p>The Compile-Once Enterprise is a concept and architecture by Muthukumar Subramanian. This text is published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: you may share and adapt it with attribution. The specification schemas and code are under the MIT license.</p>
 <p><b>Cite as:</b> Subramanian, M. (2026). <i>The Compile-Once Enterprise: an architecture for the agent era</i> (v0.1). https://muthu4all.github.io/compile-once-enterprise/</p>
 </article>
 

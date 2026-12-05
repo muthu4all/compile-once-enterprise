@@ -388,7 +388,7 @@ footer a{color:var(--ink-2)}
       </div>
       <div class="answer">
         <div class="eyebrow" style="margin-bottom:8px">The answer</div>
-        <p><b>The Compile-Once Enterprise</b> uses a large language model to build each business check once, as a small tested program with a named owner. Every business line and country installs it from one catalogue, with local market rules as parameters. At run time it is plain code, with zero model calls.</p>
+        <p><b>The Compile-Once Enterprise</b> uses a large language model to build each business check once, as a small tested program with a named owner. Every business line and country installs it from one catalog, with local market rules as parameters. At run time it is plain code, with zero model calls.</p>
         <p class="line">The LLM builds. <i>Code runs.</i></p>
       </div>
     </div>
@@ -535,7 +535,7 @@ footer a{color:var(--ink-2)}
         <p class="co"><b>With Compile-Once</b><span class="mono">ict-register-entry</span> builds register rows from <span class="mono">supplier.v2</span>, and every capsule's manifest is itself an inventory entry. Resilience testing and incident calls stay with people.</p></div></div>
       <div class="pain"><div class="no">10</div><div class="fig"><b>$49.2bn</b><span>global spend on financial market data and analysis in 2025</span></div>
         <div class="txt"><h3>Market-data costs</h3><p>Burton-Taylor puts 2025 spending on financial market data and analysis at $49.2 billion, up 6.5% in a year.<a class="ref" href="#src-19">19</a> In a group, the same feed is licensed by several lines and few can say who still uses which terminal.</p>
-        <p class="co"><b>With Compile-Once</b><span class="mono">data-licence-usage</span> matches licences in <span class="mono">supplier.v2</span> against usage records each month. Negotiating with vendors stays with procurement.</p></div></div>
+        <p class="co"><b>With Compile-Once</b><span class="mono">data-license-usage</span> matches licenses in <span class="mono">supplier.v2</span> against usage records each month. Negotiating with vendors stays with procurement.</p></div></div>
     </div>
   </section>
 
@@ -578,10 +578,10 @@ footer a{color:var(--ink-2)}
         <div class="eyebrow">Edges, honestly</div>
         <h2 style="margin:10px 0 14px">Where this stops</h2>
         <ol class="edges">
-          <li><div><b>Judgement stays with people</b>Best-execution reviews, valuation committees, elections on clients' behalf, suitability and surveillance escalations. Constellations mark these points and hand over the evidence.</div></li>
+          <li><div><b>Judgment stays with people</b>Best-execution reviews, valuation committees, elections on clients' behalf, suitability and surveillance escalations. Constellations mark these points and hand over the evidence.</div></li>
           <li><div><b>Supervisors may call it a model</b>Generated code that wraps a small local model, or that feeds NAV, risk or client reports, can fall inside model risk management. Plan validation with the model-risk team from the first capsule.</div></li>
           <li><div><b>Market structure is not uniform</b>Depositories, partial settlement, buy-in rules and holiday calendars differ by market. When a market's process differs, it gets its own capsule; parameters must not hide real legal differences.</div></li>
-          <li><div><b>Vendor platforms and data licences</b>Many OMS, fund-accounting and custody platforms are licensed, and market data often cannot be shared freely across entities. Contracts must respect those terms, and some capsules will run inside vendor boundaries.</div></li>
+          <li><div><b>Vendor platforms and data licenses</b>Many OMS, fund-accounting and custody platforms are licensed, and market data often cannot be shared freely across entities. Contracts must respect those terms, and some capsules will run inside vendor boundaries.</div></li>
           <li><div><b>Contracts drift during acquisitions and migrations</b>Fenmarch moved three contracts in two weeks. Versioning discipline and named owners are the work, and an unowned contract is a risk.</div></li>
         </ol>
       </div>
@@ -678,7 +678,7 @@ const GS = [
   {id:'cash', name:'Cash & funding', short:'Cash', c:'cash.v3', c2:'cash.v4', fed:'Nostro balances, FX trades, CLS status, capital calls', owner:'Group Treasury'},
   {id:'ledger', name:'Finance & ledger', short:'Ledger', c:'ledger.v4', fed:'General ledger, fee schedules, expenses, revenue', owner:'Group Financial Controller'},
   {id:'people', name:'People & access', short:'People', c:'people.v2', fed:'Roles, entitlements, certifications, communications-capture coverage', owner:'Chief Compliance Officer with HR'},
-  {id:'supplier', name:'Suppliers & ICT', short:'Suppliers & ICT', c:'supplier.v2', fed:'Vendors, ICT providers, contracts, market-data licences', owner:'Group Procurement with the CISO'}
+  {id:'supplier', name:'Suppliers & ICT', short:'Suppliers & ICT', c:'supplier.v2', fed:'Vendors, ICT providers, contracts, market-data licenses', owner:'Group Procurement with the CISO'}
 ];
 const LS = [
   {id:'portfolio', name:'Portfolios & mandates', c:'portfolio.v6', line:'IM', pos:0, fed:'Holdings, mandates, restrictions from portfolio accounting', owner:'Head of Investment Operations'},
@@ -699,7 +699,7 @@ const CAPS = [
   {id:'lei-and-account-check', kind:'rules check', sph:'client', pos:.45, lines:ALL, own:'IM', owner:'Group client data team', tests:34, does:'Checks that every account on an order or instruction has a valid LEI, an open status and the right booking entity.'},
   {id:'kyc-refresh-due', kind:'monitor', sph:'client', pos:1.3, lines:['SS','WL','PM','FC'], own:'WL', owner:'Group Financial Crime Compliance', tests:29, does:'Lists clients and investors whose KYC review falls due in the next 30 days, by risk rating and country.'},
   {id:'sfdr-category-test', kind:'rules check', sph:'portfolio', pos:.95, lines:['IM','WL'], own:'IM', owner:'Product Governance, Investment Management', tests:41, does:"Runs a fund's holdings against the proposed category tests, including the 70% threshold, with figures in a policy file."},
-  {id:'data-licence-usage', kind:'matching', sph:'supplier', pos:1.65, lines:['IM','MK','WL'], own:'MK', owner:'Group Procurement, market data', tests:22, does:'Matches market-data licences and terminals against 90 days of usage per person and entity.'},
+  {id:'data-license-usage', kind:'matching', sph:'supplier', pos:1.65, lines:['IM','MK','WL'], own:'MK', owner:'Group Procurement, market data', tests:22, does:'Matches market-data licenses and terminals against 90 days of usage per person and entity.'},
   {id:'best-ex-check', kind:'rules check', sph:'execution', pos:1.35, lines:['MK'], own:'MK', owner:'Head of Execution Quality, Markets', tests:38, does:'Compares each fill with the venue and price evidence the best-execution policy asks for, and lists exceptions.'},
   {id:'comms-capture-gap', kind:'monitor', sph:'people', pos:2.45, lines:ALL, own:'MK', owner:'Chief Compliance Officer', tests:27, does:'Lists people in recorded roles whose devices or channels lack capture, every morning.'},
   {id:'trade-report-validate', kind:'rules check', sph:'trade', pos:2.8, lines:['IM','MK'], own:'MK', owner:'Regulatory Reporting, Group Finance', tests:64, does:'Checks each trade report against the field map of its regime (EU and UK EMIR, MiFIR, ASIC) before submission.'},
