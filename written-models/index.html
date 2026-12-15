@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Written Models: write, prove, ship · Compile-Once Enterprise</title>
+<meta name="description" content="An extension of the Compile-Once Enterprise: an agent writes a tiny, readable model or rule set, a proving ground tests it at scale with every part switched off in turn, a person signs, and it runs with no LLM at run time.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/compile-once-enterprise/written-models/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Written Models: write, prove, ship (Compile-Once extension, draft 0.1)">
+<meta property="og:description" content="The model writes a tiny model. A simulator proves it. A person signs. It runs with no LLM at all.">
+<meta property="og:url" content="https://muthu4all.github.io/compile-once-enterprise/written-models/">
+<meta property="og:image" content="https://muthu4all.github.io/compile-once-enterprise/assets/og/written-models.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.toc{position:sticky;top:16px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:.92rem}
+.toc ol{margin:8px 0 0;padding-left:18px}
+.toc a{color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:start}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:14px 18px;margin:0 0 18px}
+.note p:last-child{margin:0}
+.gates{display:grid;gap:10px;margin:0 0 18px}
+.gate{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.gate b{font:780 1.3rem var(--f-disp);color:var(--run)}
+.gate h3{margin:0 0 4px!important;font-size:1.05rem!important}
+.gate p{margin:0;color:var(--muted);font-size:.94rem}
+.twomode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.twomode .card p{font-size:.95rem}
+.walk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.walk h3{margin:0 0 6px!important}
+.walk .co{font:500 .78rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.walk p{margin:0 0 8px;font-size:.96rem}
+.walk p:last-child{margin:0}
+table.t{border-collapse:collapse;width:100%;font-size:.93rem;margin:0 0 18px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{font-weight:600;color:var(--muted)}
+pre.man{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.5;margin:0 0 18px}
+.flow{width:100%;height:auto;margin:6px 0 20px}
+/* demo */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 20px}
+.demo h3{margin:0 0 4px!important}
+.demo .sub{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.neurons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.neu{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:600 .92rem var(--f-body);color:var(--ink);background:var(--surface-2);border:2px solid var(--run);border-radius:10px;padding:8px 10px;cursor:pointer}
+.neu small{font:500 .78rem var(--f-mono);color:var(--muted)}
+.neu[aria-pressed="false"]{border-style:dashed;border-color:var(--faint);opacity:.55;text-decoration:line-through}
+.runrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.runrow button{font:700 .94rem var(--f-body);border-radius:10px;padding:10px 16px;border:1px solid var(--amber);background:var(--amber);color:var(--amber-ink);cursor:pointer}
+.runrow button.sec{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.readout{font:600 1.05rem var(--f-mono);margin:0 0 6px}
+.readout .ok{color:var(--ok)} .readout .bad{color:var(--warn)}
+#trace{width:100%;height:auto;display:block;background:var(--surface-2);border-radius:10px}
+@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static;order:-1}}
+@media (max-width:640px){.twomode{grid-template-columns:minmax(0,1fr)}.neurons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../">Compile<span>-</span>Once Enterprise</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Overview</a></li>
+    <li><a class="link" href="../architecture/">Architecture</a></li>
+    <li><a class="link" href="../spec/">Spec</a></li>
+    <li><a class="link" href="../industries/">Industries</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/compile-once-enterprise" target="_blank" rel="noopener" title="Star compile-once-enterprise on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:20px">
+  <div class="eyebrow">Extension · draft 0.1 · December 2026</div>
+  <h1>Written Models:<br><span class="b">write,</span> prove, <span class="r">ship</span></h1>
+  <p class="lede">Sometimes the right program is a tiny model. In this extension an agent <strong>writes</strong> a small, readable network or rule set by hand, not by training. A proving ground tests it across millions of simulated cases and switches each part off in turn. A named person signs. Then it <em>runs on its own</em>, with no LLM anywhere near it.</p>
+  <p class="credit">Extension to the <a href="../architecture/">Compile-Once Architecture</a> by <b>Muthukumar Subramanian</b> · prompted by an experiment by Aryman Deshwal (credited below)</p>
+</section>
+
+<div class="layout">
+<article class="prose">
+
+<h2 id="why">1. Where this came from</h2>
+<p>On 14 December 2026 Aryman Deshwal published <a href="https://www.arymandeshwal.dev/articles/flappy-net/" target="_blank" rel="noopener">"I asked Claude to build a neural network by hand. Then I hid the code."</a> He asked an AI model to play a Flappy Bird–style game, not by training a network but by choosing every neuron and writing every weight itself, then checking how the birds did and editing.</p>
+<ul>
+  <li>With the game's code in view, the model's eight-neuron network went from 356 of 1,000 games passed to 1,000 of 1,000, then ran 10 million new games with no crashes, according to the article.</li>
+  <li>In a second, separate session the code was hidden. The model got only a description of the inputs and a tool that simulated 100,000 games and returned summary numbers. It threw away its first design halfway through, and its final network also passed every game.</li>
+  <li>The author is careful about what this proves. The hidden-code model's numbers matched common clones of the game, so it had probably seen similar physics before, and he doesn't claim it would work on a game the model had never heard of.</li>
+</ul>
+<p>Read the article itself. It has a demo where you can switch the neurons off, and the code and logs are on GitHub. Nothing here copies its visuals or its game.</p>
+<div class="note">
+  <p><b>The honest framing.</b> This is a toy game, two sessions and one author's write-up. It isn't production evidence for anything. What it does is make a pattern visible that fits the Compile-Once rule (the model builds, something else runs) and that enterprises can test cheaply. The rest of this page is my proposal for how to do that safely. It's a draft.</p>
+</div>
+
+<h2 id="idea">2. The idea in one paragraph</h2>
+<p>Compile-Once already lets a capsule wrap a small, local, declared model when a task needs it. Written Models adds a new way to make that model: <b>the Forge writes it</b>, the way it writes a program, and a <b>proving ground</b> tests it the way unit tests test code, only at far larger scale. The result is a <b>model capsule</b>: a few neurons or rules, each with a name and a job, a manifest that says what was tested and what happens outside the tested range, and no model calls at run time. It's for small control and decision problems where a plain if-rule gets brittle, an LLM can't or shouldn't run, and a faithful simulator or replay of history exists.</p>
+
+<svg class="flow" viewBox="0 0 880 250" role="img" aria-labelledby="flow-t">
+  <title id="flow-t">Write, prove, ship: the Forge writes a small model, the proving ground runs five gates, a person signs, and the capsule runs as plain code</title>
+  <defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="currentColor"/></marker></defs>
+  <g font-family="Inter,system-ui,sans-serif" fill="currentColor" style="color:var(--ink)">
+    <rect x="10" y="40" width="200" height="120" rx="14" fill="none" stroke="var(--amber)" stroke-width="3"/>
+    <text x="110" y="78" text-anchor="middle" font-size="22" font-weight="700" fill="var(--amber)">Write</text>
+    <text x="110" y="106" text-anchor="middle" font-size="15" fill="var(--muted)">The Forge drafts a</text>
+    <text x="110" y="126" text-anchor="middle" font-size="15" fill="var(--muted)">tiny named network</text>
+    <text x="110" y="146" text-anchor="middle" font-size="15" fill="var(--muted)">or rule set</text>
+    <rect x="270" y="20" width="340" height="160" rx="14" fill="none" stroke="var(--run)" stroke-width="3"/>
+    <text x="440" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="var(--run)">Prove</text>
+    <text x="440" y="82" text-anchor="middle" font-size="15" fill="var(--muted)">Proving ground: simulator or replay</text>
+    <text x="440" y="112" text-anchor="middle" font-size="15">P1 scale · P2 switch-off · P3 envelope</text>
+    <text x="440" y="136" text-anchor="middle" font-size="15">P4 unseen variant · P5 shadow</text>
+    <text x="440" y="164" text-anchor="middle" font-size="14" fill="var(--muted)">fails → back to Write with summary numbers</text>
+    <rect x="670" y="40" width="200" height="120" rx="14" fill="none" stroke="var(--ok)" stroke-width="3"/>
+    <text x="770" y="78" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ok)">Ship</text>
+    <text x="770" y="106" text-anchor="middle" font-size="15" fill="var(--muted)">P6 a person signs;</text>
+    <text x="770" y="126" text-anchor="middle" font-size="15" fill="var(--muted)">runs as code, no LLM,</text>
+    <text x="770" y="146" text-anchor="middle" font-size="15" fill="var(--muted)">with a fallback</text>
+    <path d="M212,100 L266,100" stroke="var(--ink)" stroke-width="3" marker-end="url(#ar)"/>
+    <path d="M612,100 L666,100" stroke="var(--ink)" stroke-width="3" marker-end="url(#ar)"/>
+    <path d="M440,182 C440,232 110,232 110,164" stroke="var(--warn)" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  </g>
+</svg>
+
+<h2 id="modes">3. Two modes</h2>
+<div class="twomode">
+  <div class="card"><div class="k a">Open</div><h3>The Forge can see the system</h3><p>It reads the controller's code, the physics, the rule book or the data contract, and writes against them. Faster and easier to explain. Use it for your own systems where the source and specifications exist.</p></div>
+  <div class="card"><div class="k r">Sealed</div><h3>The Forge sees only outcomes</h3><p>It submits candidate models to the proving ground and gets back summary numbers only: how many cases passed, where the failures cluster. Use it for vendor black boxes and legacy systems with no source, or to keep sensitive data away from the model.</p></div>
+</div>
+<p>Sealed mode has a specific risk that the experiment shows clearly: the model may lean on what it already knows about similar systems instead of what the outcomes tell it. That isn't always bad, but you need to know. Gate P4 exists for this.</p>
+
+<h2 id="gates">4. The proving ground: six gates</h2>
+<p>Ordinary capsules are proved by tests. A model capsule needs more, because its behavior between test cases isn't obvious from reading it. Every gate's result goes into the manifest.</p>
+<div class="gates">
+  <div class="gate"><b>P1</b><div><h3>Scale</h3><p>Run it on a very large number of fresh cases from the simulator or from replayed history, far more than were used while writing it. Record every failure, not just the rate. Rare failures only show up at scale.</p></div></div>
+  <div class="gate"><b>P2</b><div><h3>Switch-off</h3><p>Disable each neuron or rule in turn and rerun. Every part either earns its place with a measurable effect or gets deleted. The table of effects is the explanation you give an auditor.</p></div></div>
+  <div class="gate"><b>P3</b><div><h3>Envelope</h3><p>Declare the input range that was tested. Outside it, the capsule hands control to a declared fallback: the old controller, a fixed safe rule or a person. Never silent extrapolation.</p></div></div>
+  <div class="gate"><b>P4</b><div><h3>Unseen variant</h3><p>Change the simulator in ways the Forge was never told about: timings, gains, distributions. If performance collapses, the model was leaning on memory of a familiar system, not on what it was shown. Mandatory in sealed mode.</p></div></div>
+  <div class="gate"><b>P5</b><div><h3>Shadow</h3><p>Run beside the incumbent on live inputs with no authority, and compare decisions. The simulator is a model of reality; the shadow run checks the model of reality.</p></div></div>
+  <div class="gate"><b>P6</b><div><h3>Sign-off</h3><p>A named owner and a domain engineer sign the manifest, as for any capsule. In regulated settings, the sign-off follows the organization's model risk process, not just the Compile-Once one.</p></div></div>
+</div>
+
+<h2 id="demo">5. Try a proving ground</h2>
+<p>A toy of my own, not the article's game: a tank that must stay between 35 and 65 while inflow wanders and surges, and a valve that can only move a little each step. The controller is six named neurons with weights I wrote by reasoning, not by training or search. Switch parts off and run it. The numbers are computed in your browser.</p>
+<div class="demo" id="demo">
+  <h3>Six neurons, one valve</h3>
+  <p class="sub">Each button is one neuron. Click to switch it off or on, then run.</p>
+  <div class="neurons" id="neurons"></div>
+  <div class="runrow">
+    <button type="button" id="run1">Run 1,000 tanks</button>
+    <button type="button" class="sec" id="run10">Run 10,000 tanks</button>
+    <button type="button" class="sec" id="reset">All on</button>
+  </div>
+  <p class="readout" id="out" aria-live="polite">Press a run button.</p>
+  <p class="sub" id="out2"></p>
+  <svg id="trace" viewBox="0 0 600 170" role="img" aria-label="Level of the first failing tank, or a sample tank if none failed"></svg>
+</div>
+<p>Two things to notice. First, with everything on, 1,000 tanks can look perfect while 10,000 find a rare failure. That's P1. Second, some neurons matter a lot and some barely matter here. That's P2: in a real capsule, a part that doesn't earn its place gets deleted, because every part you keep is a part someone has to explain.</p>
+<p>When I ran it: all six on, 1,000 of 1,000 and then 9,999 of 10,000. With the near-empty guard off, about 76% of 10,000. With "rising" or "near-full" off, no change at all, so in a real capsule those two would go.</p>
+
+<h2 id="walks">6. Where it fits: four walkthroughs</h2>
+<p>The same fictional companies as the industry walkthroughs. Every number below is illustrative.</p>
+<div class="walk"><div class="co">Industrial · Strathlund Group</div><h3>A buffer conveyor on a 20-year-old PLC</h3><p>The line's accumulation conveyor runs on a controller that can't call anything, let alone an LLM. Fixed speed steps cause jams after upstream stoppages. The Forge writes a nine-neuron speed controller in the PLC's own function-block language, in open mode, from the line's timing specification.</p><p>Proving ground: a simulator rebuilt from 18 months of line event logs, run for 5 million shifts, with every neuron switched off in turn. P5 runs it in shadow for two weeks beside the old stepper. Fallback: the old fixed steps, whenever line speed leaves the tested range.</p></div>
+<div class="walk"><div class="co">Energy · Estravia Energy Group</div><h3>A battery at a substation edge</h3><p>A battery cabinet has to keep a feeder under its load cap during evening peaks, with a weak, intermittent link to the control center. A tiny charge-and-discharge controller runs on the cabinet's own computer. The Forge writes it against the feeder model; the proving ground replays three years of metered load plus synthetic heat waves for P4.</p><p>The engineer of record signs. Outside the tested temperature and charge range, the cabinet falls back to the vendor's conservative schedule.</p></div>
+<div class="walk"><div class="co">Banking · Corvalle Bank Group</div><h3>Stand-in decisions when the network is down</h3><p>When terminals lose their link to the bank, they approve or decline from a stand-in rule set. Today's rules are a decade of patches nobody can explain. The Forge writes a small, readable rule set, each rule named, against two years of replayed transactions.</p><p>P2's switch-off table becomes the explanation in the model risk file. Model risk and fraud sign together. The envelope is strict: amounts and merchant types outside it always decline offline.</p></div>
+<div class="walk"><div class="co">Logistics · Kestova Group · sealed mode</div><h3>Tuning a vendor's slotting engine with no source</h3><p>Kestova's warehouse slotting engine is a vendor product with 40 parameters and no source code. In sealed mode the Forge proposes parameter sets and sees only summary outcomes from a replay of past weeks: pick travel, congestion, replenishment misses.</p><p>The danger is that it "tunes" toward the slotting rules of thumb it already knows rather than Kestova's actual demand. P4 replays weeks with a deliberately unusual mix of orders before anything goes live. The vendor's engine stays the runtime; only its parameters change.</p></div>
+
+<h2 id="manifest">7. What the manifest adds</h2>
+<p>A model capsule ships with the usual Compile-Once manifest plus these fields. This is a draft for discussion, not yet in the published schemas.</p>
+<pre class="man"><code># illustrative values for a shipped capsule
+body:            written-model        # or written-rules
+mode:            open | sealed
+parts:           [{name: "near-empty guard", role: "closes the valve hard below 40", weights: 2}, ...]
+size:            {neurons: 6, numbers: 18}
+proving_ground:  {simulator: "tank-sim 1.3", fidelity_evidence: "shadow-run-2027-01.pdf"}
+gates:
+  P1_scale:      {cases: 10000000, failures: 0}
+  P2_switch_off: [{part: "near-empty guard", pass_rate_off: 0.76}, ...]
+  P3_envelope:   {inputs: {level: [0, 100], rate: [-6, 6]}, fallback: "fixed-schedule v4"}
+  P4_variant:    {changes: ["valve speed -20%", "surge size +30%"], pass_rate: 0.998}
+  P5_shadow:     {days: 14, disagreements: 31, reviewed: 31}
+  P6_signed:     [{owner: "line engineering"}, {domain: "controls engineer of record"}]
+runtime_model_calls: none</code></pre>
+
+<h2 id="fit">8. When to use it, and when not</h2>
+<table class="t">
+  <tr><th>Use a written model when</th><th>Don't, when</th></tr>
+  <tr><td>A few inputs, a fast feedback loop, and smooth behavior that hand rules handle badly</td><td>A plain readable rule does the job. Then write code: an ordinary capsule is easier to explain than any network.</td></tr>
+  <tr><td>A faithful simulator or a long replay of history exists</td><td>There's no simulator and no history. You can't prove it, so you can't ship it.</td></tr>
+  <tr><td>The runtime can't or shouldn't call an LLM: edge, offline, legacy controllers, regulated decisions</td><td>The task is perception: images, speech, free text. Train a small model the usual way and declare it.</td></tr>
+  <tr><td>Each part can be named and switched off</td><td>It grows past a few dozen parts. It's no longer readable, so treat it as a trained model with that governance.</td></tr>
+  <tr><td>The domain owner will sign the switch-off table</td><td>The setting is safety-certified (medical devices, aviation, rail). Only inside the certification route that already applies.</td></tr>
+</table>
+
+<h2 id="hard">9. The hard parts</h2>
+<ul>
+  <li><b>The simulator is the product.</b> A model proved against a bad simulator is confidently wrong. Building and validating the simulator usually costs more than writing the model.</li>
+  <li><b>Familiarity looks like skill.</b> In sealed mode especially, a model can do well because it has seen similar systems, not because it learned yours. P4 helps; it doesn't settle it.</li>
+  <li><b>Readable isn't the same as explained.</b> Named neurons help, but interactions between them can still surprise you. The switch-off table is evidence, not a proof.</li>
+  <li><b>One toy result.</b> Writing network weights by reasoning is early work. Expect it to fail on problems that are bigger, noisier or less familiar than a well-known game.</li>
+  <li><b>Who signs a model nobody trained?</b> Model risk processes assume training data. A written model has a simulator and a switch-off table instead. Most organizations will need to adapt the process before they can sign one.</li>
+</ul>
+
+<h2 id="cite">10. Credit, license and citation</h2>
+<p>Prompted by Aryman Deshwal, "I asked Claude to build a neural network by hand. Then I hid the code." (14 December 2026), <a href="https://www.arymandeshwal.dev/articles/flappy-net/" target="_blank" rel="noopener">arymandeshwal.dev</a>. The experiment, its numbers and its caveats are his; the extension, the gates, the toy tank and the walkthroughs are mine.</p>
+<p>This text is published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; the demo code is under the MIT license.</p>
+<p><b>Cite as:</b> Subramanian, M. (2026). <i>Written Models: an extension of the Compile-Once Enterprise</i> (draft 0.1). https://muthu4all.github.io/compile-once-enterprise/written-models/</p>
+</article>
+
+<aside class="toc" aria-label="On this page">
+  <div class="eyebrow">On this page</div>
+  <ol>
+    <li><a href="#why">Where this came from</a></li>
+    <li><a href="#idea">The idea</a></li>
+    <li><a href="#modes">Two modes</a></li>
+    <li><a href="#gates">Six gates</a></li>
+    <li><a href="#demo">Try a proving ground</a></li>
+    <li><a href="#walks">Four walkthroughs</a></li>
+    <li><a href="#manifest">Manifest</a></li>
+    <li><a href="#fit">When to use it</a></li>
+    <li><a href="#hard">Hard parts</a></li>
+    <li><a href="#cite">Credit and citation</a></li>
+  </ol>
+</aside>
+</div>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want to try a written model on one of your systems?</strong>
+  I help teams pick the problem, build the proving ground and get it signed.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+</main>
+
+<footer class="site">
+  <div><b>The Compile-Once Enterprise</b> · concept and architecture by Muthukumar Subramanian · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all/compile-once-enterprise" target="_blank" rel="noopener">Source on GitHub</a></div>
+</footer>
+</div>
+
+<script>
+(function(){
+  // Toy proving ground (MIT). A tank must stay between 35 and 65; inflow wanders and surges;
+  // the valve moves at most 0.06 per step. Six named neurons, weights written by reasoning.
+  var NEURONS=[
+    {id:'above',   label:'above setpoint', w:1.6,  f:function(L,d){return Math.max(0,(L-50)/10);}},
+    {id:'below',   label:'below setpoint', w:-1.6, f:function(L,d){return Math.max(0,(50-L)/10);}},
+    {id:'rising',  label:'rising',         w:1.2,  f:function(L,d){return Math.max(0,d/0.5);}},
+    {id:'falling', label:'falling',        w:-1.2, f:function(L,d){return Math.max(0,-d/0.5);}},
+    {id:'empty',   label:'near-empty guard', w:-3.0, f:function(L,d){return Math.max(0,(40-L)/4);}},
+    {id:'full',    label:'near-full guard',  w:3.0,  f:function(L,d){return Math.max(0,(L-60)/4);}}
+  ];
+  var on=NEURONS.map(function(){return true;});
+  var LO=35, HI=65, QMAX=3.3, OUT=3.8, SLEW=0.06, STEPS=600;
+  function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+  function gauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+  function uni(r,a,b){return a+(b-a)*r();}
+  function run(seed,keep){
+    var r=rng(seed*2654435761), L=uni(r,44,56), Lp=L, base=uni(r,0.6,2.8), v=base/OUT, tr=keep?[L]:null;
+    for(var t=0;t<STEPS;t++){
+      base+=0.08*gauss(r); base=Math.min(QMAX,Math.max(0.2,base));
+      if(r()<0.012) base=Math.min(QMAX,base+uni(r,1,2));
+      if(r()<0.012) base=Math.max(0.2,base-uni(r,1,2));
+      var q=Math.max(0,base+0.3*gauss(r)), d=L-Lp, z=0;
+      for(var i=0;i<NEURONS.length;i++) if(on[i]) z+=NEURONS[i].w*NEURONS[i].f(L,d);
+      var tgt=1/(1+Math.exp(-Math.max(-40,Math.min(40,z))));
+      v+=Math.max(-SLEW,Math.min(SLEW,tgt-v));
+      Lp=L; L+=q-OUT*v; if(keep) tr.push(L);
+      if(L<LO) return {ok:false,side:'low',tr:tr};
+      if(L>HI) return {ok:false,side:'high',tr:tr};
+    }
+    return {ok:true,tr:tr};
+  }
+  var box=document.getElementById('neurons');
+  NEURONS.forEach(function(n,i){
+    var b=document.createElement('button'); b.type='button'; b.className='neu'; b.setAttribute('aria-pressed','true');
+    b.innerHTML=n.label+'<small>weight '+(n.w>0?'+':'')+n.w.toFixed(1)+'</small>';
+    b.addEventListener('click',function(){on[i]=!on[i]; b.setAttribute('aria-pressed',on[i]?'true':'false');});
+    box.appendChild(b);
+  });
+  function draw(tr,ok){
+    var s=document.getElementById('trace'), W=600, H=170, n=tr.length;
+    var y=function(L){return H-10-(Math.max(20,Math.min(80,L))-20)/60*(H-20);};
+    var pts=tr.map(function(L,i){return (i/(STEPS)*W).toFixed(1)+','+y(L).toFixed(1);}).join(' ');
+    s.innerHTML='<rect x="0" y="'+y(HI)+'" width="'+W+'" height="'+(y(LO)-y(HI))+'" fill="var(--ok)" opacity=".12"/>'+
+      '<line x1="0" x2="'+W+'" y1="'+y(HI)+'" y2="'+y(HI)+'" stroke="var(--faint)" stroke-dasharray="4 4"/>'+
+      '<line x1="0" x2="'+W+'" y1="'+y(LO)+'" y2="'+y(LO)+'" stroke="var(--faint)" stroke-dasharray="4 4"/>'+
+      '<polyline points="'+pts+'" fill="none" stroke="'+(ok?'var(--run)':'var(--warn)')+'" stroke-width="2.5"/>'+
+      '<text x="8" y="'+(y(HI)-4)+'" font-size="12" fill="var(--muted)" font-family="Inter,sans-serif">65</text>'+
+      '<text x="8" y="'+(y(LO)+14)+'" font-size="12" fill="var(--muted)" font-family="Inter,sans-serif">35</text>';
+  }
+  function go(N){
+    var pass=0, low=0, high=0, firstFail=-1;
+    for(var s=1;s<=N;s++){var r=run(s,false); if(r.ok) pass++; else {if(r.side==='low') low++; else high++; if(firstFail<0) firstFail=s;}}
+    var offs=NEURONS.filter(function(n,i){return !on[i];}).map(function(n){return n.label;});
+    var o=document.getElementById('out');
+    o.innerHTML='<span class="'+(pass===N?'ok':'bad')+'">'+pass.toLocaleString('en-US')+' of '+N.toLocaleString('en-US')+' tanks stayed in range</span>';
+    document.getElementById('out2').textContent=(N-pass? (low+' ran low, '+high+' overflowed. ') : 'No failures in this run. ')+
+      (offs.length? 'Switched off: '+offs.join(', ')+'.' : 'All six neurons on.')+(firstFail>0?' The trace shows the first failure.':' The trace shows tank 1.');
+    var t=run(firstFail>0?firstFail:1,true); draw(t.tr,t.ok);
+  }
+  document.getElementById('run1').addEventListener('click',function(){go(1000);});
+  document.getElementById('run10').addEventListener('click',function(){go(10000);});
+  document.getElementById('reset').addEventListener('click',function(){on=on.map(function(){return true;}); Array.prototype.forEach.call(box.children,function(b){b.setAttribute('aria-pressed','true');});});
+  window.__tank={run:run,on:on,NEURONS:NEURONS,go:go,setOn:function(a){on=a;}};
+})();
+</script>
+</body>
+</html>
